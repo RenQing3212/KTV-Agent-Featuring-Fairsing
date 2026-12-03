@@ -1,5 +1,7 @@
 # Agent 框架（工作循环、工具调用、多步执行）
 smolagents>=1.26.0
+# smolagents 连接 OpenAI 兼容服务（DeepSeek / 硅基流动等）需要 openai 包
+openai>=1.0.0
 # 前端
 streamlit>=1.68.0
 # 环境变量
