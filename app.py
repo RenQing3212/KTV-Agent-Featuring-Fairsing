@@ -140,18 +140,20 @@ def stage_svg() -> str:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" '
         'preserveAspectRatio="xMidYMax slice">',
         '<defs><filter id="soft" x="-40%" y="-40%" width="180%" height="180%">'
-        '<feGaussianBlur stdDeviation="18"/></filter></defs>',
-        # 舞台地灯
-        '<ellipse cx="720" cy="880" rx="640" ry="120" fill="#6d4bff" opacity=".15" filter="url(#soft)"/>',
+        '<feGaussianBlur stdDeviation="15"/></filter></defs>',
+        # 舞台地灯 + 观众席背光
+        '<ellipse cx="720" cy="890" rx="680" ry="120" fill="#6d4bff" opacity=".22" filter="url(#soft)"/>',
+        '<ellipse cx="720" cy="770" rx="720" ry="66" fill="#7c5cff" opacity=".16" filter="url(#soft)"/>',
     ]
 
-    # 顶光光柱（低透明度，不刺眼）
-    beams = [(430, 250, "#a855f7", .18), (600, 470, "#38bdf8", .15),
-             (820, 980, "#a855f7", .13), (980, 1180, "#38bdf8", .12)]
+    # 顶光光柱（交错、窄一些，读得出是舞台灯）
+    beams = [(360, 190, "#a855f7", .26), (540, 420, "#38bdf8", .22),
+             (700, 700, "#a855f7", .16), (900, 1060, "#38bdf8", .22),
+             (1100, 1290, "#a855f7", .18)]
     parts.append('<g filter="url(#soft)">')
     for x0, x1, color, op in beams:
         parts.append(
-            f'<polygon points="{x0},0 {x1},900 {x1 + 130},900 {x0 + 80},0" '
+            f'<polygon points="{x0},0 {x1},900 {x1 + 96},900 {x0 + 58},0" '
             f'fill="{color}" opacity="{op}"/>'
         )
     parts.append("</g>")
@@ -159,39 +161,40 @@ def stage_svg() -> str:
     # 后排观众（稍亮，形成景深）
     x, i = -14, 0
     while x < 1460:
-        h = _CROWD_BACK[i % len(_CROWD_BACK)]
-        parts.append(f'<rect x="{x - 22}" y="{900 - h}" width="44" height="{h + 26}" rx="15" fill="#170d2e"/>')
-        parts.append(f'<circle cx="{x}" cy="{900 - h - 5}" r="11" fill="#170d2e"/>')
+        h = int(_CROWD_BACK[i % len(_CROWD_BACK)] * 1.16)
+        parts.append(f'<rect x="{x - 23}" y="{900 - h}" width="46" height="{h + 26}" rx="15" fill="#1c1138"/>')
+        parts.append(f'<circle cx="{x}" cy="{900 - h - 5}" r="11.5" fill="#1c1138"/>')
         x += 36
         i += 1
 
     # 前排观众（更暗，举起手臂）
     x, i = 10, 0
     while x < 1460:
-        h = _CROWD_FRONT[i % len(_CROWD_FRONT)]
-        parts.append(f'<rect x="{x - 24}" y="{900 - h}" width="48" height="{h + 26}" rx="16" fill="#08040f"/>')
-        parts.append(f'<circle cx="{x}" cy="{900 - h - 6}" r="12" fill="#08040f"/>')
+        h = int(_CROWD_FRONT[i % len(_CROWD_FRONT)] * 1.16)
+        parts.append(f'<rect x="{x - 25}" y="{900 - h}" width="50" height="{h + 26}" rx="16" fill="#07030d"/>')
+        parts.append(f'<circle cx="{x}" cy="{900 - h - 6}" r="12.5" fill="#07030d"/>')
         if i % 3 == 0:
             sy = 900 - h + 24
             parts.append(
-                f'<rect x="{x - 26}" y="{sy - 66}" width="9" height="70" rx="4.5" '
-                f'fill="#08040f" transform="rotate(-26 {x - 26} {sy})"/>'
+                f'<rect x="{x - 27}" y="{sy - 70}" width="9" height="74" rx="4.5" '
+                f'fill="#07030d" transform="rotate(-26 {x - 27} {sy})"/>'
             )
             parts.append(
-                f'<rect x="{x + 17}" y="{sy - 62}" width="9" height="66" rx="4.5" '
-                f'fill="#08040f" transform="rotate(24 {x + 17} {sy})"/>'
+                f'<rect x="{x + 18}" y="{sy - 66}" width="9" height="70" rx="4.5" '
+                f'fill="#07030d" transform="rotate(24 {x + 18} {sy})"/>'
             )
         x += 44
         i += 1
 
     # 漂浮音符（避开右侧卡片区域）
     for nx, ny, sc, color, op in [
-        (128, 660, 1.9, "#9db4ff", .20), (292, 300, 1.2, "#7fa6ff", .17),
-        (676, 700, 1.6, "#a9b8ff", .17), (852, 214, 1.0, "#8fd0ff", .14),
+        (118, 636, 2.6, "#9db4ff", .40), (300, 286, 1.7, "#7fa6ff", .34),
+        (470, 502, 1.3, "#a9b8ff", .30), (690, 716, 2.1, "#a9b8ff", .34),
+        (862, 198, 1.4, "#8fd0ff", .28),
     ]:
         parts.append(
             f'<g transform="translate({nx},{ny}) scale({sc})" fill="none" stroke="{color}" '
-            f'stroke-width="1.5" stroke-linecap="round" opacity="{op}">{ICONS["music"]}</g>'
+            f'stroke-width="1.9" stroke-linecap="round" opacity="{op}">{ICONS["music"]}</g>'
         )
 
     parts.append("</svg>")
@@ -582,11 +585,11 @@ if not st.session_state.authed:
         "  background-image:"
         "    radial-gradient(1100px 620px at 18% 2%, rgba(96,72,200,.26), transparent 62%),"
         "    radial-gradient(880px 560px at 84% 0%, rgba(34,104,200,.20), transparent 60%),"
-        "    linear-gradient(180deg, rgba(8,4,20,.74), rgba(10,6,26,.62) 46%, rgba(6,3,16,.80)),"
         "    var(--ktv-stage),"
+        "    linear-gradient(180deg, rgba(8,4,20,.70), rgba(10,6,26,.58) 46%, rgba(6,3,16,.78)),"
         "    var(--ktv-login-bg) !important;"
-        "  background-size: auto, auto, auto, cover, cover !important;"
-        "  background-position: center, center, center, center bottom, center !important;"
+        "  background-size: auto, auto, cover, auto, cover !important;"
+        "  background-position: center, center, center bottom, center, center !important;"
         "  background-repeat: no-repeat !important;"
         "  background-attachment: fixed !important;"
         "}"
