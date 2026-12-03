@@ -1,0 +1,8 @@
+# Agent 框架（工作循环、工具调用、多步执行）
+smolagents>=1.26.0
+# 前端
+streamlit>=1.68.0
+# 环境变量
+python-dotenv>=1.0.0
+# 测试
+pytest>=8.0.0

@@ -1,0 +1,210 @@
+"""把业务工具包装成 smolagents 可识别的 Tool。
+
+这一层是"适配层"，只做三件事：
+1. 把参数整理成业务函数需要的形状；
+2. 调用 tools/ 里的纯 Python 逻辑；
+3. 把结果序列化成 JSON 字符串返回给大模型。
+
+注意：这里没有任何业务规则，业务规则全在 tools/ 里。
+所以换掉 smolagents 也不会影响业务代码。
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Any
+
+from smolagents import tool
+
+from database.models import list_users
+from tools import fair_scheduler, queue_manager, song_recommend, song_search
+
+
+def _dumps(data: Any) -> str:
+    return json.dumps(data, ensure_ascii=False)
+
+
+@tool
+def list_singers(room_id: int) -> str:
+    """查看房间里所有歌手以及各自的演唱情况。
+
+    Args:
+        room_id: 房间号
+    """
+    users = list_users(room_id)
+    return _dumps(
+        {
+            "ok": bool(users),
+            "singers": [
+                {"name": u["name"], "status": u["status"], "joined_at": u["joined_at"]}
+                for u in users
+            ],
+            "message": f"房间里有 {len(users)} 位歌手。",
+        }
+    )
+
+
+@tool
+def search_songs(
+    keyword: str = "",
+    artist: str = "",
+    language: str = "",
+    genre: str = "",
+    tag: str = "",
+    difficulty_max: int = 5,
+    limit: int = 10,
+) -> str:
+    """按条件搜索曲库里的歌曲，只查不点。
+
+    Args:
+        keyword: 歌名关键词，可为空
+        artist: 歌手名，可为空
+        language: 语种，中文 / 粤语 / 英文，可为空
+        genre: 风格，流行 / 摇滚 / 民谣 / 抒情 / 国风 / 对唱 / 舞曲，可为空
+        tag: 标签，例如 经典 / 伤感 / 大合唱 / 热场，可为空
+        difficulty_max: 难度上限，1 最易 5 最难
+        limit: 最多返回几首
+    """
+    return _dumps(
+        song_search.search_songs(
+            keyword=keyword,
+            artist=artist,
+            language=language,
+            genre=genre,
+            tag=tag,
+            difficulty_max=difficulty_max,
+            limit=limit,
+        )
+    )
+
+
+@tool
+def recommend_songs(
+    scene: str = "",
+    language: str = "",
+    genre: str = "",
+    limit: int = 5,
+    room_id: int = 0,
+) -> str:
+    """按场景推荐歌曲，会自动排除该房间已经点过的歌。
+
+    Args:
+        scene: 场景，聚会 / 生日 / 热场 / 安静 / 怀旧 / 对唱 / 国风 / 励志 / 伤感
+        language: 语种，中文 / 粤语，可为空
+        genre: 风格，可为空
+        limit: 推荐几首
+        room_id: 房间号，传了才会去重
+    """
+    return _dumps(
+        song_recommend.recommend_songs(
+            scene=scene,
+            language=language,
+            genre=genre,
+            limit=limit,
+            room_id=room_id or None,
+        )
+    )
+
+
+def _split_titles(raw: str | list[str]) -> list[str]:
+    if isinstance(raw, list):
+        return [str(x).strip() for x in raw if str(x).strip()]
+    parts = re.split(r"[、,，;；/\n]+", str(raw))
+    return [p.strip().strip("《》\"' ") for p in parts if p.strip()]
+
+
+@tool
+def add_songs_to_queue(room_id: int, song_titles: str, user_name: str) -> str:
+    """把一到多首歌加入某位歌手的点歌队列。
+
+    Args:
+        room_id: 房间号
+        song_titles: 歌名，多首用顿号或逗号分隔，例如 "晴天、稻香"
+        user_name: 点歌人昵称，不存在会自动加入房间
+    """
+    titles = _split_titles(song_titles)
+    if not titles:
+        return _dumps({"ok": False, "message": "没有识别到歌名。"})
+    return _dumps(queue_manager.add_songs_to_queue(room_id, titles, user_name))
+
+
+@tool
+def remove_song_from_queue(
+    room_id: int, song_title: str = "", queue_id: int = 0, user_name: str = ""
+) -> str:
+    """从点歌队列中删除歌曲。
+
+    Args:
+        room_id: 房间号
+        song_title: 要删除的歌名，可为空
+        queue_id: 队列项编号，传了会优先按编号删除，可为 0
+        user_name: 只删除这个人点的歌，可为空
+    """
+    return _dumps(
+        queue_manager.remove_song_from_queue(
+            room_id,
+            song_title=song_title,
+            queue_id=int(queue_id) or None,
+            user_name=user_name,
+        )
+    )
+
+
+@tool
+def get_queue(room_id: int) -> str:
+    """查看当前点歌队列。
+
+    Args:
+        room_id: 房间号
+    """
+    return _dumps(queue_manager.get_queue(room_id))
+
+
+@tool
+def get_singing_stats(room_id: int) -> str:
+    """查看每位歌手唱了几首、等了多久、还有几首待唱。
+
+    Args:
+        room_id: 房间号
+    """
+    return _dumps(fair_scheduler.get_singing_stats(room_id))
+
+
+@tool
+def schedule_next_singer(room_id: int) -> str:
+    """按 FairSing 公平规则选出下一位演唱者（次数最少 → 等待最久 → 本轮没唱）。
+
+    Args:
+        room_id: 房间号
+    """
+    return _dumps(fair_scheduler.schedule_next_singer(room_id, apply=True))
+
+
+@tool
+def mark_song_sung(room_id: int, song_title: str = "", queue_id: int = 0) -> str:
+    """把一首歌标记为"已唱完"，写入演唱记录并推进轮次。
+
+    Args:
+        room_id: 房间号
+        song_title: 刚唱完的歌名，可为空
+        queue_id: 队列项编号，传了优先用它，可为 0
+    """
+    return _dumps(
+        fair_scheduler.mark_song_sung(
+            room_id, queue_id=int(queue_id) or None, song_title=song_title
+        )
+    )
+
+
+ALL_TOOLS = [
+    list_singers,
+    search_songs,
+    recommend_songs,
+    add_songs_to_queue,
+    remove_song_from_queue,
+    get_queue,
+    get_singing_stats,
+    schedule_next_singer,
+    mark_song_sung,
+]
