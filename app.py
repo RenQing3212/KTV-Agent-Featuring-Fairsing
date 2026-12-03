@@ -121,6 +121,7 @@ def login_bg_url() -> str:
         _BG_CACHE = base64.b64encode(_LOGIN_BG.read_bytes()).decode("ascii")
     return f"url('data:image/jpeg;base64,{_BG_CACHE}')"
 
+
 st.set_page_config(
     page_title="K歌助手 · KTV Agent",
     page_icon=str(_ICON_FILE) if _ICON_FILE.exists() else None,
@@ -268,94 +269,167 @@ KTV_CSS = """
 .ktv-dot-on { background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,.7); }
 .ktv-dot-off { background: #6b6478; }
 
-/* === 登录页：霓虹舞台氛围 === */
-.st-key-login_hero { padding: 1rem 1.2rem 1rem 1.8rem; }
-.ktv-login-hero { position: relative; min-height: 380px; display: flex; flex-direction: column; justify-content: center; }
+/* === 登录页：霓虹赛博舞台 === */
+:root { --ktv-violet: #a855f7; --ktv-blue: #38bdf8; }
+
+.st-key-login_hero { padding: 1rem 1.2rem 1rem 1.9rem; }
+.ktv-login-hero {
+    position: relative; min-height: 430px;
+    display: flex; flex-direction: column; justify-content: center;
+}
+
+/* 舞台顶光（两束，弱化不刺眼） */
+.login-spot {
+    position: absolute; inset: -8% -6% auto -6%; height: 82%;
+    background:
+        radial-gradient(58% 92% at 20% 0%, rgba(168,85,247,.22), transparent 62%),
+        radial-gradient(54% 86% at 78% 0%, rgba(56,189,248,.18), transparent 60%);
+    filter: blur(8px); pointer-events: none;
+}
+
+/* 霓虹椭圆环（呼应参考图标题外圈） */
 .login-hero-ring {
-    position: absolute; left: -3%; top: 8%; width: 96%; height: 74%;
-    border: 1px solid rgba(150,160,255,.24);
+    position: absolute; left: -3%; top: 13%; width: 100%; height: 64%;
+    border: 1px solid rgba(160,170,255,.18);
     border-radius: 50%;
-    box-shadow: 0 0 70px rgba(110,110,255,.20), inset 0 0 90px rgba(110,110,255,.10);
+    box-shadow: 0 0 70px rgba(120,110,255,.15), inset 0 0 90px rgba(110,110,255,.07);
     pointer-events: none;
 }
-.login-title {
+
+/* 顶部小标 */
+.login-kicker {
     position: relative; z-index: 1;
-    font-size: 3.05rem; font-weight: 800; line-height: 1.2; letter-spacing: 1px;
-    color: #ffffff; margin: 0 0 1.1rem;
-    text-shadow: 0 0 22px rgba(150,120,255,.55), 0 0 56px rgba(80,130,255,.32);
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: .68rem; letter-spacing: .42em; text-transform: uppercase;
+    color: rgba(196,203,255,.55); margin-bottom: 1.15rem;
 }
+.login-kicker .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ktv-blue); box-shadow: 0 0 10px rgba(56,189,248,.9);
+}
+
+/* 双行标题：实心白 + 描边空心 */
+.login-title { position: relative; z-index: 1; display: flex; flex-direction: column; margin: 0 0 1.25rem; }
+.login-title .t1 {
+    font-size: clamp(1.85rem, 2.9vw, 2.7rem); font-weight: 900; letter-spacing: .16em;
+    color: #ffffff; line-height: 1.18;
+    text-shadow: 0 0 20px rgba(168,85,247,.45), 0 0 64px rgba(56,189,248,.22);
+}
+.login-title .t2 {
+    font-size: clamp(2.5rem, 4.2vw, 3.9rem); font-weight: 900; letter-spacing: .12em;
+    line-height: 1.06; color: transparent;
+    -webkit-text-stroke: 1.3px rgba(198,214,255,.80);
+    text-shadow: 0 0 30px rgba(56,189,248,.28);
+}
+
 .login-subtitle {
     position: relative; z-index: 1;
     display: flex; align-items: center; gap: .9rem;
-    color: rgba(216,210,248,.80); font-size: 1rem; letter-spacing: 2px;
+    color: rgba(214,210,248,.78); font-size: .95rem; letter-spacing: .2em;
 }
-.login-subtitle .dash { flex: 0 0 56px; height: 1px; background: linear-gradient(90deg, transparent, rgba(160,170,255,.7)); }
-.login-subtitle .dash.r { background: linear-gradient(90deg, rgba(160,170,255,.7), transparent); }
-.login-notes span { position: absolute; opacity: .30; }
-.login-notes span:nth-child(1) { left: 3%; bottom: 4%; }
-.login-notes span:nth-child(2) { right: 7%; bottom: 20%; }
+.login-subtitle .dash { flex: 0 0 52px; height: 1px; background: linear-gradient(90deg, transparent, rgba(160,175,255,.65)); }
+.login-subtitle .dash.r { background: linear-gradient(90deg, rgba(160,175,255,.65), transparent); }
 
-/* 玻璃登录卡片 */
+/* 音符点缀（静态，不抢焦点） */
+.login-notes span { position: absolute; opacity: .26; z-index: 0; }
+.login-notes span:nth-child(1) { right: 5%; top: 14%; }
+.login-notes span:nth-child(2) { right: 15%; bottom: 24%; }
+
+/* === 毛玻璃登录卡片 === */
 .st-key-login_card {
-    background: rgba(22,18,52,.55);
-    border: 1px solid rgba(150,180,255,.42);
+    position: relative;
+    background: linear-gradient(168deg, rgba(30,24,66,.62) 0%, rgba(16,12,38,.58) 100%);
     border-radius: 20px;
-    padding: 2rem 1.8rem 1.5rem;
+    padding: 1.9rem 1.8rem 1.4rem;
     backdrop-filter: blur(10px);
-    box-shadow: 0 0 32px rgba(96,120,255,.20), 0 22px 56px rgba(4,2,18,.55),
-                inset 0 1px 0 rgba(255,255,255,.10);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 0 46px rgba(96,120,255,.24), 0 22px 56px rgba(3,1,12,.60),
+                inset 0 1px 0 rgba(255,255,255,.12);
+}
+/* 细蓝紫渐变描边（伪元素，不占布局） */
+.st-key-login_card::before {
+    content: ""; position: absolute; inset: 0; border-radius: 20px; padding: 1px;
+    background: linear-gradient(150deg, rgba(168,85,247,.72), rgba(56,189,248,.42) 42%, rgba(168,85,247,.14) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
 }
 .login-avatar {
     width: 84px; height: 84px; border-radius: 50%;
-    margin: 0 auto 1.35rem;
+    margin: 0 auto 1.3rem;
     display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 38% 30%, #ffffff 0%, #e2e8f6 48%, #bcc5da 100%);
-    box-shadow: 0 8px 22px rgba(20,30,80,.35), inset 0 -6px 14px rgba(150,165,200,.4);
+    background: radial-gradient(circle at 38% 30%, #ffffff 0%, #e3e9f7 48%, #bcc5da 100%);
+    box-shadow: 0 8px 22px rgba(20,30,80,.35), inset 0 -6px 14px rgba(150,165,200,.40),
+                0 0 0 6px rgba(120,130,255,.06);
 }
-.st-key-login_card [role="radiogroup"] { justify-content: center; gap: 1.6rem; margin-bottom: .4rem; }
-.st-key-login_card [role="radiogroup"] label p { font-size: .95rem; color: #dfe6ff; }
+
+/* 单选：胶囊分段 */
+.st-key-login_card [role="radiogroup"] { justify-content: center; gap: .55rem; margin-bottom: .75rem; }
+.st-key-login_card [role="radiogroup"] label {
+    padding: .40rem .95rem; border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(150,175,255,.18);
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.st-key-login_card [role="radiogroup"] label:hover { border-color: rgba(170,190,255,.42); }
+.st-key-login_card [role="radiogroup"] label:has(input:checked) {
+    background: linear-gradient(90deg, rgba(168,85,247,.26), rgba(56,189,248,.20));
+    border-color: rgba(176,196,255,.55);
+    box-shadow: 0 0 18px rgba(120,140,255,.22);
+}
+.st-key-login_card [role="radiogroup"] label p { font-size: .9rem; color: #e2e8ff; }
+
 .room-field {
     display: flex; align-items: center; gap: .55rem;
     background: rgba(255,255,255,.06);
     border: 1px solid rgba(160,185,255,.26);
     border-radius: 10px;
-    padding: .74rem 1rem;
+    padding: .72rem 1rem;
     margin: .2rem 0 .8rem;
-    color: #e6ecff; font-size: 1rem; letter-spacing: .5px;
+    color: #e6ecff; font-size: 1rem; letter-spacing: .16em;
+    font-variant-numeric: tabular-nums;
 }
+
+/* 输入框：半透明底 + 聚焦微光 */
 .st-key-login_card [data-testid="stTextInput"] input {
     background: rgba(255,255,255,.06) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239fb3e0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>") no-repeat 14px center !important;
     background-size: 18px 18px !important;
     border: 1px solid rgba(160,185,255,.26) !important;
     color: #eef3ff !important;
     border-radius: 10px !important;
-    padding: .74rem 1rem .74rem 2.5rem !important;
+    padding: .72rem 1rem .72rem 2.5rem !important;
     font-size: .95rem !important;
     transition: border-color .2s ease, box-shadow .2s ease !important;
 }
-.st-key-login_card [data-testid="stTextInput"] input::placeholder { color: rgba(190,204,238,.62) !important; }
+.st-key-login_card [data-testid="stTextInput"] input::placeholder { color: rgba(190,204,238,.60) !important; }
 .st-key-login_card [data-testid="stTextInput"] input:focus {
     border-color: rgba(160,205,255,.85) !important;
     box-shadow: 0 0 0 3px rgba(90,130,255,.15), 0 0 14px rgba(120,160,255,.32) !important;
 }
+
+/* 按钮 */
 .st-key-login_card [data-testid="stButton"] button {
     border-radius: 12px !important;
     font-weight: 600;
+    white-space: nowrap;
     transition: filter .2s ease, transform .2s ease, box-shadow .2s ease;
 }
+.st-key-login_card [data-testid="stButton"] button p { white-space: nowrap; }
 .st-key-login_card [data-testid="stButton"] button[kind="secondary"] {
     background: rgba(255,255,255,.06) !important;
     border: 1px solid rgba(160,185,255,.26) !important;
     color: #dfe6ff !important;
     box-shadow: none !important;
+    padding-left: .55rem !important;
+    padding-right: .55rem !important;
 }
 .st-key-login_card [data-testid="stButton"] button[kind="primary"] {
     background: linear-gradient(90deg, #7c4dff 0%, #4f8dfd 100%) !important;
     border: none !important;
     color: #ffffff !important;
-    font-size: 1.02rem !important;
+    font-size: 1rem !important;
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: .38em;
     padding: .72rem 0 !important;
     box-shadow: 0 10px 28px rgba(110,110,255,.42), inset 0 1px 0 rgba(255,255,255,.28);
 }
@@ -364,13 +438,21 @@ KTV_CSS = """
     transform: translateY(-2px);
     box-shadow: 0 14px 32px rgba(110,120,255,.55), 0 0 22px rgba(120,150,255,.45);
 }
-.login-note { font-size: .74rem; color: rgba(196,206,240,.55); margin-top: .7rem; text-align: center; }
+.login-note { font-size: .72rem; color: rgba(196,206,240,.50); margin-top: .65rem; text-align: center; letter-spacing: .04em; }
+
+/* 胶片颗粒：统一质感，几乎不可见 */
+.stApp::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+    opacity: .025; mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.6'/></svg>");
+}
 
 @media (max-width: 900px) {
-    .st-key-login_hero { padding: 0 .6rem 1.4rem; }
-    .ktv-login-hero { min-height: 0; text-align: center; align-items: center; }
-    .login-title { font-size: 2.2rem; }
-    .login-subtitle { justify-content: center; font-size: .92rem; }
+    .st-key-login_hero { padding: 0 .6rem 1.2rem; }
+    .ktv-login-hero { min-height: 0; text-align: center; align-items: center; padding-bottom: .4rem; }
+    .login-title .t1 { font-size: 1.55rem; letter-spacing: .1em; }
+    .login-title .t2 { font-size: 2.2rem; }
+    .login-subtitle { justify-content: center; font-size: .82rem; letter-spacing: .12em; }
     .login-hero-ring, .login-notes { display: none; }
 }
 </style>
@@ -438,12 +520,15 @@ if not st.session_state.authed:
     with left_col:
         st.markdown(
             '<div class="ktv-login-hero">'
+            '<div class="login-spot"></div>'
             '<div class="login-hero-ring"></div>'
-            '<div class="login-title">KTV 智能点歌 Agent</div>'
+            '<div class="login-kicker"><span class="dot"></span>Live Stage · 智能点歌</div>'
+            '<div class="login-title"><span class="t1">KTV 智能点歌</span>'
+            '<span class="t2">Agent</span></div>'
             '<div class="login-subtitle"><span class="dash"></span>'
             '<span>让音乐更简单，让聚会更有趣</span><span class="dash r"></span></div>'
-            f'<div class="login-notes"><span>{svg_icon("music", 46, "#a8b6ff", 1.4)}</span>'
-            f'<span>{svg_icon("music", 34, "#8fd0ff", 1.4)}</span></div>'
+            f'<div class="login-notes"><span>{svg_icon("music", 42, "#a8b6ff", 1.4)}</span>'
+            f'<span>{svg_icon("music", 30, "#8fd0ff", 1.4)}</span></div>'
             '</div>',
             unsafe_allow_html=True,
         )
@@ -467,7 +552,7 @@ if not st.session_state.authed:
 
             if mode == "create":
                 # 开房间：自动生成房号（可变）
-                col_room, col_re = st.columns([4.2, 1], vertical_alignment="center")
+                col_room, col_re = st.columns([3.6, 1.2], vertical_alignment="center")
                 col_room.markdown(
                     f'<div class="room-field">{svg_icon("dice", 20, "#cfd8ff")}'
                     f'房间号：{st.session_state.temp_room_id}</div>',
