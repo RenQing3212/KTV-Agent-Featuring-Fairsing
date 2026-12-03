@@ -204,25 +204,6 @@ def mark_song_sung(room_id: int, song_title: str = "", queue_id: int = 0) -> str
     )
 
 
-ALL_TOOLS = [
-    list_singers,
-    search_songs,
-    recommend_songs,
-    add_songs_to_queue,
-    remove_song_from_queue,
-    get_queue,
-    get_singing_stats,
-    schedule_next_singer,
-    mark_song_sung,
-    # CPS / 房间管理
-    create_room_tool,
-    join_room_tool,
-    resolve_user_tool,
-    get_device_status_tool,
-    send_device_command_tool,
-]
-
-
 @tool
 def create_room_tool(name: str = "新包厢") -> str:
     """创建一个 KTV 房间。
@@ -277,3 +258,22 @@ def send_device_command_tool(room_id: int, command: str) -> str:
         command: 指令名（见上）
     """
     return cps_send_command(room_id=room_id, command=command)
+
+
+ALL_TOOLS = [
+    list_singers,
+    search_songs,
+    recommend_songs,
+    add_songs_to_queue,
+    remove_song_from_queue,
+    get_queue,
+    get_singing_stats,
+    schedule_next_singer,
+    mark_song_sung,
+    # CPS / 房间管理
+    create_room_tool,
+    join_room_tool,
+    resolve_user_tool,
+    get_device_status_tool,
+    send_device_command_tool,
+]
