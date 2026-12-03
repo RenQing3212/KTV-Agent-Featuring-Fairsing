@@ -17,6 +17,13 @@ from typing import Any
 
 from smolagents import tool
 
+from cps.agent_tools import (
+    cps_get_device_status,
+    cps_send_command,
+    create_room,
+    join_room,
+    resolve_user,
+)
 from database.models import list_users
 from tools import fair_scheduler, queue_manager, song_recommend, song_search
 
@@ -207,4 +214,66 @@ ALL_TOOLS = [
     get_singing_stats,
     schedule_next_singer,
     mark_song_sung,
+    # CPS / 房间管理
+    create_room_tool,
+    join_room_tool,
+    resolve_user_tool,
+    get_device_status_tool,
+    send_device_command_tool,
 ]
+
+
+@tool
+def create_room_tool(name: str = "新包厢") -> str:
+    """创建一个 KTV 房间。
+
+    Args:
+        name: 房间名，例如 "生日局包厢"
+    """
+    return create_room(name=name)
+
+
+@tool
+def join_room_tool(room_id: int, user_name: str) -> str:
+    """加入一个已存在的房间，或创建并加入。
+
+    Args:
+        room_id: 房间号
+        user_name: 用户昵称
+    """
+    return join_room(room_id=room_id, user_name=user_name)
+
+
+@tool
+def resolve_user_tool(room_id: int, nickname: str) -> str:
+    """把用户说出的昵称解析成系统唯一身份。遇重名时返回歧义让上层追问。
+
+    Args:
+        room_id: 房间号
+        nickname: 昵称，例如 "张三" 或 "老张"
+    """
+    return resolve_user(room_id=room_id, nickname=nickname)
+
+
+@tool
+def get_device_status_tool(room_id: int) -> str:
+    """查询虚拟设备状态，返回麦克风、音响、显示屏、控制器的当前状态。
+
+    Args:
+        room_id: 房间号
+    """
+    return cps_get_device_status(room_id=room_id)
+
+
+@tool
+def send_device_command_tool(room_id: int, command: str) -> str:
+    """向虚拟设备发送控制指令。可用指令：
+
+    mic_idle / mic_use / mic_mute | speaker_on / speaker_off / speaker_mute
+    display_play / display_standby / display_menu | controller_reset / controller_warn
+
+    Args:
+        room_id: 房间号
+        command: 指令名（见上）
+    """
+    return cps_send_command(room_id=room_id, command=command)

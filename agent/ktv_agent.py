@@ -13,6 +13,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Any
 
+from agent.api_config import APIConfig, load_from_env, read_dotenv, write_dotenv
 from agent.offline_agent import OfflineAgent
 from agent.prompt import build_instructions, build_task_prompt
 from database.models import list_users
@@ -27,15 +28,51 @@ class ChatResult:
 
 
 def get_llm_config() -> dict[str, str | None]:
-    """从环境变量读取模型配置（兼容 OpenAI 官方与各类 OpenAI 兼容服务）。"""
-    api_key = (os.getenv("KTV_API_KEY") or os.getenv("OPENAI_API_KEY") or "").strip() or None
-    api_base = (os.getenv("KTV_API_BASE") or os.getenv("OPENAI_BASE_URL") or "").strip() or None
-    model_id = (os.getenv("KTV_MODEL_ID") or os.getenv("OPENAI_MODEL_ID") or "gpt-4o-mini").strip()
-    return {"api_key": api_key, "api_base": api_base, "model_id": model_id}
+    """读取 API 配置。优先级：session_state → st.secrets → os.environ → .env → 默认值。"""
+    try:
+        import streamlit as st
+
+        ss_key = (st.session_state.get("_api_key") or "").strip()
+        if ss_key:
+            return {
+                "api_key": ss_key or None,
+                "api_base": (st.session_state.get("_api_base") or "").strip() or None,
+                "model_id": (st.session_state.get("_api_model") or "").strip() or "deepseek-chat",
+            }
+    except Exception:
+        pass
+    cfg = load_from_env()
+    return {
+        "api_key": cfg.api_key.strip() or None,
+        "api_base": cfg.api_base.strip() or None,
+        "model_id": cfg.model_id.strip() or "deepseek-chat",
+    }
 
 
 def llm_available() -> bool:
     return bool(get_llm_config()["api_key"])
+
+
+def save_llm_config(api_key: str, api_base: str, model_id: str, persist: bool = True) -> APIConfig:
+    """更新配置并（可选）写入 .env 文件。"""
+    import os
+
+    import streamlit as st
+
+    cfg = APIConfig(
+        api_key=api_key.strip(),
+        api_base=api_base.strip(),
+        model_id=model_id.strip() or "gpt-4o-mini",
+    )
+    st.session_state["_api_key"] = cfg.api_key
+    st.session_state["_api_base"] = cfg.api_base
+    st.session_state["_api_model"] = cfg.model_id
+    if persist:
+        write_dotenv(cfg)
+    os.environ["KTV_API_KEY"] = cfg.api_key
+    os.environ["KTV_API_BASE"] = cfg.api_base
+    os.environ["KTV_MODEL_ID"] = cfg.model_id
+    return cfg
 
 
 def build_specialist_agents(model, room_id: int = 1) -> list:
