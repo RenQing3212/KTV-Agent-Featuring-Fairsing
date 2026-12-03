@@ -12,6 +12,7 @@ import random
 import re
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import quote
 
 import streamlit as st
 
@@ -120,6 +121,89 @@ def login_bg_url() -> str:
     if _BG_CACHE is None:
         _BG_CACHE = base64.b64encode(_LOGIN_BG.read_bytes()).decode("ascii")
     return f"url('data:image/jpeg;base64,{_BG_CACHE}')"
+
+
+_STAGE_CACHE: str | None = None
+
+# 观众剪影：确定性高度表（避免每次重绘随机）
+_CROWD_BACK = [92, 74, 104, 84, 96, 70, 108, 88, 78, 100, 86, 94, 72, 106, 82, 98,
+               76, 102, 90, 80, 96, 74, 104, 88, 84, 98, 78, 94, 86, 106, 72, 100,
+               90, 82, 96, 76, 104, 88, 80, 100]
+_CROWD_FRONT = [118, 96, 132, 108, 124, 92, 140, 114, 100, 128, 110, 120, 94, 136,
+                104, 126, 98, 132, 116, 106, 124, 96, 138, 112, 108, 126, 100, 120,
+                110, 134, 94, 128, 116, 104, 124, 98, 132, 112, 106, 126]
+
+
+def stage_svg() -> str:
+    """演唱会舞台场景：顶光光柱 + 地灯 + 两层观众剪影 + 漂浮音符（静态 SVG）。"""
+    parts: list[str] = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" '
+        'preserveAspectRatio="xMidYMax slice">',
+        '<defs><filter id="soft" x="-40%" y="-40%" width="180%" height="180%">'
+        '<feGaussianBlur stdDeviation="18"/></filter></defs>',
+        # 舞台地灯
+        '<ellipse cx="720" cy="880" rx="640" ry="120" fill="#6d4bff" opacity=".15" filter="url(#soft)"/>',
+    ]
+
+    # 顶光光柱（低透明度，不刺眼）
+    beams = [(430, 250, "#a855f7", .18), (600, 470, "#38bdf8", .15),
+             (820, 980, "#a855f7", .13), (980, 1180, "#38bdf8", .12)]
+    parts.append('<g filter="url(#soft)">')
+    for x0, x1, color, op in beams:
+        parts.append(
+            f'<polygon points="{x0},0 {x1},900 {x1 + 130},900 {x0 + 80},0" '
+            f'fill="{color}" opacity="{op}"/>'
+        )
+    parts.append("</g>")
+
+    # 后排观众（稍亮，形成景深）
+    x, i = -14, 0
+    while x < 1460:
+        h = _CROWD_BACK[i % len(_CROWD_BACK)]
+        parts.append(f'<rect x="{x - 22}" y="{900 - h}" width="44" height="{h + 26}" rx="15" fill="#170d2e"/>')
+        parts.append(f'<circle cx="{x}" cy="{900 - h - 5}" r="11" fill="#170d2e"/>')
+        x += 36
+        i += 1
+
+    # 前排观众（更暗，举起手臂）
+    x, i = 10, 0
+    while x < 1460:
+        h = _CROWD_FRONT[i % len(_CROWD_FRONT)]
+        parts.append(f'<rect x="{x - 24}" y="{900 - h}" width="48" height="{h + 26}" rx="16" fill="#08040f"/>')
+        parts.append(f'<circle cx="{x}" cy="{900 - h - 6}" r="12" fill="#08040f"/>')
+        if i % 3 == 0:
+            sy = 900 - h + 24
+            parts.append(
+                f'<rect x="{x - 26}" y="{sy - 66}" width="9" height="70" rx="4.5" '
+                f'fill="#08040f" transform="rotate(-26 {x - 26} {sy})"/>'
+            )
+            parts.append(
+                f'<rect x="{x + 17}" y="{sy - 62}" width="9" height="66" rx="4.5" '
+                f'fill="#08040f" transform="rotate(24 {x + 17} {sy})"/>'
+            )
+        x += 44
+        i += 1
+
+    # 漂浮音符（避开右侧卡片区域）
+    for nx, ny, sc, color, op in [
+        (128, 660, 1.9, "#9db4ff", .20), (292, 300, 1.2, "#7fa6ff", .17),
+        (676, 700, 1.6, "#a9b8ff", .17), (852, 214, 1.0, "#8fd0ff", .14),
+    ]:
+        parts.append(
+            f'<g transform="translate({nx},{ny}) scale({sc})" fill="none" stroke="{color}" '
+            f'stroke-width="1.5" stroke-linecap="round" opacity="{op}">{ICONS["music"]}</g>'
+        )
+
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def stage_css_url() -> str:
+    """舞台场景内联为 CSS data URI。"""
+    global _STAGE_CACHE
+    if _STAGE_CACHE is None:
+        _STAGE_CACHE = quote(stage_svg(), safe="")
+    return f'url("data:image/svg+xml,{_STAGE_CACHE}")'
 
 
 st.set_page_config(
@@ -330,11 +414,6 @@ KTV_CSS = """
 .login-subtitle .dash { flex: 0 0 52px; height: 1px; background: linear-gradient(90deg, transparent, rgba(160,175,255,.65)); }
 .login-subtitle .dash.r { background: linear-gradient(90deg, rgba(160,175,255,.65), transparent); }
 
-/* 音符点缀（静态，不抢焦点） */
-.login-notes span { position: absolute; opacity: .26; z-index: 0; }
-.login-notes span:nth-child(1) { right: 5%; top: 14%; }
-.login-notes span:nth-child(2) { right: 15%; bottom: 24%; }
-
 /* === 毛玻璃登录卡片 === */
 .st-key-login_card {
     position: relative;
@@ -453,7 +532,7 @@ KTV_CSS = """
     .login-title .t1 { font-size: 1.55rem; letter-spacing: .1em; }
     .login-title .t2 { font-size: 2.2rem; }
     .login-subtitle { justify-content: center; font-size: .82rem; letter-spacing: .12em; }
-    .login-hero-ring, .login-notes { display: none; }
+    .login-hero-ring { display: none; }
 }
 </style>
 """
@@ -494,20 +573,21 @@ if not st.session_state.authed:
     if "login_mode" not in st.session_state:
         st.session_state.login_mode = "create"  # create | join
 
-    # —— 页面级：舞台光斑 + 暗紫渐变，压低亮度只留氛围 ——
+    # —— 页面级背景：舞台光柱 + 观众剪影 + 音符，压在暗紫渐变之下 ——
     st.markdown(
         "<style>"
-        ":root { --ktv-login-bg: " + login_bg_url() + "; }"
+        ":root { --ktv-login-bg: " + login_bg_url() + "; --ktv-stage: " + stage_css_url() + "; }"
         ".stApp {"
         "  background-color: #07040f !important;"
         "  background-image:"
-        "    radial-gradient(1000px 560px at 18% 4%, rgba(96,72,200,.30), transparent 62%),"
-        "    radial-gradient(820px 520px at 84% 2%, rgba(34,104,200,.24), transparent 60%),"
-        "    radial-gradient(900px 620px at 52% 108%, rgba(56,22,116,.42), transparent 64%),"
-        "    linear-gradient(180deg, rgba(8,4,20,.90), rgba(10,6,26,.84) 50%, rgba(6,3,16,.94)),"
+        "    radial-gradient(1100px 620px at 18% 2%, rgba(96,72,200,.26), transparent 62%),"
+        "    radial-gradient(880px 560px at 84% 0%, rgba(34,104,200,.20), transparent 60%),"
+        "    linear-gradient(180deg, rgba(8,4,20,.74), rgba(10,6,26,.62) 46%, rgba(6,3,16,.80)),"
+        "    var(--ktv-stage),"
         "    var(--ktv-login-bg) !important;"
-        "  background-size: auto, auto, auto, auto, cover !important;"
-        "  background-position: center !important;"
+        "  background-size: auto, auto, auto, cover, cover !important;"
+        "  background-position: center, center, center, center bottom, center !important;"
+        "  background-repeat: no-repeat !important;"
         "  background-attachment: fixed !important;"
         "}"
         "</style>",
@@ -527,8 +607,6 @@ if not st.session_state.authed:
             '<span class="t2">Agent</span></div>'
             '<div class="login-subtitle"><span class="dash"></span>'
             '<span>让音乐更简单，让聚会更有趣</span><span class="dash r"></span></div>'
-            f'<div class="login-notes"><span>{svg_icon("music", 42, "#a8b6ff", 1.4)}</span>'
-            f'<span>{svg_icon("music", 30, "#8fd0ff", 1.4)}</span></div>'
             '</div>',
             unsafe_allow_html=True,
         )
