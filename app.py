@@ -88,6 +88,10 @@ ICONS: dict[str, str] = {
            '<path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/>',
     "record": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/>',
     "balance": '<path d="M12 3.5v17"/><path d="M5 7.5h14"/><path d="M7.5 7.5 4 15h7z"/><path d="M16.5 7.5 13 15h7z"/>',
+    "dice": '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/>'
+            '<circle cx="8.5" cy="8.5" r="1.1"/><circle cx="15.5" cy="8.5" r="1.1"/>'
+            '<circle cx="12" cy="12" r="1.1"/><circle cx="8.5" cy="15.5" r="1.1"/>'
+            '<circle cx="15.5" cy="15.5" r="1.1"/>',
     "wave": '<path d="M3 12h2.5l2-5 3 10 2.5-7 2 4H21"/>',
 }
 
@@ -102,73 +106,10 @@ def svg_icon(name: str, size: int = 16, color: str = "#cbb6ff", stroke: float = 
     )
 
 
-def _crowd_person(cx: float, base_y: float, scale: float) -> str:
-    """单个观众剪影：头 + 肩 + 举起的双臂 + 手。"""
-    s = scale
-    head_y = base_y - 62 * s
-    shoulder_y = base_y - 44 * s
-    body_h = base_y + 60 - shoulder_y
-    return (
-        f'<circle cx="{cx:.1f}" cy="{head_y:.1f}" r="{11 * s:.1f}"/>'
-        f'<path d="M{cx - 13 * s:.1f} {shoulder_y + 8 * s:.1f} '
-        f'L{cx - 31 * s:.1f} {shoulder_y - 26 * s:.1f}" stroke-width="{7 * s:.1f}"/>'
-        f'<path d="M{cx + 13 * s:.1f} {shoulder_y + 8 * s:.1f} '
-        f'L{cx + 31 * s:.1f} {shoulder_y - 26 * s:.1f}" stroke-width="{7 * s:.1f}"/>'
-        f'<circle cx="{cx - 32 * s:.1f}" cy="{shoulder_y - 29 * s:.1f}" r="{5.2 * s:.1f}"/>'
-        f'<circle cx="{cx + 32 * s:.1f}" cy="{shoulder_y - 29 * s:.1f}" r="{5.2 * s:.1f}"/>'
-        f'<rect x="{cx - 17 * s:.1f}" y="{shoulder_y:.1f}" width="{34 * s:.1f}" '
-        f'height="{body_h:.1f}" rx="{12 * s:.1f}"/>'
-    )
-
-
-def stage_background() -> str:
-    """登录页舞台背景：光束 + 光晕 + 观众剪影（纯内联 SVG）。"""
-    back = "".join(
-        _crowd_person(16 + i * 80 + (16 if i % 2 else 0), 508, 0.72) for i in range(12)
-    )
-    front = "".join(_crowd_person(28 + i * 78 + (10 if i % 3 == 0 else -6), 566, 1.0) for i in range(12))
-    stars = "".join(
-        f'<circle cx="{x}" cy="{y}" r="{r}"/>'
-        for x, y, r in [(300, 150, 1.6), (430, 92, 1.2), (560, 186, 1.8), (700, 118, 1.3),
-                        (826, 232, 1.5), (238, 244, 1.2), (648, 262, 1.1), (92, 300, 1.2)]
-    )
-    return (
-        '<svg class="stage-svg" viewBox="0 0 900 620" preserveAspectRatio="xMidYMid slice" '
-        'xmlns="http://www.w3.org/2000/svg">'
-        '<defs>'
-        '<linearGradient id="stgBase" x1="0" y1="0" x2=".45" y2="1">'
-        '<stop offset="0" stop-color="#190a36"/><stop offset=".5" stop-color="#2b1163"/>'
-        '<stop offset="1" stop-color="#100523"/></linearGradient>'
-        '<linearGradient id="stgBeam" x1="0" y1="0" x2="0" y2="1">'
-        '<stop offset="0" stop-color="#eaf1ff" stop-opacity=".75"/>'
-        '<stop offset="1" stop-color="#cbd9ff" stop-opacity="0"/></linearGradient>'
-        '<radialGradient id="stgGlow">'
-        '<stop offset="0" stop-color="#f2f7ff" stop-opacity=".95"/>'
-        '<stop offset=".45" stop-color="#9db9ff" stop-opacity=".3"/>'
-        '<stop offset="1" stop-color="#9db9ff" stop-opacity="0"/></radialGradient>'
-        '<radialGradient id="stgPurple">'
-        '<stop offset="0" stop-color="#c084fc" stop-opacity=".55"/>'
-        '<stop offset="1" stop-color="#c084fc" stop-opacity="0"/></radialGradient>'
-        '</defs>'
-        '<rect width="900" height="620" fill="url(#stgBase)"/>'
-        '<circle cx="150" cy="118" r="215" fill="url(#stgGlow)"/>'
-        '<circle cx="800" cy="150" r="200" fill="url(#stgPurple)"/>'
-        '<g opacity=".5">'
-        '<polygon points="150,118 -70,620 150,620" fill="url(#stgBeam)"/>'
-        '<polygon points="150,118 110,620 360,620" fill="url(#stgBeam)"/>'
-        '<polygon points="150,118 410,620 640,620" fill="url(#stgBeam)" opacity=".7"/>'
-        '<polygon points="150,118 690,620 900,620" fill="url(#stgBeam)" opacity=".45"/>'
-        '</g>'
-        f'<g fill="rgba(255,255,255,.55)">{stars}</g>'
-        f'<g fill="#150c30" stroke="#150c30" stroke-linecap="round">{back}</g>'
-        f'<g fill="#07020f" stroke="#07020f" stroke-linecap="round">{front}</g>'
-        '</svg>'
-    )
-
-
 # ===================================================================== 基础配置
 
 _ICON_FILE = Path(__file__).resolve().parent / "assets" / "ktv_icon.png"
+_STAGE_FILE = Path(__file__).resolve().parent / "assets" / "login_stage.jpg"
 
 st.set_page_config(
     page_title="K歌助手 · KTV Agent",
@@ -218,17 +159,6 @@ KTV_CSS = """
 }
 
 /* === 标题 === */
-.ktv-hero {
-    font-size: 2.6rem;
-    font-weight: 800;
-    background: linear-gradient(90deg,#d94eff 0%,#ff6ec4 50%,#7873f5 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: .5px;
-    margin-bottom: .3rem;
-}
-.ktv-hero-sub { color: #bfb0ff; font-size: .95rem; margin-bottom: 1.5rem; }
 .ktv-h2 {
     font-size: 1.25rem; font-weight: 700; color: #f2efff;
     border-left: 3px solid #d94eff; padding-left: .6rem; margin-bottom: .9rem;
@@ -263,15 +193,6 @@ KTV_CSS = """
     background: rgba(255,255,255,.05); margin-bottom: .4rem;
 }
 .ktv-rank-num { font-size: 1.2rem; font-weight: 800; color: #d94eff; width: 2rem; text-align: right; }
-
-/* === 登录卡片 === */
-.ktv-login-card {
-    background: rgba(255,255,255,.97); border-radius: 20px;
-    padding: 2rem 2.2rem; max-width: 420px;
-    box-shadow: 0 24px 60px rgba(120,30,200,.5);
-}
-.ktv-login-title { font-size: 1.8rem; font-weight: 800; color: #2a1650; margin-bottom: .1rem; }
-.ktv-login-sub { color: #6a5a9a; font-size: .9rem; margin-bottom: 1.4rem; }
 
 /* === 按钮 === */
 .stButton > button, .stForm [data-testid="stFormSubmitButton"] > button {
@@ -338,70 +259,72 @@ KTV_CSS = """
 .ktv-dot-off { background: #6b6478; }
 
 /* === 登录页专用 === */
-.login-hero {
-    position: relative;
-    min-height: 596px;
-    border-radius: 22px;
-    overflow: hidden;
-    border: 1px solid rgba(150,110,240,.22);
-    box-shadow: 0 26px 70px rgba(6,2,20,.55);
+.st-key-login_hero img {
+    display: block; width: 100%;
+    border-radius: 24px;
+    border: 1px solid rgba(150,170,255,.28);
+    box-shadow: 0 0 60px rgba(110,120,255,.32), 0 30px 80px rgba(4,2,20,.65);
 }
-.login-hero .stage-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.login-hero-copy {
-    position: relative; z-index: 3;
-    height: 100%; min-height: 596px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 2.4rem 2rem 3rem;
-}
-.login-title {
-    font-size: 2.5rem; font-weight: 800; color: #ffffff; line-height: 1.25;
-    letter-spacing: 1px; margin: 0 0 .7rem;
-    text-shadow: 0 6px 34px rgba(120,90,255,.55), 0 1px 2px rgba(0,0,0,.4);
-}
-.login-subtitle { color: rgba(228,220,255,.82); font-size: 1rem; letter-spacing: 1.2px; margin: 0; }
 
-/* 登录卡片：真实容器（st.container key=login_card），不是裸 div */
+/* 登录卡片：真实容器（st.container key=login_card），玻璃拟态 */
 .st-key-login_card {
-    background: linear-gradient(165deg, rgba(90,54,164,.72) 0%, rgba(54,27,110,.82) 100%);
-    border: 1px solid rgba(186,156,255,.26);
-    border-radius: 22px;
-    padding: 1.9rem 1.6rem 1.5rem;
-    backdrop-filter: blur(16px);
-    box-shadow: 0 26px 70px rgba(8,2,24,.6), inset 0 1px 0 rgba(255,255,255,.08);
+    background: linear-gradient(160deg, rgba(104,94,196,.38) 0%, rgba(54,50,132,.55) 100%);
+    border: 1.6px solid rgba(142,180,255,.6);
+    border-radius: 26px;
+    padding: 2.1rem 1.9rem 1.7rem;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 46px rgba(96,120,255,.32), 0 26px 70px rgba(6,2,24,.55),
+                inset 0 1px 0 rgba(255,255,255,.14);
 }
 .login-avatar {
-    width: 78px; height: 78px; border-radius: 50%;
-    margin: 0 auto 1.3rem;
+    width: 92px; height: 92px; border-radius: 50%;
+    margin: 0 auto 1.4rem;
     display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 34% 28%, #cfdcff 0%, #8b9cf5 48%, #5a49b8 100%);
-    box-shadow: 0 12px 32px rgba(96,116,255,.45), inset 0 2px 6px rgba(255,255,255,.5);
+    background: radial-gradient(circle at 38% 30%, #ffffff 0%, #dfe6f5 46%, #b7c0d6 100%);
+    box-shadow: 0 10px 26px rgba(20,30,80,.35), inset 0 -6px 14px rgba(150,165,200,.45);
+}
+.st-key-login_card [role="radiogroup"] { justify-content: center; gap: 1.6rem; margin-bottom: .35rem; }
+.st-key-login_card [role="radiogroup"] label p { font-size: .95rem; color: #dfe6ff; }
+.room-field {
+    display: flex; align-items: center; gap: .55rem;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(150,180,255,.28);
+    border-radius: 12px;
+    padding: .78rem 1rem;
+    margin: .2rem 0 .85rem;
+    color: #e6ecff; font-size: 1rem; letter-spacing: .5px;
 }
 .st-key-login_card [data-testid="stTextInput"] input {
-    background: rgba(255,255,255,.07) !important;
-    border: 1px solid rgba(190,160,255,.24) !important;
-    color: #f5f1ff !important;
-    border-radius: 10px !important;
-    font-size: .92rem !important;
+    background: rgba(255,255,255,.07) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239fb3e0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>") no-repeat 14px center !important;
+    background-size: 18px 18px !important;
+    border: 1px solid rgba(150,180,255,.28) !important;
+    color: #eef3ff !important;
+    border-radius: 12px !important;
+    padding: .78rem 1rem .78rem 2.6rem !important;
+    font-size: .95rem !important;
 }
-.st-key-login_card [data-testid="stTextInput"] input::placeholder { color: rgba(214,204,246,.55) !important; }
-.st-key-login_card [data-testid="stButton"] button[kind="primary"] {
-    background: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%) !important;
-    border: none !important;
-    border-radius: 10px !important;
+.st-key-login_card [data-testid="stTextInput"] input::placeholder { color: rgba(190,204,238,.65) !important; }
+.st-key-login_card [data-testid="stButton"] button {
+    border-radius: 13px !important;
     font-weight: 600;
-    letter-spacing: 2px;
-    box-shadow: 0 10px 26px rgba(139,92,246,.45);
 }
-.st-key-login_card [role="radiogroup"] { justify-content: center; gap: 1.2rem; }
-.room-badge {
-    background: rgba(255,255,255,.07);
-    border: 1px dashed rgba(190,160,255,.45);
-    border-radius: 10px; padding: .6rem 1rem; text-align: center;
-    font-size: 1.45rem; font-weight: 800; color: #e8dcff; letter-spacing: 4px;
-    margin-bottom: .6rem; font-family: 'Courier New', monospace;
+.st-key-login_card [data-testid="stButton"] button[kind="secondary"] {
+    background: rgba(255,255,255,.07) !important;
+    border: 1px solid rgba(150,180,255,.28) !important;
+    color: #dfe6ff !important;
+    box-shadow: none !important;
 }
-.room-badge-label { font-size: .74rem; color: rgba(212,200,246,.7); margin-bottom: .3rem; letter-spacing: 1px; }
-.login-note { font-size: .76rem; color: rgba(206,194,240,.6); margin-top: .6rem; }
+.st-key-login_card [data-testid="stButton"] button[kind="primary"] {
+    background: linear-gradient(90deg, #8b5cf6 0%, #5b8dfb 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 1.02rem !important;
+    font-weight: 700;
+    letter-spacing: 4px;
+    padding: .72rem 0 !important;
+    box-shadow: 0 12px 34px rgba(120,110,255,.5), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.login-note { font-size: .74rem; color: rgba(196,206,240,.55); margin-top: .7rem; text-align: center; }
 </style>
 """
 st.markdown(KTV_CSS, unsafe_allow_html=True)
@@ -441,27 +364,17 @@ if not st.session_state.authed:
     if "login_mode" not in st.session_state:
         st.session_state.login_mode = "create"  # create | join
 
-    # —— 舞台 Hero + 右侧玻璃登录卡片 ——
-    left_col, right_col = st.columns([1.55, 1], gap="large", vertical_alignment="center")
+    # —— 左侧霓虹舞台大图 + 右侧玻璃登录卡片 ——
+    left_col, right_col = st.columns([1.45, 1], gap="large", vertical_alignment="center")
 
-    # 左侧：舞台光束 + 观众剪影 + 标题
     with left_col:
-        st.markdown(
-            '<div class="login-hero">'
-            + stage_background()
-            + '<div class="login-hero-copy">'
-            '<div class="login-title">KTV 智能点歌 Agent</div>'
-            '<div class="login-subtitle">让音乐更简单，让聚会更有趣</div>'
-            '</div></div>',
-            unsafe_allow_html=True,
-        )
+        with st.container(key="login_hero"):
+            st.image(str(_STAGE_FILE), use_container_width=True)
 
-    # 右侧：登录卡片（真实容器，避免出现空白白框）
     with right_col:
-        card = st.container(key="login_card")
-        with card:
+        with st.container(key="login_card"):
             st.markdown(
-                f'<div class="login-avatar">{svg_icon("user", 34, "#ffffff", 2.0)}</div>',
+                f'<div class="login-avatar">{svg_icon("user", 40, "#9aa6bd", 1.8)}</div>',
                 unsafe_allow_html=True,
             )
 
@@ -475,24 +388,19 @@ if not st.session_state.authed:
                 key="login_mode",
             )
 
-            nickname = st.text_input(
-                "昵称（必填）",
-                placeholder="请输入昵称（中文 / 英文 / 下划线）",
-                label_visibility="collapsed",
-                key="login_nickname",
-            )
-
             if mode == "create":
-                # 开房间：自动生成房号 + 可刷新
-                st.markdown(
-                    f'<div class="room-badge-label">{svg_icon("home", 13)}您的房间号</div>'
-                    f'<div class="room-badge">{st.session_state.temp_room_id}</div>',
+                # 开房间：自动生成房号（可变）
+                col_room, col_re = st.columns([4.2, 1], vertical_alignment="center")
+                col_room.markdown(
+                    f'<div class="room-field">{svg_icon("dice", 20, "#cfd8ff")}'
+                    f'房间号：{st.session_state.temp_room_id}</div>',
                     unsafe_allow_html=True,
                 )
-                if st.button("换一个房号", icon=":material/refresh:", key="regen_room",
-                             use_container_width=True):
-                    st.session_state.temp_room_id = random.randint(100000, 999999)
-                    st.rerun()
+                with col_re:
+                    if st.button("换", icon=":material/refresh:", key="regen_room",
+                                 help="换一个房号", use_container_width=True):
+                        st.session_state.temp_room_id = random.randint(100000, 999999)
+                        st.rerun()
                 room_input_val = str(st.session_state.temp_room_id)
             else:
                 # 加入房间：手填房号
@@ -503,10 +411,16 @@ if not st.session_state.authed:
                     key="login_room_input",
                 )
 
+            nickname = st.text_input(
+                "昵称（必填）",
+                placeholder="请输入昵称（支持中文、英文、下划线）",
+                label_visibility="collapsed",
+                key="login_nickname",
+            )
+
             # 提交按钮
             submitted = st.button(
                 "进入房间",
-                icon=":material/login:",
                 use_container_width=True,
                 type="primary",
                 key="login_submit",
