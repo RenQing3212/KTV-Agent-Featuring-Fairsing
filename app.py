@@ -359,20 +359,6 @@ KTV_CSS = """
     text-shadow: 0 6px 34px rgba(120,90,255,.55), 0 1px 2px rgba(0,0,0,.4);
 }
 .login-subtitle { color: rgba(228,220,255,.82); font-size: 1rem; letter-spacing: 1.2px; margin: 0; }
-.login-pill {
-    position: absolute; top: 18px; left: 20px; z-index: 4;
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: .32rem .95rem .32rem .38rem; border-radius: 999px;
-    background: linear-gradient(90deg, rgba(139,92,246,.95), rgba(168,85,247,.85));
-    color: #fff; font-size: .78rem; letter-spacing: .6px; font-weight: 500;
-    box-shadow: 0 8px 22px rgba(124,58,237,.45);
-}
-.login-pill-num {
-    width: 20px; height: 20px; border-radius: 50%;
-    background: rgba(255,255,255,.24);
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: .72rem; font-weight: 700;
-}
 
 /* 登录卡片：真实容器（st.container key=login_card），不是裸 div */
 .st-key-login_card {
@@ -462,7 +448,6 @@ if not st.session_state.authed:
     with left_col:
         st.markdown(
             '<div class="login-hero">'
-            '<div class="login-pill"><span class="login-pill-num">1</span>登录 / 进入系统</div>'
             + stage_background()
             + '<div class="login-hero-copy">'
             '<div class="login-title">KTV 智能点歌 Agent</div>'
