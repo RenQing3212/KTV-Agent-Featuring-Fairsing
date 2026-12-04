@@ -467,3 +467,37 @@ def clear_scheduled_user(room_id: int) -> None:
                 WHERE room_id = ?""",
             (now_iso(), room_id),
         )
+
+
+# ---------------------------------------------------------------- 房间动态（多端共享活动流）
+
+
+def get_user_name(user_id: int) -> str:
+    """按 user_id 取昵称，查不到返回空串。"""
+    with get_conn() as conn:
+        row = conn.execute("SELECT name FROM users WHERE id = ?", (int(user_id),)).fetchone()
+    return row["name"] if row else ""
+
+
+def log_event(room_id: int, event_type: str, actor: str = "", detail: str = "") -> None:
+    """写入一条房间动态。
+
+    所有客户端共享同一份数据库，配合前端定时刷新，每个人都能实时看到
+    "谁点了歌 / 谁唱完了 / 谁加入了房间"。
+    """
+    with get_conn() as conn:
+        conn.execute(
+            """INSERT INTO room_events (room_id, event_type, actor, detail, at)
+               VALUES (?, ?, ?, ?, ?)""",
+            (room_id, event_type, (actor or "")[:40], (detail or "")[:120], now_iso()),
+        )
+
+
+def list_room_events(room_id: int, limit: int = 30) -> list[dict[str, Any]]:
+    """返回房间最近的动态（最新在前）。"""
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM room_events WHERE room_id = ? ORDER BY id DESC LIMIT ?",
+            (room_id, int(limit)),
+        ).fetchall()
+    return [dict(r) for r in rows]

@@ -38,7 +38,9 @@ from database.models import (
     get_user_by_name,
     list_queue,
     list_records,
+    list_room_events,
     list_users,
+    log_event,
     set_user_status,
     start_singing,
 )
@@ -696,6 +698,7 @@ if not st.session_state.authed:
                         if not room:
                             ensure_room("自定义包厢", room_id=rid)
                         ensure_user(rid, nickname)
+                        log_event(rid, "user_joined", nickname, "加入房间")
                         st.session_state.room_id = rid
                         st.session_state.current_user = nickname
                         st.session_state.authed = True
@@ -708,6 +711,82 @@ if not st.session_state.authed:
             )
 
     st.stop()
+
+
+# ===================================================================== 多端同步：定时刷新的共享面板（只刷新数据区，不打扰聊天输入）
+
+EVENT_LABELS = {
+    "user_joined": "加入了房间",
+    "song_added": "点了一首歌",
+    "song_removed": "删掉一首歌",
+    "song_started": "开始演唱",
+    "song_finished": "唱完一首",
+    "scheduled": "被安排下一位",
+}
+
+
+@st.fragment(run_every=3)
+def _live_room_feed(room_id: int, limit: int = 12) -> None:
+    """房间动态流：所有客户端共享同一份 DB，每 3 秒自动刷新。"""
+    users = list_users(room_id)
+    active = [u["name"] for u in users if u["status"] == "active"]
+    st.markdown(
+        f'<div class="ktv-h2" style="font-size:.95rem;margin-bottom:.25rem;">'
+        f'{svg_icon("users", 15, "#cbb6ff", 1.9)}房间 {room_id} · '
+        f'<span style="color:#b9c6ff;">{len(active)} 人在线</span></div>',
+        unsafe_allow_html=True,
+    )
+    if active:
+        shown = "、".join(html.escape(n) for n in active[:8])
+        more = f" 等 {len(active)} 人" if len(active) > 8 else ""
+        st.caption(f"{shown}{more} 在房")
+
+    st.markdown(
+        f'<div class="ktv-h2" style="font-size:.95rem;margin:.7rem 0 .35rem;">'
+        f'{svg_icon("bolt", 15, "#cbb6ff", 1.9)}房间动态</div>',
+        unsafe_allow_html=True,
+    )
+    events = list_room_events(room_id, limit=limit)
+    if not events:
+        st.caption("还没有动态，去点首歌热闹一下～")
+        return
+    for ev in events:
+        label = EVENT_LABELS.get(ev["event_type"], ev["event_type"])
+        actor = html.escape(ev["actor"] or "系统")
+        detail = html.escape(ev["detail"])
+        at = ev["at"][11:16] if len(ev["at"]) >= 16 else ev["at"]
+        st.markdown(
+            f'<div class="ktv-step" style="margin:.18rem 0;line-height:1.4;">'
+            f'<span style="color:#8fa3d8;font-size:.68rem;">{at}</span> '
+            f'<b>{actor}</b> {label} {detail}</div>',
+            unsafe_allow_html=True,
+        )
+    st.caption("每 3 秒与房间内其他人自动同步")
+
+
+@st.fragment(run_every=3)
+def _live_queue_table(room_id: int) -> None:
+    """点歌队列实时视图：别人点的歌 3 秒内出现在你的屏幕上。"""
+    items = list_queue(room_id)
+    if not items:
+        st.info("队列为空，去「智能点歌大厅」点几首歌吧", icon=":material/library_music:")
+        return
+    rows = []
+    for index, it in enumerate(items, 1):
+        rows.append(
+            {
+                "#": index,
+                "状态": "演唱中" if it["status"] == "singing" else "待唱",
+                "歌曲": f"《{it['title']}》",
+                "歌手": it["artist"],
+                "点歌人": it["user_name"],
+                "语种": it["language"],
+                "难度": "★" * it["difficulty"],
+            }
+        )
+    st.dataframe(rows, use_container_width=True, hide_index=True, height=400)
+    st.caption(f"共 {len(items)} 首 · 每 3 秒与房间内其他人同步")
+
 
 # ===================================================================== Sidebar
 
@@ -756,7 +835,10 @@ with st.sidebar:
         new_name = st.text_input("加入新成员", key="new_member", placeholder="昵称")
         if st.button("加入 →", width="stretch") and new_name.strip():
             ensure_user(st.session_state.room_id, new_name.strip())
+            log_event(st.session_state.room_id, "user_joined", new_name.strip(), "加入房间")
             st.rerun()
+
+    _live_room_feed(st.session_state.room_id)
 
     st.divider()
     c1, c2 = st.columns(2)
@@ -813,8 +895,12 @@ with st.sidebar:
 
     col1, col2, col3, col4 = st.columns(4)
     if col1.button("唱歌", icon=":material/mic:", help="麦克风占用"):
+        cur_items = list_queue(st.session_state.room_id)
+        singing = next((i for i in cur_items if i["status"] == "singing"), None)
         for r in on_song_start(st.session_state.room_id):
             st.toast(r.get("message", str(r)))
+        detail = f"《{singing['title']}》" if singing else "开始演唱"
+        log_event(st.session_state.room_id, "song_started", st.session_state.current_user, detail)
         st.rerun()
     if col2.button("唱完", icon=":material/check:", help="麦克风释放"):
         items = list_queue(st.session_state.room_id)
@@ -972,6 +1058,8 @@ with tab_lobby:
         )
         st.caption("65 首热门歌，6 类风格，覆盖华语 / 粤语 / 英文")
 
+        _live_room_feed(ROOM, limit=8)
+
 
 # ---------------------------------------------------------------- Tab 2: 点歌队列
 
@@ -981,24 +1069,9 @@ with tab_queue:
         f'<div class="ktv-h2">{svg_icon("list")}当前点歌队列</div>', unsafe_allow_html=True
     )
 
-    if not items:
-        st.info("队列为空，去「智能点歌大厅」点几首歌热闹一下吧", icon=":material/library_music:")
-    else:
-        queue_rows = []
-        for index, it in enumerate(items, 1):
-            queue_rows.append(
-                {
-                    "#": index,
-                    "状态": "演唱中" if it["status"] == "singing" else "待唱",
-                    "歌曲": f"《{it['title']}》",
-                    "歌手": it["artist"],
-                    "点歌人": it["user_name"],
-                    "语种": it["language"],
-                    "难度": "★" * it["difficulty"],
-                }
-            )
-        st.dataframe(queue_rows, use_container_width=True, hide_index=True, height=400)
+    _live_queue_table(ROOM)
 
+    if items:
         st.markdown('<div class="ktv-h2" style="margin-top:1rem;">快速操作</div>', unsafe_allow_html=True)
         for index, it in enumerate(items, 1):
             col1, col2, col3, col4 = st.columns([1.2, 3, 1.2, 1.2])
@@ -1011,6 +1084,7 @@ with tab_queue:
                 st.rerun()
             if col4.button("删除", icon=":material/delete:", key=f"del_q_{it['queue_id']}"):
                 delete_queue_item(it["queue_id"])
+                log_event(ROOM, "song_removed", st.session_state.current_user, f"《{it['title']}》")
                 st.rerun()
 
 

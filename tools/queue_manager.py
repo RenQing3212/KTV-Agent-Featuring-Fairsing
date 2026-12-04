@@ -11,7 +11,9 @@ from database.models import (
     find_queue_items_by_title,
     find_song_by_title,
     get_queue_item,
+    get_user_name,
     list_queue,
+    log_event,
     start_singing,
 )
 
@@ -55,6 +57,7 @@ def add_song_to_queue(room_id: int, song_title: str, user_name: str) -> dict[str
 
     user_id = ensure_user(room_id, user_name)
     queue_id = add_queue_item(room_id, int(song["id"]), user_id)
+    log_event(room_id, "song_added", user_name, f"《{song['title']}》- {song['artist']}")
     return {
         "ok": True,
         "queue_id": queue_id,
@@ -98,6 +101,8 @@ def remove_song_from_queue(
     song_title: str = "",
     queue_id: int | None = None,
     user_name: str = "",
+    actor: str = "",
+    detail: str = "",
 ) -> dict[str, Any]:
     """从队列中删除歌曲。优先按 queue_id 精确删除，否则按歌名（可限定点歌人）。
 
@@ -106,12 +111,16 @@ def remove_song_from_queue(
         song_title: 歌名，可以是模糊的
         queue_id: 队列项编号（从 get_queue 工具返回里拿）
         user_name: 只删这个人点的歌
+        actor: 操作者昵称（用于房间动态），为空时取歌曲所有者
+        detail: 动态展示文案，为空时自动生成
     """
     if queue_id is not None:
         item = get_queue_item(int(queue_id))
         if not item:
             return {"ok": False, "message": f"队列里没有编号为 {queue_id} 的歌。"}
         delete_queue_item(int(queue_id))
+        owner = get_user_name(int(item["user_id"]))
+        log_event(room_id, "song_removed", actor or owner, detail or f"队列项 {queue_id}")
         return {"ok": True, "removed": queue_id, "message": f"已删除队列项 {queue_id}。"}
 
     title = (song_title or "").strip().strip("《》\"' ")
@@ -126,6 +135,10 @@ def remove_song_from_queue(
 
     target = matches[0]
     delete_queue_item(int(target["id"]))
+    log_event(
+        room_id, "song_removed", actor or target["user_name"],
+        detail or f"《{target['title']}》",
+    )
     return {
         "ok": True,
         "removed": target["id"],

@@ -27,6 +27,7 @@ from database.models import (
     list_queue,
     list_records,
     list_users,
+    log_event,
     now_iso,
     pending_count,
     save_schedule_state,
@@ -170,6 +171,7 @@ def schedule_next_singer(room_id: int, apply: bool = True) -> dict[str, Any]:
     top = ranked["candidates"][0]
     if apply:
         save_schedule_state(room_id, scheduled_user_id=top["user_id"], scheduled_at=now_iso())
+        log_event(room_id, "scheduled", top["name"], top.get("reason", "") or f"排到第 {top['rank']} 位")
 
     return {
         "ok": True,
@@ -268,6 +270,11 @@ def mark_song_sung(room_id: int, queue_id: int | None = None, song_title: str = 
     new_round = _maybe_advance_round(room_id, round_no)
     if new_round != round_no:
         save_schedule_state(room_id, round_no=new_round)
+
+    log_event(
+        room_id, "song_finished", target["user_name"],
+        f"《{target['title']}》" + (f"（进入第 {new_round + 1} 轮）" if new_round != round_no else ""),
+    )
 
     return {
         "ok": True,

@@ -77,6 +77,16 @@ CREATE TABLE IF NOT EXISTS schedule_state (
 CREATE INDEX IF NOT EXISTS idx_queue_room   ON queue (room_id, status);
 CREATE INDEX IF NOT EXISTS idx_records_room ON singing_records (room_id, user_id);
 CREATE INDEX IF NOT EXISTS idx_users_room   ON users (room_id, status);
+
+CREATE TABLE IF NOT EXISTS room_events (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    room_id    INTEGER NOT NULL,
+    event_type TEXT NOT NULL,
+    actor      TEXT NOT NULL DEFAULT '',
+    detail     TEXT NOT NULL DEFAULT '',
+    at         TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_room_events_room ON room_events (room_id, id);
 """
 
 
@@ -91,6 +101,10 @@ def get_conn():
     db_path = get_db_path()
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path), timeout=10)
+    # WAL 模式：多人同时点歌时读写不互斥，显著降低 database is locked 概率；
+    # busy_timeout 让写冲突时等待重试，而不是立即报错。
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA busy_timeout=5000")
     conn.row_factory = sqlite3.Row
     try:
         yield conn
@@ -110,7 +124,21 @@ def init_db() -> Path:
 
 
 def drop_all() -> None:
-    """清空所有业务表，用于演示重置或测试。"""
+    """清空所有业务表，用于演示重置或测试。
+
+    只删除当前确实存在的表——device_states / device_events 由 CPS 仿真模块
+    懒加载创建，干净的测试库里可能还没有，直接 DELETE 会报错。
+    """
     with get_conn() as conn:
-        for table in ("singing_records", "queue", "users", "songs", "rooms", "schedule_state"):
-            conn.execute(f"DELETE FROM {table}")
+        existing = {
+            r["name"]
+            for r in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall()
+        }
+        for table in (
+            "room_events", "device_states", "device_events",
+            "singing_records", "queue", "users", "songs", "rooms", "schedule_state",
+        ):
+            if table in existing:
+                conn.execute(f"DELETE FROM {table}")

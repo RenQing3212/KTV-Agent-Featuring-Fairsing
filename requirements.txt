@@ -2,7 +2,7 @@
 smolagents>=1.26.0
 # smolagents 连接 OpenAI 兼容服务（DeepSeek / 硅基流动等）需要 openai 包
 openai>=1.0.0
-# 前端
+# 前端（>=1.37 提供 st.fragment(run_every=...)，用于多端同房间定时同步共享数据）
 streamlit>=1.68.0
 # 环境变量
 python-dotenv>=1.0.0
