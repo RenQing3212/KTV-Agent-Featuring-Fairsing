@@ -99,9 +99,15 @@ def seed_demo_scenario(room_id: int = 1) -> None:
 
 
 def bootstrap(demo: bool = True) -> dict:
-    """一键初始化：建表 + 导入歌曲 + 建房间 + （可选）写入演示数据。"""
+    """一键初始化：建表 + 导入歌曲 + 建房间 + （可选）写入演示数据。
+
+    每次启动都按 id upsert 全量曲库（bulk_insert_songs 是幂等覆盖），
+    保证 data/songs.json 的任何改动——哪怕曲目数不变（如修正繁简、补试听）——
+    都能同步进现有数据库，线上已部署的库也会自动升级。
+    """
     db_path = init_db()
-    inserted = seed_songs()
+    songs = load_songs()
+    inserted = bulk_insert_songs(songs)
     room_id = seed_demo_room()
     if demo:
         with get_conn() as conn:

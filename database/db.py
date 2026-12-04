@@ -22,16 +22,18 @@ CREATE TABLE IF NOT EXISTS rooms (
 );
 
 CREATE TABLE IF NOT EXISTS songs (
-    id         INTEGER PRIMARY KEY,
-    title      TEXT NOT NULL,
-    artist     TEXT NOT NULL,
-    language   TEXT NOT NULL,
-    genre      TEXT NOT NULL,
-    difficulty INTEGER NOT NULL DEFAULT 1,
-    duration   INTEGER NOT NULL DEFAULT 240,
-    tags       TEXT NOT NULL DEFAULT '[]',
-    year       INTEGER,
-    popularity INTEGER NOT NULL DEFAULT 0
+    id          INTEGER PRIMARY KEY,
+    title       TEXT NOT NULL,
+    artist      TEXT NOT NULL,
+    language    TEXT NOT NULL,
+    genre       TEXT NOT NULL,
+    difficulty  INTEGER NOT NULL DEFAULT 1,
+    duration    INTEGER NOT NULL DEFAULT 240,
+    tags        TEXT NOT NULL DEFAULT '[]',
+    year        INTEGER,
+    popularity  INTEGER NOT NULL DEFAULT 0,
+    preview_url TEXT NOT NULL DEFAULT '',
+    artwork_url TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS users (
@@ -120,7 +122,19 @@ def init_db() -> Path:
     """建库建表（幂等），返回数据库路径。"""
     with get_conn() as conn:
         conn.executescript(SCHEMA)
+        _migrate(conn)
     return get_db_path()
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """对已存在的旧库做字段补齐（ALTER TABLE 幂等处理）。"""
+    songs_cols = {r["name"] for r in conn.execute("PRAGMA table_info(songs)").fetchall()}
+    for col, ddl in (
+        ("preview_url", "TEXT NOT NULL DEFAULT ''"),
+        ("artwork_url", "TEXT NOT NULL DEFAULT ''"),
+    ):
+        if col not in songs_cols:
+            conn.execute(f"ALTER TABLE songs ADD COLUMN {col} {ddl}")
 
 
 def drop_all() -> None:

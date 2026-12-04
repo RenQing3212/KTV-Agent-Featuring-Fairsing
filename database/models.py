@@ -42,6 +42,8 @@ class Song:
     tags: list[str] = field(default_factory=list)
     year: int | None = None
     popularity: int = 0
+    preview_url: str = ""
+    artwork_url: str = ""
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "Song":
@@ -56,6 +58,8 @@ class Song:
             tags=list(data.get("tags", [])),
             year=data.get("year"),
             popularity=int(data.get("popularity", 0)),
+            preview_url=str(data.get("preview_url", "")),
+            artwork_url=str(data.get("artwork_url", "")),
         )
 
     def to_row(self) -> tuple:
@@ -70,6 +74,8 @@ class Song:
             json.dumps(self.tags, ensure_ascii=False),
             self.year,
             self.popularity,
+            self.preview_url,
+            self.artwork_url,
         )
 
 
@@ -108,14 +114,15 @@ def bulk_insert_songs(songs: list[Song]) -> int:
     with get_conn() as conn:
         conn.executemany(
             """INSERT INTO songs (id, title, artist, language, genre, difficulty,
-                                  duration, tags, year, popularity)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                  duration, tags, year, popularity, preview_url, artwork_url)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                ON CONFLICT(id) DO UPDATE SET
                    title=excluded.title, artist=excluded.artist,
                    language=excluded.language, genre=excluded.genre,
                    difficulty=excluded.difficulty, duration=excluded.duration,
                    tags=excluded.tags, year=excluded.year,
-                   popularity=excluded.popularity""",
+                   popularity=excluded.popularity,
+                   preview_url=excluded.preview_url, artwork_url=excluded.artwork_url""",
             [s.to_row() for s in songs],
         )
     return len(songs)
@@ -280,6 +287,8 @@ def list_queue(room_id: int) -> list[dict[str, Any]]:
                s.difficulty    AS difficulty,
                s.duration      AS duration,
                s.tags          AS tags,
+               s.preview_url   AS preview_url,
+               s.artwork_url   AS artwork_url,
                u.id            AS user_id,
                u.name          AS user_name
           FROM queue q

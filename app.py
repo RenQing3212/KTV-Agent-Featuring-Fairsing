@@ -706,7 +706,7 @@ if not st.session_state.authed:
 
             st.markdown(
                 f'<div class="login-note">{svg_icon("bulb", 12)}'
-                '不使用真实歌曲音频，仅演示智能点歌与公平轮麦</div>',
+                '420 首曲库 · Agent 可真实播放（Apple 官方 30 秒试听）</div>',
                 unsafe_allow_html=True,
             )
 
@@ -788,6 +788,52 @@ def _live_queue_table(room_id: int) -> None:
     st.caption(f"共 {len(items)} 首 · 每 3 秒与房间内其他人同步")
 
 
+@st.fragment(run_every=3)
+def _now_playing(room_id: int) -> None:
+    """正在播放面板：共享演唱中状态，所有客户端看到同一首歌、同一个真播放器。"""
+    items = list_queue(room_id)
+    singing = next((i for i in items if i["status"] == "singing"), None)
+
+    st.markdown(
+        f'<div class="ktv-h2" style="font-size:.95rem;margin-bottom:.4rem;">'
+        f'{svg_icon("play", 15, "#e6d7ff", 2.0)}正在播放</div>',
+        unsafe_allow_html=True,
+    )
+    if not singing:
+        st.caption("暂未播放 · 对 Agent 说「放一首周杰伦的歌」试试")
+        return
+
+    artwork = singing.get("artwork_url") or ""
+    title = html.escape(singing["title"])
+    artist = html.escape(singing["artist"])
+    user = html.escape(singing.get("user_name", ""))
+    if artwork:
+        st.markdown(
+            f'<div style="display:flex;gap:.6rem;align-items:center;margin-bottom:.45rem;">'
+            f'<img src="{artwork}" alt="cover" '
+            f'style="width:56px;height:56px;border-radius:10px;object-fit:cover;'
+            f'box-shadow:0 2px 12px rgba(124,77,255,.45);flex-shrink:0;" '
+            f'onerror="this.style.display=\'none\'">'
+            f'<div style="min-width:0;line-height:1.35;">'
+            f'<div style="font-weight:700;color:#f0e9ff;white-space:nowrap;'
+            f'overflow:hidden;text-overflow:ellipsis;">《{title}》</div>'
+            f'<div style="font-size:.74rem;color:#aab4d8;">{artist}'
+            + (f" · {user} 点" if user else "") +
+            '</div></div></div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(f"**《{title}》** · {artist}", unsafe_allow_html=True)
+
+    preview = singing.get("preview_url") or ""
+    if preview:
+        # format 用 audio/mp4 匹配 iTunes 试听（m4a/aac）
+        st.audio(preview, format="audio/mp4")
+    else:
+        st.caption("这首暂无试听音频")
+    st.caption("播放状态与房间内其他人同步")
+
+
 # ===================================================================== Sidebar
 
 with st.sidebar:
@@ -804,6 +850,10 @@ with st.sidebar:
         f'<div class="ktv-meta"><span class="ktv-dot {dot_cls}"></span>{mode_name} · {mode_text}</div>',
         unsafe_allow_html=True,
     )
+    st.divider()
+
+    _now_playing(st.session_state.room_id)
+
     st.divider()
 
     # 房间与成员

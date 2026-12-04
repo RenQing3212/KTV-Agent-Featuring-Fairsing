@@ -25,7 +25,7 @@ from cps.agent_tools import (
     resolve_user,
 )
 from database.models import list_users
-from tools import fair_scheduler, queue_manager, song_recommend, song_search
+from tools import fair_scheduler, player, queue_manager, song_recommend, song_search
 
 
 def _dumps(data: Any) -> str:
@@ -169,6 +169,37 @@ def get_queue(room_id: int) -> str:
 
 
 @tool
+def play_song(
+    room_id: int,
+    song_title: str = "",
+    artist: str = "",
+    queue_id: int = 0,
+    user_name: str = "",
+) -> str:
+    """真实播放一首歌（会真的出声音）：把歌推到"演唱中"，并点亮显示屏/麦克风。
+
+    用户说"放一首/播放/唱 X"、"切到 X"、"来一首周杰伦的歌"时调用。
+    优先用 queue_id 播队列里的歌；否则按歌名（可加歌手）在曲库找，找不到队列项会自动点一首再播。
+
+    Args:
+        room_id: 房间号
+        song_title: 歌名，可为空（与 queue_id 二选一）
+        artist: 歌手名，可选，用于缩小范围
+        queue_id: 队列项编号，传了优先按编号播放，可为 0
+        user_name: 为谁播放，不传用默认点歌人；现点歌时记到这个人名下
+    """
+    return _dumps(
+        player.play_song(
+            room_id=room_id,
+            song_title=song_title,
+            artist=artist,
+            queue_id=int(queue_id) or None,
+            user_name=user_name,
+        )
+    )
+
+
+@tool
 def get_singing_stats(room_id: int) -> str:
     """查看每位歌手唱了几首、等了多久、还有几首待唱。
 
@@ -267,6 +298,7 @@ ALL_TOOLS = [
     add_songs_to_queue,
     remove_song_from_queue,
     get_queue,
+    play_song,
     get_singing_stats,
     schedule_next_singer,
     mark_song_sung,

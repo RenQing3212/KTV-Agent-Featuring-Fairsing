@@ -16,7 +16,7 @@ import re
 from typing import Any
 
 from database.models import all_songs, list_users
-from tools import fair_scheduler, queue_manager, song_recommend, song_search
+from tools import fair_scheduler, player, queue_manager, song_recommend, song_search
 
 # 意图关键词（按判断顺序，越靠前优先级越高）
 SCHEDULE_KEYS = ["轮麦", "轮唱", "下一位", "下一个", "下一首", "公平", "安排", "该谁", "轮到", "谁先唱", "顺序"]
@@ -24,6 +24,8 @@ MARK_KEYS = ["唱完", "唱完了", "已唱完", "标记"]
 STATS_KEYS = ["统计", "唱了几", "唱了多少", "次数", "唱得最少"]
 REMOVE_KEYS = ["删除", "删掉", "取消", "去掉", "切掉"]
 ADD_KEYS = ["加入", "点歌", "点一首", "点首", "来一首", "加到", "加进", "点播", "帮我点"]
+PLAY_KEYS = ["播放", "放一首", "放首", "放一下", "放歌", "放给我", "放个",
+             "唱一首", "唱首", "切到", "切一首"]
 RECOMMEND_KEYS = ["推荐", "适合", "来几首"]
 QUEUE_KEYS = ["队列", "点歌列表", "列表"]
 SEARCH_KEYS = ["找", "搜", "有没有", "查"]
@@ -72,6 +74,8 @@ class OfflineAgent:
             return "recommend"
         if any(k in text for k in SEARCH_KEYS):
             return "search"
+        if any(k in text for k in PLAY_KEYS):
+            return "play"
         if any(k in text for k in ADD_KEYS):
             return "add"
         if any(k in text for k in QUEUE_KEYS):
@@ -260,6 +264,35 @@ class OfflineAgent:
             answer += "\n没点上的：" + "；".join(result["failed"])
         return self._finish(answer)
 
+    def _handle_play(self, text: str) -> dict[str, Any]:
+        titles = self._pick_titles(text)
+        artist = ""
+        for name in {s["artist"] for s in all_songs(limit=500)}:
+            if name and name in text:
+                artist = name
+                break
+        title = titles[0] if titles else ""
+        if not title and not artist:
+            return self._finish(
+                "你想播放哪首歌？告诉我歌名或歌手就行，比如「放一首周杰伦的晴天」。"
+            )
+        # 只给了歌手没给歌名：先搜一首再播
+        if not title:
+            found = song_search.search_songs(artist=artist, limit=1)
+            songs = found.get("songs") or []
+            if not songs:
+                return self._finish(f"曲库里暂时没有{artist}的歌。")
+            title = songs[0]["title"]
+        user = self._pick_user(text)
+        result = self._call(
+            "play_song",
+            {"room_id": self.room_id, "song_title": title, "artist": artist, "user_name": user},
+            lambda: player.play_song(
+                self.room_id, song_title=title, artist=artist, user_name=user
+            ),
+        )
+        return self._finish(result.get("message", "播放处理完成。"))
+
     def _handle_recommend(self, text: str) -> dict[str, Any]:
         limit = self._pick_limit(text, default=3)
         language = self._pick_language(text)
@@ -324,6 +357,7 @@ class OfflineAgent:
             "我可以帮你：\n"
             "· 找歌 / 推荐歌（例：帮我找三首周杰伦的经典歌）\n"
             "· 点歌 / 删歌（例：把《晴天》加入队列）\n"
+            "· 播放歌曲（例：放一首周杰伦的晴天，会真的出声音）\n"
             "· 查看队列和演唱次数\n"
             "· 公平安排下一位（例：帮我们四个人安排公平的演唱顺序）"
         )
