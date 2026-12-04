@@ -23,6 +23,14 @@
 │ 数据层  database/ + SQLite                             │
 │  rooms / songs / users / queue / singing_records /     │
 │  schedule_state                                        │
+├──────────────────────────────────────────────────────┤
+│ 设备驱动层  cps/  （可插拔，上层无感知）                 │
+│  driver_base.py     BaseDeviceDriver 抽象 + 共享指令表    │
+│  drivers/simulator_driver.py  软件仿真（默认，SQLite 态）  │
+│  drivers/http_driver.py       真实 HTTP 中控驱动           │
+│  driver_factory.py  按 CPS_DRIVER 环境变量选驱动           │
+│   ↓ 统一契约                                             │
+│  物理世界 / 中控服务  mock_cps_server.py / 真实硬件中控    │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -65,3 +73,37 @@
 2. 如果 smolagents 不可用，把 `tool_registry.py` 的 9 个函数直接注册进
    `offline_agent.py` 的规则循环即可，业务代码一行不改；
 3. 答辩时"业务逻辑在哪"这个问题有唯一答案：`tools/`。
+
+## 设备驱动层：仿真 ↔ 真实 HTTP 中控，可插拔
+
+`cps/` 把"物理世界"的访问抽象成 `BaseDeviceDriver` 五个接口
+（`init_room_devices` / `read_all` / `read_device` / `send_command` / `list_events`），
+上层（`app.py` 设备面板、`cps/agent_tools.py`、`tools/player.py`）统一从 `cps` 包导入，
+**不关心底下是软件仿真还是真实硬件**。
+
+切换驱动只需改一个环境变量：
+
+| 配置 | 默认 | 说明 |
+|---|---|---|
+| `CPS_DRIVER` | `simulator` | `simulator` = 软件仿真；`http` = 接真实中控 |
+| `CPS_HTTP_BASE_URL` | `http://127.0.0.1:8765` | 中控地址（仅 http 驱动） |
+| `CPS_HTTP_TOKEN` | 空 | 可选 Bearer 鉴权 |
+| `CPS_HTTP_TIMEOUT` | `3` | 单次请求超时秒数 |
+| `CPS_HTTP_RETRIES` | `2` | 失败重试次数 |
+| `CPS_HTTP_FALLBACK` | `true` | 读失败是否降级到仿真；**写失败始终不降级** |
+
+本地用 `.env`；云端部署把这些写进 Streamlit Secrets 面板，`app.py:_apply_cps_config`
+会注入环境变量并 `reset_active_driver()` 热重载，无需改代码。
+
+错误分型（不静默失败）：`network / timeout / auth / client / server / bad_response`，
+可通过 `health_check()` 与驱动实例的 `last_error` 发现降级。
+
+本地端到端验证：
+
+```bash
+# 终端 A：起零依赖 mock 中控
+python scripts/mock_cps_server.py --port 8765
+# 终端 B：.env 里设 CPS_DRIVER=http，启动 app
+streamlit run app.py
+# 设备面板的数据即来自 mock；关掉 mock 则自动降级到仿真
+```

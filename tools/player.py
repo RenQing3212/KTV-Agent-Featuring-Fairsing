@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from cps.simulator import on_song_start
+from cps import on_song_start
 from database.models import (
     add_queue_item,
     ensure_user,

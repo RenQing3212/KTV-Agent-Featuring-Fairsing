@@ -1,10 +1,9 @@
-"""CPS 仿真层：虚拟设备与物理-信息闭环。"""
+"""CPS 设备层：把 Agent 的动作落到当前激活的设备驱动（仿真 / HTTP 中控）。"""
 
 import json
 from typing import Any
 
-from cps.simulator import (
-    DEVICE_LABELS,
+from cps import (
     on_song_finish,
     on_song_start,
     perceive_room,

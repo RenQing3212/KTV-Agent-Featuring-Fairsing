@@ -18,8 +18,10 @@ import streamlit as st
 
 from agent.cps import CPSScheduler, make_requests
 from agent.ktv_agent import KTVAgentService, get_llm_config, save_llm_config
-from cps.simulator import (
+from cps import (
     DEVICE_LABELS,
+    get_driver,
+    health_check,
     init_room_devices,
     list_events,
     on_song_finish,
@@ -545,9 +547,30 @@ st.markdown(KTV_CSS, unsafe_allow_html=True)
 
 # ===================================================================== 初始化
 
+
+def _apply_cps_config() -> None:
+    """把 Streamlit Secrets 里的 CPS_* 注入环境变量，并重建设备驱动。
+
+    本地开发用 .env 即可；云端部署把 CPS_* 写进 Streamlit Secrets 面板后，
+    这里会让 HTTP 中控驱动的配置生效，无需改代码。
+    """
+    import os
+
+    try:
+        for key, val in st.secrets.items():
+            if str(key).startswith("CPS_") and str(key) not in os.environ:
+                os.environ[str(key)] = str(val)
+    except Exception:
+        pass
+    from cps import driver_factory
+
+    driver_factory.reset_active_driver()
+
+
 @st.cache_resource
 def _boot() -> dict:
     """建库 + 导入曲库 + 写入演示场景 + 启动守护线程。"""
+    _apply_cps_config()
     result = bootstrap(demo=True)
     init_room_devices(1)
     start_alarm_daemon()
@@ -1224,7 +1247,27 @@ with tab_cps:
     st.markdown(
         f'<div class="ktv-h2">{svg_icon("bolt")}CPS 虚拟设备面板</div>', unsafe_allow_html=True
     )
-    st.caption("软件仿真的物理层，展示「感知 → 分析 → 控制 → 反馈」闭环中的设备状态。可手动测试指令。")
+    st.caption("物理设备层，展示「感知 → 分析 → 控制 → 反馈」闭环中的设备状态。可手动测试指令。底层驱动可在软件仿真与真实 HTTP 中控之间切换。")
+
+    # ---- 驱动状态：当前是仿真还是真实中控？是否降级？----
+    _drv = get_driver()
+    _drv_label = "🔌 真实 HTTP 中控" if _drv.name == "http" else "🧪 软件仿真"
+    _drv_meta = _drv.name
+    if _drv.name == "http":
+        _drv_meta += f" · {getattr(_drv, 'base_url', '?')}"
+    _s_cols = st.columns([3, 1])
+    _s_cols[0].markdown(
+        f"<b>当前驱动：</b>{_drv_label} <code>{_drv_meta}</code>",
+        unsafe_allow_html=True,
+    )
+    if _s_cols[1].button("探测中控连通性", key="probe_cps_conn", width="stretch"):
+        st.json(health_check())
+    _last_err = getattr(_drv, "last_error", None)
+    if _last_err and _last_err.get("degraded"):
+        st.warning(
+            f"⚠️ 中控不可用，设备数据已降级到本地仿真："
+            f"{_last_err.get('error_type')} — {_last_err.get('message')}"
+        )
 
     devices = read_all(ROOM)
 
