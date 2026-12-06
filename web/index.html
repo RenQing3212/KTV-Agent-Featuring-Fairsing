@@ -117,8 +117,21 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 .auth-showcase-copy{position:relative;z-index:2;margin-top:132px;max-width:440px}.auth-showcase-copy h1{font-size:clamp(44px,5.2vw,67px);letter-spacing:-.075em;line-height:1.1;margin:15px 0}.auth-showcase-copy h1 em{color:#ff72b5;font-style:normal}.auth-showcase-copy p{font-size:13px;line-height:1.9;color:#b7aeb9;max-width:365px}.auth-feature{display:flex;align-items:center;gap:13px;margin-top:38px}.auth-feature>span{font-size:11px;color:#ff72b5;letter-spacing:.14em;border:1px solid #f239914c;padding:9px 10px}.auth-feature b{font-size:12px}.auth-feature small{display:block;color:#89818c;font-size:10px;margin-top:5px}.auth-orbit{position:absolute;width:215px;height:215px;right:8%;top:26%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 34%,#ffc2dc,#ef4a9b 26%,#752553 53%,#241420 73%);box-shadow:0 0 80px #f2399133,inset -25px -28px 45px #150b19;transform:rotate(-13deg);opacity:.86}.auth-orbit:before,.auth-orbit:after{content:'';position:absolute;border:1px solid #ffb5da55;width:255px;height:255px;border-radius:50%}.auth-orbit:after{width:300px;height:300px;border-color:#ffb5da26}.auth-orbit span{font-size:54px;color:#fff;filter:drop-shadow(0 0 18px #fff)}.auth-footnote{position:absolute;left:42px;bottom:28px;color:#766b78;font-size:9px;letter-spacing:.23em}
 .auth-panel-wrap{display:grid;place-items:center;padding:40px 50px;background:#111015}.auth-panel{width:min(370px,100%)}.auth-panel-heading .eyebrow{font-size:9px}.auth-panel-heading h2{font-size:27px;letter-spacing:-.055em;margin:9px 0 5px}.auth-panel-heading p{margin:0;color:#918b98;font-size:12px}.auth-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:25px 0 20px}.auth-tab{position:relative;padding:0 0 12px;background:none;color:#89818c;font-size:12px}.auth-tab.active{color:#ff72b5}.auth-tab.active:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#f23991}.auth-form{display:flex;flex-direction:column}.auth-form label{font-size:11px;color:#c9c1cb;margin:0 0 8px}.auth-form input{width:100%;height:45px;border:1px solid #302b34;border-radius:8px;background:#17141a;color:#f8f3f7;padding:0 13px;outline:none;font-size:12px;margin-bottom:17px}.auth-form input:focus{border-color:#bd477e;box-shadow:0 0 0 3px #f239911a}.auth-form input::placeholder{color:#625b66}.auth-form input:disabled{color:#766f78;background:#141217;cursor:not-allowed}.form-help{color:#79727d;font-size:10px;margin:-7px 0 19px}.code-field{position:relative}.code-field input{padding-right:100px}.code-field span{position:absolute;right:12px;top:14px;color:#716a75;font-size:10px}.code-field button{position:absolute;right:8px;top:8px;height:29px;padding:0 10px;border-radius:6px;background:#2a202a;color:#ff8bc1;font-size:10px;border:1px solid #f2399138}.code-field button:disabled{opacity:.5;cursor:wait}.auth-submit{height:46px;border-radius:8px;background:linear-gradient(100deg,#f23991,#db468d);color:#260d1a;font-size:12px;font-weight:700;box-shadow:0 8px 25px #f2399127}.auth-submit span{float:right;margin-right:14px;font-size:15px}.auth-submit:hover{filter:brightness(1.1)}.auth-submit:disabled{opacity:.55;cursor:wait}.auth-switch{text-align:center;color:#89818c;font-size:11px;margin-top:20px}.auth-switch button{background:none;color:#ff72b5;font-size:11px;padding:0}.auth-legal{border-top:1px solid var(--line);margin-top:24px;padding-top:17px;color:#706975;text-align:center;font-size:9px}.auth-legal a{color:#a99eac}.auth-message{min-height:16px;color:#ff8ab9;font-size:10px;margin:-8px 0 7px}.auth-message.error{color:#ff8b92}.auth-message.success{color:#72e0b3}.hidden{display:none!important}.app.auth-locked{display:none!important}.logout-link{background:transparent;color:#918b98;font-size:10px;padding:7px 0}.logout-link:hover{color:#ff72b5}
 @media(max-width:760px){.auth-shell{padding:0;display:block}.auth-layout{display:block;min-height:100vh;border:0}.auth-showcase{min-height:265px;padding:22px 24px}.auth-showcase-copy{margin-top:42px}.auth-showcase-copy h1{font-size:38px;margin:8px 0}.auth-showcase-copy p{font-size:11px;max-width:270px}.auth-feature,.auth-footnote{display:none}.auth-orbit{width:100px;height:100px;right:8%;top:30%}.auth-orbit:before{width:135px;height:135px}.auth-orbit:after{width:163px;height:163px}.auth-orbit span{font-size:29px}.auth-panel-wrap{padding:26px 24px 40px;display:block}.auth-panel{margin:0 auto}.auth-panel-heading h2{font-size:24px}}
+.profile-modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:80;backdrop-filter:blur(4px)}
+.profile-modal[hidden]{display:none}
+.profile-modal-card{width:min(400px,92vw);background:#17141a;border:1px solid #302b34;border-radius:14px;padding:26px;box-shadow:0 30px 80px #000a}
+.profile-modal-card h3{margin:0 0 6px;font-size:18px}
+.profile-modal-card p{margin:0 0 18px;color:#918b98;font-size:11px;line-height:1.7}
+.profile-modal-card label{display:block;font-size:11px;color:#c9c1cb;margin-bottom:8px}
+.profile-modal-card input{width:100%;height:44px;border:1px solid #302b34;border-radius:8px;background:#111015;color:#f8f3f7;padding:0 12px;outline:none;font-size:12px;margin-bottom:18px}
+.profile-modal-card input:focus{border-color:#bd477e}
+.profile-modal-actions{display:flex;justify-content:flex-end;gap:10px}
+.profile-modal-actions button{height:38px;padding:0 18px;border-radius:8px;font-size:11px}
+.profile-modal-actions .cancel{background:#ffffff0d;border:1px solid var(--line);color:#bdb5c0}
+.profile-modal-actions .save{background:linear-gradient(100deg,#f23991,#db468d);color:#260d1a;font-weight:700}
+.avatar[data-editable]{cursor:pointer}
 </style></head>
-<body><button class="ai-fab" id="ai-fab" title="和 AI 说一句点歌">✦</button><section class="ai-panel" id="ai-panel"><div class="ai-head"><span class="dot off" id="ai-dot"></span><div><b>AI 点歌助手</b><small id="ai-mode">连接中…</small></div><span class="spacer"></span><button class="close" id="ai-close" title="收起">×</button></div><div class="ai-msgs" id="ai-msgs"><div class="ai-msg system">用一句话点歌、删歌、播放，例如"推荐三首周杰伦的歌加到队列"。</div></div><div class="ai-quick"><button>推荐三首周杰伦的歌加到队列</button><button>播放晴天</button><button>删掉我的队列里的后来</button><button>下一首</button></div><div class="ai-input"><input id="ai-text" placeholder="说一句话点歌…" autocomplete="off"><button id="ai-send" title="发送">➤</button></div></section><div class="auth-shell" id="auth-screen"><div class="auth-layout"><section class="auth-showcase"><a class="auth-brand" href="#"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></a><div class="auth-showcase-copy"><div class="eyebrow">YOUR NIGHT · YOUR STAGE</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。登录声场，和喜欢的人一起唱喜欢的歌。</p><div class="auth-feature"><span>01</span><div><b>一首歌，点亮整个夜晚</b><small>海量曲库 · 智能推荐 · 公平轮麦</small></div></div></div><div class="auth-orbit"><span>♫</span></div><div class="auth-footnote">SING TOGETHER, STAY FOREVER.</div></section><section class="auth-panel-wrap"><div class="auth-panel"><div class="auth-panel-heading"><div class="eyebrow">WELCOME BACK</div><h2>欢迎回来</h2><p>登录账号，继续今晚的音乐。</p></div><div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-view="login">登录</button><button type="button" class="auth-tab" data-auth-view="register">立即注册</button></div><div id="auth-message" class="auth-message" role="status"></div><div id="login-pane"><form id="account-login-form" class="auth-form"><label for="login-account">账号</label><input id="login-account" autocomplete="username" placeholder="请输入注册时的手机号或邮箱"><label for="login-password">密码</label><input id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码"><div class="form-help">手机号或邮箱 + 密码登录</div><button class="auth-submit" type="submit">登 录 <span>→</span></button></form><div class="auth-switch">还没有账号？ <button type="button" data-auth-view="register">立即注册</button></div></div><div id="register-pane" class="hidden"><form id="register-form" class="auth-form"><label for="register-name">账号名称</label><input id="register-name" autocomplete="nickname" placeholder="登录后在房间显示的名称"><label for="register-account">手机号或邮箱</label><input id="register-account" autocomplete="username" placeholder="11 位手机号或电子邮箱"><label for="register-password">设置密码</label><input id="register-password" type="password" autocomplete="new-password" placeholder="至少 6 位密码"><label for="register-confirm">确认密码</label><input id="register-confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码"><div id="register-code-wrap" class="code-field hidden"><input id="register-code" inputmode="numeric" placeholder="请输入验证码"><button type="button" id="register-code-btn">获取验证码</button></div><div class="form-help" id="register-help">账号名称会显示在房间中；手机号或邮箱作为登录账号</div><button class="auth-submit" type="submit">创建账号 <span>→</span></button></form><div class="auth-switch">已经有账号？ <button type="button" data-auth-view="login">返回登录</button></div></div><div class="auth-legal">继续即表示你同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a></div></div></section></div></div><div class="app auth-locked"><header class="site-header"><div class="site-header-inner"><button class="site-brand" data-page="home"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></button><nav class="site-nav"><button class="active" data-page="home">首页</button><button data-page="songs">点歌</button><button data-page="playlists">歌单</button><button data-page="queue">演唱队列</button><button data-page="room">房间设备</button></nav><div class="site-tools"><button class="account-link" data-page="account"><span class="avatar" id="header-avatar">林</span><span id="header-account">个人中心　⌄</span></button><button id="logout-button" class="logout-link">退出登录</button></div></div></header>
+<body><button class="ai-fab" id="ai-fab" title="和 AI 说一句点歌">✦</button><section class="ai-panel" id="ai-panel"><div class="ai-head"><span class="dot off" id="ai-dot"></span><div><b>AI 点歌助手</b><small id="ai-mode">连接中…</small></div><span class="spacer"></span><button class="close" id="ai-close" title="收起">×</button></div><div class="ai-msgs" id="ai-msgs"><div class="ai-msg system">用一句话点歌、删歌、播放，例如"推荐三首周杰伦的歌加到队列"。</div></div><div class="ai-quick"><button>推荐三首周杰伦的歌加到队列</button><button>播放晴天</button><button>删掉我的队列里的后来</button><button>下一首</button></div><div class="ai-input"><input id="ai-text" placeholder="说一句话点歌…" autocomplete="off"><button id="ai-send" title="发送">➤</button></div></section><div class="auth-shell" id="auth-screen"><div class="auth-layout"><section class="auth-showcase"><a class="auth-brand" href="#"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></a><div class="auth-showcase-copy"><div class="eyebrow">YOUR NIGHT · YOUR STAGE</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。登录声场，和喜欢的人一起唱喜欢的歌。</p><div class="auth-feature"><span>01</span><div><b>一首歌，点亮整个夜晚</b><small>海量曲库 · 智能推荐 · 公平轮麦</small></div></div></div><div class="auth-orbit"><span>♫</span></div><div class="auth-footnote">SING TOGETHER, STAY FOREVER.</div></section><section class="auth-panel-wrap"><div class="auth-panel"><div class="auth-panel-heading"><div class="eyebrow">WELCOME BACK</div><h2>欢迎回来</h2><p>登录账号，继续今晚的音乐。</p></div><div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-view="login">登录</button><button type="button" class="auth-tab" data-auth-view="register">立即注册</button></div><div id="auth-message" class="auth-message" role="status"></div><div id="login-pane"><form id="account-login-form" class="auth-form"><label for="login-account">账号</label><input id="login-account" autocomplete="username" placeholder="请输入注册时的手机号或邮箱"><label for="login-password">密码</label><input id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码"><div class="form-help">手机号或邮箱 + 密码登录</div><button class="auth-submit" type="submit">登 录 <span>→</span></button></form><div class="auth-switch">还没有账号？ <button type="button" data-auth-view="register">立即注册</button></div></div><div id="register-pane" class="hidden"><form id="register-form" class="auth-form"><label for="register-name">账号名称</label><input id="register-name" autocomplete="nickname" placeholder="登录后在房间显示的名称"><label for="register-account">手机号或邮箱</label><input id="register-account" autocomplete="username" placeholder="11 位手机号或电子邮箱"><label for="register-password">设置密码</label><input id="register-password" type="password" autocomplete="new-password" placeholder="至少 6 位密码"><label for="register-confirm">确认密码</label><input id="register-confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码"><div id="register-code-wrap" class="code-field hidden"><input id="register-code" inputmode="numeric" placeholder="请输入验证码"><button type="button" id="register-code-btn">获取验证码</button></div><div class="form-help" id="register-help">账号名称会显示在房间中；手机号或邮箱作为登录账号</div><button class="auth-submit" type="submit">创建账号 <span>→</span></button></form><div class="auth-switch">已经有账号？ <button type="button" data-auth-view="login">返回登录</button></div></div><div class="auth-legal">继续即表示你同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a></div></div></section></div></div><div class="app auth-locked"><header class="site-header"><div class="site-header-inner"><button class="site-brand" data-page="home"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></button><nav class="site-nav"><button class="active" data-page="home">首页</button><button data-page="songs">点歌</button><button data-page="playlists">歌单</button><button data-page="queue">演唱队列</button><button data-page="room">房间设备</button></nav><div class="site-tools"><button class="account-link" data-page="account"><span class="avatar" id="header-avatar" data-editable title="点击编辑账户名称">林</span><span id="header-account">个人中心　⌄</span></button><button id="logout-button" class="logout-link">退出登录</button></div></div></header>
 <main>
 <section class="page active" id="page-home"><div class="eyebrow">YOUR NIGHT, YOUR STAGE</div><div class="hero"><div class="hero-copy"><div class="eyebrow">FRIDAY NIGHT · 20:48</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。挑一首熟悉的，或者让灵感替你开场。</p><div class="hero-buttons" id="hero-buttons"><button class="primary" data-go="songs">开始点歌　↗</button><span id="room-entry-buttons" style="display:flex;gap:10px"></span></div></div><div class="hero-art"><span>♫</span></div></div>
 <div class="section-head"><div><h2>此刻想唱</h2><div class="sub">按心情选一组，让气氛自然发生</div></div><button class="text-button" data-go="playlists">全部歌单　→</button></div><div class="mood-row"><button class="chip selected">全部推荐</button><button class="chip">🎙 华语热唱</button><button class="chip">✦ 深夜抒情</button><button class="chip">◉ 派对升温</button><button class="chip">♡ 双人合唱</button></div>
@@ -128,8 +141,8 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 <section class="page" id="page-playlists"><div class="eyebrow">CURATED FOR THE ROOM</div><h1 class="page-title">歌单灵感</h1><div class="sub">不用想太多，让一组好歌带你进入状态。</div><div class="grid" id="playlist-grid" style="margin-top:26px"></div><div id="playlist-detail" style="display:none"></div><div class="feature-card" id="playlist-feature"><div class="cover c3"><b>把副歌<br>留给你</b><i>DUET MOMENTS</i></div><div class="playlist-info"><div class="eyebrow">ROOM FAVORITE · 18 TRACKS</div><h2>合唱，刚刚好</h2><p>从第一句到最后一个和声，适合两个人分享的熟悉旋律。把麦克风递给身边的人吧。</p><div class="statline"><span>18 首歌</span><span>约 67 分钟</span><span>本周 2.4k 次点唱</span></div><button class="primary" data-go="songs">打开歌单　→</button></div></div></section>
 <section class="page" id="page-queue"><div class="eyebrow">UP NEXT</div><h1 class="page-title">今晚的顺序</h1><div class="sub">轮到谁都不用抢，快乐按顺序来。</div><div class="queue-layout"><div class="queue-box"><h2>播放队列 <span id="queue-count" style="color:#918b98;font-size:11px;font-weight:400">· 5 首</span></h2><div class="sub">正在播放与即将上场的朋友</div><div class="queue-row now-playing" id="now-row"><span class="rank" id="now-rank">▶</span><div><b id="now-title">—</b><small id="now-artist-singer">暂无点歌 · 去点歌页选一首吧</small></div><span class="duration" id="now-dur-top">00:00</span><span class="play-state" id="play-state">暂无歌曲</span><span class="play-actions"><button class="play-toggle" id="play-toggle" title="播放" aria-label="播放">▶</button><button class="next-song-btn" id="next-song-btn" title="下一首" aria-label="下一首">⏭</button></span></div><div class="now-progress" id="now-progress"><div class="np-top"><span class="np-singer"><span class="avatar" id="singer-avatar">—</span><span>点歌人 · <span id="np-singer">—</span></span></span><span class="np-time"><b id="np-cur">00:00</b> / <span id="np-dur">00:00</span><span class="np-trial-tag">试唱版</span></span></div><div class="np-track" id="np-track" title="试唱片段内可拖动，其余段落暂无版权"><div class="np-fill" id="np-fill"></div><div class="np-thumb" id="np-thumb"></div><div class="np-limit" id="np-limit"></div></div></div><audio id="now-audio" preload="metadata"></audio><div id="queue-rows"></div><button class="quiet" style="margin-top:17px" data-go="songs">＋ 继续点歌</button></div><div><div class="side-box"><div class="eyebrow">FAIR TURN</div><h3 style="margin-top:8px">下一位，该谁？</h3><div class="next-card"><div style="display:flex;align-items:center;gap:10px"><div class="avatar">哲</div><div><b style="font-size:13px">阿哲</b><div class="sub">已唱 1 首 · 等待 2 首</div></div></div><div class="sub">公平轮麦已开启<br>每个人唱完后即出队，下一首自动接上。</div></div></div><div class="side-box" style="margin-top:15px"><h3>房间氛围</h3><div class="settings-row"><span>公平轮麦</span><span style="color:var(--green)">已开启　●</span></div><div class="settings-row"><span>每人限唱</span><span>2 首</span></div></div></div></div></section>
 <section class="page" id="page-room"><div class="eyebrow">ROOM CONTROL</div><h1 class="page-title">房间与设备</h1><div class="sub">舞台准备就绪，一切都在掌握之中。</div><div class="room-hero"><div><div class="eyebrow" id="room-private-label">PRIVATE ROOM · 未加入</div><h2 id="room-title">月光放映室</h2><div class="sub" id="room-status"><i class="room-dot"></i>尚未加入房间 · 输入房间号或创建房间</div></div><button class="quiet" id="room-action-btn">邀请好友　↗</button></div><div class="section-head"><div><h2>今晚的朋友</h2><div class="sub">一起来唱的人</div></div><button class="text-button">＋ 邀请加入</button></div><div class="people" id="room-people"><div class="sub">加入房间后，这里会显示房间里的朋友。</div></div><div class="side-box" style="margin-top:15px"><h3>房间动态</h3><div class="sub" id="room-activity" style="margin-top:10px;line-height:1.8">进入房间后，这里会显示大家的点歌动态。</div></div><div class="section-head"><div><h2>设备状态</h2><div class="sub">最近检查 · 刚刚</div></div><span class="tag">● 全部正常</span></div><div class="device-grid"><div class="device"><span class="ico">♩</span><b>无线麦克风</b><small>已连接 · 98%</small></div><div class="device"><span class="ico">◖))</span><b>音响系统</b><small>播放中 · 立体声</small></div><div class="device"><span class="ico">▣</span><b>主显示屏</b><small>歌词同步正常</small></div><div class="device"><span class="ico">✣</span><b>房间控制器</b><small>连接稳定</small></div></div></section>
-<section class="page" id="page-account"><div class="eyebrow">YOUR PROFILE</div><h1 class="page-title">个人中心</h1><div class="sub">你唱过的每一首，都值得被记住。</div><div class="account-layout"><div class="account-card"><div class="avatar">声</div><h2>声场用户</h2><p>数据与账号绑定保存</p><button class="quiet">编辑资料</button></div><div class="settings-card"><div class="section-head"><div><h2>我的音乐足迹</h2><div class="sub">累计统计</div></div></div><div class="settings-row"><span>点唱次数</span><b><span id="stat-count">0</span> 首</b></div><div class="settings-row"><span>最常唱</span><b id="stat-top">暂无</b></div><div class="settings-row fav-toggle" id="fav-toggle"><span>我的收藏</span><b><span id="fav-count">0</span> 首　▾</b></div><div class="fav-panel" id="fav-panel" style="display:none"></div><div class="settings-row"><span>偏好设置</span><b>音效 · 麦克风 · 隐私　→</b></div></div></div></section>
-</main><div class="toast" id="toast">已加入播放队列</div></div>
+<section class="page" id="page-account"><div class="eyebrow">YOUR PROFILE</div><h1 class="page-title">个人中心</h1><div class="sub">你唱过的每一首，都值得被记住。</div><div class="account-layout"><div class="account-card"><div class="avatar" id="account-avatar" data-editable title="点击编辑账户名称">声</div><h2>声场用户</h2><p>数据与账号绑定保存</p><button class="quiet" id="edit-profile-btn">编辑资料</button></div><div class="settings-card"><div class="section-head"><div><h2>我的音乐足迹</h2><div class="sub">累计统计</div></div></div><div class="settings-row"><span>点唱次数</span><b><span id="stat-count">0</span> 首</b></div><div class="settings-row"><span>最常唱</span><b id="stat-top">暂无</b></div><div class="settings-row fav-toggle" id="fav-toggle"><span>我的收藏</span><b><span id="fav-count">0</span> 首　▾</b></div><div class="fav-panel" id="fav-panel" style="display:none"></div><div class="settings-row"><span>偏好设置</span><b>音效 · 麦克风 · 隐私　→</b></div></div></div></section>
+</main><div class="toast" id="toast">已加入播放队列</div></div><div class="profile-modal" id="profile-modal" hidden><div class="profile-modal-card"><h3>编辑资料</h3><p>账户名称会显示在你进入的房间里，也会作为你点歌时的署名。</p><label for="profile-name-input">账户名称</label><input id="profile-name-input" maxlength="20" placeholder="请输入新的账户名称"><div class="profile-modal-actions"><button class="cancel" id="profile-cancel">取消</button><button class="save" id="profile-save">保存</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 // 来自已开通云服务的 publicConfig；endpoint / publishableKey 均由工具返回，非手写猜测
@@ -242,7 +255,7 @@ function loadNowPlaying(){
     $('#now-title').textContent='—';
     $('#now-artist-singer').textContent='暂无点歌 · 去点歌页选一首吧';
     $('#np-singer').textContent='—';
-    $('#singer-avatar').textContent='—';
+    $('#singer-avatar').textContent='—';$('#singer-avatar').style.background='';
     $('#np-limit').style.display='none';
     setDisplayDuration(0);setPlayState(false);paintProgress();
     $('#play-state').textContent='暂无歌曲';
@@ -254,7 +267,7 @@ function loadNowPlaying(){
   $('#now-artist-singer').textContent=(cur.artist||'')+' · '+singer;
   setDisplayDuration(npTotal);
   $('#np-singer').textContent=singer;
-  $('#singer-avatar').textContent=singer.charAt(0);
+  paintAvatar($('#singer-avatar'),singer,cur.owner_id||singer);
   trialDur=0;isPlaying=false;npCur=0;isScrubbing=false;
   $('#np-limit').style.display='none';
   const url=findPreview(songTitle);
@@ -301,7 +314,7 @@ function playNext(){
     $('#now-artist-singer').textContent='暂无演唱';
     $('#now-dur-top').textContent='00:00';
     $('#np-singer').textContent='—';
-    $('#singer-avatar').textContent='—';
+    $('#singer-avatar').textContent='—';$('#singer-avatar').style.background='';
     $('#np-dur').textContent='00:00';
     npCur=0;npTotal=0;paintProgress();$('#np-limit').style.display='none';
     toast('「'+done.title+'」已唱完，队列空了，去点歌吧');
@@ -521,6 +534,26 @@ function currentName(){
   const u=USER||{};return maskIdentity(u.name||u.nickname||u.phone||u.email)||'声场用户';
 }
 function displayName(){return currentName()}
+// 头像：中文名取姓之外的一个字（取名字最后一个汉字），英文名取前两个字母；颜色随机但避开过暗/过亮
+const AVATAR_COLOR_KEY='ktv_avatar_colors_v1';
+function avatarInitial(name){
+  const s=String(name||'').trim();
+  if(!s)return '声';
+  const han=Array.from(s).filter(c=>/[\u3400-\u9fff]/.test(c));
+  if(han.length)return han.length>1?han[han.length-1]:han[0];
+  return Array.from(s).slice(0,2).join('').toUpperCase();
+}
+function avatarColor(key){
+  const k=String(key||'guest');let map={};
+  try{map=JSON.parse(localStorage.getItem(AVATAR_COLOR_KEY)||'{}')}catch(e){}
+  if(typeof map[k]!=='number'){map[k]=Math.floor(Math.random()*360);try{localStorage.setItem(AVATAR_COLOR_KEY,JSON.stringify(map))}catch(e){}}
+  return 'hsl('+map[k]+', 60%, 57%)';
+}
+function paintAvatar(el,name,key){
+  if(!el)return;
+  el.textContent=avatarInitial(name);
+  el.style.background=avatarColor(key||name||CURRENT_UID||'guest');
+}
 function authMsg(text,type=''){const m=$('#auth-message');if(!m)return;m.textContent=text||'';m.className='auth-message '+(type||'')}
 function setAppLocked(locked){
   $('#auth-screen').classList.toggle('hidden',!locked);
@@ -613,12 +646,41 @@ function showAuthView(view){
   authMsg('');
 }
 function updateUserUI(){
-  const name=currentName();
-  const av=$('#header-avatar');if(av)av.textContent=name.slice(0,1);
+  const name=currentName(),key=CURRENT_UID||name;
+  paintAvatar($('#header-avatar'),name,key);
   const label=$('#header-account');if(label)label.textContent=name+'　⌄';
-  const accAv=$('#page-account .avatar');if(accAv)accAv.textContent=name.slice(0,1);
+  paintAvatar($('#account-avatar'),name,key);
   const accTitle=$('#page-account .account-card h2');if(accTitle)accTitle.textContent=name;
   const accDesc=$('#page-account .account-card p');if(accDesc)accDesc.textContent='声场用户 · 数据与账号绑定保存';
+}
+function openProfileEditor(){
+  if(!SESSION){toast('请先登录后再修改资料');return}
+  const input=$('#profile-name-input');if(!input)return;
+  input.value=currentName();$('#profile-modal').hidden=false;
+  setTimeout(()=>{input.focus();input.select()},0);
+}
+function closeProfileEditor(){const m=$('#profile-modal');if(m)m.hidden=true}
+async function submitProfileEdit(){
+  if(!SESSION||!requireCloud())return;
+  const input=$('#profile-name-input'),name=String(input&&input.value||'').trim().slice(0,20);
+  if(!name){toast('账户名称不能为空');return}
+  const old=currentName(),btn=$('#profile-save');setAuthBusy(btn,true,'保存中');
+  try{
+    await saveProfile(SESSION,name,(USER_PROFILE&&USER_PROFILE.login_id)||null);
+    const uid=await currentUid();
+    if(CURRENT_ROOM&&uid){
+      await cloud.database.from('ktv_room_members').update({display_name:name,updated_at:new Date().toISOString()}).eq('room_code',CURRENT_ROOM.code).eq('user_id',uid);
+      await cloud.database.from('ktv_room_queue').update({singer:name}).eq('room_code',CURRENT_ROOM.code).eq('user_id',uid).eq('status','waiting');
+    }
+    QUEUE.forEach(q=>{if((uid&&q.owner_id===uid)||(!q.owner_id&&q.singer===old))q.singer=name});
+    saveQueue();renderQueue();updateUserUI();
+    if(QUEUE[0]&&QUEUE[0].singer===name){
+      $('#now-artist-singer').textContent=(QUEUE[0].artist||'')+' · '+name;
+      $('#np-singer').textContent=name;paintAvatar($('#singer-avatar'),name,QUEUE[0].owner_id||uid||name);
+    }
+    closeProfileEditor();toast('账户名称已更新为「'+name+'」');
+    if(CURRENT_ROOM)loadRoomState();
+  }finally{setAuthBusy(btn,false)}
 }
 async function loadFavorites(){
   if(!SESSION)return;
@@ -672,7 +734,7 @@ function renderRoomUI(){
 }
 function renderPeople(members){
   const box=$('#room-people');if(!box)return;
-  box.innerHTML=members.length?members.map((m,i)=>`<div class="person"><div class="avatar">${esc(String(m.display_name||'友').slice(0,1))}</div><b>${esc(m.display_name||'朋友')}</b><small>${i===0?'房主 · ':''}${QUEUE[0]&&QUEUE[0].singer===m.display_name?'正在唱':'在线'}</small></div>`).join(''):'<div class="sub">房间里还没有朋友。</div>';
+  box.innerHTML=members.length?members.map((m,i)=>{const nm=m.display_name||'朋友';return `<div class="person"><div class="avatar" style="background:${avatarColor(m.user_id||nm)}">${esc(avatarInitial(nm))}</div><b>${esc(nm)}</b><small>${i===0?'房主 · ':''}${QUEUE[0]&&QUEUE[0].singer===m.display_name?'正在唱':'在线'}</small></div>`}).join(''):'<div class="sub">房间里还没有朋友。</div>';
   const status=$('#room-status');if(status&&CURRENT_ROOM)status.innerHTML='<i class="room-dot"></i>运行正常 · '+members.length+' 位好友在线 · 房间号 '+CURRENT_ROOM.code;
 }
 function renderEvents(events){
@@ -750,7 +812,7 @@ async function createRoom(){
   const uid=await currentUid();if(!uid){authMsg('登录状态失效，请重新登录','error');return}
   let code=null;
   for(let i=0;i<6;i++){
-    const candidate=String(Math.floor(1000+Math.random()*9000));
+    const candidate=String(Math.floor(100000+Math.random()*900000));
     const {data,error}=await cloud.database.from('ktv_rooms').insert({room_code:candidate,name:'月光放映室'}).select();
     if(!error&&data&&data.length){code=candidate;break}
   }
@@ -772,8 +834,15 @@ async function leaveRoom(){
   renderRoomUI();toast('已退出房间，点歌前请先加入房间');
 }
 document.querySelectorAll('[data-auth-view]').forEach(b=>b.addEventListener('click',()=>showAuthView(b.dataset.authView)));
+$('#header-avatar').addEventListener('click',e=>{e.stopPropagation();e.preventDefault();openProfileEditor()});
+$('#account-avatar').addEventListener('click',e=>{e.stopPropagation();openProfileEditor()});
+$('#edit-profile-btn').addEventListener('click',e=>{e.stopPropagation();openProfileEditor()});
+$('#profile-cancel').addEventListener('click',closeProfileEditor);
+$('#profile-save').addEventListener('click',submitProfileEdit);
+$('#profile-modal').addEventListener('click',e=>{if(e.target.id==='profile-modal')closeProfileEditor()});
+$('#profile-name-input').addEventListener('keydown',e=>{if(e.key==='Enter')submitProfileEdit();if(e.key==='Escape')closeProfileEditor()});
 document.addEventListener('click',e=>{
-  if(e.target.closest('#join-room-btn')){if(!requireCloud())return;const code=prompt('请输入房间号');if(code&&code.trim())enterRoom(code.trim());return}
+  if(e.target.closest('#join-room-btn')){if(!requireCloud())return;const code=prompt('请输入 6 位房间号');if(code&&code.trim())enterRoom(code.trim());return}
   if(e.target.closest('#create-room-btn')){if(requireCloud())createRoom();return}
   const action=e.target.closest('#room-action-btn');
   if(action){if(action.dataset.action==='leave')leaveRoom();else toast('创建房间后，在房间设备页查看房间号');return}
