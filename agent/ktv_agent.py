@@ -79,9 +79,10 @@ def build_specialist_agents(model, room_id: int = 1) -> list:
     """构造三个专职子 Agent（加分项：层级调度）。
 
     每个子 Agent 只拿到自己职责范围内的工具，职责边界非常清晰：
-    - song_finder   只负责找歌、推荐
-    - queue_manager 只负责增删查队列
-    - fair_scheduler 只负责统计、轮麦、标记唱完
+    - song_finder        只负责找歌、推荐
+    - queue_manager      只负责增删查队列
+    - fair_scheduler     只负责统计、轮麦、标记唱完
+    - playback_controller 只负责真实播放/切歌（自然语言"唱/播放/下一首"）
 
     主 Agent 通过 managed_agents 把子 Agent 当成"工具"来调用。
     """
@@ -92,6 +93,7 @@ def build_specialist_agents(model, room_id: int = 1) -> list:
         get_queue,
         get_singing_stats,
         mark_song_sung,
+        play_song,
         recommend_songs,
         remove_song_from_queue,
         schedule_next_singer,
@@ -127,7 +129,17 @@ def build_specialist_agents(model, room_id: int = 1) -> list:
         ),
         **common,
     )
-    return [finder, queue_agent, scheduler]
+    playback = ToolCallingAgent(
+        tools=[play_song],
+        name="playback_controller",
+        description=(
+            f"播放控制专员。用户说'播放/放一首/唱 X'、'切歌'、'下一首'时交给它，"
+            f"它调用 play_song 真实出声，并点亮显示屏和麦克风。房间号固定为 {room_id}。"
+            f"它不负责找歌（那是 song_finder）也不负责队列增删（那是 queue_manager）。"
+        ),
+        **common,
+    )
+    return [finder, queue_agent, scheduler, playback]
 
 
 def build_agent(
@@ -161,10 +173,11 @@ def build_agent(
         managed = build_specialist_agents(model, room_id)
         instructions += (
             "\n# 子 Agent 使用说明\n"
-            "你手下有三个专职子 Agent：song_finder（找歌）、queue_manager（点歌队列）、"
-            "fair_scheduler（轮麦调度）。\n"
+            "你手下有四个专职子 Agent：song_finder（找歌）、queue_manager（点歌队列）、"
+            "fair_scheduler（轮麦调度）、playback_controller（播放/切歌）。\n"
             "多步任务请按职责分派：先让 song_finder 找歌，再让 queue_manager 点歌，"
-            "需要安排顺序时交给 fair_scheduler。不要自己直接调用它们的内部工具。\n"
+            "需要安排顺序时交给 fair_scheduler，用户要'播放/唱/下一首'时交给 playback_controller 真实出声。\n"
+            "不要自己直接调用它们的内部工具。\n"
         )
         return ToolCallingAgent(
             tools=[],

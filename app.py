@@ -217,7 +217,7 @@ st.set_page_config(
     page_title="K歌助手 · KTV Agent",
     page_icon=str(_ICON_FILE) if _ICON_FILE.exists() else None,
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 KTV_CSS = """
@@ -541,6 +541,84 @@ KTV_CSS = """
     .login-subtitle { justify-content: center; font-size: .82rem; letter-spacing: .12em; }
     .login-hero-ring { display: none; }
 }
+
+/* === Web portal skin: editorial layout, top navigation, restrained pink accent === */
+.stApp {
+    background:
+        radial-gradient(900px 420px at 78% 0%, rgba(242,57,145,.10), transparent 62%),
+        radial-gradient(840px 560px at 5% 24%, rgba(148,62,112,.10), transparent 62%),
+        linear-gradient(180deg, #0c0b0e 0%, #100d12 58%, #0c0b0e 100%) !important;
+    color: #f7f2f6 !important;
+}
+.stAppViewBlockContainer { max-width: 1320px; padding: 1.1rem 2.1rem 4rem; }
+[data-testid="stSidebar"] { background: #100e13 !important; border-right: 1px solid rgba(255,255,255,.08); }
+[data-testid="stSidebar"] * { color: #ddd5df !important; }
+.stTabs [data-baseweb="tab-list"] {
+    display: flex; gap: 1.6rem; border-bottom: 1px solid rgba(255,255,255,.11);
+    background: transparent; padding: 0 .1rem;
+}
+.stTabs [data-baseweb="tab"] {
+    color: #a49da7 !important; background: transparent !important; border-radius: 0 !important;
+    padding: .92rem .1rem !important; font-size: .85rem; font-weight: 500 !important;
+}
+.stTabs [data-baseweb="tab"]:hover { color: #fff !important; }
+.stTabs [aria-selected="true"] {
+    color: #ff78b8 !important; background: transparent !important;
+    box-shadow: inset 0 -2px #f23991;
+}
+.ktv-card, .ktv-card-solid, .ktv-device, .ktv-rank-row {
+    background: #151219; border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px; backdrop-filter: none;
+}
+.ktv-card { padding: 1.25rem 1.4rem; }
+.ktv-h2 { border-left: 0; padding-left: 0; color: #f7f2f6; font-size: 1.12rem; }
+.ktv-meta { color: #938b97; }
+.ktv-sub { color: #b9b1bc; }
+.ktv-badge { background: rgba(242,57,145,.11); border-color: rgba(242,57,145,.30); color: #ff9bc8; }
+.ktv-badge-on { background: rgba(69,196,143,.12); border-color: rgba(69,196,143,.28); color: #72e0b3; }
+.ktv-next-hero {
+    background: radial-gradient(ellipse at 85% 10%, rgba(242,57,145,.23), transparent 48%), #17131a;
+    border: 1px solid rgba(242,57,145,.24); border-radius: 16px;
+}
+.ktv-next-name { background: linear-gradient(90deg,#ff85bd,#f23991); -webkit-background-clip: text; }
+.stButton > button, .stForm [data-testid="stFormSubmitButton"] > button {
+    background: #f23991 !important; color: #220d18 !important; border-radius: 999px !important;
+    box-shadow: 0 5px 20px rgba(242,57,145,.25) !important;
+}
+.stButton > button:hover, .stForm [data-testid="stFormSubmitButton"] > button:hover {
+    background: #ff71b2 !important; box-shadow: 0 8px 24px rgba(242,57,145,.34) !important;
+}
+.stChatMessage { background: #17141a !important; border: 1px solid rgba(255,255,255,.08) !important; }
+.stApp [data-testid="stHeader"] { background: transparent !important; }
+.stApp [data-testid="stToolbar"] { display: none; }
+.web-masthead {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .5rem 0 1.25rem; margin-bottom: .35rem; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.web-brand { display: flex; align-items: center; gap: .75rem; color: #f7f2f6; font-size: 1.12rem; font-weight: 700; letter-spacing: -.04em; }
+.web-brand small { display: block; color: #827a86; font-size: .55rem; letter-spacing: .22em; margin-top: .2rem; }
+.web-room { color: #a49da7; font-size: .78rem; text-align: right; }
+.web-room b { color: #eee8ef; font-weight: 500; }
+.web-hero {
+    position: relative; overflow: hidden; min-height: 250px; margin: 1.4rem 0 1.7rem;
+    padding: 2.3rem 2.6rem; border-radius: 4px 16px 16px 4px;
+    background: radial-gradient(ellipse at 82% 35%, rgba(242,57,145,.30), transparent 35%),
+                radial-gradient(ellipse at 70% 120%, rgba(134,43,104,.34), transparent 48%),
+                linear-gradient(105deg,#211720,#151219 62%,#24131e);
+    border: 1px solid rgba(255,255,255,.08);
+}
+.web-hero:after { content: '♫'; position: absolute; right: 10%; top: 50%; transform: translateY(-50%) rotate(-13deg); color: rgba(255,126,187,.7); font-size: 6.8rem; text-shadow: 0 0 38px rgba(242,57,145,.5); }
+.web-hero-kicker { color: #ff83bb; font-size: .65rem; letter-spacing: .24em; text-transform: uppercase; }
+.web-hero h1 { position: relative; z-index: 1; margin: .75rem 0 .45rem; color: #faf5f8; font-size: clamp(2.1rem,4.5vw,3.8rem); line-height: 1.05; letter-spacing: -.065em; }
+.web-hero h1 em { color: #ff78b8; font-style: normal; }
+.web-hero p { position: relative; z-index: 1; margin: 0; color: #c2b6c1; font-size: .86rem; }
+@media (max-width: 760px) {
+    .stAppViewBlockContainer { padding: .8rem 1rem 3rem; }
+    .stTabs [data-baseweb="tab-list"] { gap: .95rem; overflow-x: auto; }
+    .stTabs [data-baseweb="tab"] { font-size: .73rem; white-space: nowrap; }
+    .web-hero { min-height: 220px; padding: 1.7rem 1.4rem; }
+    .web-hero:after { right: 6%; font-size: 4.2rem; opacity: .58; }
+}
 </style>
 """
 st.markdown(KTV_CSS, unsafe_allow_html=True)
@@ -729,7 +807,7 @@ if not st.session_state.authed:
 
             st.markdown(
                 f'<div class="login-note">{svg_icon("bulb", 12)}'
-                '420 首曲库 · Agent 可真实播放（Apple 官方 30 秒试听）</div>',
+                '423 首曲库 · Agent 可真实播放（Apple 官方 30 秒试听）</div>',
                 unsafe_allow_html=True,
             )
 
@@ -995,14 +1073,33 @@ with st.sidebar:
 
 # ===================================================================== 主区 Tabs
 
+_header_users = list_users(st.session_state.room_id)
+_header_online = sum(1 for u in _header_users if u["status"] == "active")
+st.markdown(
+    f'<div class="web-masthead">'
+    f'<div class="web-brand">{svg_icon("mic", 24, "#ff78b8", 1.8)}'
+    f'<span>声场<small>LIVE KTV · 智能点歌</small></span></div>'
+    f'<div class="web-room"><b>房间 {st.session_state.room_id}</b>　·　'
+    f'<span class="ktv-dot ktv-dot-on"></span>{_header_online} 位好友在线　·　'
+    f'当前点歌人 <b>{html.escape(st.session_state.current_user or "访客")}</b></div></div>',
+    unsafe_allow_html=True,
+)
+_header_actions, _header_spacer = st.columns([1, 7])
+with _header_actions:
+    if st.button("退出房间", icon=":material/logout:", key="web_logout"):
+        st.session_state.authed = False
+        st.session_state.messages = []
+        st.session_state.current_user = ""
+        st.rerun()
+
 tab_lobby, tab_queue, tab_fair, tab_cps, tab_members, tab_cps_demo = st.tabs(
     [
-        ":material/forum: 智能点歌大厅",
-        ":material/queue_music: 点歌队列",
-        ":material/balance: FairSing 公平轮麦",
-        ":material/memory: CPS 设备面板",
-        ":material/groups: 成员管理",
-        ":material/science: CPS 闭环演示",
+        "发现 / 智能点歌",
+        "播放队列",
+        "FairSing 轮麦",
+        "房间设备",
+        "成员",
+        "CPS 演示",
     ]
 )
 
@@ -1020,6 +1117,14 @@ def _service() -> KTVAgentService:
 
 
 with tab_lobby:
+    st.markdown(
+        '<section class="web-hero">'
+        '<div class="web-hero-kicker">YOUR NIGHT · YOUR STAGE</div>'
+        '<h1>把今晚，<em>唱成主场。</em></h1>'
+        '<p>好歌已就位，朋友都在线。搜一首熟悉的，或者让 Agent 替你开场。</p>'
+        '</section>',
+        unsafe_allow_html=True,
+    )
     chat_col, side_col = st.columns([2.1, 1], gap="large")
 
     with chat_col:

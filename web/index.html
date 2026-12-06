@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a0e">
+<title>声场 KTV · 智能点唱</title>
+<style>
+
+:root{--bg:#0b0a0e;--panel:#141218;--panel2:#1b171f;--line:rgba(255,255,255,.085);--muted:#918b98;--text:#f7f2f6;--pink:#f23991;--pink2:#ff72b5;--violet:#a68aff;--green:#72e0b3;--side:220px;--player:84px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans SC',sans-serif;letter-spacing:-.015em}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}a{color:inherit;text-decoration:none}.app{min-height:100vh;padding-bottom:var(--player)}.sidebar{position:fixed;inset:0 auto var(--player) 0;width:var(--side);background:#100e13;border-right:1px solid var(--line);padding:28px 16px 20px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 35px;font-weight:700;font-size:18px;letter-spacing:-.04em}.brand-mark{width:31px;height:31px;border-radius:10px;background:var(--pink);display:grid;place-items:center;color:#180b12;font-size:17px;box-shadow:0 0 24px #f2399150}.brand small{font-weight:500;color:#8d8590;font-size:9px;display:block;letter-spacing:.2em;margin-top:2px}.nav-label{font-size:10px;color:#746e79;letter-spacing:.16em;padding:0 12px;margin:4px 0 11px}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:14px;background:transparent;color:#aaa4ad;padding:11px 13px;border-radius:10px;text-align:left;font-size:13px;transition:.2s}.nav button:hover{background:#ffffff09;color:white}.nav button.active{background:#f2399116;color:#ff78b8}.ico{width:18px;text-align:center;font-size:16px}.room-mini{margin-top:auto;padding:16px 14px;background:linear-gradient(145deg,#211825,#17131b);border:1px solid var(--line);border-radius:14px}.room-mini .kicker{color:var(--pink2);font-size:10px;letter-spacing:.13em}.room-mini b{display:block;font-size:13px;margin:8px 0 5px}.room-mini small{color:var(--muted);font-size:10px}.room-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:5px;box-shadow:0 0 8px var(--green)}
+main{margin-left:var(--side);padding:0 42px 40px;max-width:1680px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:28px}.crumb{font-size:12px;color:#77717b}.crumb b{color:#f7f2f6;font-weight:500}.top-actions{display:flex;align-items:center;gap:18px}.icon-button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:transparent;color:#c7c0c9}.profile{display:flex;align-items:center;gap:9px;font-size:12px}.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#eaa0d7,#8052a5);color:#1a111c;font-weight:700}.page{display:none;animation:enter .35s ease}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--pink2);text-transform:uppercase}.page-title{font-size:30px;line-height:1.2;letter-spacing:-.055em;margin:8px 0 8px;font-weight:600}.sub{color:var(--muted);font-size:12px}.hero{position:relative;overflow:hidden;border-radius:18px;min-height:290px;padding:35px 40px;background:radial-gradient(ellipse at 80% 40%,#80375980,transparent 38%),radial-gradient(ellipse at 66% 120%,#8a327980,transparent 48%),linear-gradient(105deg,#241721,#17121a 58%,#281421);border:1px solid #ffffff10;margin:22px 0 40px;display:flex;align-items:center}.hero:after{content:'';position:absolute;right:5%;top:-28%;width:310px;height:310px;border-radius:50%;border:1px solid #ff78b52f;box-shadow:0 0 0 25px #ff78b510,0 0 0 58px #ff78b509;pointer-events:none}.hero-copy{position:relative;z-index:1;max-width:500px}.hero h1{font-size:clamp(35px,5vw,62px);letter-spacing:-.07em;line-height:1.03;margin:14px 0 14px;font-weight:600}.hero h1 em{font-style:normal;color:#ff77b8}.hero p{color:#c0b3bd;font-size:13px;max-width:380px;line-height:1.8;margin:0 0 22px}.primary{border-radius:999px;padding:11px 19px;background:var(--pink);color:#220d18;font-size:12px;font-weight:700;box-shadow:0 6px 26px #f2399140;transition:.2s}.primary:hover{background:#ff68ad;transform:translateY(-1px)}.quiet{border-radius:999px;padding:10px 16px;background:#ffffff0b;border:1px solid #ffffff14;color:#eee;font-size:12px}.hero-buttons{display:flex;gap:10px}.hero-art{position:absolute;right:8%;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#ffabcb,#ed378e 27%,#6c1a59 52%,#251321 72%);box-shadow:0 0 85px #f2399140,inset -22px -25px 40px #150b19;display:grid;place-items:center;transform:rotate(-15deg)}.hero-art:before,.hero-art:after{content:'';position:absolute;border:1px solid #ffd7eb66;border-radius:50%;width:225px;height:225px}.hero-art:after{width:255px;height:255px;border-color:#ffb5da2b}.hero-art span{font-size:48px;filter:drop-shadow(0 0 16px #fff)}.section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 17px}.section-head h2{font-size:18px;letter-spacing:-.04em;margin:0 0 5px}.section-head .sub{font-size:11px}.text-button{background:transparent;color:var(--pink2);font-size:11px}.mood-row{display:flex;gap:8px;margin:-23px 0 34px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#ffffff06;color:#c4bdc6;border-radius:999px;padding:8px 14px;font-size:11px}.chip.selected,.chip:hover{background:#f2399118;border-color:#f2399150;color:#ff85bd}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.album{cursor:pointer;min-width:0}.cover{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;margin-bottom:10px;display:grid;place-items:center;transition:.25s}.album:hover .cover{transform:translateY(-4px);box-shadow:0 15px 35px #0008}.cover:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#ffffff15,transparent 52%,#0005)}.cover b{font-size:clamp(18px,2.2vw,31px);font-weight:600;letter-spacing:-.07em;text-shadow:0 3px 20px #0008;position:relative;text-align:center;padding:12px}.cover i{position:absolute;bottom:12px;left:14px;font-size:9px;font-style:normal;letter-spacing:.15em;opacity:.75}.c1{background:radial-gradient(circle at 65% 28%,#ffc7bb,#d45a60 22%,#532039 55%,#16121e)}.c2{background:radial-gradient(circle at 35% 38%,#ffdcb0,#d77d4e 28%,#59322c 58%,#20141a)}.c3{background:linear-gradient(135deg,#b2a7ff,#403b83 48%,#12172c)}.c4{background:radial-gradient(ellipse at 50% 20%,#eccc8d,#9b523c 34%,#341d27 67%,#111018)}.c5{background:linear-gradient(145deg,#f2c6d5,#c16c92 40%,#653258 72%,#242031)}.c6{background:radial-gradient(circle at 70% 30%,#c5d8c5,#597a68 35%,#253b41 66%,#17202a)}.c7{background:linear-gradient(145deg,#7dc3cb,#267b96 45%,#133348 80%)}.c8{background:radial-gradient(ellipse at 45% 28%,#ffcf67,#dc6429 34%,#622331 65%,#17111d)}.c9{background:linear-gradient(140deg,#e89dac,#9d3e57 48%,#35172b)}.c10{background:radial-gradient(circle at 45% 36%,#ffd8a2,#bf855b 35%,#554452 72%,#17131a)}.meta strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.meta span{display:block;color:var(--muted);font-size:10px;margin-top:4px}.song-list{border-top:1px solid var(--line)}.song{display:grid;grid-template-columns:40px minmax(160px,1.5fr) 1fr 70px 86px;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:11px 8px;color:#eee;transition:.2s}.song:hover{background:rgba(255,255,255,.025)}.song-num{font-size:11px;color:#706a74;text-align:center}.song-cover{width:38px;height:38px;border-radius:7px;display:grid;place-items:center;font-size:13px}.song-name b{font-size:12px;font-weight:600}.song-name small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.song-album,.song-time{color:#8b8490;font-size:10px}.add-btn{background:#ffffff0a;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:#d7d1d9;font-size:10px}.add-btn:hover{color:#ff7ab7;border-color:#f2399170}.filters{display:flex;gap:8px;margin:24px 0 18px}.search{height:44px;border:1px solid var(--line);background:#151219;border-radius:10px;display:flex;align-items:center;padding:0 14px;gap:10px;margin:20px 0}.search input{background:transparent;border:0;outline:0;color:white;flex:1;font-size:12px}.search span{color:#8b8490}.feature-card{display:grid;grid-template-columns:1fr 1fr;gap:22px;background:#151219;border:1px solid var(--line);padding:22px;border-radius:16px;margin:24px 0}.feature-card .cover{margin:0;max-height:220px}.playlist-info{display:flex;flex-direction:column;justify-content:center}.playlist-info h2{font-size:26px;letter-spacing:-.05em;margin:10px 0}.playlist-info p{color:var(--muted);font-size:12px;line-height:1.8;max-width:400px}.statline{display:flex;gap:18px;color:#a59da8;font-size:10px;margin:8px 0 20px}.queue-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:24px;margin-top:24px}.queue-box,.side-box{background:#151219;border:1px solid var(--line);border-radius:15px;padding:20px}.queue-box h2,.side-box h3{font-size:15px;margin:0 0 5px}.queue-box .sub{margin-bottom:18px}.queue-row{display:grid;grid-template-columns:26px 1fr 60px minmax(96px,auto);align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.queue-row .rank{color:#777;font-size:11px}.queue-row b{font-size:12px}.queue-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.queue-row .duration{color:#948c97;font-size:10px}.tag{color:var(--green);font-size:10px}.next-card{margin-top:18px;padding:16px;border-radius:12px;background:linear-gradient(140deg,#2b1d2c,#1b1820);border:1px solid #f2399124}.next-card .sub{line-height:1.7;margin-top:10px}.room-hero{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:15px;background:linear-gradient(110deg,#251925,#17141a);border:1px solid var(--line);margin:23px 0}.room-hero h2{font-size:19px;margin:6px 0}.room-hero .sub{line-height:1.7}.people{display:flex;gap:12px;margin:18px 0 28px}.person{width:95px;text-align:center}.person .avatar{margin:0 auto 8px;width:47px;height:47px;font-size:15px}.person b{font-size:11px;display:block}.person small{font-size:9px;color:var(--muted)}.device-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:17px}.device{background:#151219;border:1px solid var(--line);border-radius:13px;padding:17px}.device .ico{font-size:20px;color:var(--pink2)}.device b{display:block;font-size:11px;margin:13px 0 5px}.device small{color:var(--green);font-size:10px}.account-layout{display:grid;grid-template-columns:260px 1fr;gap:20px;margin-top:23px}.account-card,.settings-card{background:#151219;border:1px solid var(--line);border-radius:15px;padding:22px}.account-card{text-align:center}.account-card .avatar{width:76px;height:76px;margin:6px auto 13px;font-size:25px}.account-card h2{font-size:18px;margin:0}.account-card p{font-size:10px;color:var(--muted)}.settings-row{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:#d8d2da}.settings-row:last-child{border-bottom:0}.settings-row span:last-child{color:#8b8490}.playerbar{height:var(--player);position:fixed;z-index:10;bottom:0;left:0;right:0;background:#121015f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;padding:0 26px}.now{display:flex;align-items:center;gap:12px}.now-art{width:48px;height:48px;border-radius:8px;background:radial-gradient(circle at 30% 28%,#ffe0ba,#d88261 35%,#573045 70%,#1b1320);display:grid;place-items:center;font-size:16px}.now b{font-size:11px;display:block}.now small{font-size:9px;color:var(--muted)}.heart{background:transparent;color:#a59ca8;font-size:17px;margin-left:3px}.controls{display:flex;align-items:center;justify-content:center;gap:20px}.control{background:transparent;color:#c0b9c4;font-size:15px}.play{width:38px;height:38px;border-radius:50%;background:#fff;color:#17121a;font-size:14px}.progress{height:3px;border-radius:99px;background:#3e3941;position:relative;max-width:280px;width:100%;margin:0 auto 4px}.progress i{display:block;width:36%;height:100%;background:var(--pink);border-radius:99px}.time{font-size:8px;color:#827b86;display:flex;justify-content:space-between;max-width:280px;margin:auto}.right-controls{display:flex;justify-content:flex-end;align-items:center;gap:18px;color:#a29ba6;font-size:13px}.vol{width:75px;height:3px;background:#3e3941;border-radius:9px}.vol i{display:block;background:#e7dfe9;width:60%;height:3px;border-radius:9px}.toast{position:fixed;z-index:20;bottom:105px;left:50%;transform:translate(-50%,12px);opacity:0;background:#28222c;color:white;border:1px solid #ffffff20;padding:10px 17px;border-radius:999px;font-size:11px;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){:root{--side:180px}main{padding:0 24px 30px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-art{right:5%;width:150px;height:150px}.device-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){:root{--player:72px} .sidebar{inset:auto 0 var(--player) 0;width:auto;height:58px;padding:4px 8px;border-right:0;border-top:1px solid var(--line);background:#100e13f2;backdrop-filter:blur(14px)}.brand,.nav-label,.room-mini{display:none}.nav{height:100%;display:flex;justify-content:space-around;align-items:center;gap:0}.nav button{flex-direction:column;gap:2px;font-size:8px;padding:7px 9px}.ico{font-size:15px}main{margin-left:0;padding:0 16px 25px}.topbar{height:58px;margin-bottom:22px}.top-actions{gap:8px}.hero{min-height:255px;padding:25px 22px;margin:18px 0 32px}.hero h1{font-size:39px;max-width:260px}.hero p{max-width:270px;font-size:11px}.hero-art{width:112px;height:112px;right:5%;top:23px;opacity:.65}.hero-art:before{width:140px;height:140px}.hero-art:after{width:166px;height:166px}.hero-art span{font-size:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.cover b{font-size:23px}.page-title{font-size:26px}.song{grid-template-columns:24px 1fr 52px 60px;gap:8px}.song-album{display:none}.queue-layout,.feature-card,.account-layout{grid-template-columns:1fr}.feature-card .cover{max-height:none}.feature-card .cover{aspect-ratio:1.6}.device-grid{grid-template-columns:repeat(2,1fr)}.playerbar{grid-template-columns:1fr auto;padding:0 13px}.now-art{width:40px;height:40px}.now .heart,.right-controls,.controls .control:not(.play),.progress,.time{display:none}.controls{justify-content:flex-end}.controls .play{width:36px;height:36px}.now b{max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.people{overflow:auto}.room-hero{align-items:flex-start;gap:8px}.room-hero .primary{padding:9px 12px}}
+/* Web portal layout: broad canvas, top navigation and editorial content flow */
+:root{--side:0px;--player:0px}
+body{background:#0c0b0e}
+.app{padding-bottom:0}
+.sidebar,.topbar{display:none!important}
+.site-header{position:sticky;top:0;z-index:15;background:rgba(12,11,14,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.site-header-inner{height:76px;max-width:1320px;margin:0 auto;padding:0 34px;display:flex;align-items:center;gap:48px}
+.site-brand{display:flex;align-items:center;gap:10px;background:none;padding:0;font-size:19px;line-height:1;font-weight:700;letter-spacing:-.06em;white-space:nowrap}
+.site-brand small{display:block;color:#817985;font-size:8px;letter-spacing:.22em;font-weight:500;margin-top:5px}
+.site-nav{display:flex;align-items:center;gap:30px;height:100%;flex:1}
+.site-nav button{height:100%;position:relative;background:none;color:#a49da7;font-size:13px;padding:0 2px;white-space:nowrap}
+.site-nav button:hover,.site-nav button.active{color:#fff}
+.site-nav button.active:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--pink);box-shadow:0 0 12px #f2399180}
+.site-tools{display:flex;align-items:center;gap:22px;white-space:nowrap}
+.account-link{display:flex;align-items:center;gap:9px;background:none;color:#d5cfd7;font-size:11px}.account-link .avatar{width:30px;height:30px}
+main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!important}
+.page{padding-top:35px}.page#page-home{padding-top:0}
+.hero{min-height:410px;margin:25px 0 50px;padding:52px 58px;border-radius:3px 3px 18px 18px;border:0;background:radial-gradient(ellipse at 78% 42%,#79324c88,transparent 36%),radial-gradient(ellipse at 62% 125%,#8a327980,transparent 48%),linear-gradient(105deg,#251720,#161219 58%,#27141f)}
+.hero h1{font-size:clamp(48px,6.2vw,78px)}.hero p{font-size:14px;max-width:440px}.hero-art{right:13%;width:220px;height:220px}
+.section-head h2{font-size:21px}.section-head{margin-bottom:20px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:23px}.cover{border-radius:3px;margin-bottom:12px}.cover b{font-size:clamp(20px,2vw,29px)}
+.page-title{font-size:38px}.sub{font-size:13px}.eyebrow{font-size:10px}
+.song{padding:13px 10px}.song-list{margin-top:24px}.search{max-width:780px;height:50px}.filters{margin:23px 0}.feature-card{padding:28px;border-radius:3px 14px 14px 3px}.feature-card .cover{border-radius:3px}.queue-layout{margin-top:30px}.queue-box,.side-box,.account-card,.settings-card{border-radius:4px 14px 14px 14px}.room-hero{padding:28px 30px;border-radius:4px 14px 14px 4px}
+.playerbar{display:none!important}
+@media(max-width:900px){.site-header-inner{gap:24px;padding:0 22px}.site-nav{gap:18px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){.site-header{position:sticky}.site-header-inner{height:auto;min-height:62px;padding:10px 16px;gap:14px;flex-wrap:wrap}.site-brand{font-size:17px}.site-nav{order:3;width:100%;height:39px;overflow:auto;gap:24px;flex:none}.site-nav button{font-size:11px}.site-tools{margin-left:auto;gap:9px}.account-link>span:last-child{display:none}main{padding:0 16px 50px!important}.page{padding-top:25px}.hero{min-height:345px;padding:31px 24px;margin:20px 0 37px}.hero h1{font-size:47px}.hero-art{width:115px;height:115px;right:4%;top:25px;opacity:.72}.hero-art:before{width:147px;height:147px}.hero-art:after{width:170px;height:170px}.hero p{max-width:270px;font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.cover{border-radius:3px}.page-title{font-size:30px}.queue-layout,.feature-card,.account-layout{grid-template-columns:1fr}.device-grid{grid-template-columns:repeat(2,1fr)}.room-hero{align-items:flex-start;padding:20px}.song{grid-template-columns:24px 1fr 52px 60px;gap:8px}.song-album{display:none}}
+/* 阶段2：队列播放/暂停按钮 */
+.queue-row.now-playing{grid-template-columns:26px 1fr 60px 58px 80px;background:linear-gradient(90deg,#f2399112,transparent 70%);border-radius:10px;padding:12px 10px;margin:0 -10px}
+.queue-row.now-playing .rank{color:var(--pink2);font-size:13px}
+.queue-row.now-playing.is-paused{background:transparent}
+.queue-row.now-playing.is-paused .rank{color:#777}
+.play-state{font-size:10px;color:var(--green);white-space:nowrap}
+.queue-row.now-playing.is-paused .play-state{color:#918b98}
+.play-toggle{width:36px;height:36px;border-radius:50%;background:var(--pink);color:#180b12;display:grid;place-items:center;font-size:14px;line-height:1;box-shadow:0 3px 14px #f2399140;transition:transform .18s,background .18s}
+.play-toggle:hover{transform:scale(1.08)}
+.play-toggle.is-paused{background:#2a252e;color:#cfc8d2;box-shadow:none}
+@media(max-width:680px){.queue-row.now-playing{grid-template-columns:26px 1fr 48px 80px}.queue-row.now-playing .play-state{display:none}}
+/* 阶段3：队列进度条与点歌人 */
+.now-progress{padding:2px 10px 16px;margin:0 -10px 4px;border-radius:0 0 11px 11px;background:linear-gradient(90deg,#f239910d,transparent 70%)}
+.now-progress.is-paused{background:transparent}
+.np-top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+.np-singer{display:flex;align-items:center;gap:8px;font-size:11px;color:#cfc8d2}
+.np-singer .avatar{width:22px;height:22px;font-size:10px}
+.np-time{font-size:10px;color:#948c97;font-variant-numeric:tabular-nums}
+.np-time b{color:#f7f2f6;font-weight:500}
+.np-track{position:relative;height:5px;border-radius:99px;background:#ffffff14;cursor:pointer}
+.np-fill{position:absolute;left:0;top:0;bottom:0;width:31.7%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--pink2));box-shadow:0 0 10px #f2399140}
+.np-thumb{position:absolute;top:50%;left:31.7%;width:11px;height:11px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #f2399130,0 0 10px #f2399180;transition:left .25s linear}
+.now-progress.is-paused .np-fill{background:#5a5360;box-shadow:none}
+.now-progress.is-paused .np-thumb{background:#a49da7;box-shadow:none}
+.np-limit{position:absolute;top:-3px;bottom:-3px;width:2px;background:#8d8592;opacity:.75;border-radius:2px;display:none}
+.np-limit::after{content:'试唱';position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:8px;color:#a89fae;white-space:nowrap}
+.np-trial-tag{font-size:8px;color:#f23991;border:1px solid #f2399140;border-radius:4px;padding:1px 4px;margin-left:5px;vertical-align:middle}
+/* 阶段5：收藏按钮与个人中心我的收藏 */
+.song{grid-template-columns:40px minmax(150px,1.5fr) 1fr 70px 120px}
+.song-actions{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.fav-btn{width:30px;height:30px;flex:none;border-radius:999px;background:#ffffff0a;border:1px solid var(--line);color:#b9b2bc;font-size:14px;line-height:1;display:grid;place-items:center;transition:.18s}
+.fav-btn:hover{color:var(--pink);border-color:#f2399150}
+.fav-btn.faved{color:var(--pink);border-color:#f2399145;background:#f2399114}
+.fav-toggle{cursor:pointer}
+.fav-toggle:hover b{color:var(--pink2)}
+.fav-panel{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.q-action{display:flex;justify-content:flex-end;align-items:center;gap:5px;min-width:100px}
+.queue-row.song-row.pinned{background:linear-gradient(90deg,#f2399110,transparent 70%);border-radius:9px}
+.queue-row.song-row.pinned .next-tag{background:#f2399126;color:#ff7ab7;border-color:#f2399155}
+.top-btn{color:var(--pink2);border-color:#f2399140}
+.top-btn:hover{background:#f2399118;border-color:#f2399170}
+.del-btn{color:#d98a9a;border-color:#ffffff18;padding:7px 9px}
+.del-btn:hover{background:#ff5c7a18;color:#ff8fa3;border-color:#ff5c7a70}
+.play-actions{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.next-song-btn{width:32px;height:32px;border-radius:50%;background:#ffffff0d;border:1px solid var(--line);color:#cfc8d2;font-size:12px;display:grid;place-items:center;transition:.18s}
+.next-song-btn:hover{background:#f2399118;color:#ff7ab7;border-color:#f2399170}
+@media(max-width:680px){.song{grid-template-columns:24px 1fr 52px 112px}}
+/* 阶段8：AI 对话窗（自然语言点歌 → 真实后端 Agent） */
+.ai-fab{position:fixed;right:24px;bottom:26px;z-index:30;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff7ab7,#f23991);color:#1a0d14;font-size:23px;cursor:pointer;box-shadow:0 8px 30px #f2399166;transition:.2s;display:grid;place-items:center}
+.ai-fab:hover{transform:scale(1.07)}
+.ai-panel{position:fixed;right:24px;bottom:92px;z-index:31;width:400px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 130px);background:#17131b;border:1px solid #ffffff1c;border-radius:16px;box-shadow:0 24px 70px #000a;display:none;flex-direction:column;overflow:hidden}
+.ai-panel.open{display:flex;animation:enter .25s ease}
+.ai-head{display:flex;align-items:center;gap:10px;padding:15px 17px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f2399112,transparent)}
+.ai-head .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.ai-head .dot.off{background:#8b8490;box-shadow:none}
+.ai-head b{font-size:13px}.ai-head small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+.ai-head .spacer{flex:1}.ai-head .close{background:none;border:0;color:#a49da7;font-size:18px;cursor:pointer;padding:0 4px}
+.ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.ai-msg{max-width:92%;font-size:12px;line-height:1.65;padding:10px 13px;border-radius:12px;white-space:pre-wrap;word-break:break-word}
+.ai-msg.user{align-self:flex-end;background:#f2399122;border:1px solid #f2399140;color:#ffe3f0}
+.ai-msg.bot{align-self:flex-start;background:#ffffff08;border:1px solid var(--line);color:#dcd5de}
+.ai-msg.system{align-self:center;background:transparent;border:0;color:#8b8490;font-size:10px;padding:2px}
+.ai-steps{margin-top:9px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:5px}
+.ai-step{font-size:9px;color:#a89fae;background:#0003;border-radius:6px;padding:5px 8px;line-height:1.5}
+.ai-step b{color:#ff86bd;font-weight:600}
+.ai-input{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line);background:#121015}
+.ai-input input{flex:1;background:#ffffff08;border:1px solid var(--line);border-radius:999px;padding:10px 14px;color:#fff;font-size:12px;outline:0}
+.ai-input input:focus{border-color:#f2399170}
+.ai-input button{width:38px;height:38px;border-radius:50%;border:0;background:var(--pink);color:#1a0d14;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.ai-input button:disabled{opacity:.45;cursor:wait}
+.ai-quick{display:flex;gap:6px;padding:0 11px 10px;flex-wrap:wrap}
+.ai-quick button{background:#ffffff08;border:1px solid var(--line);border-radius:999px;color:#bdb5c0;font-size:9px;padding:5px 9px;cursor:pointer}
+.ai-quick button:hover{border-color:#f2399170;color:#ff9cc9}
+@media(max-width:680px){.ai-panel{right:8px;bottom:80px;width:calc(100vw - 16px);height:60vh}.ai-fab{right:16px;bottom:16px}}
+/* 登录 / 注册界面：按 outputs/index.html 原样复刻 */
+.auth-shell{min-height:100vh;background:#0b0a0e;display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}
+.auth-shell:before{content:'';position:absolute;width:520px;height:520px;left:12%;top:-300px;border-radius:50%;background:#f2399114;filter:blur(90px);pointer-events:none}
+.auth-layout{width:min(1120px,100%);min-height:670px;display:grid;grid-template-columns:1.05fr .95fr;border:1px solid rgba(255,255,255,.08);background:#111015;box-shadow:0 35px 100px #0009;position:relative;z-index:1}
+.auth-showcase{position:relative;overflow:hidden;padding:34px 42px;background:radial-gradient(ellipse at 75% 65%,#8d315957,transparent 38%),radial-gradient(ellipse at 35% 100%,#42204b90,transparent 55%),linear-gradient(145deg,#211720,#120f15 72%)}
+.auth-brand{position:relative;z-index:2;display:inline-flex;align-items:center;gap:11px;font-size:18px;font-weight:700;letter-spacing:-.04em}.auth-brand small{display:block;font-size:9px;color:#8d8590;letter-spacing:.2em;margin-top:3px;font-weight:500}
+.auth-showcase-copy{position:relative;z-index:2;margin-top:132px;max-width:440px}.auth-showcase-copy h1{font-size:clamp(44px,5.2vw,67px);letter-spacing:-.075em;line-height:1.1;margin:15px 0}.auth-showcase-copy h1 em{color:#ff72b5;font-style:normal}.auth-showcase-copy p{font-size:13px;line-height:1.9;color:#b7aeb9;max-width:365px}.auth-feature{display:flex;align-items:center;gap:13px;margin-top:38px}.auth-feature>span{font-size:11px;color:#ff72b5;letter-spacing:.14em;border:1px solid #f239914c;padding:9px 10px}.auth-feature b{font-size:12px}.auth-feature small{display:block;color:#89818c;font-size:10px;margin-top:5px}.auth-orbit{position:absolute;width:215px;height:215px;right:8%;top:26%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 34%,#ffc2dc,#ef4a9b 26%,#752553 53%,#241420 73%);box-shadow:0 0 80px #f2399133,inset -25px -28px 45px #150b19;transform:rotate(-13deg);opacity:.86}.auth-orbit:before,.auth-orbit:after{content:'';position:absolute;border:1px solid #ffb5da55;width:255px;height:255px;border-radius:50%}.auth-orbit:after{width:300px;height:300px;border-color:#ffb5da26}.auth-orbit span{font-size:54px;color:#fff;filter:drop-shadow(0 0 18px #fff)}.auth-footnote{position:absolute;left:42px;bottom:28px;color:#766b78;font-size:9px;letter-spacing:.23em}
+.auth-panel-wrap{display:grid;place-items:center;padding:40px 50px;background:#111015}.auth-panel{width:min(370px,100%)}.auth-panel-heading .eyebrow{font-size:9px}.auth-panel-heading h2{font-size:27px;letter-spacing:-.055em;margin:9px 0 5px}.auth-panel-heading p{margin:0;color:#918b98;font-size:12px}.auth-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:25px 0 20px}.auth-tab{position:relative;padding:0 0 12px;background:none;color:#89818c;font-size:12px}.auth-tab.active{color:#ff72b5}.auth-tab.active:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#f23991}.auth-form{display:flex;flex-direction:column}.auth-form label{font-size:11px;color:#c9c1cb;margin:0 0 8px}.auth-form input{width:100%;height:45px;border:1px solid #302b34;border-radius:8px;background:#17141a;color:#f8f3f7;padding:0 13px;outline:none;font-size:12px;margin-bottom:17px}.auth-form input:focus{border-color:#bd477e;box-shadow:0 0 0 3px #f239911a}.auth-form input::placeholder{color:#625b66}.auth-form input:disabled{color:#766f78;background:#141217;cursor:not-allowed}.form-help{color:#79727d;font-size:10px;margin:-7px 0 19px}.code-field{position:relative}.code-field input{padding-right:100px}.code-field span{position:absolute;right:12px;top:14px;color:#716a75;font-size:10px}.code-field button{position:absolute;right:8px;top:8px;height:29px;padding:0 10px;border-radius:6px;background:#2a202a;color:#ff8bc1;font-size:10px;border:1px solid #f2399138}.code-field button:disabled{opacity:.5;cursor:wait}.auth-submit{height:46px;border-radius:8px;background:linear-gradient(100deg,#f23991,#db468d);color:#260d1a;font-size:12px;font-weight:700;box-shadow:0 8px 25px #f2399127}.auth-submit span{float:right;margin-right:14px;font-size:15px}.auth-submit:hover{filter:brightness(1.1)}.auth-submit:disabled{opacity:.55;cursor:wait}.auth-switch{text-align:center;color:#89818c;font-size:11px;margin-top:20px}.auth-switch button{background:none;color:#ff72b5;font-size:11px;padding:0}.auth-legal{border-top:1px solid var(--line);margin-top:24px;padding-top:17px;color:#706975;text-align:center;font-size:9px}.auth-legal a{color:#a99eac}.auth-message{min-height:16px;color:#ff8ab9;font-size:10px;margin:-8px 0 7px}.auth-message.error{color:#ff8b92}.auth-message.success{color:#72e0b3}.hidden{display:none!important}.app.auth-locked{display:none!important}.logout-link{background:transparent;color:#918b98;font-size:10px;padding:7px 0}.logout-link:hover{color:#ff72b5}
+@media(max-width:760px){.auth-shell{padding:0;display:block}.auth-layout{display:block;min-height:100vh;border:0}.auth-showcase{min-height:265px;padding:22px 24px}.auth-showcase-copy{margin-top:42px}.auth-showcase-copy h1{font-size:38px;margin:8px 0}.auth-showcase-copy p{font-size:11px;max-width:270px}.auth-feature,.auth-footnote{display:none}.auth-orbit{width:100px;height:100px;right:8%;top:30%}.auth-orbit:before{width:135px;height:135px}.auth-orbit:after{width:163px;height:163px}.auth-orbit span{font-size:29px}.auth-panel-wrap{padding:26px 24px 40px;display:block}.auth-panel{margin:0 auto}.auth-panel-heading h2{font-size:24px}}
+</style></head>
+<body><button class="ai-fab" id="ai-fab" title="和 AI 说一句点歌">✦</button><section class="ai-panel" id="ai-panel"><div class="ai-head"><span class="dot off" id="ai-dot"></span><div><b>AI 点歌助手</b><small id="ai-mode">连接中…</small></div><span class="spacer"></span><button class="close" id="ai-close" title="收起">×</button></div><div class="ai-msgs" id="ai-msgs"><div class="ai-msg system">用一句话点歌、删歌、播放，例如"推荐三首周杰伦的歌加到队列"。</div></div><div class="ai-quick"><button>推荐三首周杰伦的歌加到队列</button><button>播放晴天</button><button>删掉我的队列里的后来</button><button>下一首</button></div><div class="ai-input"><input id="ai-text" placeholder="说一句话点歌…" autocomplete="off"><button id="ai-send" title="发送">➤</button></div></section><div class="auth-shell" id="auth-screen"><div class="auth-layout"><section class="auth-showcase"><a class="auth-brand" href="#"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></a><div class="auth-showcase-copy"><div class="eyebrow">YOUR NIGHT · YOUR STAGE</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。登录声场，和喜欢的人一起唱喜欢的歌。</p><div class="auth-feature"><span>01</span><div><b>一首歌，点亮整个夜晚</b><small>海量曲库 · 智能推荐 · 公平轮麦</small></div></div></div><div class="auth-orbit"><span>♫</span></div><div class="auth-footnote">SING TOGETHER, STAY FOREVER.</div></section><section class="auth-panel-wrap"><div class="auth-panel"><div class="auth-panel-heading"><div class="eyebrow">WELCOME BACK</div><h2>欢迎回来</h2><p>登录账号，继续今晚的音乐。</p></div><div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-view="login">登录</button><button type="button" class="auth-tab" data-auth-view="register">立即注册</button></div><div id="auth-message" class="auth-message" role="status"></div><div id="login-pane"><form id="account-login-form" class="auth-form"><label for="login-account">账号</label><input id="login-account" autocomplete="username" placeholder="请输入注册时的手机号或邮箱"><label for="login-password">密码</label><input id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码"><div class="form-help">手机号或邮箱 + 密码登录</div><button class="auth-submit" type="submit">登 录 <span>→</span></button></form><div class="auth-switch">还没有账号？ <button type="button" data-auth-view="register">立即注册</button></div></div><div id="register-pane" class="hidden"><form id="register-form" class="auth-form"><label for="register-name">账号名称</label><input id="register-name" autocomplete="nickname" placeholder="登录后在房间显示的名称"><label for="register-account">手机号或邮箱</label><input id="register-account" autocomplete="username" placeholder="11 位手机号或电子邮箱"><label for="register-password">设置密码</label><input id="register-password" type="password" autocomplete="new-password" placeholder="至少 6 位密码"><label for="register-confirm">确认密码</label><input id="register-confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码"><div id="register-code-wrap" class="code-field hidden"><input id="register-code" inputmode="numeric" placeholder="请输入验证码"><button type="button" id="register-code-btn">获取验证码</button></div><div class="form-help" id="register-help">账号名称会显示在房间中；手机号或邮箱作为登录账号</div><button class="auth-submit" type="submit">创建账号 <span>→</span></button></form><div class="auth-switch">已经有账号？ <button type="button" data-auth-view="login">返回登录</button></div></div><div class="auth-legal">继续即表示你同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a></div></div></section></div></div><div class="app auth-locked"><header class="site-header"><div class="site-header-inner"><button class="site-brand" data-page="home"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></button><nav class="site-nav"><button class="active" data-page="home">首页</button><button data-page="songs">点歌</button><button data-page="playlists">歌单</button><button data-page="queue">演唱队列</button><button data-page="room">房间设备</button></nav><div class="site-tools"><button class="account-link" data-page="account"><span class="avatar" id="header-avatar">林</span><span id="header-account">个人中心　⌄</span></button><button id="logout-button" class="logout-link">退出登录</button></div></div></header>
+<main>
+<section class="page active" id="page-home"><div class="eyebrow">YOUR NIGHT, YOUR STAGE</div><div class="hero"><div class="hero-copy"><div class="eyebrow">FRIDAY NIGHT · 20:48</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。挑一首熟悉的，或者让灵感替你开场。</p><div class="hero-buttons" id="hero-buttons"><button class="primary" data-go="songs">开始点歌　↗</button><span id="room-entry-buttons" style="display:flex;gap:10px"></span></div></div><div class="hero-art"><span>♫</span></div></div>
+<div class="section-head"><div><h2>此刻想唱</h2><div class="sub">按心情选一组，让气氛自然发生</div></div><button class="text-button" data-go="playlists">全部歌单　→</button></div><div class="mood-row"><button class="chip selected">全部推荐</button><button class="chip">🎙 华语热唱</button><button class="chip">✦ 深夜抒情</button><button class="chip">◉ 派对升温</button><button class="chip">♡ 双人合唱</button></div>
+<div class="grid" id="home-albums"></div><div class="section-head" style="margin-top:38px"><div><h2>大家正在唱</h2><div class="sub">熟悉的旋律，下一首就轮到你</div></div><button class="text-button" data-go="songs">去点歌　→</button></div><div class="song-list" id="home-songs"></div>
+</section>
+<section class="page" id="page-songs"><div class="eyebrow">MUSIC LIBRARY</div><h1 class="page-title">想唱哪一首？</h1><div class="sub">搜歌名、歌手或歌词，马上加入今晚的歌单。</div><div class="search"><span>⌕</span><input id="song-search" placeholder="搜歌名、歌手、歌词…"><span>⌘ K</span></div><div class="filters"><button class="chip selected">推荐</button><button class="chip">华语</button><button class="chip">流行</button><button class="chip">摇滚</button><button class="chip">合唱</button><button class="chip">经典</button></div><div class="song-list" id="song-list"></div></section>
+<section class="page" id="page-playlists"><div class="eyebrow">CURATED FOR THE ROOM</div><h1 class="page-title">歌单灵感</h1><div class="sub">不用想太多，让一组好歌带你进入状态。</div><div class="grid" id="playlist-grid" style="margin-top:26px"></div><div id="playlist-detail" style="display:none"></div><div class="feature-card" id="playlist-feature"><div class="cover c3"><b>把副歌<br>留给你</b><i>DUET MOMENTS</i></div><div class="playlist-info"><div class="eyebrow">ROOM FAVORITE · 18 TRACKS</div><h2>合唱，刚刚好</h2><p>从第一句到最后一个和声，适合两个人分享的熟悉旋律。把麦克风递给身边的人吧。</p><div class="statline"><span>18 首歌</span><span>约 67 分钟</span><span>本周 2.4k 次点唱</span></div><button class="primary" data-go="songs">打开歌单　→</button></div></div></section>
+<section class="page" id="page-queue"><div class="eyebrow">UP NEXT</div><h1 class="page-title">今晚的顺序</h1><div class="sub">轮到谁都不用抢，快乐按顺序来。</div><div class="queue-layout"><div class="queue-box"><h2>播放队列 <span id="queue-count" style="color:#918b98;font-size:11px;font-weight:400">· 5 首</span></h2><div class="sub">正在播放与即将上场的朋友</div><div class="queue-row now-playing" id="now-row"><span class="rank" id="now-rank">♫</span><div><b id="now-title">晴天</b><small id="now-artist-singer">周杰伦 · 林同学</small></div><span class="duration" id="now-dur-top">03:47</span><span class="play-state" id="play-state">正在唱</span><span class="play-actions"><button class="play-toggle" id="play-toggle" title="暂停" aria-label="暂停">❚❚</button><button class="next-song-btn" id="next-song-btn" title="下一首" aria-label="下一首">⏭</button></span></div><div class="now-progress" id="now-progress"><div class="np-top"><span class="np-singer"><span class="avatar" id="singer-avatar">林</span><span>点歌人 · <span id="np-singer">林同学</span></span></span><span class="np-time"><b id="np-cur">00:00</b> / <span id="np-dur">03:47</span><span class="np-trial-tag">试唱版</span></span></div><div class="np-track" id="np-track" title="试唱片段内可拖动，其余段落暂无版权"><div class="np-fill" id="np-fill"></div><div class="np-thumb" id="np-thumb"></div><div class="np-limit" id="np-limit"></div></div></div><audio id="now-audio" preload="metadata"></audio><div id="queue-rows"></div><button class="quiet" style="margin-top:17px" data-go="songs">＋ 继续点歌</button></div><div><div class="side-box"><div class="eyebrow">FAIR TURN</div><h3 style="margin-top:8px">下一位，该谁？</h3><div class="next-card"><div style="display:flex;align-items:center;gap:10px"><div class="avatar">哲</div><div><b style="font-size:13px">阿哲</b><div class="sub">已唱 1 首 · 等待 2 首</div></div></div><div class="sub">公平轮麦已开启<br>每个人唱完后即出队，下一首自动接上。</div></div></div><div class="side-box" style="margin-top:15px"><h3>房间氛围</h3><div class="settings-row"><span>公平轮麦</span><span style="color:var(--green)">已开启　●</span></div><div class="settings-row"><span>每人限唱</span><span>2 首</span></div></div></div></div></section>
+<section class="page" id="page-room"><div class="eyebrow">ROOM CONTROL</div><h1 class="page-title">房间与设备</h1><div class="sub">舞台准备就绪，一切都在掌握之中。</div><div class="room-hero"><div><div class="eyebrow" id="room-private-label">PRIVATE ROOM · 未加入</div><h2 id="room-title">月光放映室</h2><div class="sub" id="room-status"><i class="room-dot"></i>尚未加入房间 · 输入房间号或创建房间</div></div><button class="quiet" id="room-action-btn">邀请好友　↗</button></div><div class="section-head"><div><h2>今晚的朋友</h2><div class="sub">一起来唱的人</div></div><button class="text-button">＋ 邀请加入</button></div><div class="people" id="room-people"><div class="sub">加入房间后，这里会显示房间里的朋友。</div></div><div class="side-box" style="margin-top:15px"><h3>房间动态</h3><div class="sub" id="room-activity" style="margin-top:10px;line-height:1.8">进入房间后，这里会显示大家的点歌动态。</div></div><div class="section-head"><div><h2>设备状态</h2><div class="sub">最近检查 · 刚刚</div></div><span class="tag">● 全部正常</span></div><div class="device-grid"><div class="device"><span class="ico">♩</span><b>无线麦克风</b><small>已连接 · 98%</small></div><div class="device"><span class="ico">◖))</span><b>音响系统</b><small>播放中 · 立体声</small></div><div class="device"><span class="ico">▣</span><b>主显示屏</b><small>歌词同步正常</small></div><div class="device"><span class="ico">✣</span><b>房间控制器</b><small>连接稳定</small></div></div></section>
+<section class="page" id="page-account"><div class="eyebrow">YOUR PROFILE</div><h1 class="page-title">个人中心</h1><div class="sub">你唱过的每一首，都值得被记住。</div><div class="account-layout"><div class="account-card"><div class="avatar">林</div><h2>林同学</h2><p>月光放映室的房主 · 加入声场 2024</p><button class="quiet">编辑资料</button></div><div class="settings-card"><div class="section-head"><div><h2>我的音乐足迹</h2><div class="sub">最近 30 天</div></div></div><div class="settings-row"><span>点唱次数</span><b>128 首</b></div><div class="settings-row"><span>最常唱</span><b>周杰伦 · 12 首</b></div><div class="settings-row"><span>最爱合唱搭档</span><b>阿哲 · 8 次</b></div><div class="settings-row fav-toggle" id="fav-toggle"><span>我的收藏</span><b><span id="fav-count">0</span> 首　▾</b></div><div class="fav-panel" id="fav-panel" style="display:none"></div><div class="settings-row"><span>我的歌单</span><b>5 组　→</b></div><div class="settings-row"><span>偏好设置</span><b>音效 · 麦克风 · 隐私　→</b></div></div></div></section>
+</main><div class="toast" id="toast">已加入播放队列</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+// 来自已开通云服务的 publicConfig；endpoint / publishableKey 均由工具返回，非手写猜测
+const PUBLIC_CONFIG={resourceId:'wbcs_8dL4XP7XqWgsdIAzhsm52a',endpoint:'https://ktv-room.app.workbuddy.host',oauthRelayBaseUrl:'https://www.workbuddy.cn/v2/as/genie-baas/oauth',publishableKey:'wbpk_AWJTvF5vHq1wq2Fm0WyeW2_hTwkvG48pJ6xf1tcg1KMwnSAZJBSC5aa'};
+const cloud=window.WorkBuddyCloud?WorkBuddyCloud.createWorkBuddyCloud({endpoint:PUBLIC_CONFIG.endpoint,oauthRelayBaseUrl:PUBLIC_CONFIG.oauthRelayBaseUrl,publishableKey:PUBLIC_CONFIG.publishableKey}):null;
+</script>
+<script src="songs_data.js?v=422"></script>
+<script>
+const SONGS = window.SONGS || [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = sec => { sec=Number(sec)||0; return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'); };
+
+const CATEGORIES = [
+  {key:'all',   label:'全部推荐', tag:'ALL MOODS', test:()=>true},
+  {key:'zh',    label:'华语热唱', tag:'MANDARIN',  test:s=>s.language==='中文'},
+  {key:'lyric', label:'深夜抒情', tag:'BALLADS',   test:s=>s.genre==='抒情'},
+  {key:'party', label:'派对升温', tag:'PARTY',     test:s=>/摇滚|舞曲|电子|说唱|R&B/.test(s.genre||'')},
+  {key:'duet',  label:'双人合唱', tag:'DUET',      test:s=>s.genre==='对唱'},
+];
+const FILTERS = {
+  '推荐':()=>true, '华语':s=>s.language==='中文', '流行':s=>s.genre==='流行',
+  '摇滚':s=>s.genre==='摇滚', '合唱':s=>s.genre==='对唱', '经典':s=>(s.year||0)<2010,
+};
+let activeCat='all', activeFilter='推荐';
+const currentCat=()=>CATEGORIES.find(c=>c.key===activeCat)||CATEGORIES[0];
+
+// 16 个主题歌单：映射规则见 songs_data.js 的 playlists 字段；无对应曲目的歌单保留并显示空状态
+const PLAYLISTS = [
+  {key:'classic',    name:'经典',   tag:'TIMELESS',   note:''},
+  {key:'love',       name:'情歌',   tag:'LOVE',       note:''},
+  {key:'cover',      name:'翻唱',   tag:'LIVE COVER', note:'以曲库中的 Live / Remix 现场版归入'},
+  {key:'rnb',        name:'R&B',    tag:'R & B',      note:''},
+  {key:'blues',      name:'布鲁斯', tag:'BLUES',      note:''},
+  {key:'rock',       name:'摇滚',   tag:'ROCK',       note:''},
+  {key:'folk',       name:'民谣',   tag:'FOLK',       note:''},
+  {key:'nostalgia',  name:'怀旧',   tag:'NOSTALGIA',  note:''},
+  {key:'heartbreak', name:'失恋',   tag:'HEARTBREAK', note:''},
+  {key:'chill',      name:'轻松',   tag:'EASY',       note:''},
+  {key:'guofeng',    name:'国风',   tag:'GUOFENG',    note:''},
+  {key:'metal',      name:'金属',   tag:'METAL',      note:''},
+  {key:'electronic', name:'电子',   tag:'ELECTRONIC', note:''},
+  {key:'english',    name:'英语',   tag:'ENGLISH',    note:''},
+  {key:'korean',     name:'韩语',   tag:'K-POP',      note:''},
+];
+
+const albumHTML=(s,i)=>`<article class="album" data-album="${s.id}"><div class="cover c${(i%10)+1}"><b>${esc(s.title)}</b><i>${esc(String(s.genre||'KTV').toUpperCase())}</i></div><div class="meta"><strong>${esc(s.title)}</strong><span>${esc(s.artist)} · ${esc(s.language)}</span></div></article>`;
+const FAV_KEY='ktv_favs';
+let FAVS=[];try{FAVS=JSON.parse(localStorage.getItem(FAV_KEY)||'[]');if(!Array.isArray(FAVS))FAVS=[]}catch(e){FAVS=[]}
+const isFav=t=>FAVS.includes(t);
+const songHTML=(s,i)=>`<div class="song"><div class="song-num">${String(i+1).padStart(2,'0')}</div><div style="display:flex;align-items:center;gap:10px"><div class="song-cover c${(i%10)+1}">${esc(String(s.title||'').slice(0,1))}</div><div class="song-name"><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></div></div><div class="song-album">${esc(s.genre||'')}</div><div class="song-time">${fmt(s.duration)}</div><div class="song-actions"><button class="add-btn" data-add="${esc(s.title)}"${typeof QUEUE!=='undefined'&&QUEUE.some(q=>q.title===s.title)?' style="color:var(--green)"':''}>${typeof QUEUE!=='undefined'&&QUEUE.some(q=>q.title===s.title)?'✓ 已点':'＋ 点唱'}</button><button class="fav-btn${isFav(s.title)?' faved':''}" data-fav="${esc(s.title)}" title="${isFav(s.title)?'取消收藏':'收藏'}">${isFav(s.title)?'♥':'♡'}</button></div></div>`;
+const playlistHTML=(p,i)=>{const n=SONGS.filter(s=>(s.playlists||[]).includes(p.key)).length;return `<article class="album" data-playlist="${p.key}"><div class="cover c${(i%10)+1}"><b>${p.name}</b><i>${p.tag}</i></div><div class="meta"><strong>${p.name}</strong><span>${n} 首 · 点击查看</span></div></article>`;};
+
+function renderHome(){
+  const list=SONGS.filter(currentCat().test).slice(0,5);
+  $('#home-albums').innerHTML=list.map(albumHTML).join('');
+  $('#home-songs').innerHTML=list.slice(0,4).map(songHTML).join('');
+}
+function renderSongs(){
+  const q=($('#song-search')?.value||'').trim().toLowerCase();
+  let list=SONGS.filter(FILTERS[activeFilter]||FILTERS['推荐']);
+  if(q) list=list.filter(s=>((s.title||'')+' '+(s.artist||'')+' '+(s.genre||'')).toLowerCase().includes(q));
+  list=list.slice(0,60);
+  $('#song-list').innerHTML=list.map(songHTML).join('')||'<div style="padding:28px;color:#918b98;font-size:12px">没有找到这首歌，试试歌名或歌手。</div>';
+}
+function renderPlaylists(){
+  const g=$('#playlist-grid'), d=$('#playlist-detail'), f=$('#playlist-feature');
+  g.style.display='grid'; d.style.display='none'; f.style.display='';
+  g.innerHTML=PLAYLISTS.map(playlistHTML).join('');
+  const feat=SONGS.find(s=>s.genre==='对唱')||SONGS[0];
+  if(feat){
+    f.querySelector('.cover b').innerHTML=esc(feat.title).replace(/(.{4})/g,'$1<br>');
+    f.querySelector('.cover i').textContent='ROOM FAVORITE';
+    const info=f.querySelector('.playlist-info');
+    info.querySelector('.eyebrow').textContent='NOW TRENDING · '+esc(String(feat.genre||'KTV').toUpperCase());
+    info.querySelector('h2').textContent=esc(feat.title);
+    info.querySelector('p').textContent=esc(feat.artist)+' · 歌手推荐，把麦克风递给身边的人吧。';
+    info.querySelector('.statline').innerHTML=`<span>${fmt(feat.duration)}</span><span>${esc(feat.language)}</span><span>热度 ${feat.popularity}</span>`;
+  }
+}
+function openPlaylist(key){
+  const p=PLAYLISTS.find(x=>x.key===key); if(!p) return;
+  const list=SONGS.filter(s=>(s.playlists||[]).includes(key));
+  $('#playlist-grid').style.display='none';
+  $('#playlist-feature').style.display='none';
+  const d=$('#playlist-detail'); d.style.display='block';
+  d.innerHTML=`<button class="quiet" id="pl-back" style="margin-bottom:20px">← 返回全部歌单</button>`
+    +`<div class="section-head"><div><h2>${p.name}</h2><div class="sub">${p.tag} · ${list.length} 首${p.note?' · '+esc(p.note):''}</div></div></div>`
+    +`<div class="song-list" style="margin-top:22px">`
+    +(list.length?list.map(songHTML).join(''):'<div style="padding:48px;text-align:center;color:#918b98;font-size:13px">该歌单暂无曲目<br><span style="font-size:11px">曲库导入对应歌曲后会自动归入</span></div>')
+    +`</div>`;
+  $('#pl-back').addEventListener('click',renderPlaylists);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(name){if(name==='songs'&&typeof CURRENT_ROOM!=='undefined'&&!CURRENT_ROOM){toast('您需要先加入房间才能开始点歌哦');return}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.site-nav button,.site-brand').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+// ===== 真实音频播放：iTunes 试唱片段 + 版权进度条 + 自动续播 =====
+// 音频来自曲库 preview_url（audio-ssl.itunes.apple.com 官方试唱片段，无需版权）
+const audio=$('#now-audio');
+let isPlaying=false, npCur=0, npTotal=227, trialDur=0, songTitle='晴天', skipCount=0;
+let currentAudioIsLocal=false, isScrubbing=false, seekWarnAt=0;
+function findPreview(title){const s=SONGS.find(x=>x.title===title);return s&&s.preview_url?s.preview_url:''}
+function setDisplayDuration(sec){const t=fmt(Math.round(sec)||0);$('#now-dur-top').textContent=t;$('#np-dur').textContent=t}
+function loadNowPlaying(){
+  const cur=QUEUE[0]||{title:'晴天',artist:'周杰伦',singer:'林同学',duration:227};
+  songTitle=cur.title; npTotal=cur.duration||227;
+  const singer=cur.singer||'林同学';
+  $('#now-title').textContent=songTitle;
+  $('#now-artist-singer').textContent=(cur.artist||'')+' · '+singer;
+  setDisplayDuration(npTotal);
+  $('#np-singer').textContent=singer;
+  $('#singer-avatar').textContent=singer.charAt(0);
+  trialDur=0;isPlaying=false;npCur=0;isScrubbing=false;
+  $('#np-limit').style.display='none';
+  const url=findPreview(songTitle);
+  currentAudioIsLocal=/^\/audio\//i.test(url||''); // 本地完整音频不按 30 秒试唱限制
+  if(url){audio.src=url;audio.load()}
+  else{audio.removeAttribute('src')}
+  setPlayState(false);paintProgress();
+}
+function paintProgress(){
+  const pct=Math.max(0,Math.min(100,npCur/npTotal*100));
+  $('#np-fill').style.width=pct+'%';$('#np-thumb').style.left=pct+'%';
+  $('#np-cur').textContent=fmt(Math.floor(npCur));
+}
+function setPlayState(on){
+  isPlaying=on;
+  const row=$('#now-row'),btn=$('#play-toggle');
+  row.classList.toggle('is-paused',!on);
+  $('#now-progress').classList.toggle('is-paused',!on);
+  btn.classList.toggle('is-paused',!on);
+  btn.textContent=on?'❚❚':'▶';
+  btn.title=on?'暂停':'播放试唱';
+  btn.setAttribute('aria-label',on?'暂停':'播放试唱');
+  $('#play-state').textContent=on?'正在唱':(npCur>0?'已暂停':'点击试唱');
+  $('#now-rank').textContent=on?'♫':'▶';
+}
+function startPlay(){
+  if(!audio.getAttribute('src')){toast('「'+songTitle+'」暂无试唱版');return}
+  const p=audio.play(); // 用户手势/续播触发，浏览器允许出声
+  if(p&&p.then){p.then(()=>{setPlayState(true);skipCount=0;toast('正在唱「'+songTitle+'」'+(currentAudioIsLocal?'': ' · 前 '+fmt(Math.round(trialDur||30))))}).catch(()=>toast('点一下 ▶ 继续'))}
+  else{setPlayState(true)}
+}
+// 一首唱完：从队列删除（不再排回队尾），自动切下一首，无需手动点
+// 关键：顶歌后顶上来的那首必须是下一首，且不能被"无试听跳过"打乱顺序
+function playNext(){
+  if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false);return}
+  const done=QUEUE.shift(); // 唱完即出队
+  delete done.pinned;
+  cloudQueueFinish(done.cloud_id);addRoomEvent('finish','「'+done.title+'」已唱完，从队列出队');
+  renderQueue();renderSongs();renderFavUI(); // 出队后按钮恢复"＋ 点唱"
+  // 队列空了：清空"正在唱"行，停止播放
+  if(!QUEUE.length){
+    audio.pause();audio.removeAttribute('src');setPlayState(false);
+    $('#now-title').textContent='—';
+    $('#now-artist-singer').textContent='暂无演唱';
+    $('#now-dur-top').textContent='00:00';
+    $('#np-singer').textContent='—';
+    $('#singer-avatar').textContent='—';
+    $('#np-dur').textContent='00:00';
+    npCur=0;npTotal=0;paintProgress();$('#np-limit').style.display='none';
+    toast('「'+done.title+'」已唱完，队列空了，去点歌吧');
+    return;
+  }
+  loadNowPlaying();
+  // 若队首没有试听版，直接从队首跳过（同样出队）
+  let guard=0;
+  while(!audio.getAttribute('src') && guard<QUEUE.length){
+    const skipped=QUEUE.shift();
+    toast('「'+skipped.title+'」暂无试唱版，已跳过');
+    renderQueue();renderSongs();
+    if(!QUEUE.length){setPlayState(false);return}
+    loadNowPlaying();guard++;
+  }
+  if(!audio.getAttribute('src')){toast('队列里都没有试唱版');setPlayState(false);return}
+  startPlay();
+}
+audio.addEventListener('loadedmetadata',()=>{
+  if(!isFinite(audio.duration)||audio.duration<=0)return;
+  trialDur=audio.duration;
+  if(currentAudioIsLocal){
+    // 本地完整音频：进度条按真实时长走整首，不显示试唱截止线
+    npTotal=Math.round(audio.duration);
+    setDisplayDuration(npTotal);
+    $('#np-limit').style.display='none';
+  }else{
+    // iTunes 试唱片段：截止线停在片段真实时长（约30秒）
+    $('#np-limit').style.left=Math.min(100,trialDur/npTotal*100)+'%';
+    $('#np-limit').style.display='block';
+  }
+  paintProgress();
+});
+audio.addEventListener('timeupdate',()=>{if(!isScrubbing){npCur=audio.currentTime||0;paintProgress()}});
+audio.addEventListener('seeked',()=>{npCur=audio.currentTime||0;paintProgress()});
+audio.addEventListener('ended',()=>{setPlayState(false);toast('「'+songTitle+'」试唱结束 · 自动下一首');setTimeout(playNext,600)});
+audio.addEventListener('error',()=>{setPlayState(false);toast('试唱加载失败，已切下一首');setTimeout(playNext,600)});
+$('#play-toggle').addEventListener('click',()=>{
+  if(!audio.getAttribute('src')){toast('这首歌暂无试唱版');return}
+  if(isPlaying){audio.pause();setPlayState(false);toast('已暂停');return}
+  startPlay();
+});
+$('#next-song-btn').addEventListener('click',()=>{toast('切到下一首');playNext()});
+function warnSeekLimit(){
+  const now=Date.now();
+  if(now-seekWarnAt<1500)return;
+  seekWarnAt=now;
+  toast(currentAudioIsLocal?'已到音频结尾':'抱歉，暂无版权 · 仅开放前 '+fmt(Math.round(trialDur))+' 试唱');
+}
+function seekFromPointer(e){
+  if(!audio.getAttribute('src')){toast('这首歌暂无可播放音频');return}
+  if(!trialDur){toast('音频加载中，请稍候');return}
+  const r=e.currentTarget.getBoundingClientRect();
+  const pct=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  const target=pct*npTotal;
+  if(target>trialDur+0.3){warnSeekLimit();return}
+  audio.currentTime=target;npCur=target;paintProgress();
+}
+const npTrack=$('#np-track');
+npTrack.addEventListener('pointerdown',e=>{
+  isScrubbing=true;
+  try{npTrack.setPointerCapture(e.pointerId)}catch(_){}
+  seekFromPointer(e);
+});
+npTrack.addEventListener('pointermove',e=>{if(isScrubbing)seekFromPointer(e)});
+npTrack.addEventListener('pointerup',e=>{
+  isScrubbing=false;
+  try{npTrack.releasePointerCapture(e.pointerId)}catch(_){}
+});
+npTrack.addEventListener('pointercancel',()=>{isScrubbing=false});
+function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(FAVS))}catch(e){}}
+function renderFavUI(){
+  document.querySelectorAll('[data-fav]').forEach(b=>{const on=isFav(b.dataset.fav);b.classList.toggle('faved',on);b.textContent=on?'♥':'♡';b.title=on?'取消收藏':'收藏'});
+  const c=$('#fav-count');if(c)c.textContent=FAVS.length;
+  const p=$('#fav-panel');if(p){
+    const list=FAVS.map(t=>SONGS.find(s=>s.title===t)).filter(Boolean);
+    p.innerHTML=list.length?list.map(songHTML).join(''):'<div style="padding:18px;color:#918b98;font-size:11px">还没有收藏歌曲，在歌曲列表点 ♡ 收藏吧。</div>';
+  }
+}
+// 队列状态：第一项是正在唱，其余是待唱。点歌/顶歌都改这个数组再重渲染。
+// 持久化到 localStorage：刷新页面不丢失（与收藏一致）
+const QUEUE_KEY='ktv_queue_v1';
+const DEFAULT_QUEUE=[
+  {title:'晴天',artist:'周杰伦',singer:'林同学',duration:227},
+  {title:'小幸运',artist:'田馥甄',singer:'阿哲',duration:261},
+  {title:'告白气球',artist:'周杰伦',singer:'七喜',duration:215},
+  {title:'后来',artist:'刘若英',singer:'林同学',duration:341},
+  {title:'爱你',artist:'王心凌',singer:'阿哲',duration:212},
+];
+let QUEUE=[];
+try{QUEUE=JSON.parse(localStorage.getItem(QUEUE_KEY)||'null');if(!Array.isArray(QUEUE))QUEUE=null}catch(e){QUEUE=null}
+if(!QUEUE){QUEUE=DEFAULT_QUEUE.map(q=>({...q}))}
+function saveQueue(){try{localStorage.setItem(QUEUE_KEY,JSON.stringify(QUEUE))}catch(e){}}
+function renderQueue(){
+  saveQueue(); // 队列变化即持久化
+  $('#queue-count').textContent='· '+QUEUE.length+' 首';
+  const rows=QUEUE.slice(1).map((s,i)=>`<div class="queue-row song-row${s.pinned?' pinned':''}"><span class="rank">${String(i+2).padStart(2,'0')}</span><div><b>${esc(s.title)}</b><small>${esc(s.artist)} · ${esc(s.singer)}</small></div><span class="duration">${fmt(s.duration)}</span><span class="q-action"><span class="tag next-tag" style="display:${i===0?'':'none'}">${i===0&&s.pinned?'已顶歌':'下一位'}</span><button class="add-btn top-btn" style="display:${i===0?'none':''}">顶歌</button><button class="add-btn del-btn" style="display:${(!s.owner_id||s.owner_id===CURRENT_UID||(CURRENT_ROOM&&CURRENT_ROOM.owner_id===CURRENT_UID))?'':'none'}">删除</button></span></div>`).join('');
+  $('#queue-rows').innerHTML=rows;
+}
+document.addEventListener('click',e=>{
+  const top=e.target.closest('.top-btn');
+  if(top){const row=top.closest('.song-row');const idx=[...$('#queue-rows').children].indexOf(row);QUEUE.forEach(q=>delete q.pinned);const item=QUEUE.splice(idx+1,1)[0];item.pinned=true;QUEUE.splice(1,0,item);renderQueue();renderSongs();cloudQueueSyncPositions();addRoomEvent('pin','「'+item.title+'」被顶歌，下一首就轮到它');toast('「'+item.title+'」已顶歌，这首唱完就轮到它');return}
+  const del=e.target.closest('.del-btn');
+  if(del){const row=del.closest('.song-row');const idx=[...$('#queue-rows').children].indexOf(row);const item=QUEUE.splice(idx+1,1)[0];renderQueue();renderSongs();renderFavUI();cloudQueueRemove(item.cloud_id);addRoomEvent('remove','「'+item.title+'」已从队列删除');toast('「'+item.title+'」已从队列删除，可重新点唱');return}
+  const fav=e.target.closest('[data-fav]');
+  if(fav){const t=fav.dataset.fav;let addFav=false;
+    if(isFav(t)){FAVS=FAVS.filter(x=>x!==t);toast('已取消收藏「'+t+'」')}
+    else{FAVS.push(t);addFav=true;toast('已收藏「'+t+'」')}
+    saveFavs();renderFavUI();cloudFavSync(t,addFav);return}
+  const add=e.target.closest('[data-add]');
+  if(add){const t=add.dataset.add;
+    if(!CURRENT_ROOM){toast('您需要先加入房间才能开始点歌哦');return}
+    if(QUEUE.some(q=>q.title===t)){toast('「'+t+'」已在队列中');return}
+    const s=SONGS.find(x=>x.title===t);
+    const wasEmpty=QUEUE.length===0;
+    const item={title:t,artist:s?s.artist:'',singer:displayName(),duration:(s&&s.duration)||240};
+    QUEUE.push(item);
+    renderQueue();renderSongs();renderFavUI();
+    cloudQueueAdd(item).then(id=>{item.cloud_id=id;cloudQueueSyncPositions()});
+    addRoomEvent('add',displayName()+'点唱了「'+t+'」');
+    if(wasEmpty){loadNowPlaying();toast('「'+t+'」已加入队列 · 现在唱这首，点 ▶ 开始')}
+    else{toast('「'+t+'」已加入队列 · 第 '+QUEUE.length+' 位')}
+    return}
+  const pl=e.target.closest('[data-playlist]');
+  if(pl){openPlaylist(pl.dataset.playlist);return}
+  const card=e.target.closest('[data-album]');
+  if(card){const s=SONGS.find(x=>String(x.id)===String(card.dataset.album));if(s){$('#song-search').value=s.title;activeFilter='推荐';document.querySelectorAll('.filters .chip').forEach((x,i)=>x.classList.toggle('selected',i===0));renderSongs();}go('songs');toast(s?'已找到「'+s.title+'」':'已打开歌曲');}
+});
+document.querySelectorAll('.mood-row .chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.mood-row .chip').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');
+  const hit=CATEGORIES.find(x=>c.textContent.includes(x.label));
+  if(hit){activeCat=hit.key;renderHome();}
+}));
+document.querySelectorAll('.filters .chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.filters .chip').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');
+  activeFilter=c.textContent.trim();renderSongs();
+}));
+$('#song-search').addEventListener('input',()=>renderSongs());
+$('#fav-toggle').addEventListener('click',()=>{const p=$('#fav-panel');p.style.display=p.style.display==='none'?'block':'none';$('#fav-toggle').querySelector('b').lastChild.textContent=p.style.display==='none'?' 首　▾':' 首　▴'});
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
+// ===== AI 对话窗：自然语言点歌 → 真实后端 Agent（8511 /chat）=====
+const AI_API='http://127.0.0.1:8511';
+let aiBusy=false;
+function aiAddMsg(cls,text,steps){
+  const d=document.createElement('div');d.className='ai-msg '+cls;d.textContent=text;
+  if(steps&&steps.length){
+    const box=document.createElement('div');box.className='ai-steps';
+    steps.forEach(s=>{
+      const calls=(s.tool_calls||[]).map(c=>c.name).join('、')||'—';
+      const line=document.createElement('div');line.className='ai-step';
+      line.innerHTML='<b>步骤 '+s.step+'</b> · 工具：'+esc(calls)+(s.final?' · 最终回答':'');
+      box.appendChild(line);
+    });
+    d.appendChild(box);
+  }
+  const msgs=$('#ai-msgs');msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  return d;
+}
+async function aiHealth(){
+  try{
+    const r=await fetch(AI_API+'/health',{cache:'no-store'});const j=await r.json();
+    $('#ai-dot').classList.toggle('off',!j.llm_configured);
+    $('#ai-mode').textContent=j.llm_configured?'真实 LLM · '+(j.sub_agents||[]).length+' 个子 Agent 在线':'后端离线规则模式';
+  }catch(e){
+    $('#ai-dot').classList.add('off');
+    $('#ai-mode').textContent='后端未启动（需 python agent_chat_api.py）';
+  }
+}
+function aiApplyQueue(q){
+  if(!Array.isArray(q)||!q.length)return;
+  // 后端队列覆盖前端队列：第一首保留在唱，其余作为待唱（去重）
+  const first=QUEUE[0];
+  const rest=q.filter(x=>x.title!==(first&&first.title)).map(x=>({title:x.title,artist:x.artist||'',singer:x.user||'林同学',duration:x.duration||240}));
+  QUEUE.splice(1,QUEUE.length-1,...rest);
+  renderQueue();renderSongs();
+}
+async function aiAsk(text){
+  if(aiBusy||!text.trim())return;
+  aiBusy=true;$('#ai-send').disabled=true;
+  aiAddMsg('user',text.trim());
+  $('#ai-text').value='';
+  const wait=aiAddMsg('bot','思考中…');
+  try{
+    const r=await fetch(AI_API+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.trim(),user:'林同学',room_id:1})});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'请求失败');
+    wait.textContent=j.answer||'（无回答）';
+    aiAddMsg('system','模式：'+(j.mode==='llm'?'真实 LLM':'离线规则')+' · 调度 '+(j.steps||[]).length+' 步'+(j.error?' · '+j.error:''));
+    // 步骤轨迹直接挂到回答气泡上
+    if(j.steps&&j.steps.length){
+      const box=document.createElement('div');box.className='ai-steps';
+      j.steps.forEach(s=>{const line=document.createElement('div');line.className='ai-step';line.innerHTML='<b>步骤 '+s.step+'</b> · '+esc((s.tool_calls||[]).map(c=>c.name).join('、')||'—')+(s.final?' · 最终回答':'');box.appendChild(line)});
+      wait.appendChild(box);
+    }
+    aiApplyQueue(j.queue);
+  }catch(e){
+    wait.textContent='调用失败：'+e.message+'（请确认已运行 python agent_chat_api.py）';
+  }finally{
+    aiBusy=false;$('#ai-send').disabled=false;$('#ai-msgs').scrollTop=$('#ai-msgs').scrollHeight;
+  }
+}
+$('#ai-fab').addEventListener('click',()=>{$('#ai-panel').classList.toggle('open');if($('#ai-panel').classList.contains('open')){$('#ai-text').focus();aiHealth()}});
+$('#ai-close').addEventListener('click',()=>$('#ai-panel').classList.remove('open'));
+$('#ai-send').addEventListener('click',()=>aiAsk($('#ai-text').value));
+$('#ai-text').addEventListener('keydown',e=>{if(e.key==='Enter')aiAsk($('#ai-text').value)});
+document.querySelectorAll('.ai-quick button').forEach(b=>b.addEventListener('click',()=>aiAsk(b.textContent)));
+window.KTVAgent={ask:aiAsk,health:aiHealth,api:AI_API}; // 预留接口：外部可直接调 window.KTVAgent.ask('...')
+aiHealth();
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();go('songs');$('#song-search').focus()}});
+// ===== 云服务登录、房间状态与同房点歌同步 =====
+let SESSION=null, USER=null, CURRENT_UID=null, CURRENT_ROOM=null, ROOM_POLL_TIMER=null, EVENT_LAST_ID=0;
+let PENDING_REGISTER_OTP=null, AUTH_BUSY=false, USER_PROFILE=null, OTP_COUNTDOWN=0, OTP_TIMER=null;
+const PHONE_RE=/^1\d{10}$/, EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function requireCloud(){if(!cloud){authMsg('云登录组件未加载，请检查网络；本地预览无法完成真实登录','error');return false}return true}
+function maskIdentity(v){
+  const s=String(v||'').trim();if(!s)return '';
+  if(PHONE_RE.test(s))return s.slice(0,3)+'****'+s.slice(-4);
+  if(s.indexOf('@')>0){const p=s.split('@');const n=p[0];return (n.length>2?n.slice(0,2)+'***':n.slice(0,1)+'***')+'@'+p[1]}
+  return s.length>2?s.slice(0,2)+'***':s;
+}
+function currentName(){
+  if(USER_PROFILE&&USER_PROFILE.display_name)return USER_PROFILE.display_name;
+  const u=USER||{};return maskIdentity(u.name||u.nickname||u.phone||u.email)||'声场用户';
+}
+function displayName(){return currentName()}
+function authMsg(text,type=''){const m=$('#auth-message');if(!m)return;m.textContent=text||'';m.className='auth-message '+(type||'')}
+function setAppLocked(locked){
+  $('#auth-screen').classList.toggle('hidden',!locked);
+  $('.app').classList.toggle('auth-locked',locked);
+  $('#ai-fab').classList.toggle('hidden',locked);
+  $('#ai-panel').classList.toggle('hidden',locked);
+}
+function setAuthBusy(btn,busy,label){
+  if(!btn)return;btn.disabled=busy;
+  if(busy){btn.dataset.oldHtml=btn.innerHTML;btn.textContent=label||'处理中…'}
+  else if(btn.dataset.oldHtml){btn.innerHTML=btn.dataset.oldHtml;delete btn.dataset.oldHtml}
+}
+function startOtpCountdown(){
+  const btn=$('#register-code-btn');if(!btn)return;
+  clearInterval(OTP_TIMER);OTP_COUNTDOWN=60;
+  btn.disabled=true;btn.textContent='重新获取（60s）';
+  OTP_TIMER=setInterval(()=>{
+    OTP_COUNTDOWN--;
+    if(OTP_COUNTDOWN<=0){
+      clearInterval(OTP_TIMER);OTP_TIMER=null;OTP_COUNTDOWN=0;
+      btn.disabled=false;btn.textContent='获取验证码';
+    }else{
+      btn.textContent='重新获取（'+OTP_COUNTDOWN+'s）';
+    }
+  },1000);
+}
+async function currentUid(){
+  if(USER&&(USER.id||USER.sub))return USER.id||USER.sub;
+  const {data,error}=await cloud.auth.getUser();
+  if(!error&&data&&data.user){USER=data.user;return USER.id||USER.sub||null}
+  return null;
+}
+async function loadProfile(session){
+  const u=(session&&session.user)||USER||{};
+  const uid=u.id||u.sub||await currentUid();
+  if(!uid){USER_PROFILE=null;return}
+  const {data,error}=await cloud.database.from('ktv_user_profiles').select('display_name,login_id').eq('owner_id',uid).maybeSingle();
+  USER_PROFILE=!error&&data?data:null;
+}
+async function saveProfile(session,name,loginId){
+  const u=(session&&session.user)||USER||{};
+  const uid=u.id||u.sub||await currentUid();
+  if(!uid)return;
+  const display_name=String(name||'').trim().slice(0,20)||'声场用户';
+  const {data:existing}=await cloud.database.from('ktv_user_profiles').select('owner_id').eq('owner_id',uid).maybeSingle();
+  if(existing)await cloud.database.from('ktv_user_profiles').update({display_name,login_id:loginId,updated_at:new Date().toISOString()}).eq('owner_id',uid);
+  else await cloud.database.from('ktv_user_profiles').insert({display_name,login_id:loginId});
+  USER_PROFILE={display_name,login_id:loginId};
+}
+function showAuthView(view){
+  const reg=view==='register';
+  $('#login-pane').classList.toggle('hidden',reg);
+  $('#register-pane').classList.toggle('hidden',!reg);
+  document.querySelectorAll('[data-auth-view]').forEach(b=>b.classList.toggle('active',b.dataset.authView===view));
+  authMsg('');
+}
+function updateUserUI(){
+  const name=currentName();
+  const av=$('#header-avatar');if(av)av.textContent=name.slice(0,1);
+  const label=$('#header-account');if(label)label.textContent=name+'　⌄';
+  const accAv=$('#page-account .avatar');if(accAv)accAv.textContent=name.slice(0,1);
+  const accTitle=$('#page-account .account-card h2');if(accTitle)accTitle.textContent=name;
+  const accDesc=$('#page-account .account-card p');if(accDesc)accDesc.textContent='声场用户 · 数据与账号绑定保存';
+}
+async function loadFavorites(){
+  if(!SESSION)return;
+  const {data,error}=await cloud.database.from('ktv_user_favorites').select('song_title');
+  if(error)return;
+  FAVS=(data||[]).map(r=>r.song_title);saveFavs();renderFavUI();
+}
+async function cloudFavSync(title,add){
+  if(!SESSION)return;
+  if(add){const {error}=await cloud.database.from('ktv_user_favorites').insert({song_title:title});if(error&&error.code!=='23505')toast('收藏云端同步失败');}
+  else{await cloud.database.from('ktv_user_favorites').delete().eq('song_title',title)}
+}
+async function findActiveMembership(){
+  const uid=await currentUid();if(!uid)return null;
+  const {data,error}=await cloud.database.from('ktv_room_members').select('room_code,display_name').eq('user_id',uid).eq('active',true).order('updated_at',{ascending:false}).limit(1);
+  return error||!data||!data.length?null:data[0];
+}
+async function enterApp(session){
+  SESSION=session||null;USER=(session&&session.user)||null;
+  CURRENT_UID=(USER&&(USER.id||USER.sub))||await currentUid();
+  await loadProfile(session);
+  setAppLocked(false);updateUserUI();
+  await loadFavorites();
+  const member=await findActiveMembership();
+  if(member){
+    const {data:room}=await cloud.database.from('ktv_rooms').select('name,owner_id').eq('room_code',member.room_code).maybeSingle();
+    CURRENT_ROOM={code:member.room_code,name:(room&&room.name)||'月光放映室',owner_id:room&&room.owner_id};
+    await loadRoomState();startRoomPolling();
+  }else{
+    CURRENT_ROOM=null;QUEUE=[];saveQueue();renderQueue();renderSongs();renderFavUI();
+  }
+  renderRoomUI();
+}
+function renderRoomUI(){
+  const box=$('#room-entry-buttons');
+  if(CURRENT_ROOM){
+    box.innerHTML='<button class="quiet" data-go="room">进入我的房间</button>';
+    const btn=box.querySelector('[data-go="room"]');if(btn)btn.addEventListener('click',()=>go('room'));
+    $('#room-private-label').textContent='PRIVATE ROOM · '+CURRENT_ROOM.code;
+    $('#room-title').textContent=CURRENT_ROOM.name||'月光放映室';
+    $('#room-status').innerHTML='<i class="room-dot"></i>已加入房间 · 点歌动态实时同步';
+    $('#room-action-btn').textContent='退出房间';$('#room-action-btn').dataset.action='leave';
+  }else{
+    box.innerHTML='<button class="quiet" id="join-room-btn">进入房间</button><button class="quiet" id="create-room-btn">创建房间</button>';
+    $('#room-private-label').textContent='PRIVATE ROOM · 未加入';
+    $('#room-title').textContent='月光放映室';
+    $('#room-status').innerHTML='<i class="room-dot"></i>尚未加入房间 · 输入房间号或创建房间';
+    $('#room-action-btn').textContent='邀请好友　↗';$('#room-action-btn').dataset.action='invite';
+  }
+}
+function renderPeople(members){
+  const box=$('#room-people');if(!box)return;
+  box.innerHTML=members.length?members.map((m,i)=>`<div class="person"><div class="avatar">${esc(String(m.display_name||'友').slice(0,1))}</div><b>${esc(m.display_name||'朋友')}</b><small>${i===0?'房主 · ':''}${QUEUE[0]&&QUEUE[0].singer===m.display_name?'正在唱':'在线'}</small></div>`).join(''):'<div class="sub">房间里还没有朋友。</div>';
+  const status=$('#room-status');if(status&&CURRENT_ROOM)status.innerHTML='<i class="room-dot"></i>运行正常 · '+members.length+' 位好友在线 · 房间号 '+CURRENT_ROOM.code;
+}
+function renderEvents(events){
+  const box=$('#room-activity');if(!box)return;
+  const list=(events||[]).slice().reverse();
+  box.innerHTML=list.length?list.map(e=>`<div style="padding:4px 0">${esc(e.message)} <span style="color:#6f6874;font-size:9px">${new Date(e.created_at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''):'暂无动态';
+  const fresh=(events||[]).filter(e=>e.id>EVENT_LAST_ID);
+  if(fresh.length){fresh.slice(0,3).forEach(e=>toast(e.message));EVENT_LAST_ID=Math.max(EVENT_LAST_ID,...(events||[]).map(e=>e.id))}
+}
+async function addRoomEvent(kind,message){
+  if(!CURRENT_ROOM||!SESSION)return;
+  const uid=await currentUid();if(!uid)return;
+  await cloud.database.from('ktv_room_events').insert({room_code:CURRENT_ROOM.code,user_id:uid,kind,message});
+}
+async function cloudQueueAdd(item){
+  if(!CURRENT_ROOM||!SESSION)return null;
+  const {data,error}=await cloud.database.from('ktv_room_queue').insert({room_code:CURRENT_ROOM.code,song_title:item.title,artist:item.artist,duration:item.duration,singer:item.singer||currentName(),position:QUEUE.length}).select();
+  if(error){toast('云端同步失败：'+error.message);return null}
+  return data&&data[0]?data[0].id:null;
+}
+async function cloudQueueSyncPositions(){
+  if(!CURRENT_ROOM||!SESSION)return;
+  for(let i=0;i<QUEUE.length;i++){
+    const q=QUEUE[i];if(!q.cloud_id)continue;
+    await cloud.database.from('ktv_room_queue').update({position:i+1,pinned:!!q.pinned,status:'waiting'}).eq('id',q.cloud_id);
+  }
+}
+async function cloudQueueRemove(id){if(id&&CURRENT_ROOM&&SESSION){const {error}=await cloud.database.from('ktv_room_queue').delete().eq('id',id);if(error)toast('删除失败：只能删除自己点的歌或房主才能删除')}}
+async function cloudQueueFinish(id){if(id&&CURRENT_ROOM&&SESSION)await cloud.database.from('ktv_room_queue').update({status:'done'}).eq('id',id)}
+function queueSig(arr){return JSON.stringify(arr.map(q=>[q.cloud_id,q.title,q.singer,!!q.pinned]))}
+async function loadRoomState(){
+  if(!CURRENT_ROOM||!SESSION)return;
+  const code=CURRENT_ROOM.code;
+  const {data:members}=await cloud.database.from('ktv_room_members').select('user_id,display_name,active').eq('room_code',code).eq('active',true).order('joined_at',{ascending:true});
+  renderPeople(members||[]);
+  const {data:rows}=await cloud.database.from('ktv_room_queue').select('id,user_id,song_title,artist,duration,singer,position,pinned,status').eq('room_code',code).eq('status','waiting').order('position',{ascending:true});
+  const next=(rows||[]).map(r=>({cloud_id:r.id,owner_id:r.user_id,title:r.song_title,artist:r.artist||'',duration:r.duration||240,singer:r.singer||'朋友',pinned:!!r.pinned}));
+  if(queueSig(next)!==queueSig(QUEUE)){
+    QUEUE=next;renderQueue();renderSongs();renderFavUI();
+    if(QUEUE.length){if(QUEUE[0].title!==songTitle)loadNowPlaying()}
+    else{audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false)}
+  }
+  const {data:events}=await cloud.database.from('ktv_room_events').select('id,message,created_at').eq('room_code',code).order('id',{ascending:false}).limit(8);
+  renderEvents(events||[]);
+}
+function startRoomPolling(){stopRoomPolling();if(CURRENT_ROOM)ROOM_POLL_TIMER=setInterval(loadRoomState,2000)}
+function stopRoomPolling(){if(ROOM_POLL_TIMER){clearInterval(ROOM_POLL_TIMER);ROOM_POLL_TIMER=null}}
+async function enterRoom(rawCode){
+  const code=String(rawCode||'').trim().toUpperCase();if(!code)return;
+  const uid=await currentUid();if(!uid){authMsg('登录状态失效，请重新登录','error');return}
+  CURRENT_UID=uid;
+  const {data:room,error}=await cloud.database.from('ktv_rooms').select('room_code,name,owner_id').eq('room_code',code).maybeSingle();
+  if(error||!room){toast('房间号不存在，请先创建房间');return}
+  const name=currentName();
+  const {data:existing}=await cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle();
+  if(existing){
+    const {error:ue}=await cloud.database.from('ktv_room_members').update({display_name:name,active:true,updated_at:new Date().toISOString()}).eq('id',existing.id);
+    if(ue){toast('进入房间失败：'+ue.message);return}
+  }else{
+    const {error:ie}=await cloud.database.from('ktv_room_members').insert({room_code:code,user_id:uid,display_name:name,active:false});
+    if(ie){toast('进入房间失败：'+ie.message);return}
+    const {data:created,error:ae}=await cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle();
+    if(ae||!created){toast('进入房间失败：无法激活成员');return}
+    const {error:ue}=await cloud.database.from('ktv_room_members').update({display_name:name,active:true,updated_at:new Date().toISOString()}).eq('id',created.id);
+    if(ue){toast('进入房间失败：'+ue.message);return}
+  }
+  CURRENT_ROOM={code,name:room.name||'月光放映室',owner_id:room.owner_id};
+  const {data:last}=await cloud.database.from('ktv_room_events').select('id').eq('room_code',code).order('id',{ascending:false}).limit(1);
+  EVENT_LAST_ID=last&&last.length?last[0].id:0;
+  await addRoomEvent('join',name+'已经进入房间');
+  await loadRoomState();renderRoomUI();startRoomPolling();
+  toast(name+'已经进入房间');
+}
+async function seedDefaultQueue(code){
+  const {data:existing}=await cloud.database.from('ktv_room_queue').select('id').eq('room_code',code).limit(1);
+  if(existing&&existing.length)return;
+  const name=currentName();
+  const rows=DEFAULT_QUEUE.map((q,i)=>({room_code:code,song_title:q.title,artist:q.artist,duration:q.duration,singer:name,position:i+1}));
+  await cloud.database.from('ktv_room_queue').insert(rows);
+}
+async function createRoom(){
+  const uid=await currentUid();if(!uid){authMsg('登录状态失效，请重新登录','error');return}
+  let code=null;
+  for(let i=0;i<6;i++){
+    const candidate=String(Math.floor(1000+Math.random()*9000));
+    const {data,error}=await cloud.database.from('ktv_rooms').insert({room_code:candidate,name:'月光放映室'}).select();
+    if(!error&&data&&data.length){code=candidate;break}
+  }
+  if(!code){toast('房间号生成失败，请重试');return}
+  await enterRoom(code);
+  await seedDefaultQueue(code);
+  await loadRoomState();
+  toast('房间已创建 · 房间号 '+code);
+}
+async function leaveRoom(){
+  if(!CURRENT_ROOM)return;
+  const code=CURRENT_ROOM.code,name=currentName(),uid=await currentUid();
+  await addRoomEvent('leave',name+'已经退出房间');
+  await cloud.database.from('ktv_room_members').update({active:false,updated_at:new Date().toISOString()}).eq('room_code',code).eq('user_id',uid);
+  stopRoomPolling();CURRENT_ROOM=null;EVENT_LAST_ID=0;
+  QUEUE=[];saveQueue();renderQueue();renderSongs();renderFavUI();
+  audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);
+  $('#room-people').innerHTML='<div class="sub">加入房间后，这里会显示房间里的朋友。</div>';
+  $('#room-activity').innerHTML='进入房间后，这里会显示大家的点歌动态。';
+  renderRoomUI();toast('已退出房间，点歌前请先加入房间');
+}
+document.querySelectorAll('[data-auth-view]').forEach(b=>b.addEventListener('click',()=>showAuthView(b.dataset.authView)));
+document.addEventListener('click',e=>{
+  if(e.target.closest('#join-room-btn')){if(!requireCloud())return;const code=prompt('请输入房间号');if(code&&code.trim())enterRoom(code.trim());return}
+  if(e.target.closest('#create-room-btn')){if(requireCloud())createRoom();return}
+  const action=e.target.closest('#room-action-btn');
+  if(action){if(action.dataset.action==='leave')leaveRoom();else toast('创建房间后，在房间设备页查看房间号');return}
+});
+$('#account-login-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(AUTH_BUSY||!requireCloud())return;
+  const raw=$('#login-account').value.trim(),password=$('#login-password').value;
+  let creds=null;
+  if(raw.includes('@'))creds={email:raw,password};
+  else if(PHONE_RE.test(raw))creds={phone:raw,password};
+  else{authMsg('请输入注册时的手机号或邮箱作为账号','error');return}
+  AUTH_BUSY=true;const btn=e.currentTarget.querySelector('.auth-submit');setAuthBusy(btn,true,'登录中');
+  try{const {data:session,error}=await cloud.auth.signInWithPassword(creds);if(error){authMsg('账号或密码错误','error');return}
+    authMsg('登录成功','success');await enterApp(session);
+  }finally{AUTH_BUSY=false;setAuthBusy(btn,false)}
+});
+function validateRegister(){
+  const name=$('#register-name').value.trim(),account=$('#register-account').value.trim();
+  const password=$('#register-password').value,confirm=$('#register-confirm').value;
+  if(!name){authMsg('请填写账号名称','error');return null}
+  if(!PHONE_RE.test(account)&&!EMAIL_RE.test(account)){authMsg('请输入正确的 11 位手机号或电子邮箱','error');return null}
+  if(password.length<6){authMsg('密码至少需要 6 位','error');return null}
+  if(password!==confirm){authMsg('两次输入的密码不一致','error');return null}
+  return {name,account,password,useEmail:EMAIL_RE.test(account)};
+}
+$('#register-account').addEventListener('input',()=>{PENDING_REGISTER_OTP=null;$('#register-code-wrap').classList.add('hidden');$('#register-help').textContent='账号名称会显示在房间中；手机号或邮箱作为登录账号'});
+async function sendRegisterCode(){
+  if(!requireCloud())return;
+  if(OTP_COUNTDOWN>0){authMsg('请 '+OTP_COUNTDOWN+' 秒后再获取验证码','error');return}
+  const v=validateRegister();if(!v)return;
+  if(AUTH_BUSY)return;AUTH_BUSY=true;const btn=$('#register-code-btn');setAuthBusy(btn,true,'发送中');
+  try{
+    const sent=v.useEmail?await cloud.auth.sendOtp({email:v.account}):await cloud.auth.sendOtp({phone:v.account});
+    if(sent.error){authMsg(sent.error.message,'error');return}
+    PENDING_REGISTER_OTP={...v,verificationId:sent.data.verificationId,isExistingUser:sent.data.isExistingUser};
+    $('#register-code-wrap').classList.remove('hidden');
+    $('#register-help').textContent=(v.useEmail?'验证码已发送到邮箱':'验证码已发送到手机')+'，请输入后再次点击创建账号';
+    authMsg('验证码已发送','success');
+    startOtpCountdown();
+  }finally{AUTH_BUSY=false;if(!OTP_COUNTDOWN)setAuthBusy(btn,false)}
+}
+$('#register-code-btn').addEventListener('click',sendRegisterCode);
+$('#register-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(AUTH_BUSY||!requireCloud())return;
+  const v=validateRegister();if(!v)return;
+  if(!PENDING_REGISTER_OTP||PENDING_REGISTER_OTP.account!==v.account){await sendRegisterCode();return}
+  const token=$('#register-code').value.trim();if(!token){authMsg('请输入验证码','error');return}
+  const p=PENDING_REGISTER_OTP;
+  if(p.isExistingUser){showAuthView('login');authMsg('该账号已注册，请直接登录','error');return}
+  AUTH_BUSY=true;const btn=e.currentTarget.querySelector('.auth-submit');setAuthBusy(btn,true,'创建中');
+  try{
+    const payload={verificationId:p.verificationId,isExistingUser:p.isExistingUser,token,password:p.password};
+    const done=p.useEmail?await cloud.auth.verifyOtp({email:p.account,...payload}):await cloud.auth.verifyOtp({phone:p.account,...payload});
+    if(done.error){authMsg(done.error.message,'error');return}
+    PENDING_REGISTER_OTP=null;const sess=(done.data&&done.data.session)||(await cloud.auth.getSession()).data;
+    await saveProfile(sess,p.name,p.account);
+    authMsg('账号创建成功','success');await enterApp(sess);
+  }finally{AUTH_BUSY=false;setAuthBusy(btn,false)}
+});
+$('#logout-button').addEventListener('click',async()=>{
+  await cloud.auth.signOut();stopRoomPolling();SESSION=null;USER=null;USER_PROFILE=null;CURRENT_ROOM=null;EVENT_LAST_ID=0;
+  QUEUE=[];saveQueue();renderQueue();renderSongs();renderFavUI();
+  audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);
+  setAppLocked(true);showAuthView('login');toast('已退出登录');
+});
+async function restoreSession(){
+  setAppLocked(true);if(!requireCloud())return;
+  try{const {data:session,error}=await cloud.auth.getSession();if(!error&&session)await enterApp(session)}
+  catch(err){authMsg(location.protocol==='https:'?'登录状态恢复失败，请重新登录':'本地预览无法连接云服务，请在已发布域名登录','error')}
+}
+renderHome();renderSongs();renderPlaylists();renderFavUI();renderQueue();loadNowPlaying();
+restoreSession();
+</script></body></html>
+
+
+

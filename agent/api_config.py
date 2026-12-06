@@ -66,10 +66,18 @@ def load_from_env() -> APIConfig:
     api_base = secrets_data.get("KTV_API_BASE", "")
     model_id = secrets_data.get("KTV_MODEL_ID", "")
 
-    # 2. 再查 os.environ
+    # 2. 再查 os.environ（兼容 DeepSeek/OpenAI 的通用变量名）
     api_key = api_key or (os.getenv("KTV_API_KEY") or "").strip()
+    api_key = api_key or (os.getenv("DEEPSEEK_API_KEY") or "").strip()
+    api_key = api_key or (os.getenv("OPENAI_API_KEY") or "").strip()
     api_base = api_base or (os.getenv("KTV_API_BASE") or "").strip()
+    if not api_base and os.getenv("DEEPSEEK_API_KEY"):
+        api_base = os.getenv("DEEPSEEK_API_BASE", "https://api.deepseek.com/v1")
+    if not api_base and os.getenv("OPENAI_API_KEY"):
+        api_base = os.getenv("OPENAI_API_BASE", "https://api.openai.com/v1")
     model_id = model_id or (os.getenv("KTV_MODEL_ID") or "").strip()
+    if not model_id and os.getenv("DEEPSEEK_API_KEY"):
+        model_id = "deepseek-chat"
 
     # 3. 最后查 .env 文件
     if not api_key or not api_base:

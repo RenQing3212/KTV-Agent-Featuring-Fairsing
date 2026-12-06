@@ -11,3 +11,4 @@ data/*.db-journal
 .idea/
 .vscode/
 *.log
+.bak_songs/
