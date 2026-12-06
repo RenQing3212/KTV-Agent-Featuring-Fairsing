@@ -126,9 +126,9 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 </section>
 <section class="page" id="page-songs"><div class="eyebrow">MUSIC LIBRARY</div><h1 class="page-title">想唱哪一首？</h1><div class="sub">搜歌名、歌手或歌词，马上加入今晚的歌单。</div><div class="search"><span>⌕</span><input id="song-search" placeholder="搜歌名、歌手、歌词…"><span>⌘ K</span></div><div class="filters"><button class="chip selected">推荐</button><button class="chip">华语</button><button class="chip">流行</button><button class="chip">摇滚</button><button class="chip">合唱</button><button class="chip">经典</button></div><div class="song-list" id="song-list"></div></section>
 <section class="page" id="page-playlists"><div class="eyebrow">CURATED FOR THE ROOM</div><h1 class="page-title">歌单灵感</h1><div class="sub">不用想太多，让一组好歌带你进入状态。</div><div class="grid" id="playlist-grid" style="margin-top:26px"></div><div id="playlist-detail" style="display:none"></div><div class="feature-card" id="playlist-feature"><div class="cover c3"><b>把副歌<br>留给你</b><i>DUET MOMENTS</i></div><div class="playlist-info"><div class="eyebrow">ROOM FAVORITE · 18 TRACKS</div><h2>合唱，刚刚好</h2><p>从第一句到最后一个和声，适合两个人分享的熟悉旋律。把麦克风递给身边的人吧。</p><div class="statline"><span>18 首歌</span><span>约 67 分钟</span><span>本周 2.4k 次点唱</span></div><button class="primary" data-go="songs">打开歌单　→</button></div></div></section>
-<section class="page" id="page-queue"><div class="eyebrow">UP NEXT</div><h1 class="page-title">今晚的顺序</h1><div class="sub">轮到谁都不用抢，快乐按顺序来。</div><div class="queue-layout"><div class="queue-box"><h2>播放队列 <span id="queue-count" style="color:#918b98;font-size:11px;font-weight:400">· 5 首</span></h2><div class="sub">正在播放与即将上场的朋友</div><div class="queue-row now-playing" id="now-row"><span class="rank" id="now-rank">♫</span><div><b id="now-title">晴天</b><small id="now-artist-singer">周杰伦 · 林同学</small></div><span class="duration" id="now-dur-top">03:47</span><span class="play-state" id="play-state">正在唱</span><span class="play-actions"><button class="play-toggle" id="play-toggle" title="暂停" aria-label="暂停">❚❚</button><button class="next-song-btn" id="next-song-btn" title="下一首" aria-label="下一首">⏭</button></span></div><div class="now-progress" id="now-progress"><div class="np-top"><span class="np-singer"><span class="avatar" id="singer-avatar">林</span><span>点歌人 · <span id="np-singer">林同学</span></span></span><span class="np-time"><b id="np-cur">00:00</b> / <span id="np-dur">03:47</span><span class="np-trial-tag">试唱版</span></span></div><div class="np-track" id="np-track" title="试唱片段内可拖动，其余段落暂无版权"><div class="np-fill" id="np-fill"></div><div class="np-thumb" id="np-thumb"></div><div class="np-limit" id="np-limit"></div></div></div><audio id="now-audio" preload="metadata"></audio><div id="queue-rows"></div><button class="quiet" style="margin-top:17px" data-go="songs">＋ 继续点歌</button></div><div><div class="side-box"><div class="eyebrow">FAIR TURN</div><h3 style="margin-top:8px">下一位，该谁？</h3><div class="next-card"><div style="display:flex;align-items:center;gap:10px"><div class="avatar">哲</div><div><b style="font-size:13px">阿哲</b><div class="sub">已唱 1 首 · 等待 2 首</div></div></div><div class="sub">公平轮麦已开启<br>每个人唱完后即出队，下一首自动接上。</div></div></div><div class="side-box" style="margin-top:15px"><h3>房间氛围</h3><div class="settings-row"><span>公平轮麦</span><span style="color:var(--green)">已开启　●</span></div><div class="settings-row"><span>每人限唱</span><span>2 首</span></div></div></div></div></section>
+<section class="page" id="page-queue"><div class="eyebrow">UP NEXT</div><h1 class="page-title">今晚的顺序</h1><div class="sub">轮到谁都不用抢，快乐按顺序来。</div><div class="queue-layout"><div class="queue-box"><h2>播放队列 <span id="queue-count" style="color:#918b98;font-size:11px;font-weight:400">· 5 首</span></h2><div class="sub">正在播放与即将上场的朋友</div><div class="queue-row now-playing" id="now-row"><span class="rank" id="now-rank">▶</span><div><b id="now-title">—</b><small id="now-artist-singer">暂无点歌 · 去点歌页选一首吧</small></div><span class="duration" id="now-dur-top">00:00</span><span class="play-state" id="play-state">暂无歌曲</span><span class="play-actions"><button class="play-toggle" id="play-toggle" title="播放" aria-label="播放">▶</button><button class="next-song-btn" id="next-song-btn" title="下一首" aria-label="下一首">⏭</button></span></div><div class="now-progress" id="now-progress"><div class="np-top"><span class="np-singer"><span class="avatar" id="singer-avatar">—</span><span>点歌人 · <span id="np-singer">—</span></span></span><span class="np-time"><b id="np-cur">00:00</b> / <span id="np-dur">00:00</span><span class="np-trial-tag">试唱版</span></span></div><div class="np-track" id="np-track" title="试唱片段内可拖动，其余段落暂无版权"><div class="np-fill" id="np-fill"></div><div class="np-thumb" id="np-thumb"></div><div class="np-limit" id="np-limit"></div></div></div><audio id="now-audio" preload="metadata"></audio><div id="queue-rows"></div><button class="quiet" style="margin-top:17px" data-go="songs">＋ 继续点歌</button></div><div><div class="side-box"><div class="eyebrow">FAIR TURN</div><h3 style="margin-top:8px">下一位，该谁？</h3><div class="next-card"><div style="display:flex;align-items:center;gap:10px"><div class="avatar">哲</div><div><b style="font-size:13px">阿哲</b><div class="sub">已唱 1 首 · 等待 2 首</div></div></div><div class="sub">公平轮麦已开启<br>每个人唱完后即出队，下一首自动接上。</div></div></div><div class="side-box" style="margin-top:15px"><h3>房间氛围</h3><div class="settings-row"><span>公平轮麦</span><span style="color:var(--green)">已开启　●</span></div><div class="settings-row"><span>每人限唱</span><span>2 首</span></div></div></div></div></section>
 <section class="page" id="page-room"><div class="eyebrow">ROOM CONTROL</div><h1 class="page-title">房间与设备</h1><div class="sub">舞台准备就绪，一切都在掌握之中。</div><div class="room-hero"><div><div class="eyebrow" id="room-private-label">PRIVATE ROOM · 未加入</div><h2 id="room-title">月光放映室</h2><div class="sub" id="room-status"><i class="room-dot"></i>尚未加入房间 · 输入房间号或创建房间</div></div><button class="quiet" id="room-action-btn">邀请好友　↗</button></div><div class="section-head"><div><h2>今晚的朋友</h2><div class="sub">一起来唱的人</div></div><button class="text-button">＋ 邀请加入</button></div><div class="people" id="room-people"><div class="sub">加入房间后，这里会显示房间里的朋友。</div></div><div class="side-box" style="margin-top:15px"><h3>房间动态</h3><div class="sub" id="room-activity" style="margin-top:10px;line-height:1.8">进入房间后，这里会显示大家的点歌动态。</div></div><div class="section-head"><div><h2>设备状态</h2><div class="sub">最近检查 · 刚刚</div></div><span class="tag">● 全部正常</span></div><div class="device-grid"><div class="device"><span class="ico">♩</span><b>无线麦克风</b><small>已连接 · 98%</small></div><div class="device"><span class="ico">◖))</span><b>音响系统</b><small>播放中 · 立体声</small></div><div class="device"><span class="ico">▣</span><b>主显示屏</b><small>歌词同步正常</small></div><div class="device"><span class="ico">✣</span><b>房间控制器</b><small>连接稳定</small></div></div></section>
-<section class="page" id="page-account"><div class="eyebrow">YOUR PROFILE</div><h1 class="page-title">个人中心</h1><div class="sub">你唱过的每一首，都值得被记住。</div><div class="account-layout"><div class="account-card"><div class="avatar">林</div><h2>林同学</h2><p>月光放映室的房主 · 加入声场 2024</p><button class="quiet">编辑资料</button></div><div class="settings-card"><div class="section-head"><div><h2>我的音乐足迹</h2><div class="sub">最近 30 天</div></div></div><div class="settings-row"><span>点唱次数</span><b>128 首</b></div><div class="settings-row"><span>最常唱</span><b>周杰伦 · 12 首</b></div><div class="settings-row"><span>最爱合唱搭档</span><b>阿哲 · 8 次</b></div><div class="settings-row fav-toggle" id="fav-toggle"><span>我的收藏</span><b><span id="fav-count">0</span> 首　▾</b></div><div class="fav-panel" id="fav-panel" style="display:none"></div><div class="settings-row"><span>我的歌单</span><b>5 组　→</b></div><div class="settings-row"><span>偏好设置</span><b>音效 · 麦克风 · 隐私　→</b></div></div></div></section>
+<section class="page" id="page-account"><div class="eyebrow">YOUR PROFILE</div><h1 class="page-title">个人中心</h1><div class="sub">你唱过的每一首，都值得被记住。</div><div class="account-layout"><div class="account-card"><div class="avatar">声</div><h2>声场用户</h2><p>数据与账号绑定保存</p><button class="quiet">编辑资料</button></div><div class="settings-card"><div class="section-head"><div><h2>我的音乐足迹</h2><div class="sub">累计统计</div></div></div><div class="settings-row"><span>点唱次数</span><b><span id="stat-count">0</span> 首</b></div><div class="settings-row"><span>最常唱</span><b id="stat-top">暂无</b></div><div class="settings-row fav-toggle" id="fav-toggle"><span>我的收藏</span><b><span id="fav-count">0</span> 首　▾</b></div><div class="fav-panel" id="fav-panel" style="display:none"></div><div class="settings-row"><span>偏好设置</span><b>音效 · 麦克风 · 隐私　→</b></div></div></div></section>
 </main><div class="toast" id="toast">已加入播放队列</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
@@ -230,14 +230,26 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 // ===== 真实音频播放：iTunes 试唱片段 + 版权进度条 + 自动续播 =====
 // 音频来自曲库 preview_url（audio-ssl.itunes.apple.com 官方试唱片段，无需版权）
 const audio=$('#now-audio');
-let isPlaying=false, npCur=0, npTotal=227, trialDur=0, songTitle='晴天', skipCount=0;
+let isPlaying=false, npCur=0, npTotal=0, trialDur=0, songTitle='', skipCount=0;
 let currentAudioIsLocal=false, isScrubbing=false, seekWarnAt=0;
 function findPreview(title){const s=SONGS.find(x=>x.title===title);return s&&s.preview_url?s.preview_url:''}
 function setDisplayDuration(sec){const t=fmt(Math.round(sec)||0);$('#now-dur-top').textContent=t;$('#np-dur').textContent=t}
 function loadNowPlaying(){
-  const cur=QUEUE[0]||{title:'晴天',artist:'周杰伦',singer:'林同学',duration:227};
-  songTitle=cur.title; npTotal=cur.duration||227;
-  const singer=cur.singer||'林同学';
+  const cur=QUEUE[0]||null;
+  if(!cur){
+    audio.pause();audio.removeAttribute('src');
+    songTitle='';npTotal=0;trialDur=0;npCur=0;isPlaying=false;isScrubbing=false;
+    $('#now-title').textContent='—';
+    $('#now-artist-singer').textContent='暂无点歌 · 去点歌页选一首吧';
+    $('#np-singer').textContent='—';
+    $('#singer-avatar').textContent='—';
+    $('#np-limit').style.display='none';
+    setDisplayDuration(0);setPlayState(false);paintProgress();
+    $('#play-state').textContent='暂无歌曲';
+    return;
+  }
+  songTitle=cur.title; npTotal=cur.duration||240;
+  const singer=cur.singer||'声场用户';
   $('#now-title').textContent=songTitle;
   $('#now-artist-singer').textContent=(cur.artist||'')+' · '+singer;
   setDisplayDuration(npTotal);
@@ -371,17 +383,10 @@ function renderFavUI(){
 }
 // 队列状态：第一项是正在唱，其余是待唱。点歌/顶歌都改这个数组再重渲染。
 // 持久化到 localStorage：刷新页面不丢失（与收藏一致）
-const QUEUE_KEY='ktv_queue_v1';
-const DEFAULT_QUEUE=[
-  {title:'晴天',artist:'周杰伦',singer:'林同学',duration:227},
-  {title:'小幸运',artist:'田馥甄',singer:'阿哲',duration:261},
-  {title:'告白气球',artist:'周杰伦',singer:'七喜',duration:215},
-  {title:'后来',artist:'刘若英',singer:'林同学',duration:341},
-  {title:'爱你',artist:'王心凌',singer:'阿哲',duration:212},
-];
+const QUEUE_KEY='ktv_queue_v2';
 let QUEUE=[];
 try{QUEUE=JSON.parse(localStorage.getItem(QUEUE_KEY)||'null');if(!Array.isArray(QUEUE))QUEUE=null}catch(e){QUEUE=null}
-if(!QUEUE){QUEUE=DEFAULT_QUEUE.map(q=>({...q}))}
+if(!QUEUE)QUEUE=[];
 function saveQueue(){try{localStorage.setItem(QUEUE_KEY,JSON.stringify(QUEUE))}catch(e){}}
 function renderQueue(){
   saveQueue(); // 队列变化即持久化
@@ -407,6 +412,7 @@ document.addEventListener('click',e=>{
     const wasEmpty=QUEUE.length===0;
     const item={title:t,artist:s?s.artist:'',singer:displayName(),duration:(s&&s.duration)||240};
     QUEUE.push(item);
+    recordSongStat(item);
     renderQueue();renderSongs();renderFavUI();
     cloudQueueAdd(item).then(id=>{item.cloud_id=id;cloudQueueSyncPositions()});
     addRoomEvent('add',displayName()+'点唱了「'+t+'」');
@@ -564,6 +570,41 @@ async function saveProfile(session,name,loginId){
   else await cloud.database.from('ktv_user_profiles').insert({display_name,login_id:loginId});
   USER_PROFILE={display_name,login_id:loginId};
 }
+// ===== 个人统计：点唱次数 / 最常唱，按账号保存在云端，本地预览用 localStorage =====
+const STATS_KEY='ktv_stats_v1';
+function loadStatsLocal(){
+  try{const s=JSON.parse(localStorage.getItem(STATS_KEY)||'null');
+    if(s&&typeof s.count==='number'&&s.artists&&typeof s.artists==='object')return s;
+  }catch(e){}
+  return {count:0,artists:{}};
+}
+let STATS=loadStatsLocal();
+function saveStatsLocal(){try{localStorage.setItem(STATS_KEY,JSON.stringify(STATS))}catch(e){}}
+function renderStats(){
+  const c=$('#stat-count'),top=$('#stat-top');
+  if(c)c.textContent=String(STATS.count||0);
+  if(top){
+    let best='',n=0;
+    Object.keys(STATS.artists||{}).forEach(k=>{if(STATS.artists[k]>n){n=STATS.artists[k];best=k}});
+    top.textContent=best?(best+' · '+n+' 首'):'暂无';
+  }
+}
+async function recordSongStat(item){
+  if(!item||!item.title)return;
+  STATS.count=(STATS.count||0)+1;
+  const artist=String(item.artist||'').trim()||'未知歌手';
+  STATS.artists=STATS.artists||{};STATS.artists[artist]=(STATS.artists[artist]||0)+1;
+  saveStatsLocal();renderStats();
+  if(SESSION){const uid=await currentUid();if(uid)await cloud.database.from('ktv_user_songs').insert({song_title:item.title,artist:artist})}
+}
+async function loadStats(){
+  if(!SESSION)return;
+  const {data,error}=await cloud.database.from('ktv_user_songs').select('song_title,artist');
+  if(error)return;
+  const rows=data||[],artists={};
+  rows.forEach(r=>{const a=String(r.artist||'').trim()||'未知歌手';artists[a]=(artists[a]||0)+1});
+  STATS={count:rows.length,artists};saveStatsLocal();renderStats();
+}
 function showAuthView(view){
   const reg=view==='register';
   $('#login-pane').classList.toggle('hidden',reg);
@@ -601,6 +642,7 @@ async function enterApp(session){
   await loadProfile(session);
   setAppLocked(false);updateUserUI();
   await loadFavorites();
+  await loadStats();
   const member=await findActiveMembership();
   if(member){
     const {data:room}=await cloud.database.from('ktv_rooms').select('name,owner_id').eq('room_code',member.room_code).maybeSingle();
@@ -704,13 +746,6 @@ async function enterRoom(rawCode){
   await loadRoomState();renderRoomUI();startRoomPolling();
   toast(name+'已经进入房间');
 }
-async function seedDefaultQueue(code){
-  const {data:existing}=await cloud.database.from('ktv_room_queue').select('id').eq('room_code',code).limit(1);
-  if(existing&&existing.length)return;
-  const name=currentName();
-  const rows=DEFAULT_QUEUE.map((q,i)=>({room_code:code,song_title:q.title,artist:q.artist,duration:q.duration,singer:name,position:i+1}));
-  await cloud.database.from('ktv_room_queue').insert(rows);
-}
 async function createRoom(){
   const uid=await currentUid();if(!uid){authMsg('登录状态失效，请重新登录','error');return}
   let code=null;
@@ -721,7 +756,6 @@ async function createRoom(){
   }
   if(!code){toast('房间号生成失败，请重试');return}
   await enterRoom(code);
-  await seedDefaultQueue(code);
   await loadRoomState();
   toast('房间已创建 · 房间号 '+code);
 }
@@ -810,7 +844,7 @@ async function restoreSession(){
   try{const {data:session,error}=await cloud.auth.getSession();if(!error&&session)await enterApp(session)}
   catch(err){authMsg(location.protocol==='https:'?'登录状态恢复失败，请重新登录':'本地预览无法连接云服务，请在已发布域名登录','error')}
 }
-renderHome();renderSongs();renderPlaylists();renderFavUI();renderQueue();loadNowPlaying();
+renderHome();renderSongs();renderPlaylists();renderFavUI();renderStats();renderQueue();loadNowPlaying();
 restoreSession();
 </script></body></html>
 
