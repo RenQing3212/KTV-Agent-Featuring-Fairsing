@@ -54,7 +54,13 @@ class _CtxTool(Tool):
 
     def _emit(self, op: str, **kw: Any) -> str:
         self.ctx["intents"].append({"op": op, **kw})
-        return _dumps({"ok": True, "recorded": {"op": op, **kw}})
+        # 明确告知模型：意图已受理=成功，前端随后执行；不要重复调用、不要重查验证
+        return _dumps({
+            "ok": True,
+            "recorded": {"op": op, **kw},
+            "note": "操作已受理（成功）。前端会在你回答后执行，不要重复调用，"
+                    "也不要再查队列验证——此刻的队列快照还是旧的，看不到本次操作是正常的。",
+        })
 
 
 class GetQueueTool(_CtxTool):
@@ -74,6 +80,8 @@ class GetQueueTool(_CtxTool):
                 "singing": queue[0] if queue else None,
                 "waiting": queue[1:] if len(queue) > 1 else [],
                 "source": "cloud",
+                "note": "这是本次提问时前端传来的队列快照，尚未包含你本轮刚下的操作意图。"
+                        "看不到刚点的歌属正常，不要用它与你的操作结果比对。",
             }
         )
 
