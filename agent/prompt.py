@@ -45,13 +45,28 @@ SYSTEM_PROMPT = """你是「K歌助手」，一个 KTV 包厢里的智能点歌�
 """
 
 
-def build_instructions(room_id: int, current_user: str, users: list[str]) -> str:
+CLOUD_MODE_PROMPT = """
+# 云端数据模式（重要）
+你现在服务于网页版前端，房间队列保存在云端，由前端负责真正写入。
+- 工具 cloud_add_songs / cloud_remove_song / cloud_pin_song / cloud_play_song /
+  cloud_next_song / cloud_finish_song 只会记录你的操作意图，前端会据此更新云端队列并真实播放。
+- 调用后只需如实告诉用户"已加入队列 / 已删除 / 已顶歌"等，不要再声称写了本地数据库。
+- 查队列请用 cloud_get_queue，它返回的是前端实时同步的云端队列快照。
+- 点歌人：用户没指定时用默认点歌人；用户说了别人就填那个人。
+- 删除/顶歌请用歌名，不要用本地数据库编号。
+"""
+
+
+def build_instructions(
+    room_id: int, current_user: str, users: list[str], cloud_mode: bool = False
+) -> str:
     """把会话上下文填进系统提示词。"""
-    return SYSTEM_PROMPT.format(
+    base = SYSTEM_PROMPT.format(
         room_id=room_id,
         current_user=current_user or "（未指定）",
         users="、".join(users) if users else "（暂无）",
     )
+    return base + CLOUD_MODE_PROMPT if cloud_mode else base
 
 
 def build_task_prompt(user_input: str) -> str:

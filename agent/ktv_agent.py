@@ -25,6 +25,8 @@ class ChatResult:
     steps: list[dict[str, Any]] = field(default_factory=list)
     mode: str = "offline"
     error: str = ""
+    # 云端模式下的操作意图，由前端执行并写入云端队列
+    intents: list[dict[str, Any]] = field(default_factory=list)
 
 
 def get_llm_config() -> dict[str, str | None]:
@@ -75,35 +77,51 @@ def save_llm_config(api_key: str, api_base: str, model_id: str, persist: bool = 
     return cfg
 
 
-def build_specialist_agents(model, room_id: int = 1) -> list:
-    """构造三个专职子 Agent（加分项：层级调度）。
+def build_specialist_agents(
+    model, room_id: int = 1, cloud_mode: bool = False, cloud_toolset: dict | None = None
+) -> list:
+    """构造四个专职子 Agent（加分项：层级调度）。
 
     每个子 Agent 只拿到自己职责范围内的工具，职责边界非常清晰：
     - song_finder        只负责找歌、推荐
     - queue_manager      只负责增删查队列
-    - fair_scheduler     只负责统计、轮麦、标记唱完
-    - playback_controller 只负责真实播放/切歌（自然语言"唱/播放/下一首"）
+    - fair_scheduler     只负责轮麦、标记唱完
+    - playback_controller 只负责播放/切歌（自然语言"唱/播放/下一首"）
 
+    cloud_mode=True 时改用 agent.cloud_tools 的意图工具：
+    写操作只记录意图，由前端写入云端队列，不碰本地 SQLite。
     主 Agent 通过 managed_agents 把子 Agent 当成"工具"来调用。
     """
     from smolagents import ToolCallingAgent
 
-    from agent.tool_registry import (
-        add_songs_to_queue,
-        get_queue,
-        get_singing_stats,
-        mark_song_sung,
-        play_song,
-        recommend_songs,
-        remove_song_from_queue,
-        schedule_next_singer,
-        search_songs,
-    )
+    if cloud_mode and cloud_toolset:
+        # 每次请求独立的工具实例：上下文绑定在实例上，不会被线程池串话
+        finder_tools = cloud_toolset["finder"]
+        queue_tools = cloud_toolset["queue"]
+        scheduler_tools = cloud_toolset["scheduler"]
+        playback_tools = cloud_toolset["playback"]
+    else:
+        from agent.tool_registry import (
+            add_songs_to_queue,
+            get_queue,
+            get_singing_stats,
+            mark_song_sung,
+            play_song,
+            recommend_songs,
+            remove_song_from_queue,
+            schedule_next_singer,
+            search_songs,
+        )
+
+        finder_tools = [search_songs, recommend_songs]
+        queue_tools = [add_songs_to_queue, remove_song_from_queue, get_queue]
+        scheduler_tools = [get_singing_stats, schedule_next_singer, mark_song_sung]
+        playback_tools = [play_song]
 
     common = {"model": model, "max_steps": 6, "verbosity_level": 0}
 
     finder = ToolCallingAgent(
-        tools=[search_songs, recommend_songs],
+        tools=finder_tools,
         name="song_finder",
         description=(
             f"找歌专员。给它歌手、语种、风格、场景、数量等条件，它返回候选歌曲清单。"
@@ -112,7 +130,7 @@ def build_specialist_agents(model, room_id: int = 1) -> list:
         **common,
     )
     queue_agent = ToolCallingAgent(
-        tools=[add_songs_to_queue, remove_song_from_queue, get_queue],
+        tools=queue_tools,
         name="queue_manager",
         description=(
             f"点歌队列专员。负责把歌加入某个人的队列、删除队列里的歌、查看当前队列。"
@@ -121,20 +139,20 @@ def build_specialist_agents(model, room_id: int = 1) -> list:
         **common,
     )
     scheduler = ToolCallingAgent(
-        tools=[get_singing_stats, schedule_next_singer, mark_song_sung],
+        tools=scheduler_tools,
         name="fair_scheduler",
         description=(
-            f"轮麦专员。负责统计谁唱了几首、按 FairSing 规则安排下一位、把歌唱完记为一条记录。"
+            f"轮麦专员。负责按 FairSing 规则安排下一位、把歌唱完记为一条记录。"
             f"房间号固定为 {room_id}。"
         ),
         **common,
     )
     playback = ToolCallingAgent(
-        tools=[play_song],
+        tools=playback_tools,
         name="playback_controller",
         description=(
-            f"播放控制专员。用户说'播放/放一首/唱 X'、'切歌'、'下一首'时交给它，"
-            f"它调用 play_song 真实出声，并点亮显示屏和麦克风。房间号固定为 {room_id}。"
+            f"播放控制专员。用户说'播放/放一首/唱 X'、'切歌'、'下一首'时交给它。"
+            f"房间号固定为 {room_id}。"
             f"它不负责找歌（那是 song_finder）也不负责队列增删（那是 queue_manager）。"
         ),
         **common,
@@ -147,15 +165,16 @@ def build_agent(
     current_user: str = "张三",
     max_steps: int = 8,
     use_sub_agents: bool = False,
+    cloud_mode: bool = False,
+    cloud_toolset: dict | None = None,
 ):
     """构造 smolagents 的 ToolCallingAgent。
 
-    use_sub_agents=True 时启用"主 Agent + 三个专职子 Agent"的层级调度模式。
-    默认关闭：单 Agent + 全量工具更省 token、链路更短，适合日常演示。
+    use_sub_agents=True 时启用"主 Agent + 四个专职子 Agent"的层级调度模式。
+    cloud_mode=True 时工具来自 agent.cloud_tools：写操作只记录意图，
+    由前端写入云端队列；给网页版 AI 对话使用，避免两套队列数据分叉。
     """
     from smolagents import OpenAIServerModel, ToolCallingAgent
-
-    from agent.tool_registry import ALL_TOOLS
 
     cfg = get_llm_config()
     if not cfg["api_key"]:
@@ -166,17 +185,24 @@ def build_agent(
         api_base=cfg["api_base"],
         api_key=cfg["api_key"],
     )
-    users = [u["name"] for u in list_users(room_id, only_active=True)]
-    instructions = build_instructions(room_id, current_user, users)
+
+    # 云端模式下房间号是字符串（如 123456），不要拿它去查本地 SQLite 用户表
+    if cloud_mode:
+        users = []
+    else:
+        users = [u["name"] for u in list_users(room_id, only_active=True)]
+    instructions = build_instructions(room_id, current_user, users, cloud_mode=cloud_mode)
 
     if use_sub_agents:
-        managed = build_specialist_agents(model, room_id)
+        managed = build_specialist_agents(
+            model, room_id, cloud_mode=cloud_mode, cloud_toolset=cloud_toolset
+        )
         instructions += (
             "\n# 子 Agent 使用说明\n"
             "你手下有四个专职子 Agent：song_finder（找歌）、queue_manager（点歌队列）、"
             "fair_scheduler（轮麦调度）、playback_controller（播放/切歌）。\n"
             "多步任务请按职责分派：先让 song_finder 找歌，再让 queue_manager 点歌，"
-            "需要安排顺序时交给 fair_scheduler，用户要'播放/唱/下一首'时交给 playback_controller 真实出声。\n"
+            "需要安排顺序时交给 fair_scheduler，用户要'播放/唱/下一首'时交给 playback_controller。\n"
             "不要自己直接调用它们的内部工具。\n"
         )
         return ToolCallingAgent(
@@ -188,8 +214,18 @@ def build_agent(
             verbosity_level=0,
         )
 
+    if cloud_mode and cloud_toolset:
+        tools = cloud_toolset["all"]
+    elif cloud_mode:
+        from agent.cloud_tools import build_cloud_tools
+
+        tools = build_cloud_tools(None)["all"]
+    else:
+        from agent.tool_registry import ALL_TOOLS
+
+        tools = ALL_TOOLS
     return ToolCallingAgent(
-        tools=ALL_TOOLS,
+        tools=tools,
         model=model,
         instructions=instructions,
         max_steps=max_steps,
@@ -238,18 +274,21 @@ class KTVAgentService:
         prefer_llm: bool = True,
         max_steps: int = 8,
         use_sub_agents: bool | None = None,
+        cloud_mode: bool = False,
     ):
         self.room_id = room_id
         self.current_user = current_user
         self.prefer_llm = prefer_llm
         self.max_steps = max_steps
+        self.cloud_mode = cloud_mode
         if use_sub_agents is None:
             use_sub_agents = os.getenv("KTV_SUB_AGENTS", "").strip().lower() in ("1", "true", "yes")
         self.use_sub_agents = use_sub_agents
         self.mode = "offline"
         self.init_error = ""
         self._agent = None
-        self._offline = OfflineAgent(room_id, current_user)
+        # 云端模式不用本地 SQLite 的离线 Agent：没有云端快照时它只会写错数据源
+        self._offline = None if cloud_mode else OfflineAgent(room_id, current_user)
         self._try_init_llm()
 
     # ------------------------------------------------------------ 内部
@@ -259,7 +298,7 @@ class KTVAgentService:
             return
         try:
             self._agent = build_agent(
-                self.room_id, self.current_user, self.max_steps, self.use_sub_agents
+                self.room_id, self.current_user, self.max_steps, self.use_sub_agents, self.cloud_mode
             )
             self.mode = "llm"
         except Exception as exc:  # 环境问题不应该让应用起不来
@@ -269,7 +308,26 @@ class KTVAgentService:
 
     # ------------------------------------------------------------ 对外
 
-    def chat(self, text: str) -> ChatResult:
+    def chat(self, text: str, cloud_toolset: dict | None = None) -> ChatResult:
+        if self.cloud_mode and cloud_toolset:
+            # 每个请求用独立工具组：子 Agent 在线程池里执行，共享上下文会串话
+            try:
+                agent = build_agent(
+                    self.room_id,
+                    self.current_user,
+                    self.max_steps,
+                    self.use_sub_agents,
+                    cloud_mode=True,
+                    cloud_toolset=cloud_toolset,
+                )
+                answer = agent.run(build_task_prompt(text))
+                return ChatResult(answer=str(answer), steps=extract_steps(agent), mode="llm")
+            except Exception as exc:
+                return ChatResult(
+                    answer=f"AI 暂时无法处理：{exc}",
+                    mode="error",
+                    error=f"LLM 调用失败：{exc}",
+                )
         if self._agent is not None:
             try:
                 answer = self._agent.run(build_task_prompt(text))
@@ -279,6 +337,13 @@ class KTVAgentService:
                     mode="llm",
                 )
             except Exception as exc:
+                if self.cloud_mode:
+                    # 云端模式没有本地兜底：宁可如实报错，也不能把操作写到 SQLite
+                    return ChatResult(
+                        answer=f"AI 暂时无法处理：{exc}",
+                        mode="error",
+                        error=f"LLM 调用失败：{exc}",
+                    )
                 result = self._offline.run(text)
                 return ChatResult(
                     answer=result["answer"],
@@ -287,6 +352,12 @@ class KTVAgentService:
                     error=f"LLM 调用失败，已用离线规则兜底：{exc}",
                 )
 
+        if self.cloud_mode:
+            return ChatResult(
+                answer="云端模式需要可用的 LLM 配置，请检查服务端 DEEPSEEK_API_KEY。",
+                mode="error",
+                error=self.init_error or "LLM 未初始化",
+            )
         result = self._offline.run(text)
         return ChatResult(
             answer=result["answer"],
@@ -298,7 +369,7 @@ class KTVAgentService:
     def reset(self) -> None:
         """清空对话记忆，但保留数据库里的业务状态。"""
         self._agent = None
-        self._offline = OfflineAgent(self.room_id, self.current_user)
+        self._offline = None if self.cloud_mode else OfflineAgent(self.room_id, self.current_user)
         self._try_init_llm()
 
     def update_context(self, room_id: int, current_user: str) -> None:

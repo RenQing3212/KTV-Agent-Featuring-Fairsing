@@ -1,18 +1,32 @@
-"""自然语言点歌 HTTP API（给 web/index.html 的对话窗调用）。
+"""自然语言点歌 HTTP API（给 web/index.html 的 AI 对话窗调用）。
 
 独立于 app.py 的 Streamlit 逻辑，避免两套 UI 互相干扰。
-只依赖标准库 http.server，业务全部复用 agent.ktv_agent.KTVAgentService。
+只依赖标准库 http.server；LLM 与子 Agent 复用 agent.ktv_agent.KTVAgentService。
+
+数据链路（2026-12-06 统一后）
+-----------------------------
+正式前端是 web/index.html，房间队列的唯一权威数据源是云端表 ktv_room_queue。
+本服务**不再**用本地 SQLite 的队列表：
+
+- POST /chat 请求体带 {text, room, user, queue}
+  - room: 云端房间号（6 位字符串）
+  - user: 当前登录用户的显示名
+  - queue: 前端从云端读到的队列快照
+- Agent 用云端快照理解"当前队列里有什么"，用 cloud_tools 记录操作意图；
+- 响应返回 {answer, steps, mode, intents, error}；
+- 前端执行 intents，调用与手动点歌同一套 cloudQueue* 函数写入云端。
+
+只读曲库（data/songs.json 派生的本地 songs 表）仍是本地查询，
+它是静态参考数据，不涉及任何队列/用户状态。
 
 启动：
     python agent_chat_api.py            # 默认 127.0.0.1:8511
     python agent_chat_api.py 8520       # 自定义端口
 
 接口：
-    GET  /health              健康检查（mode / 子agent / 房间）
-    POST /chat                 {text, room_id?, user?} -> {answer, steps, mode, error, queue}
-    GET  /queue?room_id=1      -> 当前数据库队列（前端对话后可刷新队列）
-
-注意：服务与前端页面共享同一个 data/ktv.db，后端 Agent 点歌后前端能读到。
+    GET  /health              健康检查（mode / 子agent / 数据源）
+    POST /chat                 见上
+    GET  /queue                已废弃：队列不再由本服务持有，返回说明
 """
 
 from __future__ import annotations
@@ -24,55 +38,35 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8511
-ROOM = 1
-DEFAULT_USER = "林同学"
+DEFAULT_ROOM = ""
+DEFAULT_USER = "声场用户"
 
 # 延迟导入：让 /health 在 smolagents 未装时也能返回
 _service = None
 _service_key = None
 
 
-def get_service(room_id: int, user: str, use_sub_agents: bool = True):
+def get_service(room: str, user: str, use_sub_agents: bool = True):
     """按 (room, user) 复用 Agent 实例，避免每句话重建。"""
     global _service, _service_key
-    key = (room_id, user)
+    key = (room, user)
     if _service is None or _service_key != key:
         from agent.ktv_agent import KTVAgentService
 
         _service = KTVAgentService(
-            room_id=room_id,
+            room_id=room,
             current_user=user,
             prefer_llm=True,
             max_steps=10,
             use_sub_agents=use_sub_agents,
+            cloud_mode=True,
         )
         _service_key = key
     return _service
 
 
-def queue_snapshot(room_id: int) -> list[dict]:
-    from database.models import list_queue
-
-    try:
-        rows = list_queue(room_id)
-    except Exception:
-        return []
-    out = []
-    for r in rows or []:
-        out.append(
-            {
-                "id": r.get("id"),
-                "title": r.get("song_title") or r.get("title") or "",
-                "artist": r.get("artist") or "",
-                "user": r.get("user_name") or "",
-                "duration": r.get("duration") or 0,
-            }
-        )
-    return out
-
-
 class Handler(BaseHTTPRequestHandler):
-    server_version = "KTVChatAPI/1.0"
+    server_version = "KTVChatAPI/2.0"
 
     def _cors(self):
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -109,9 +103,11 @@ class Handler(BaseHTTPRequestHandler):
                 {
                     "ok": True,
                     "service": "ktv-chat-api",
+                    "version": "2.0-cloud",
                     "llm_configured": has_key,
                     "api_base": base,
-                    "room_id": ROOM,
+                    "data_source": "cloud",
+                    "queue_authority": "web/index.html -> ktv_room_queue",
                     "sub_agents": [
                         "song_finder",
                         "queue_manager",
@@ -122,9 +118,14 @@ class Handler(BaseHTTPRequestHandler):
             )
             return
         if u.path == "/queue":
-            room = int(parse_qs(u.query).get("room_id", [ROOM])[0])
-            q = queue_snapshot(room)
-            self._json({"ok": True, "count": len(q), "queue": q})
+            # 故意不返回本地队列：避免前端误把它当成云端队列同步
+            self._json(
+                {
+                    "ok": False,
+                    "error": "队列不再由 AI 服务持有；请从 web 前端读取云端 ktv_room_queue",
+                },
+                410,
+            )
             return
         self._json({"ok": False, "error": "not found"}, 404)
 
@@ -144,25 +145,34 @@ class Handler(BaseHTTPRequestHandler):
         if not text:
             self._json({"ok": False, "error": "text 不能为空"}, 400)
             return
-        room = int(data.get("room_id") or ROOM)
-        user = (data.get("user") or DEFAULT_USER).strip()
-        print(f"[chat] room={room} user={user} text={text[:60]}", flush=True)
+        room = str(data.get("room") or DEFAULT_ROOM).strip()
+        user = str(data.get("user") or DEFAULT_USER).strip()
+        queue = data.get("queue") if isinstance(data.get("queue"), list) else []
+        print(f"[chat] room={room} user={user} queue={len(queue)} text={text[:60]}", flush=True)
 
+        from agent.cloud_tools import build_cloud_tools, drain_intents
+
+        tools = build_cloud_tools(queue)
         try:
             svc = get_service(room, user)
-            result = svc.chat(text)
+            result = svc.chat(text, cloud_toolset=tools)
+            intents = drain_intents(tools)
             payload = {
-                "ok": True,
+                "ok": result.mode != "error",
                 "answer": result.answer,
                 "steps": result.steps,
                 "mode": result.mode,
                 "error": result.error,
                 "sub_agents": svc.use_sub_agents,
-                "queue": queue_snapshot(room),
+                "data_source": "cloud",
+                # 前端负责执行这些意图并写入云端队列
+                "intents": intents,
             }
             self._json(payload)
         except Exception as exc:
-            self._json({"ok": False, "error": f"agent 调用失败: {exc}"}, 500)
+            self._json({"ok": False, "error": f"agent 调用失败: {exc}", "intents": []}, 500)
+        finally:
+            drain_intents(tools)  # 清理本次请求的工具上下文
 
     def log_message(self, fmt, *args):
         # 只打印 chat 相关，减少噪音
@@ -172,5 +182,5 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"KTV Chat API listening on http://127.0.0.1:{PORT}", flush=True)
-    print(f"  GET  /health   POST /chat   GET /queue", flush=True)
+    print("  GET  /health   POST /chat   (queue 由前端云端管理)", flush=True)
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

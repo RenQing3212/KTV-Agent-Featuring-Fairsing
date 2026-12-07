@@ -409,29 +409,16 @@ function renderQueue(){
 }
 document.addEventListener('click',e=>{
   const top=e.target.closest('.top-btn');
-  if(top){const row=top.closest('.song-row');const idx=[...$('#queue-rows').children].indexOf(row);QUEUE.forEach(q=>delete q.pinned);const item=QUEUE.splice(idx+1,1)[0];item.pinned=true;QUEUE.splice(1,0,item);renderQueue();renderSongs();cloudQueueSyncPositions();addRoomEvent('pin','「'+item.title+'」被顶歌，下一首就轮到它');toast('「'+item.title+'」已顶歌，这首唱完就轮到它');return}
+  if(top){const row=top.closest('.song-row');const idx=[...$('#queue-rows').children].indexOf(row);const item=QUEUE[idx+1];if(item)pinSongByTitle(item.title);return}
   const del=e.target.closest('.del-btn');
-  if(del){const row=del.closest('.song-row');const idx=[...$('#queue-rows').children].indexOf(row);const item=QUEUE.splice(idx+1,1)[0];renderQueue();renderSongs();renderFavUI();cloudQueueRemove(item.cloud_id);addRoomEvent('remove','「'+item.title+'」已从队列删除');toast('「'+item.title+'」已从队列删除，可重新点唱');return}
+  if(del){const row=del.closest('.song-row');const idx=[...$('#queue-rows').children].indexOf(row);const item=QUEUE[idx+1];if(item)removeSongFromQueueByTitle(item.title);return}
   const fav=e.target.closest('[data-fav]');
   if(fav){const t=fav.dataset.fav;let addFav=false;
     if(isFav(t)){FAVS=FAVS.filter(x=>x!==t);toast('已取消收藏「'+t+'」')}
     else{FAVS.push(t);addFav=true;toast('已收藏「'+t+'」')}
     saveFavs();renderFavUI();cloudFavSync(t,addFav);return}
   const add=e.target.closest('[data-add]');
-  if(add){const t=add.dataset.add;
-    if(!CURRENT_ROOM){toast('您需要先加入房间才能开始点歌哦');return}
-    if(QUEUE.some(q=>q.title===t)){toast('「'+t+'」已在队列中');return}
-    const s=SONGS.find(x=>x.title===t);
-    const wasEmpty=QUEUE.length===0;
-    const item={title:t,artist:s?s.artist:'',singer:displayName(),duration:(s&&s.duration)||240};
-    QUEUE.push(item);
-    recordSongStat(item);
-    renderQueue();renderSongs();renderFavUI();
-    cloudQueueAdd(item).then(id=>{item.cloud_id=id;cloudQueueSyncPositions()});
-    addRoomEvent('add',displayName()+'点唱了「'+t+'」');
-    if(wasEmpty){loadNowPlaying();toast('「'+t+'」已加入队列 · 现在唱这首，点 ▶ 开始')}
-    else{toast('「'+t+'」已加入队列 · 第 '+QUEUE.length+' 位')}
-    return}
+  if(add){addSongToQueue(add.dataset.add);return}
   const pl=e.target.closest('[data-playlist]');
   if(pl){openPlaylist(pl.dataset.playlist);return}
   const card=e.target.closest('[data-album]');
@@ -449,8 +436,47 @@ document.querySelectorAll('.filters .chip').forEach(c=>c.addEventListener('click
 $('#song-search').addEventListener('input',()=>renderSongs());
 $('#fav-toggle').addEventListener('click',()=>{const p=$('#fav-panel');p.style.display=p.style.display==='none'?'block':'none';$('#fav-toggle').querySelector('b').lastChild.textContent=p.style.display==='none'?' 首　▾':' 首　▴'});
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
-// ===== AI 对话窗：自然语言点歌 → 真实后端 Agent（8511 /chat）=====
-const AI_API='http://127.0.0.1:8511';
+// ===== 点歌公共函数：手动点歌与 AI 点歌都走这里，唯一写入云端队列 =====
+function addSongToQueue(title,artist){
+  const t=String(title||'').trim();if(!t)return false;
+  if(!CURRENT_ROOM){toast('您需要先加入房间才能开始点歌哦');return false}
+  if(QUEUE.some(q=>q.title===t)){toast('「'+t+'」已在队列中');return false}
+  const s=SONGS.find(x=>x.title===t);
+  const item={title:t,artist:artist||(s?s.artist:'')||'',singer:displayName(),duration:(s&&s.duration)||240};
+  const wasEmpty=QUEUE.length===0;
+  QUEUE.push(item);recordSongStat(item);
+  renderQueue();renderSongs();renderFavUI();
+  cloudQueueAdd(item).then(id=>{item.cloud_id=id;cloudQueueSyncPositions()});
+  addRoomEvent('add',displayName()+'点唱了「'+t+'」');
+  if(wasEmpty){loadNowPlaying();toast('「'+t+'」已加入队列 · 现在唱这首，点 ▶ 开始')}
+  else{toast('「'+t+'」已加入队列 · 第 '+QUEUE.length+' 位')}
+  return true;
+}
+function removeSongFromQueueByTitle(title){
+  const t=String(title||'').trim();if(!t)return false;
+  const idx=QUEUE.findIndex(q=>q.title===t);
+  if(idx<0){toast('队列里没有「'+t+'」');return false}
+  const item=QUEUE.splice(idx,1)[0];
+  renderQueue();renderSongs();renderFavUI();cloudQueueRemove(item.cloud_id);
+  if(idx===0){audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);loadNowPlaying()}
+  addRoomEvent('remove','「'+t+'」已从队列删除');toast('「'+t+'」已从队列删除，可重新点唱');return true;
+}
+function pinSongByTitle(title){
+  const t=String(title||'').trim();if(!t)return false;
+  if(QUEUE.length<2){toast('队列里没有可顶的歌');return false}
+  const idx=QUEUE.findIndex((q,i)=>i>0&&q.title===t);
+  if(idx<0){toast('队列里没有「'+t+'」');return false}
+  QUEUE.forEach(q=>delete q.pinned);
+  const item=QUEUE.splice(idx,1)[0];item.pinned=true;QUEUE.splice(1,0,item);
+  renderQueue();renderSongs();cloudQueueSyncPositions();
+  addRoomEvent('pin','「'+t+'」被顶歌，下一首就轮到它');
+  toast('「'+t+'」已顶歌，这首唱完就轮到它');return true;
+}
+// ===== AI 对话窗：自然语言点歌 → 真实后端 Agent（意图写入云端队列）=====
+// 本地调试用 8511；发布到公网后把 PUBLIC 换成已部署的 AI 服务地址
+const AI_LOCAL='http://127.0.0.1:8511';
+const AI_PUBLIC='https://ktv-ai.app.workbuddy.host'; // 公网占位：部署 AI 后端后替换
+const AI_API=(location.hostname==='127.0.0.1'||location.hostname==='localhost')?AI_LOCAL:AI_PUBLIC;
 let aiBusy=false;
 function aiAddMsg(cls,text,steps){
   const d=document.createElement('div');d.className='ai-msg '+cls;d.textContent=text;
@@ -468,44 +494,58 @@ function aiAddMsg(cls,text,steps){
   return d;
 }
 async function aiHealth(){
+  const local=AI_API===AI_LOCAL;
   try{
     const r=await fetch(AI_API+'/health',{cache:'no-store'});const j=await r.json();
     $('#ai-dot').classList.toggle('off',!j.llm_configured);
-    $('#ai-mode').textContent=j.llm_configured?'真实 LLM · '+(j.sub_agents||[]).length+' 个子 Agent 在线':'后端离线规则模式';
+    $('#ai-mode').textContent=(local?'本地 ':'公网 ')+(j.llm_configured?'真实 LLM · '+(j.sub_agents||[]).length+' 个子 Agent · 云端队列':'模型未配置');
   }catch(e){
     $('#ai-dot').classList.add('off');
-    $('#ai-mode').textContent='后端未启动（需 python agent_chat_api.py）';
+    $('#ai-mode').textContent=local?'后端未启动（python agent_chat_api.py）':'公网 AI 后端未部署（占位地址）';
   }
 }
-function aiApplyQueue(q){
-  if(!Array.isArray(q)||!q.length)return;
-  // 后端队列覆盖前端队列：第一首保留在唱，其余作为待唱（去重）
-  const first=QUEUE[0];
-  const rest=q.filter(x=>x.title!==(first&&first.title)).map(x=>({title:x.title,artist:x.artist||'',singer:x.user||'林同学',duration:x.duration||240}));
-  QUEUE.splice(1,QUEUE.length-1,...rest);
-  renderQueue();renderSongs();
+// 后端只给意图，实际写入走与手动点歌完全相同的云端函数
+function aiApplyIntents(intents){
+  if(!Array.isArray(intents)||!intents.length)return;
+  let applied=0;
+  intents.forEach(it=>{
+    const op=String(it&&it.op||'');
+    if(op==='add'){(it.titles||[]).forEach(t=>{if(addSongToQueue(t,it.singer))applied++})}
+    else if(op==='remove'){if(removeSongFromQueueByTitle(it.title))applied++}
+    else if(op==='pin'){if(pinSongByTitle(it.title))applied++}
+    else if(op==='next'){playNext();applied++}
+    else if(op==='play'){
+      if(it.title){const i=QUEUE.findIndex(q=>q.title===it.title);if(i>=0&&i!==0){const item=QUEUE.splice(i,1)[0];QUEUE.unshift(item);cloudQueueSyncPositions();renderQueue();loadNowPlaying();applied++}}
+      if(!applied){startPlay();applied++}
+    }
+    else if(op==='finish'){playNext();applied++}
+  });
+  if(applied)setTimeout(loadRoomState,300); // 以云端结果为准回读
 }
 async function aiAsk(text){
   if(aiBusy||!text.trim())return;
+  if(!CURRENT_ROOM){aiAddMsg('system','您需要先加入房间才能开始点歌哦');return}
   aiBusy=true;$('#ai-send').disabled=true;
   aiAddMsg('user',text.trim());
   $('#ai-text').value='';
   const wait=aiAddMsg('bot','思考中…');
   try{
-    const r=await fetch(AI_API+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.trim(),user:'林同学',room_id:1})});
+    // 带上云端队列快照：Agent 读的是这份数据，不再是本地 SQLite
+    const snapshot=QUEUE.map(q=>({title:q.title,artist:q.artist||'',singer:q.singer||'',duration:q.duration||240}));
+    const r=await fetch(AI_API+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text:text.trim(),user:currentName(),room:CURRENT_ROOM.code,queue:snapshot})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'请求失败');
     wait.textContent=j.answer||'（无回答）';
-    aiAddMsg('system','模式：'+(j.mode==='llm'?'真实 LLM':'离线规则')+' · 调度 '+(j.steps||[]).length+' 步'+(j.error?' · '+j.error:''));
-    // 步骤轨迹直接挂到回答气泡上
+    aiAddMsg('system','模式：'+(j.mode==='llm'?'真实 LLM':'规则')+' · 调度 '+(j.steps||[]).length+' 步 · 云端队列');
     if(j.steps&&j.steps.length){
       const box=document.createElement('div');box.className='ai-steps';
       j.steps.forEach(s=>{const line=document.createElement('div');line.className='ai-step';line.innerHTML='<b>步骤 '+s.step+'</b> · '+esc((s.tool_calls||[]).map(c=>c.name).join('、')||'—')+(s.final?' · 最终回答':'');box.appendChild(line)});
       wait.appendChild(box);
     }
-    aiApplyQueue(j.queue);
+    aiApplyIntents(j.intents);
   }catch(e){
-    wait.textContent='调用失败：'+e.message+'（请确认已运行 python agent_chat_api.py）';
+    wait.textContent='调用失败：'+e.message+(AI_API===AI_LOCAL?'（请确认已运行 python agent_chat_api.py）':'（公网 AI 后端尚未部署）');
   }finally{
     aiBusy=false;$('#ai-send').disabled=false;$('#ai-msgs').scrollTop=$('#ai-msgs').scrollHeight;
   }
