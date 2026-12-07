@@ -38,11 +38,20 @@ def _dumps(data: Any) -> str:
     return json.dumps(data, ensure_ascii=False)
 
 
+def _clean_title(raw: str) -> str:
+    """若模型误传"歌名 - 歌手"，先拆出纯歌名；再去书名号。"""
+    t = str(raw or "").strip()
+    m = re.match(r"^(.*?)\s+[-–—]\s+(.+)$", t)
+    if m:
+        t = m.group(1).strip()
+    return t.strip().strip("《》\"' ")
+
+
 def _split_titles(raw: str | list[str]) -> list[str]:
     if isinstance(raw, list):
-        return [str(x).strip().strip("《》\"' ") for x in raw if str(x).strip()]
+        return [t for x in raw if (t := _clean_title(x))]
     parts = re.split(r"[、,，;；/\n]+", str(raw))
-    return [p.strip().strip("《》\"' ") for p in parts if p.strip()]
+    return [t for p in parts if (t := _clean_title(p))]
 
 
 class _CtxTool(Tool):
@@ -165,7 +174,7 @@ class RemoveSongTool(_CtxTool):
     }
 
     def forward(self, song_title: str, singer: str = "") -> str:
-        title = str(song_title or "").strip().strip("《》\"' ")
+        title = _clean_title(song_title)
         if not title:
             return _dumps({"ok": False, "message": "没有识别到要删除的歌名。"})
         return self._emit("remove", title=title, singer=str(singer or "").strip())
@@ -177,7 +186,7 @@ class PinSongTool(_CtxTool):
     inputs = {"song_title": {"type": "string", "description": "要顶歌的歌名"}}
 
     def forward(self, song_title: str) -> str:
-        title = str(song_title or "").strip().strip("《》\"' ")
+        title = _clean_title(song_title)
         if not title:
             return _dumps({"ok": False, "message": "没有识别到要顶歌的歌名。"})
         return self._emit("pin", title=title)
@@ -189,7 +198,7 @@ class PlaySongTool(_CtxTool):
     inputs = {"song_title": {"type": "string", "description": "歌名，可为空表示播放队首", "nullable": True}}
 
     def forward(self, song_title: str = "") -> str:
-        return self._emit("play", title=str(song_title or "").strip().strip("《》\"' "))
+        return self._emit("play", title=_clean_title(song_title))
 
 
 class NextSongTool(_CtxTool):

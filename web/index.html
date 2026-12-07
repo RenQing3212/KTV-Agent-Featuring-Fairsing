@@ -501,13 +501,26 @@ $('#song-search').addEventListener('input',()=>renderSongs());
 $('#fav-toggle').addEventListener('click',()=>{const p=$('#fav-panel');p.style.display=p.style.display==='none'?'block':'none';$('#fav-toggle').querySelector('b').lastChild.textContent=p.style.display==='none'?' 首　▾':' 首　▴'});
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
 // ===== 点歌公共函数：手动点歌与 AI 点歌都走这里，唯一写入云端队列 =====
+// 歌名清洗：AI 有时把"歌名 - 歌手"整个当歌名传进来，拆回纯歌名。
+// 只在前半段能在曲库精确命中时才拆，避免误伤歌名里本身带 " - " 的歌。
+function normalizeSong(raw){
+  const t=String(raw||'').trim();
+  const m=t.match(/^(.*?)\s+[-–—]\s+(.+)$/); // 歌名 - 歌手
+  if(m){
+    const head=m[1].trim().replace(/^[《》"'\s]+|[《》"'\s]+$/g,''),tail=m[2].trim();
+    if(SONGS.some(x=>x.title===head))return {title:head,artist:tail};
+  }
+  return {title:t,artist:''};
+}
 function addSongToQueue(title,singer){
-  const t=String(title||'').trim();if(!t)return false;
+  const norm=normalizeSong(title);
+  const t=norm.title,fallbackArtist=norm.artist;
+  if(!t)return false;
   if(!CURRENT_ROOM){toast('您需要先加入房间才能开始点歌哦');return false}
   if(QUEUE.some(q=>q.title===t)){toast('「'+t+'」已在队列中');return false}
   const s=SONGS.find(x=>x.title===t);
-  // 歌手名始终取曲库真实值（含多个歌手/团队名），不受点歌人影响
-  const item={title:t,artist:(s&&s.artist)||'',singer:String(singer||'').trim()||displayName(),duration:(s&&s.duration)||240};
+  // 歌手名优先取曲库真实值（含多个歌手/团队名），其次用从标题拆出的歌手，不受点歌人影响
+  const item={title:t,artist:(s&&s.artist)||fallbackArtist||'',singer:String(singer||'').trim()||displayName(),duration:(s&&s.duration)||240};
   const wasEmpty=QUEUE.length===0;
   QUEUE.push(item);recordSongStat(item);
   renderQueue();renderSongs();renderFavUI();
@@ -932,17 +945,25 @@ async function loadRoomState(){
   const {data:members}=await cloud.database.from('ktv_room_members').select('user_id,display_name,active').eq('room_code',code).eq('active',true).order('joined_at',{ascending:true});
   renderPeople(members||[]);
   const {data:rows}=await cloud.database.from('ktv_room_queue').select('id,user_id,song_title,artist,duration,singer,position,pinned,status').eq('room_code',code).eq('status','waiting').order('position',{ascending:true});
-  const fixArtist=[]; // 需要回写云端的历史脏数据
+  const fixRows=[]; // 需要回写云端的历史脏数据
   const next=(rows||[]).map(r=>{
-    const title=r.song_title||'',singer=r.singer||'朋友';
+    const singer=r.singer||'朋友';
+    const norm=normalizeSong(r.song_title||'');
+    let title=norm.title;
+    // 历史脏数据：歌名被写成"歌名 - 歌手"时拆回纯歌名（normalizeSong 已确认能命中曲库）
+    let artist=r.artist||'';
     const lib=SONGS.find(x=>x.title===title);
     // 历史脏数据：artist 被误写成点歌人（artist==singer）或为空时，用曲库真实歌手修正
-    let artist=r.artist||'';
-    if((!artist||artist===singer)&&lib&&lib.artist){artist=lib.artist;fixArtist.push({id:r.id,artist})}
+    if(!artist||artist===singer){
+      const real=(lib&&lib.artist)||norm.artist||'';
+      if(real){artist=real}
+    }
+    const dirty=(title!==(r.song_title||''))||(artist!==(r.artist||''));
+    if(dirty)fixRows.push({id:r.id,song_title:title,artist});
     return {cloud_id:r.id,owner_id:r.user_id,title,artist,duration:r.duration||240,singer,pinned:!!r.pinned};
   });
-  // 把修正后的真实歌手写回云端，避免下次拉取又是脏数据
-  fixArtist.forEach(f=>{cloud.database.from('ktv_room_queue').update({artist:f.artist}).eq('id',f.id).catch(()=>{})});
+  // 把修正后的歌名/歌手写回云端，避免下次拉取又是脏数据
+  fixRows.forEach(f=>{cloud.database.from('ktv_room_queue').update({song_title:f.song_title,artist:f.artist}).eq('id',f.id).catch(()=>{})});
   if(queueSig(next)!==queueSig(QUEUE)){
     QUEUE=next;renderQueue();renderSongs();renderFavUI();
     if(QUEUE.length){if(QUEUE[0].title!==songTitle)loadNowPlaying()}
