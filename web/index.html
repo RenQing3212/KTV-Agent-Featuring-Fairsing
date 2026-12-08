@@ -519,8 +519,9 @@ function addSongToQueue(title,singer){
   if(!CURRENT_ROOM){toast('您需要先加入房间才能开始点歌哦');return false}
   if(QUEUE.some(q=>q.title===t)){toast('「'+t+'」已在队列中');return false}
   const s=SONGS.find(x=>x.title===t);
+  if(!s){toast('曲库里没找到「'+t+'」哦，换个歌名试试？');return false}
   // 歌手名优先取曲库真实值（含多个歌手/团队名），其次用从标题拆出的歌手，不受点歌人影响
-  const item={title:t,artist:(s&&s.artist)||fallbackArtist||'',singer:String(singer||'').trim()||displayName(),duration:(s&&s.duration)||240};
+  const item={title:t,artist:s.artist||fallbackArtist||'',singer:String(singer||'').trim()||displayName(),duration:s.duration||240};
   const wasEmpty=QUEUE.length===0;
   QUEUE.push(item);recordSongStat(item);
   renderQueue();renderSongs();renderFavUI();
