@@ -16,7 +16,7 @@ import re
 
 ROOT = pathlib.Path(__file__).parent / "web"
 HOST = "0.0.0.0"  # 允许同 WiFi 其他设备访问；外网访问走 cloudflared tunnel
-PORT = 8510
+PORT = int(os.environ.get("PORT", "8510"))  # 本地默认 8510；发布到云端时由平台注入 PORT
 
 
 class _RangeFile:
