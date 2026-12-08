@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a0e">
@@ -575,7 +575,7 @@ function pinSongByTitle(title){
 // ===== AI 对话窗：自然语言点歌 → 真实后端 Agent（意图写入云端队列）=====
 // 本地调试用 8511；发布到公网后把 PUBLIC 换成已部署的 AI 服务地址
 const AI_LOCAL='http://127.0.0.1:8511';
-const AI_PUBLIC='https://eight-dancers-cross.loca.lt'; // localtunnel 暴露本地 8511；答辩当天重跑 tunnel 后更新这里的 URL
+const AI_PUBLIC='https://green-hounds-pick.loca.lt'; // localtunnel 暴露本地 8511；答辩当天重跑 tunnel 后更新这里
 const AI_API=(location.hostname==='127.0.0.1'||location.hostname==='localhost')?AI_LOCAL:AI_PUBLIC;
 let aiBusy=false;
 // 可折叠的 AI 思考步骤：默认收起，点击展开
