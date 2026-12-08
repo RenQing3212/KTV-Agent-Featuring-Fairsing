@@ -12,3 +12,10 @@ data/*.db-journal
 .vscode/
 *.log
 .bak_songs/
+cloudflared.exe
+cloudflared-windows-amd64.exe
+lt_stdout.txt
+lt*.txt
+node_modules/
+package.json
+package-lock.json
