@@ -1,7 +1,7 @@
-# Agent 框架（工作循环、工具调用、多步执行）
-smolagents>=1.26.0
-# smolagents 连接 OpenAI 兼容服务（DeepSeek / 硅基流动等）需要 openai 包
-openai>=1.0.0
+# Agent 框架：工作循环、工具调用、多步执行。
+# [openai] extra 拉起 OpenAIModel 所需的 openai + pydantic + tiktoken。
+# 若跑离线 Agent（KTV_API_KEY 留空），去掉 [openai] 也能启动。
+smolagents[openai]>=1.26.0
 # 前端（>=1.37 提供 st.fragment(run_every=...)，用于多端同房间定时同步共享数据）
 streamlit>=1.68.0
 # 环境变量

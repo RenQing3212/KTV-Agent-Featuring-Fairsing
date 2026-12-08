@@ -88,6 +88,21 @@ class Handler(BaseHTTPRequestHandler):
         self._cors()
         self.end_headers()
 
+    @staticmethod
+    def _redact(val: str) -> str:
+        """health 端点不泄漏任何长得像密钥的值。
+
+        正常 api_base 应该是 https://.../v1，若有人把 sk-xxxxx 这种 key
+        误塞进来，这里把它打码成 sk-****xxxx。
+        """
+        if not val:
+            return val
+        if val.startswith("sk-") and len(val) >= 10:
+            return val[:6] + "****" + val[-4:]
+        if len(val) > 40 and all(c in "abcdefghijklmnopqrstuvwxyz0123456789-_" for c in val.lower()):
+            return val[:6] + "****" + val[-4:]
+        return val
+
     def do_GET(self):
         u = urlparse(self.path)
         if u.path == "/health":
@@ -96,7 +111,7 @@ class Handler(BaseHTTPRequestHandler):
 
                 cfg = load_from_env()
                 has_key = bool(cfg.api_key)
-                base = cfg.api_base
+                base = self._redact(cfg.api_base)
             except Exception:
                 has_key, base = False, ""
             self._json(
