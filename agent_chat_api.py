@@ -37,7 +37,8 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8511
+HOST = "0.0.0.0"  # 同 WiFi 设备可直接访问；外网通过 cloudflared tunnel
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8511"))
 DEFAULT_ROOM = ""
 DEFAULT_USER = "声场用户"
 
@@ -196,6 +197,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"KTV Chat API listening on http://127.0.0.1:{PORT}", flush=True)
+    print(f"KTV Chat API listening on http://{HOST}:{PORT}  (本机: http://127.0.0.1:{PORT})", flush=True)
     print("  GET  /health   POST /chat   (queue 由前端云端管理)", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    print("  公网暴露: cloudflared tunnel --url http://127.0.0.1:8511", flush=True)
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

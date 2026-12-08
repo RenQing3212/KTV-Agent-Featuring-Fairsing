@@ -15,6 +15,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).parent / "web"
+HOST = "0.0.0.0"  # 允许同 WiFi 其他设备访问；外网访问走 cloudflared tunnel
 PORT = 8510
 
 
@@ -94,5 +95,5 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
 
 
 handler = functools.partial(NoCacheHandler, directory=str(ROOT))
-print(f"页面地址: http://127.0.0.1:{PORT}/index.html")
-http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler).serve_forever()
+print(f"页面地址: http://127.0.0.1:{PORT}/index.html  (局域网: http://{HOST}:{PORT}/)")
+http.server.ThreadingHTTPServer((HOST, PORT), handler).serve_forever()
