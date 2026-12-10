@@ -1,0 +1,13 @@
+# Render 云部署配置
+# 自动检测 Python，按这里的 Build/Start 命令跑
+services:
+  - type: web
+    name: ktv-agent
+    env: python
+    region: singapore  # 亚洲最近
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    # Free tier: 512MB RAM, $5 credit expires 2026-01-26 — 答辩用够了
+    plan: free

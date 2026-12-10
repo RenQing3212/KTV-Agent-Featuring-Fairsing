@@ -8,5 +8,8 @@ streamlit>=1.68.0
 python-dotenv>=1.0.0
 # HTTP 中控驱动（接真实外设/中控服务时用到）
 requests>=2.28
+# Render 云部署：Flask + gunicorn
+flask>=2.3
+gunicorn>=21.2
 # 测试
 pytest>=8.0.0
