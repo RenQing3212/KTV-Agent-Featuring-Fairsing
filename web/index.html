@@ -163,7 +163,10 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 // 来自已开通云服务的 publicConfig；endpoint / publishableKey 均由工具返回，非手写猜测
-const PUBLIC_CONFIG={resourceId:'wbcs_8dL4XP7XqWgsdIAzhsm52a',endpoint:'https://ktv-room.app.workbuddy.host',oauthRelayBaseUrl:'https://www.workbuddy.cn/v2/as/genie-baas/oauth',publishableKey:'wbpk_AWJTvF5vHq1wq2Fm0WyeW2_hTwkvG48pJ6xf1tcg1KMwnSAZJBSC5aa'};
+// endpoint: relative path /api/wb — Flask proxy forwards to workbuddy.host
+// This fixes workbuddy's broken CORS OPTIONS preflight (returns 403)
+const WB_ORIGIN='https://ktv-room.app.workbuddy.host';
+const PUBLIC_CONFIG={resourceId:'wbcs_8dL4XP7XqWgsdIAzhsm52a',endpoint:(location.protocol==='https:'?'/api/wb':WB_ORIGIN),oauthRelayBaseUrl:(location.protocol==='https:'?'/api/wb/oauth-relay':'https://www.workbuddy.cn/v2/as/genie-baas/oauth'),publishableKey:'wbpk_AWJTvF5vHq1wq2Fm0WyeW2_hTwkvG48pJ6xf1tcg1KMwnSAZJBSC5aa'};
 const cloud=window.WorkBuddyCloud?WorkBuddyCloud.createWorkBuddyCloud({endpoint:PUBLIC_CONFIG.endpoint,oauthRelayBaseUrl:PUBLIC_CONFIG.oauthRelayBaseUrl,publishableKey:PUBLIC_CONFIG.publishableKey}):null;
 </script>
 <script src="songs_data.js?v=422"></script>
