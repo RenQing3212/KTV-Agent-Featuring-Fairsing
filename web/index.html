@@ -147,6 +147,17 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 .profile-modal-actions .cancel{background:#ffffff0d;border:1px solid var(--line);color:#bdb5c0}
 .profile-modal-actions .save{background:linear-gradient(100deg,#f23991,#db468d);color:#260d1a;font-weight:700}
 .avatar[data-editable]{cursor:pointer}
+.fair-demo-next{padding:13px 14px;border-radius:11px;background:linear-gradient(140deg,#2b1d2c,#1b1820);border:1px solid #f2399124;margin-bottom:14px}
+.fair-demo-next .sub{font-size:10px;color:#a89faa}
+.fair-demo-name{font-size:19px;font-weight:700;color:#ff85bd;margin:3px 0 6px;letter-spacing:-.03em}
+.fair-demo-reason{font-size:10px;color:#cfc6d1;line-height:1.6}
+.fair-demo-table{width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed}
+.fair-demo-table th{text-align:left;color:#8b8490;font-weight:500;padding:7px 4px;border-bottom:1px solid var(--line)}
+.fair-demo-table td{padding:8px 4px;border-bottom:1px solid #ffffff0d;color:#ded7e0}
+.fair-demo-table tr.top td{color:#ff9ccb}
+.fair-demo-table tr.top td:first-child{font-weight:700}
+.fair-demo-table th:last-child,.fair-demo-table td:last-child{text-align:center}
+.fair-demo-foot{margin-top:12px;font-size:9px;color:#77717b;line-height:1.6}
 </style></head>
 <body><button class="ai-fab" id="ai-fab" title="和 AI 说一句点歌">✦</button><section class="ai-panel" id="ai-panel"><div class="ai-head"><span class="dot off" id="ai-dot"></span><div><b>AI 点歌助手</b><small id="ai-mode">连接中…</small></div><span class="spacer"></span><button class="close" id="ai-close" title="收起">×</button></div><div class="ai-msgs" id="ai-msgs"><div class="ai-msg system">用一句话点歌、删歌、播放，例如"推荐三首周杰伦的歌加到队列"。</div></div><div class="ai-quick"><button>推荐三首周杰伦的歌加到队列</button><button>播放晴天</button><button>删掉我的队列里的后来</button><button>下一首</button></div><div class="ai-input"><input id="ai-text" placeholder="说一句话点歌…" autocomplete="off"><button id="ai-mic" class="mic-btn" title="语音输入" aria-label="语音输入">🎤</button><button id="ai-send" title="发送">➤</button></div></section><div class="auth-shell" id="auth-screen"><div class="auth-layout"><section class="auth-showcase"><a class="auth-brand" href="#"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></a><div class="auth-showcase-copy"><div class="eyebrow">YOUR NIGHT · YOUR STAGE</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。登录声场，和喜欢的人一起唱喜欢的歌。</p><div class="auth-feature"><span>01</span><div><b>一首歌，点亮整个夜晚</b><small>海量曲库 · 智能推荐 · 公平轮麦</small></div></div></div><div class="auth-orbit"><span>♫</span></div><div class="auth-footnote">SING TOGETHER, STAY FOREVER.</div></section><section class="auth-panel-wrap"><div class="auth-panel"><div class="auth-panel-heading"><div class="eyebrow">WELCOME BACK</div><h2>欢迎回来</h2><p>登录账号，继续今晚的音乐。</p></div><div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-view="login">登录</button><button type="button" class="auth-tab" data-auth-view="register">立即注册</button></div><div id="auth-message" class="auth-message" role="status"></div><div id="login-pane"><form id="account-login-form" class="auth-form"><label for="login-account">账号</label><input id="login-account" autocomplete="username" placeholder="请输入注册时的手机号或邮箱"><label for="login-password">密码</label><input id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码"><div class="form-help">手机号或邮箱 + 密码登录</div><button class="auth-submit" type="submit">登 录 <span>→</span></button></form><div class="auth-switch">还没有账号？ <button type="button" data-auth-view="register">立即注册</button></div></div><div id="register-pane" class="hidden"><form id="register-form" class="auth-form"><label for="register-name">账号名称</label><input id="register-name" autocomplete="nickname" placeholder="登录后在房间显示的名称"><label for="register-account">手机号或邮箱</label><input id="register-account" autocomplete="username" placeholder="11 位手机号或电子邮箱"><label for="register-password">设置密码</label><input id="register-password" type="password" autocomplete="new-password" placeholder="至少 6 位密码"><label for="register-confirm">确认密码</label><input id="register-confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码"><div id="register-code-wrap" class="code-field hidden"><input id="register-code" inputmode="numeric" placeholder="请输入验证码"><button type="button" id="register-code-btn">获取验证码</button></div><div class="form-help" id="register-help">账号名称会显示在房间中；手机号或邮箱作为登录账号</div><button class="auth-submit" type="submit">创建账号 <span>→</span></button></form><div class="auth-switch">已经有账号？ <button type="button" data-auth-view="login">返回登录</button></div></div><div class="auth-legal">继续即表示你同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a></div></div></section></div></div><div class="app auth-locked"><header class="site-header"><div class="site-header-inner"><button class="site-brand" data-page="home"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></button><nav class="site-nav"><button class="active" data-page="home">首页</button><button data-page="songs">点歌</button><button data-page="playlists">歌单</button><button data-page="queue">演唱队列</button><button data-page="room">房间设备</button></nav><div class="site-tools"><button class="account-link" data-page="account"><span class="avatar" id="header-avatar" data-editable title="点击编辑账户名称">林</span><span id="header-account">个人中心　⌄</span></button><button id="logout-button" class="logout-link">退出登录</button></div></div></header>
 <main>
@@ -156,7 +167,7 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 </section>
 <section class="page" id="page-songs"><div class="eyebrow">MUSIC LIBRARY</div><h1 class="page-title">想唱哪一首？</h1><div class="sub">搜歌名、歌手或歌词，马上加入今晚的歌单。</div><div class="search"><span>⌕</span><input id="song-search" placeholder="搜歌名、歌手、歌词…"><span>⌘ K</span></div><div class="filters"><button class="chip selected">推荐</button><button class="chip">华语</button><button class="chip">流行</button><button class="chip">摇滚</button><button class="chip">合唱</button><button class="chip">经典</button></div><div class="song-list" id="song-list"></div></section>
 <section class="page" id="page-playlists"><div class="eyebrow">CURATED FOR THE ROOM</div><h1 class="page-title">歌单灵感</h1><div class="sub">不用想太多，让一组好歌带你进入状态。</div><div class="grid" id="playlist-grid" style="margin-top:26px"></div><div id="playlist-detail" style="display:none"></div><div class="feature-card" id="playlist-feature"><div class="cover c3"><b>把副歌<br>留给你</b><i>DUET MOMENTS</i></div><div class="playlist-info"><div class="eyebrow">ROOM FAVORITE · 18 TRACKS</div><h2>合唱，刚刚好</h2><p>从第一句到最后一个和声，适合两个人分享的熟悉旋律。把麦克风递给身边的人吧。</p><div class="statline"><span>18 首歌</span><span>约 67 分钟</span><span>本周 2.4k 次点唱</span></div><button class="primary" data-go="songs">打开歌单　→</button></div></div></section>
-<section class="page" id="page-queue"><div class="eyebrow">UP NEXT</div><h1 class="page-title">今晚的顺序</h1><div class="sub">轮到谁都不用抢，快乐按顺序来。</div><div class="queue-layout"><div class="queue-box"><h2>播放队列 <span id="queue-count" style="color:#918b98;font-size:11px;font-weight:400">· 5 首</span></h2><div class="sub">正在播放与即将上场的朋友</div><div class="queue-row now-playing" id="now-row"><span class="rank" id="now-rank">▶</span><div style="display:flex;align-items:center;gap:10px"><div class="q-cover c1" id="now-cover"></div><div><b id="now-title">—</b><small id="now-artist-singer">暂无点歌 · 去点歌页选一首吧</small></div></div><span class="duration" id="now-dur-top">00:00</span><span class="play-state" id="play-state">暂无歌曲</span><span class="play-actions"><button class="play-toggle" id="play-toggle" title="播放" aria-label="播放">▶</button><button class="next-song-btn" id="next-song-btn" title="下一首" aria-label="下一首">⏭</button></span></div><div class="now-progress" id="now-progress"><div class="np-top"><span class="np-singer"><span class="avatar" id="singer-avatar">—</span><span>点歌人 · <span id="np-singer">—</span></span></span><span class="np-time"><b id="np-cur">00:00</b> / <span id="np-dur">00:00</span><span class="np-trial-tag">试唱版</span></span></div><div class="np-track" id="np-track" title="试唱片段内可拖动，其余段落暂无版权"><div class="np-fill" id="np-fill"></div><div class="np-thumb" id="np-thumb"></div><div class="np-limit" id="np-limit"></div></div></div><audio id="now-audio" preload="metadata"></audio><div id="queue-rows"></div><button class="quiet" style="margin-top:17px" data-go="songs">＋ 继续点歌</button></div><div><div class="side-box" id="fair-turn-box"><div class="eyebrow">FAIR TURN</div><h3 style="margin-top:8px">下一位，该谁？</h3><div class="next-card" id="next-card"></div></div><div class="side-box" style="margin-top:15px"><h3>房间氛围</h3><div class="settings-row" id="fair-toggle" style="cursor:pointer" title="点击开启或关闭公平轮麦"><span>公平轮麦</span><span id="fair-toggle-state" style="color:var(--green)">已开启　●</span></div></div></div></div></section>
+<section class="page" id="page-queue"><div class="eyebrow">UP NEXT</div><h1 class="page-title">今晚的顺序</h1><div class="sub">轮到谁都不用抢，快乐按顺序来。</div><div class="queue-layout"><div class="queue-box"><h2>播放队列 <span id="queue-count" style="color:#918b98;font-size:11px;font-weight:400">· 5 首</span></h2><div class="sub">正在播放与即将上场的朋友</div><div class="queue-row now-playing" id="now-row"><span class="rank" id="now-rank">▶</span><div style="display:flex;align-items:center;gap:10px"><div class="q-cover c1" id="now-cover"></div><div><b id="now-title">—</b><small id="now-artist-singer">暂无点歌 · 去点歌页选一首吧</small></div></div><span class="duration" id="now-dur-top">00:00</span><span class="play-state" id="play-state">暂无歌曲</span><span class="play-actions"><button class="play-toggle" id="play-toggle" title="播放" aria-label="播放">▶</button><button class="next-song-btn" id="next-song-btn" title="下一首" aria-label="下一首">⏭</button></span></div><div class="now-progress" id="now-progress"><div class="np-top"><span class="np-singer"><span class="avatar" id="singer-avatar">—</span><span>点歌人 · <span id="np-singer">—</span></span></span><span class="np-time"><b id="np-cur">00:00</b> / <span id="np-dur">00:00</span><span class="np-trial-tag">试唱版</span></span></div><div class="np-track" id="np-track" title="试唱片段内可拖动，其余段落暂无版权"><div class="np-fill" id="np-fill"></div><div class="np-thumb" id="np-thumb"></div><div class="np-limit" id="np-limit"></div></div></div><audio id="now-audio" preload="metadata"></audio><div id="queue-rows"></div><button class="quiet" style="margin-top:17px" data-go="songs">＋ 继续点歌</button></div><div><div class="side-box" id="fair-turn-box"><div class="eyebrow">FAIR TURN</div><h3 style="margin-top:8px">下一位，该谁？</h3><div class="next-card" id="next-card"></div></div><div class="side-box" style="margin-top:15px"><div class="eyebrow">FAIRSING · 调度依据</div><h3 style="margin-top:8px">公平轮麦算法演示</h3><div class="sub" style="margin:6px 0 0">下一位是谁，以及为什么是他</div><div id="fair-demo-body"></div></div><div class="side-box" style="margin-top:15px"><h3>房间氛围</h3><div class="settings-row" id="fair-toggle" style="cursor:pointer" title="点击开启或关闭公平轮麦"><span>公平轮麦</span><span id="fair-toggle-state" style="color:var(--green)">已开启　●</span></div></div></div></div></section>
 <section class="page" id="page-room"><div class="eyebrow">ROOM CONTROL</div><h1 class="page-title">房间与设备</h1><div class="sub">舞台准备就绪，一切都在掌握之中。</div><div class="room-hero"><div><div class="eyebrow" id="room-private-label">PRIVATE ROOM · 未加入</div><h2 id="room-title">月光放映室</h2><div class="sub" id="room-status"><i class="room-dot"></i>尚未加入房间 · 输入房间号或创建房间</div></div><button class="quiet" id="room-action-btn">邀请好友　↗</button></div><div class="section-head"><div><h2>今晚的朋友</h2><div class="sub">一起来唱的人</div></div><button class="text-button">＋ 邀请加入</button></div><div class="people" id="room-people"><div class="sub">加入房间后，这里会显示房间里的朋友。</div></div><div class="side-box" style="margin-top:15px"><h3>房间动态</h3><div class="sub" id="room-activity" style="margin-top:10px;line-height:1.8">进入房间后，这里会显示大家的点歌动态。</div></div><div class="section-head"><div><h2>设备状态</h2><div class="sub">最近检查 · 刚刚</div></div><span class="tag">● 全部正常</span></div><div class="device-grid"><div class="device"><span class="ico">♩</span><b>无线麦克风</b><small>已连接 · 98%</small></div><div class="device"><span class="ico">◖))</span><b>音响系统</b><small>播放中 · 立体声</small></div><div class="device"><span class="ico">▣</span><b>主显示屏</b><small>歌词同步正常</small></div><div class="device"><span class="ico">✣</span><b>房间控制器</b><small>连接稳定</small></div></div></section>
 <section class="page" id="page-account"><div class="eyebrow">YOUR PROFILE</div><h1 class="page-title">个人中心</h1><div class="sub">你唱过的每一首，都值得被记住。</div><div class="account-layout"><div class="account-card"><div class="avatar" id="account-avatar" data-editable title="点击编辑账户名称">声</div><h2>声场用户</h2><p>数据与账号绑定保存</p><button class="quiet" id="edit-profile-btn">编辑资料</button></div><div class="settings-card"><div class="section-head"><div><h2>我的音乐足迹</h2><div class="sub">累计统计</div></div></div><div class="settings-row"><span>点唱次数</span><b><span id="stat-count">0</span> 首</b></div><div class="settings-row"><span>最常点播</span><b id="stat-top">暂无</b></div><div class="settings-row fav-toggle" id="fav-toggle"><span>我的收藏</span><b><span id="fav-count">0</span> 首　▾</b></div><div class="fav-panel" id="fav-panel" style="display:none"></div><div class="settings-row"><span>偏好设置</span><b>音效 · 麦克风 · 隐私　→</b></div></div></div></section>
 </main><div class="toast" id="toast">已加入播放队列</div></div><div class="profile-modal" id="profile-modal" hidden><div class="profile-modal-card"><h3>编辑资料</h3><p>账户名称会显示在你进入的房间里，也会作为你点歌时的署名。</p><label for="profile-name-input">账户名称</label><input id="profile-name-input" maxlength="20" placeholder="请输入新的账户名称"><div class="profile-modal-actions"><button class="cancel" id="profile-cancel">取消</button><button class="save" id="profile-save">保存</button></div></div></div>
@@ -466,6 +477,36 @@ const FAIR_KEY='ktv_fair_turn_v1';
 let FAIR_TURN=true;
 try{const v=localStorage.getItem(FAIR_KEY);if(v!==null)FAIR_TURN=(v==='1')}catch(e){}
 function saveFairTurn(){try{localStorage.setItem(FAIR_KEY,FAIR_TURN?'1':'0')}catch(e){}}
+// FairSing 调度依据：按当前房间真实队列实时计算下一位及排名
+// 已唱次数来自本房间 status=done 记录；等待时间来自入队 created_at
+let SUNG_MAP={};
+function waitMinutes(createdAt){
+  if(!createdAt)return 0;
+  const t=Date.parse(createdAt);
+  if(!t||isNaN(t))return 0;
+  return Math.max(0,Math.round((Date.now()-t)/60000));
+}
+function renderFairDemo(){
+  const body=$('#fair-demo-body');if(!body)return;
+  const waiting=QUEUE.slice(1); // QUEUE[0] 是正在唱，待唱从第二首算起
+  if(!waiting.length){body.innerHTML='';return} // 初始没人就为空
+  const bySinger={};
+  waiting.forEach(q=>{
+    const name=q.singer||'朋友';
+    const w=waitMinutes(q.created_at);
+    if(!bySinger[name])bySinger[name]={singer:name,sung:(SUNG_MAP[name]||0),wait:w};
+    else if(w>bySinger[name].wait)bySinger[name].wait=w;
+  });
+  const list=Object.values(bySinger);
+  list.sort((a,b)=>a.sung-b.sung || b.wait-a.wait); // 已唱少优先，同次数等待久优先
+  const top=list.slice(0,4);
+  const first=list[0];
+  const minSung=first.sung;
+  const tied=list.filter(x=>x.sung===minSung).length>1;
+  const reason=`演唱次数最少（${minSung} 首）`+(tied?`，同次数中等待时间最长（${first.wait} 分钟）`:'');
+  const rows=top.map((r,i)=>`<tr class="${i===0?'top':''}"><td>${esc(r.singer)}</td><td>${r.sung} 首</td><td>${r.wait} 分钟</td><td>${i+1}</td></tr>`).join('');
+  body.innerHTML=`<div class="fair-demo-next"><div class="sub">下一位演唱者</div><div class="fair-demo-name">${esc(first.singer)}</div><div class="fair-demo-reason">推荐依据：${reason}</div></div><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待时间</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">来自当前房间实时队列 · 最多显示 4 位</div>`;
+}
 function renderFairTurn(){
   const box=$('#fair-turn-box');if(!box)return;
   const next=QUEUE[1]; // QUEUE[0] 是正在唱，下一位是队列第二首
@@ -488,6 +529,7 @@ function renderQueue(){
   const rows=QUEUE.slice(1).map((s,i)=>`<div class="queue-row song-row${s.pinned?' pinned':''}"><span class="rank">${String(i+2).padStart(2,'0')}</span><div style="display:flex;align-items:center;gap:10px"><div class="q-cover c${(i%10)+1}"${coverBg(s.title)}>${coverOf(s.title)?'':esc(String(s.title||'').slice(0,1))}</div><div><b>${esc(s.title)}</b><small>${esc(s.artist)} · ${esc(s.singer)}</small></div></div><span class="duration">${fmt(s.duration)}</span><span class="q-action"><span class="tag next-tag" style="display:${i===0?'':'none'}">${i===0&&s.pinned?'已顶歌':'下一位'}</span><button class="add-btn top-btn" style="display:${i===0?'none':''}">顶歌</button><button class="add-btn del-btn" style="display:${(!s.owner_id||s.owner_id===CURRENT_UID||(CURRENT_ROOM&&CURRENT_ROOM.owner_id===CURRENT_UID))?'':'none'}">删除</button></span></div>`).join('');
   $('#queue-rows').innerHTML=rows;
   renderFairTurn();
+  renderFairDemo();
 }
 document.addEventListener('click',e=>{
   const top=e.target.closest('.top-btn');
@@ -979,7 +1021,12 @@ async function loadRoomState(){
   const code=CURRENT_ROOM.code;
   const {data:members}=await cloud.database.from('ktv_room_members').select('user_id,display_name,active').eq('room_code',code).eq('active',true).order('joined_at',{ascending:true});
   renderPeople(members||[]);
-  const {data:rows}=await cloud.database.from('ktv_room_queue').select('id,user_id,song_title,artist,duration,singer,position,pinned,status').eq('room_code',code).eq('status','waiting').order('position',{ascending:true});
+  const {data:rows}=await cloud.database.from('ktv_room_queue').select('id,user_id,song_title,artist,duration,singer,position,pinned,status,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true});
+  // 本房间已唱完记录：按歌手统计已唱次数，作为轮麦排序依据
+  const {data:doneRows}=await cloud.database.from('ktv_room_queue').select('singer').eq('room_code',code).eq('status','done');
+  const dmap={};
+  (doneRows||[]).forEach(d=>{const n=d.singer||'朋友';dmap[n]=(dmap[n]||0)+1});
+  SUNG_MAP=dmap;
   const fixRows=[]; // 需要回写云端的历史脏数据
   const next=(rows||[]).map(r=>{
     const singer=r.singer||'朋友';
@@ -995,7 +1042,7 @@ async function loadRoomState(){
     }
     const dirty=(title!==(r.song_title||''))||(artist!==(r.artist||''));
     if(dirty)fixRows.push({id:r.id,song_title:title,artist});
-    return {cloud_id:r.id,owner_id:r.user_id,title,artist,duration:r.duration||240,singer,pinned:!!r.pinned};
+    return {cloud_id:r.id,owner_id:r.user_id,title,artist,duration:r.duration||240,singer,pinned:!!r.pinned,created_at:r.created_at};
   });
   // 把修正后的歌名/歌手写回云端，避免下次拉取又是脏数据
   fixRows.forEach(f=>{cloud.database.from('ktv_room_queue').update({song_title:f.song_title,artist:f.artist}).eq('id',f.id).catch(()=>{})});
@@ -1006,6 +1053,7 @@ async function loadRoomState(){
   }
   const {data:events}=await cloud.database.from('ktv_room_events').select('id,message,created_at').eq('room_code',code).order('id',{ascending:false}).limit(8);
   renderEvents(events||[]);
+  renderFairDemo(); // 等待时间随时间变化，轮询时刷新调度依据面板
 }
 function startRoomPolling(){stopRoomPolling();if(CURRENT_ROOM)ROOM_POLL_TIMER=setInterval(loadRoomState,2000)}
 function stopRoomPolling(){if(ROOM_POLL_TIMER){clearInterval(ROOM_POLL_TIMER);ROOM_POLL_TIMER=null}}
