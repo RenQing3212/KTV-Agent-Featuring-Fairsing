@@ -72,7 +72,7 @@
 1. `tests/test_tools.py`、`tests/test_scheduler.py` 可以完全不碰大模型就跑；
 2. 如果 smolagents 不可用，把 `tool_registry.py` 的 9 个函数直接注册进
    `offline_agent.py` 的规则循环即可，业务代码一行不改；
-3. 答辩时"业务逻辑在哪"这个问题有唯一答案：`tools/`。
+3. "业务逻辑在哪"这个问题有唯一答案：`tools/`。
 
 ## 设备驱动层：仿真 ↔ 真实 HTTP 中控，可插拔
 

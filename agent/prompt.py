@@ -2,7 +2,7 @@
 
 把提示词单独放在一个文件里，是为了：
 1. 调 prompt 时不用动 Agent 装配代码，迭代成本低；
-2. 答辩时能直接指着这一页讲"模型被约束了什么"。
+2. 能直接指着这一页讲"模型被约束了什么"。
 """
 
 from __future__ import annotations
@@ -85,6 +85,6 @@ def build_instructions(
 def build_task_prompt(user_input: str) -> str:
     """包装用户输入。
 
-    加一层包装是为了在演示/答辩时能清楚区分"用户原话"和"Agent 任务描述"。
+    加一层包装是为了能清楚区分"用户原话"和"Agent 任务描述"。
     """
     return f"用户说：{user_input.strip()}\n请判断是否需要调用工具，完成后再用中文回复。"

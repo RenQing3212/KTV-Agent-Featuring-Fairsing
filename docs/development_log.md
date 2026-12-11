@@ -31,7 +31,7 @@
 
 - `song_search`：多条件 LIKE 检索，按热度排序。
 - `song_recommend`：场景画像 + 加权打分（标签命中×3 + 风格命中×2 + 热度/50 + 语种匹配），
-  分数可解释，答辩能逐项讲。
+  分数可解释，能逐项讲。
 - `queue_manager`：加歌/删歌/查队列/开唱。
 - `fair_scheduler`：FairSing 算法 + 轮次推进 + 标记唱完。
 

@@ -4,7 +4,7 @@
 
 ## 🚀 在线体验
 
-**答辩用的公网地址（Render 云部署）：**
+**公网在线体验地址（Render 云部署）：**
 
 ```
 https://ktv-agent-featuring-fairsing.onrender.com
@@ -14,7 +14,7 @@ https://ktv-agent-featuring-fairsing.onrender.com
 - ✅ 登录/注册 → WorkBuddy 云服务（手机号验证码）
 - ✅ AI 自然语言点歌 → DeepSeek + smolagents ToolCallingAgent
 - ✅ 多人房间同步 → 云端 `ktv_room_queue` 实时共享
-- ⚠️ 免费 tier 15 分钟无流量休眠，**答辩前先自己打开一次唤醒**
+- ⚠️ 免费 tier 15 分钟无流量休眠，**使用前先自己打开一次唤醒**
 
 ### 为什么需要 Flask 代理？
 
@@ -61,7 +61,7 @@ KTV-Agent/
 ├── database/                    SQLite（本地调试用）
 ├── scripts/                     曲库维护脚本
 ├── tests/                       pytest 单元测试
-└── docs/                        架构、开发日志、答辩准备
+└── docs/                        架构、开发日志、项目文档
 ```
 
 **废弃但保留的文件**：`serve_web.py`（旧静态服务）、`agent_chat_api.py`（旧独立 AI API）、`app.py`（Streamlit 调试，非交付）。
@@ -160,7 +160,7 @@ AI 自然语言 ──┘   pinSongByTitle / playNext
 
 ---
 
-## Render 部署（答辩用）
+## Render 云部署
 
 自动部署——git push main 分支即触发构建。
 

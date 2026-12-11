@@ -97,7 +97,7 @@ def _public(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def _explain(candidate: dict[str, Any], candidates: list[dict[str, Any]]) -> str:
-    """生成"为什么是他"的人话解释，方便在界面和答辩时展示。"""
+    """生成"为什么是他"的人话解释，方便在界面展示。"""
     parts: list[str] = []
     min_total = min(c["total_sings"] for c in candidates)
     if candidate["total_sings"] == min_total:

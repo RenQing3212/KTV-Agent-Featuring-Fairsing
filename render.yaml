@@ -9,5 +9,5 @@ services:
     startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT
     healthCheckPath: /health
     autoDeploy: true
-    # Free tier: 512MB RAM, $5 credit expires 2026-01-26 — 答辩用够了
+    # Free tier: 512MB RAM, $5 credit expires 2026-01-26
     plan: free
