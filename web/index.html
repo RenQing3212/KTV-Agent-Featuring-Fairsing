@@ -508,16 +508,74 @@ function renderFairDemo(){
   body.innerHTML=`<div class="fair-demo-next"><div class="sub">下一位演唱者</div><div class="fair-demo-name">${esc(first.singer)}</div><div class="fair-demo-reason">推荐依据：${reason}</div></div><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待时间</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">来自当前房间实时队列 · 最多显示 4 位</div>`;
 }
 function renderFairTurn(){
+  renderFairTurnAsync().catch(()=>renderFairTurnFallback());
+}
+function renderFairTurnFallback(){
   const box=$('#fair-turn-box');if(!box)return;
   const next=QUEUE[1]; // QUEUE[0] 是正在唱，下一位是队列第二首
-  if(!next){box.style.display='none';return} // 没有待唱歌曲时不显示"下一位，该谁"
+  if(!next){box.style.display='none';return}
   box.style.display='';
   const singer=next.singer||'朋友';
-  const waitCnt=Math.max(0,QUEUE.length-1);
-  $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(singer)}</b><div class="sub">待唱 ${waitCnt} 首</div></div></div><div class="sub">${FAIR_TURN?'公平轮麦已开启':'公平轮麦已关闭'}<br>每个人唱完后即出队，下一首自动接上。</div>`;
+  $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(singer)}</b><div class="sub">按队列顺序 · ${Math.max(0,QUEUE.length-1)} 首待唱</div></div></div><div class="sub">${FAIR_TURN?'公平轮麦已开启':'公平轮麦已关闭'}</div>`;
   paintAvatar($('#next-avatar'),singer,next.owner_id||singer);
   const st=$('#fair-toggle-state');
   if(st){st.textContent=FAIR_TURN?'已开启\u3000●':'已关闭\u3000○';st.style.color=FAIR_TURN?'var(--green)':'#918b98'}
+}
+async function renderFairTurnAsync(){
+  const box=$('#fair-turn-box');if(!box)return;
+  if(!FAIR_TURN){renderFairTurnFallback();return}
+  if(!CURRENT_ROOM||!SESSION){renderFairTurnFallback();return}
+
+  try{
+    const code=CURRENT_ROOM.code;
+    // 并行拿 members + queue(waiting) + queue(done 统计)
+    const [mRes, qRes, dRes] = await Promise.all([
+      cloud.database.from('ktv_room_members').select('user_id,display_name,active,joined_at').eq('room_code',code),
+      cloud.database.from('ktv_room_queue').select('id,user_id,song_title,status,singer,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true}),
+      cloud.database.from('ktv_room_queue').select('user_id,singer,status,created_at').eq('room_code',code).eq('status','done'),
+    ]);
+    const members=(mRes.data||[]).map(m=>({
+      id:m.user_id, name:m.display_name||m.user_id,
+      active:m.active===true, status:m.active?'active':'left',
+      joined_at:m.joined_at||null,
+    }));
+    const queue=(qRes.data||[]).map(q=>({
+      user_id:q.user_id, status:'pending', created_at:q.created_at||null,
+    }));
+    // 用 done 队列推断演唱记录 + 轮次（简化版，不存 round_no）
+    const done=(dRes.data||[]);
+    const records=done.map((d,i)=>({
+      user_id:d.user_id, sung_at:d.created_at||null, round_no:0,
+    }));
+    // 后端 FairSing 排序
+    const res=await fetch('/schedule',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({members,queue,records,round_no:0,scheduled_user_id:null}),
+    });
+    if(!res.ok){renderFairTurnFallback();return}
+    const r=await res.json();
+    if(!r.ok||!r.next_singer){renderFairTurnFallback();return}
+
+    // 用后端公平排序结果渲染
+    box.style.display='';
+    const top=r.next_singer;
+    const skipMsg=r.skipped&&r.skipped.length?`· ${r.skipped.length} 人暂不参与`:'';
+    $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(top.name)}</b><div class="sub">已唱 ${top.total_sings} 首 · 等 ${top.wait_minutes} 分钟${skipMsg}</div></div></div><div class="sub">${r.reason?'推荐：'+esc(top.reason):''}</div>`;
+    paintAvatar($('#next-avatar'),top.name,top.user_id);
+    const st=$('#fair-toggle-state');
+    if(st){st.textContent='公平轮麦\u3000●';st.style.color='var(--green)'}
+
+    // 同时更新 fairness 榜单（公平排序的完整列表）
+    if(r.order&&r.order.length){
+      const body=$('#fair-demo-body');
+      if(body){
+        const rows=r.order.slice(0,4).map((s,i)=>`<tr class="${i===0?'top':''}"><td>${esc(s.name)}</td><td>${s.total_sings} 首</td><td>${s.wait_minutes} 分钟</td><td>${i+1}</td></tr>`).join('');
+        body.innerHTML=`<div class="fair-demo-next"><div class="sub">FairSing 下一位</div><div class="fair-demo-name">${esc(top.name)}</div><div class="fair-demo-reason">${esc(r.message||top.reason||'')}</div></div><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">FairSing 算法 · 云端实时快照</div>`;
+      }
+    }
+  }catch(e){
+    renderFairTurnFallback();
+  }
 }
 $('#fair-toggle').addEventListener('click',()=>{
   FAIR_TURN=!FAIR_TURN;saveFairTurn();renderFairTurn();

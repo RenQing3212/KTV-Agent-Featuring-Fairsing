@@ -15,6 +15,7 @@ Render deploy:
 from __future__ import annotations
 
 import json, os, re, threading, urllib.request, urllib.error
+from datetime import datetime
 from flask import Flask, request, jsonify, send_from_directory, Response, stream_with_context
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -112,6 +113,161 @@ def chat():
 @app.route("/queue")
 def queue_notice():
     return jsonify({"ok": False, "error": "queue lives in cloud ktv_room_queue"}), 410
+
+
+# ---------- FairSing Scheduler (runs on cloud snapshot from frontend) ----------
+# Frontend POSTs the current room snapshot (members, queue, records, state)
+# and gets back the true fair-sort result, not just QUEUE[1].
+
+def _parse_ts(value):
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00").split("+")[0])
+    except Exception:
+        return None
+
+
+def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now=None):
+    """Build singer stats from cloud JSON (no SQLite dependency)."""
+    now = now or datetime.now()
+    stats = []
+    for m in members:
+        uid = str(m.get("id") or m.get("user_id") or "")
+        if not uid:
+            continue
+        name = m.get("name") or m.get("display_name") or uid
+        status = m.get("status", "active")
+        joined_at = m.get("joined_at") or m.get("created_at")
+
+        # Records for this user
+        user_records = [r for r in records if str(r.get("user_id") or "") == uid]
+        total = len(user_records)
+        last_sung_at = None
+        if user_records:
+            last_sung_at = user_records[0].get("sung_at") or user_records[0].get("created_at")
+
+        # Wait anchor: last sung time, or join time if never sung
+        anchor = last_sung_at or joined_at
+        anchor_dt = _parse_ts(anchor)
+        wait_minutes = 0
+        if anchor_dt:
+            wait_minutes = max(0, int((now - anchor_dt).total_seconds() // 60))
+
+        # Pending songs count (queue items for this user not singing/done)
+        pending = sum(
+            1 for q in queue
+            if str(q.get("user_id") or q.get("owner_id") or "") == uid
+            and q.get("status", "pending") in ("pending", "waiting")
+        )
+
+        # Sung in current round?
+        sung_this_round = any(
+            int(r.get("round_no", 0) or 0) == int(round_no)
+            for r in user_records
+        )
+
+        stats.append({
+            "user_id": uid,
+            "name": name,
+            "status": status,
+            "total_sings": total,
+            "wait_minutes": wait_minutes,
+            "last_sung_at": last_sung_at,
+            "pending_songs": pending,
+            "sung_in_current_round": sung_this_round,
+            "is_scheduled": str(scheduled_id or "") == uid,
+            "_anchor": anchor or "",
+        })
+    return stats
+
+
+def _fair_sort_key(item):
+    return (
+        1 if item["is_scheduled"] else 0,
+        item["total_sings"],
+        item["_anchor"],
+        1 if item["sung_in_current_round"] else 0,
+        item["user_id"],
+    )
+
+
+def _explain(candidate, candidates):
+    parts = []
+    min_total = min(c["total_sings"] for c in candidates) if candidates else 0
+    if candidate["total_sings"] == min_total:
+        parts.append(f"演唱次数最少（{candidate['total_sings']} 首）")
+    same_level = [c for c in candidates if c["total_sings"] == candidate["total_sings"]]
+    max_wait = max(c["wait_minutes"] for c in same_level) if same_level else 0
+    if candidate["wait_minutes"] == max_wait and len(same_level) > 1:
+        parts.append(f"同次数里等待最久（{candidate['wait_minutes']} 分钟）")
+    if not candidate["sung_in_current_round"]:
+        parts.append("本轮还没有演唱")
+    return "，".join(parts) if parts else "按稳定顺序排到队首"
+
+
+@app.route("/schedule", methods=["POST"])
+def schedule():
+    """Run FairSing on a cloud snapshot and return the true next singer.
+
+    Request body:
+        members: list of room members [{id, name, status, joined_at}]
+        queue:   list of queue items [{user_id, status}]
+        records: list of singing records [{user_id, round_no, sung_at}]
+        round_no: current round number (int)
+        scheduled_user_id: who is already scheduled but hasn't sung yet (str|None)
+
+    Response:
+        {ok, next_singer, order, skipped, round_no, message}
+    """
+    data = request.get_json(force=True, silent=True) or {}
+    members = data.get("members") or []
+    queue = data.get("queue") or []
+    records = data.get("records") or []
+    round_no = int(data.get("round_no") or 0)
+    scheduled_id = data.get("scheduled_user_id") or None
+
+    stats = _build_stats_from_cloud(members, queue, records, round_no, scheduled_id)
+
+    candidates, skipped = [], []
+    for s in stats:
+        if s["status"] != "active":
+            skipped.append({"name": s["name"], "reason": "已离开房间", "user_id": s["user_id"]})
+        elif s["pending_songs"] <= 0:
+            skipped.append({"name": s["name"], "reason": "没有待唱歌曲", "user_id": s["user_id"]})
+        else:
+            candidates.append(s)
+
+    candidates.sort(key=_fair_sort_key)
+    for i, c in enumerate(candidates, 1):
+        c["rank"] = i
+        c["reason"] = _explain(c, candidates)
+
+    if not candidates:
+        return jsonify({
+            "ok": False,
+            "next_singer": None,
+            "order": [],
+            "skipped": skipped,
+            "round_no": round_no,
+            "message": "暂时安排不了下一位：没有可用的待唱歌曲。",
+        })
+
+    top = candidates[0]
+    return jsonify({
+        "ok": True,
+        "next_singer": top,
+        "order": [
+            {k: v for k, v in c.items() if not k.startswith("_")}
+            for c in candidates
+        ],
+        "skipped": skipped,
+        "round_no": round_no,
+        "message": (
+            f"下一位是 {top['name']}：已唱 {top['total_sings']} 首，"
+            f"等待 {top['wait_minutes']} 分钟。{top.get('reason', '')}"
+        ),
+    })
 
 
 # ---------- Static (SPA fallback + Range support) ----------
