@@ -25,28 +25,12 @@ PORT = int(os.environ.get("PORT", "8510"))
 
 app = Flask(__name__, static_folder=WEB_DIR, static_url_path="")
 
-# Lazy Agent — one instance per (room, user) key
-_service = None
-_service_key = None
+# 请求级 Agent：每次 /chat 新建 KTVAgentService
+# cloud_mode 下 ktv_agent.chat() 内部每次都 build_agent()，
+# KTVAgentService 本身极轻量（只有 room_id/current_user/cloud_mode 几个字段），
+# 无跨请求状态，无需全局缓存。这样彻底避免多用户/多请求间的实例切换风险。
 _DEFAULT_ROOM = ""
 _DEFAULT_USER = "声场用户"
-
-
-def _get_service(room=_DEFAULT_ROOM, user=_DEFAULT_USER, prefer_llm=True):
-    global _service, _service_key
-    key = (room, user)
-    if _service is None or _service_key != key:
-        from agent.ktv_agent import KTVAgentService
-        _service = KTVAgentService(
-            room_id=room,
-            current_user=user,
-            prefer_llm=prefer_llm,
-            max_steps=10,
-            use_sub_agents=True,
-            cloud_mode=True,
-        )
-        _service_key = key
-    return _service
 
 
 # ---------- API ----------
@@ -89,9 +73,18 @@ def chat():
     print(f"[chat] room={room} user={user} queue={len(queue)} text={text[:60]}", flush=True)
 
     from agent.cloud_tools import build_cloud_tools, drain_intents
+    from agent.ktv_agent import KTVAgentService
     tools = build_cloud_tools(queue)
     try:
-        svc = _get_service(room, user)
+        # 请求级实例：每次新建，无跨请求状态，彻底避免多用户/多请求串线
+        svc = KTVAgentService(
+            room_id=room,
+            current_user=user,
+            prefer_llm=True,
+            max_steps=10,
+            use_sub_agents=True,
+            cloud_mode=True,
+        )
         result = svc.chat(text, cloud_toolset=tools)
         intents = drain_intents(tools)
         return jsonify({

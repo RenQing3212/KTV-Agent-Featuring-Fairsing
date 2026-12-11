@@ -628,9 +628,19 @@ async function renderFairTurnAsync(){
     renderFairTurnFallback();
   }
 }
-$('#fair-toggle').addEventListener('click',()=>{
-  FAIR_TURN=!FAIR_TURN;saveFairTurn();renderFairTurn();
-  toast(FAIR_TURN?'公平轮麦已开启':'公平轮麦已关闭');
+// 公平轮麦开关：房主 toggle 时同步写云端（全员可见），
+// 非房主 toggle 只改 localStorage（个人偏好），不影响房间默认
+$('#fair-toggle').addEventListener('click',async ()=>{
+  FAIR_TURN=!FAIR_TURN;saveFairTurn();
+  const isOwner=CURRENT_ROOM&&CURRENT_ROOM.owner_id&&(CURRENT_ROOM.owner_id===CURRENT_UID);
+  if(isOwner&&CURRENT_ROOM&&SESSION){
+    try{
+      const {error}=await cloud.database.from('ktv_rooms').update({fair_mode:FAIR_TURN}).eq('room_code',CURRENT_ROOM.code);
+      if(error){/* 旧 schema 无 fair_mode 字段时忽略 */}
+    }catch(e){}
+  }
+  renderFairTurn();
+  toast(FAIR_TURN?'公平轮麦已开启（' + (isOwner?'房间级':'个人偏好') + '）':'公平轮麦已关闭（' + (isOwner?'房间级':'个人偏好') + '）');
 });
 function renderQueue(){
   saveQueue(); // 队列变化即持久化
@@ -694,7 +704,15 @@ function addSongToQueue(title,singer){
   const wasEmpty=QUEUE.length===0;
   QUEUE.push(item);recordSongStat(item);
   renderQueue();renderSongs();renderFavUI();
-  cloudQueueAdd(item).then(id=>{item.cloud_id=id;cloudQueueSyncPositions()});
+  // 云端写入：成功则同步位置，失败则回滚本地（避免"本地有云端无"的不一致）
+  cloudQueueAdd(item).then(id=>{
+    if(id!==null){item.cloud_id=id;cloudQueueSyncPositions()}
+    else{
+      // 云端插入失败 → 回滚本地 QUEUE（删掉刚 push 的这条）
+      const rollbackIdx=QUEUE.indexOf(item);
+      if(rollbackIdx>=0){QUEUE.splice(rollbackIdx,1);renderQueue();renderSongs();renderFavUI()}
+    }
+  });
   addRoomEvent('add',displayName()+'点唱了「'+t+'」');
   if(wasEmpty){loadNowPlaying();toast('「'+t+'」已加入队列 · 现在唱这首，点 ▶ 开始')}
   else{toast('「'+t+'」已加入队列 · 第 '+QUEUE.length+' 位')}
@@ -1109,9 +1127,19 @@ async function addRoomEvent(kind,message){
   const uid=await currentUid();if(!uid)return;
   await cloud.database.from('ktv_room_events').insert({room_code:CURRENT_ROOM.code,user_id:uid,kind,message});
 }
+// 新增歌曲：不再传 position（避免多人同时点歌时各自用旧 QUEUE.length 冲突），
+// 云端给默认值，随后 cloudQueueSyncPositions 统一重排
 async function cloudQueueAdd(item){
   if(!CURRENT_ROOM||!SESSION)return null;
-  const {data,error}=await cloud.database.from('ktv_room_queue').insert({room_code:CURRENT_ROOM.code,song_title:item.title,artist:item.artist,duration:item.duration,singer:item.singer||currentName(),position:QUEUE.length}).select();
+  const {data,error}=await cloud.database.from('ktv_room_queue').insert({
+    room_code:CURRENT_ROOM.code,
+    song_title:item.title,
+    artist:item.artist,
+    duration:item.duration,
+    singer:item.singer||currentName(),
+    // position 不再用 QUEUE.length（多人并发时各自算旧值），
+    // 让 WorkBuddy 给默认值（一般自增或 null），由 cloudQueueSyncPositions 统一排
+  }).select();
   if(error){toast('云端同步失败：'+error.message);return null}
   return data&&data[0]?data[0].id:null;
 }
@@ -1176,7 +1204,7 @@ async function enterRoom(rawCode){
   const code=String(rawCode||'').trim().toUpperCase();if(!code)return;
   const uid=await currentUid();if(!uid){authMsg('登录状态失效，请重新登录','error');return}
   CURRENT_UID=uid;
-  const {data:room,error}=await cloud.database.from('ktv_rooms').select('room_code,name,owner_id').eq('room_code',code).maybeSingle();
+  const {data:room,error}=await cloud.database.from('ktv_rooms').select('room_code,name,owner_id,fair_mode').eq('room_code',code).maybeSingle();
   if(error||!room){toast('房间号不存在，请先创建房间');return}
   const name=currentName();
   const {data:existing}=await cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle();
@@ -1191,7 +1219,12 @@ async function enterRoom(rawCode){
     const {error:ue}=await cloud.database.from('ktv_room_members').update({display_name:name,active:true,updated_at:new Date().toISOString()}).eq('id',created.id);
     if(ue){toast('进入房间失败：'+ue.message);return}
   }
-  CURRENT_ROOM={code,name:room.name||'月光放映室',owner_id:room.owner_id};
+  CURRENT_ROOM={code,name:room.name||'月光放映室',owner_id:room.owner_id,fair_mode:room.fair_mode};
+  // 房间级公平轮麦开关：房主在云端设的值覆盖个人 localStorage 偏好，
+  // 没有（null/undefined）时保持 localStorage 默认
+  if(room.fair_mode!==null&&room.fair_mode!==undefined){
+    FAIR_TURN=!!room.fair_mode;saveFairTurn();
+  }
   const {data:last}=await cloud.database.from('ktv_room_events').select('id').eq('room_code',code).order('id',{ascending:false}).limit(1);
   EVENT_LAST_ID=last&&last.length?last[0].id:0;
   await addRoomEvent('join',name+'已经进入房间');
