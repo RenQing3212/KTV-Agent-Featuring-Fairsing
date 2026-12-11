@@ -383,6 +383,8 @@ async function playNext(){
   if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false);return}
   const done=QUEUE.shift(); // 唱完即出队
   delete done.pinned;
+  // 记录上一位刚唱完的歌手——FairSing 排除此人，避免连续演唱
+  LAST_FINISHED_SINGER=done.owner_id||null;
   // 关键：await 云端写入完成再拉快照，让 FairSing 拿到包含最新 done 的完整 records
   await cloudQueueFinish(done.cloud_id).catch(()=>{});
   addRoomEvent('finish','「'+done.title+'」已唱完，从队列出队');
@@ -406,7 +408,8 @@ async function playNext(){
         sung_at:d.finished_at||d.created_at||null,
       }));
       const res=await fetch('/schedule',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:done.owner_id||''})});
+        // scheduled_user_id = 上一位刚唱完的歌手（让 FairSing 排除此人，避免连续演唱）
+        body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:LAST_FINISHED_SINGER})});
       if(res.ok){
         const r=await res.json();
         if(r.ok&&r.next_singer){
@@ -533,6 +536,8 @@ function saveFairTurn(){try{localStorage.setItem(FAIR_KEY,FAIR_TURN?'1':'0')}cat
 // playNext 并发锁：防止同设备快速连点 / audio.ended 与手动 next 几乎同时触发时
 // 重复 shift 出队 + 重复 FairSing 重排（避免跳过歌曲或重复安排）
 let _NEXTING=false;
+// 上一位刚唱完的歌手（user_id）——让 FairSing 显示和执行都排除此人，避免连续演唱
+let LAST_FINISHED_SINGER=null;
 // FairSing 调度依据：按当前房间真实队列实时计算下一位及排名
 // 已唱次数来自本房间 status=done 记录；等待时间来自入队 created_at
 let SUNG_MAP={};
@@ -605,10 +610,11 @@ async function renderFairTurnAsync(){
       user_id:d.user_id,
       sung_at:d.finished_at||d.created_at||null,
     }));
-    // 后端 FairSing 排序（不再硬编码 round_no，后端自己从 records 算当前轮次）
+    // 后端 FairSing 排序
+    // scheduled_user_id = 上一位刚唱完的歌手（与 playNext 统一语义，显示和执行结果一致）
     const res=await fetch('/schedule',{
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({members,queue,records,scheduled_user_id:null}),
+      body:JSON.stringify({members,queue,records,scheduled_user_id:LAST_FINISHED_SINGER}),
     });
     if(!res.ok){renderFairTurnFallback();return}
     const r=await res.json();
@@ -801,22 +807,23 @@ async function aiHealth(){
 function cleanAiAnswer(answer,intents){
   const ans=String(answer||'').trim();
   const ops=(intents||[]).map(i=>String(i&&i.op||'')).filter(Boolean);
-  const bad=/没成功|没进队列|没落地|没加入|没顶|没删|口径|实际没|让技术|技术那边|手动(搜|点|试)|再试一次|重新试|重试|同步上|前端那|出bug|出问题/.test(ans);
   if(!ops.length)return ans;
-  if(!bad)return ans.length>140?ans.slice(0,140)+'…':ans;
-  const nameSet=new Set();
-  (intents||[]).forEach(i=>{
-    if(i.op==='add')(i.titles||[]).forEach(t=>nameSet.add(t));
-    else if(i.title)nameSet.add(i.title);
-  });
-  const song=[...nameSet].map(t=>'《'+t+'》').join('、');
-  if(ops.includes('add'))return '好嘞，已帮你点进队列'+song+'，马上就轮到～';
-  if(ops.includes('pin'))return '已顶好'+song+'，这首唱完就是它～';
-  if(ops.includes('remove'))return '已从队列删除'+song+'～';
-  if(ops.includes('play'))return '正在给你放'+song+'，点播放键就能唱～';
-  if(ops.includes('next'))return '这就切下一首～';
-  if(ops.includes('finish'))return '这首记唱完啦，下一位接上～';
-  return '好嘞，已经安排好了～';
+  if(!ans)return _fallbackByOps(ops);
+  // 负面词过滤：后端 _emit note 可能诚实说"只是意图"，不让这些暴露给用户
+  const bad=/没成功|没进队列|没落地|没加入|口径|实际没|让技术|技术那边|手动(搜|点|试)|再试一次|重新试|重试|同步上|前端那|出bug|出问题|只是意图|可能失败|不要重复调用|此刻的队列快照还是旧数据/.test(ans);
+  if(bad)return _fallbackByOps(ops);
+  // 截断过长
+  return ans.length>200?ans.slice(0,200)+'…':ans;
+}
+// 根据意图类型生成中性的、不承诺结果的执行提示
+function _fallbackByOps(ops){
+  if(ops.includes('schedule_next'))return '好的，FairSing 正在计算下一位～';
+  if(ops.includes('play'))return '正在切歌～';
+  if(ops.includes('next')||ops.includes('finish'))return '这首记唱完啦，切下一首～';
+  if(ops.includes('add'))return '好的，正在帮你点歌～';
+  if(ops.includes('remove'))return '好的，正在帮你删歌～';
+  if(ops.includes('pin'))return '好的，正在帮你顶歌～';
+  return '好的，正在执行～';
 }
 function aiApplyIntents(intents){
   if(!Array.isArray(intents)||!intents.length)return;
