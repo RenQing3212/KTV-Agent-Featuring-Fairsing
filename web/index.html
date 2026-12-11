@@ -400,13 +400,10 @@ async function playNext(){
       const members=(mRes.data||[]).map(m=>({id:m.user_id,name:m.display_name||m.user_id,active:m.active===true,status:m.active?'active':'left',joined_at:m.joined_at||null}));
       const queueSnap=(qRes.data||[]).map(q=>({user_id:q.user_id,status:'pending',created_at:q.created_at||null}));
       // records: sung_at 优先用真实唱完时间 finished_at，回退到 created_at（点歌时间）
-      // round_no 语义：records 已按时间倒序 → 最新完成 = done_count = 当轮
-      const sortedDone=(dRes.data||[]);
-      const doneCount=sortedDone.length;
-      const records=sortedDone.map((d,i)=>({
+      // round_no 由后端 _assign_real_rounds 从时间倒序 records 推断真实轮次，前端不再计算
+      const records=(dRes.data||[]).map(d=>({
         user_id:d.user_id,
         sung_at:d.finished_at||d.created_at||null,
-        round_no:doneCount-i,
       }));
       const res=await fetch('/schedule',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:done.owner_id||''})});
@@ -427,6 +424,10 @@ async function playNext(){
       }
     }catch(e){/* FairSing 挂了就自然 FIFO */}
   }
+
+  // 关键：本地 shift + 可能的 FairSing 重排后，云端 position 已经过时
+  // 同步云端位置——否则其他客户端轮询拉回来的是旧 position，本地 QUEUE 会被覆盖
+  try{await cloudQueueSyncPositions()}catch(e){}
 
   renderQueue();renderSongs();renderFavUI(); // 出队后按钮恢复"＋ 点唱"
   // 队列空了：清空"正在唱"行，停止播放
@@ -598,13 +599,11 @@ async function renderFairTurnAsync(){
     const queue=(qRes.data||[]).map(q=>({
       user_id:q.user_id, status:'pending', created_at:q.created_at||null,
     }));
-    // records: sung_at 优先用 finished_at（真实唱完时间），round_no 用位置语义
-    const sortedDone=(dRes.data||[]);
-    const doneCount=sortedDone.length;
-    const records=sortedDone.map((d,i)=>({
+    // records: sung_at 优先用 finished_at（真实唱完时间）
+    // round_no 由后端从时间倒序 records 推断真实轮次，前端不再计算
+    const records=(dRes.data||[]).map(d=>({
       user_id:d.user_id,
       sung_at:d.finished_at||d.created_at||null,
-      round_no:doneCount-i,
     }));
     // 后端 FairSing 排序（不再硬编码 round_no，后端自己从 records 算当前轮次）
     const res=await fetch('/schedule',{
@@ -830,6 +829,10 @@ function aiApplyIntents(intents){
     else if(op==='next'){playNext();applied++}
     else if(op==='play'){if(playSongNow(it.title))applied++}
     else if(op==='finish'){playNext();applied++}
+    else if(op==='schedule_next'){
+      // FairSing 公平调度请求：刷新公平轮麦卡片（会自动调 /schedule 拿到结果）
+      renderFairTurn();applied++;
+    }
   });
   if(applied)setTimeout(loadRoomState,300); // 以云端结果为准回读
 }

@@ -224,6 +224,27 @@ class FinishSongTool(_CtxTool):
         return self._emit("finish")
 
 
+class ScheduleNextTool(_CtxTool):
+    """让 FairSing 后端计算真正的下一位歌手。
+
+    这个工具在 /chat 请求期间**不能直接调用**后端 /schedule 路由
+    （因为 /schedule 需要前端传完整的 members+queue+records 快照，
+    而 Agent 工具执行时只有 queue 快照）。所以返回结构化意图，
+    前端在收到 /chat 结果后调用相同的 /schedule API，
+    把 FairSing 结果应用到云端队列。
+    """
+    name = "cloud_schedule_next"
+    description = (
+        "让 FairSing 公平轮麦算法计算下一位歌手。"
+        "用户说'谁来唱下一首'、'安排下一位'、'下一位该轮到谁'时调用。"
+        "前端会自动用云端最新快照调用后端公平排序。"
+    )
+    inputs: dict[str, Any] = {}
+
+    def forward(self) -> str:
+        return self._emit("schedule_next")
+
+
 def build_cloud_tools(queue: list[dict[str, Any]] | None) -> dict[str, list[Tool]]:
     """为一个 /chat 请求创建一组绑定上下文的 Tool 实例。
 
@@ -240,12 +261,13 @@ def build_cloud_tools(queue: list[dict[str, Any]] | None) -> dict[str, list[Tool
     play = PlaySongTool(ctx)
     next_song = NextSongTool(ctx)
     finish = FinishSongTool(ctx)
+    schedule_next = ScheduleNextTool(ctx)
     return {
         "ctx": ctx,  # type: ignore[dict-item]
-        "all": [get_queue, search, recommend, add, remove, pin, play, next_song, finish],
+        "all": [get_queue, search, recommend, add, remove, pin, play, next_song, finish, schedule_next],
         "finder": [search, recommend],
         "queue": [get_queue, add, remove, pin],
-        "scheduler": [get_queue, finish],
+        "scheduler": [get_queue, finish, schedule_next],  # ← FairSing 工具接入子 Agent
         "playback": [play, next_song],
     }
 

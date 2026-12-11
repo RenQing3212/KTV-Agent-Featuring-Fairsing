@@ -196,10 +196,19 @@ def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now
 
 
 def _fair_sort_key(item):
+    """FairSing 排序键（tuple 比较，从左到右依次优先）。
+
+    优先级（升序，小 = 先排）：
+    1. is_scheduled: 正在唱或已标记下一位的人 = 跳过（排到最后）
+    2. total_sings:    唱得少的人先
+    3. wait_minutes:   等待久的人先（同 total_sings 内部排序）
+    4. sung_in_current_round: 本轮已唱过的人 = 后排
+    5. user_id:        稳定序兜底，避免同前面四项完全相同时抖动
+    """
     return (
         1 if item["is_scheduled"] else 0,
         item["total_sings"],
-        item["_anchor"],
+        -item["wait_minutes"],   # 数值取负实现"大值优先"：wait=30min 的 key=-30 < wait=10min 的 -10
         1 if item["sung_in_current_round"] else 0,
         item["user_id"],
     )
@@ -225,15 +234,59 @@ def _explain(candidate, candidates):
     return "，".join(parts) if parts else "按稳定顺序排到队首"
 
 
+def _assign_real_rounds(records):
+    """从已按时间倒序排列的 records 推断真实轮次。
+
+    核心思路：records 是从最新到最旧的。维护 seen 集合，每遇到一个
+    已经出现在本轮的歌手，说明新轮次开始了——此时 round += 1 并清空 seen。
+
+    示例（从新到旧遍历）：
+        D 张三 → round=1, seen={张三}
+        C 王五 → round=1, seen={张三,王五}
+        B 李四 → round=1, seen={张三,王五,李四}
+        A 张三 → round=2（张三已在 seen 里了！新轮次）
+
+    返回 dict: {user_id → round_no}，以及 max_round。
+    """
+    if not records:
+        return {}, 0
+
+    rounds_by_user = {}
+    round_no = 1
+    seen = set()
+    for r in records:  # 已按时间倒序（最新在前）
+        uid = str(r.get("user_id") or "")
+        if not uid:
+            continue
+        if uid in seen:
+            round_no += 1
+            seen.clear()
+        rounds_by_user[uid] = round_no  # 如果同 user 在同一轮出现，保留第一轮次值
+        seen.add(uid)
+
+    # 也把每条 record 的 round_no 填回去（原地修改 records list 里的 dict）
+    seen.clear()
+    round_no = 1
+    for r in records:
+        uid = str(r.get("user_id") or "")
+        if uid in seen:
+            round_no += 1
+            seen.clear()
+        r["round_no"] = round_no
+        seen.add(uid)
+
+    return rounds_by_user, round_no
+
+
 @app.route("/schedule", methods=["POST"])
 def schedule():
     """Run FairSing on a cloud snapshot and return the true next singer.
 
     Request body:
         members: list of room members [{id, name, status, joined_at}]
-        queue:   list of queue items [{user_id, status}]
-        records: list of singing records [{user_id, round_no, sung_at}]
-        round_no: current round number (int)
+        queue:   list of queue items [{user_id, status, created_at}]
+        records: list of singing records [{user_id, sung_at, created_at}]
+                 records 应已按时间倒序（最新先），round_no 由服务端推断
         scheduled_user_id: who is already scheduled but hasn't sung yet (str|None)
 
     Response:
@@ -242,12 +295,12 @@ def schedule():
     data = request.get_json(force=True, silent=True) or {}
     members = data.get("members") or []
     queue = data.get("queue") or []
-    records = data.get("records") or []
-    # round_no: 优先从 records 里取最大值（前端已按位置语义标注），
-    # 兜底用 records 数量（等价于"已完成几首=当前轮次"），不再依赖前端硬编码
-    max_record_round = max((int(r.get("round_no", 0) or 0) for r in records), default=0)
-    round_no = int(data.get("round_no") or max_record_round or len(records))
+    records = list(data.get("records") or [])
     scheduled_id = data.get("scheduled_user_id") or None
+
+    # 真实轮次推断：从时间倒序的 records 计算每条的 round_no
+    # 不再依赖前端传入（前端可能传位置语义导致每首歌轮次不同）
+    _, round_no = _assign_real_rounds(records)
 
     stats = _build_stats_from_cloud(members, queue, records, round_no, scheduled_id)
 
