@@ -371,12 +371,59 @@ function startPlay(){
   else{setPlayState(true)}
 }
 // 一首唱完：从队列删除（不再排回队尾），自动切下一首，无需手动点
-// 关键：顶歌后顶上来的那首必须是下一首，且不能被"无试听跳过"打乱顺序
-function playNext(){
+// FAIR_TURN=true 时：后端 FairSing 算真正的下一位，把该人的下一首歌排到队首
+// FAIR_TURN=false 时：保持 FIFO，QUEUE.shift() 后 QUEUE[0] 自然是下一首
+async function playNext(){
   if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false);return}
   const done=QUEUE.shift(); // 唱完即出队
   delete done.pinned;
   cloudQueueFinish(done.cloud_id);addRoomEvent('finish','「'+done.title+'」已唱完，从队列出队');
+
+  // FAIR_TURN: 公平轮麦重排——不是 QUEUE[0] 而是 FairSing 算出来的下一位
+  if(FAIR_TURN&&CURRENT_ROOM&&SESSION){
+    try{
+      const code=CURRENT_ROOM.code;
+      const [mRes, qRes, dRes]=await Promise.all([
+        cloud.database.from('ktv_room_members').select('user_id,display_name,active,joined_at').eq('room_code',code),
+        cloud.database.from('ktv_room_queue').select('id,user_id,song_title,status,singer,position,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true}),
+        // done 队列按时间倒序 + 带上 finished_at（真实唱完时间），让 FairSing 用正确的"等待锚点"
+        cloud.database.from('ktv_room_queue').select('user_id,singer,status,created_at,finished_at').eq('room_code',code).eq('status','done').order('created_at',{ascending:false}),
+      ]);
+      const members=(mRes.data||[]).map(m=>({id:m.user_id,name:m.display_name||m.user_id,active:m.active===true,status:m.active?'active':'left',joined_at:m.joined_at||null}));
+      const queueSnap=(qRes.data||[]).map(q=>({user_id:q.user_id,status:'pending',created_at:q.created_at||null}));
+      // records: sung_at 优先用真实唱完时间 finished_at（cloudQueueFinish 刚写入的），回退到 created_at（点歌时间）
+      // round_no 语义：records 已按时间倒序 → 最新完成 = done_count = 当轮，向后依次递减
+      const sortedDone=(dRes.data||[]);
+      const doneCount=sortedDone.length;
+      const records=sortedDone.map((d,i)=>({
+        user_id:d.user_id,
+        sung_at:d.finished_at||d.created_at||null,
+        round_no:doneCount-i,   // 最新完成的那首 round_no=doneCount（当前轮）
+      }));
+      // 不再硬编码 round_no:0 —— 后端 /schedule 自己从 records 里算当前轮次
+      const res=await fetch('/schedule',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:done.owner_id||''})});
+      if(res.ok){
+        const r=await res.json();
+        if(r.ok&&r.next_singer){
+          // FairSing 选出来的下一位的 user_id
+          const nextUid=r.next_singer.user_id;
+          // 从 Cloud waiting 队列找到这个人最早（position 最小）的一首歌
+          const fairNextCloud=(qRes.data||[]).find(q=>String(q.user_id||'')===String(nextUid||''));
+          if(fairNextCloud){
+            // 同步重排本地 QUEUE：把 fairNextCloud 对应的条目移到 QUEUE[0]
+            const fairNextIdx=QUEUE.findIndex(q=>q.cloud_id===fairNextCloud.id);
+            if(fairNextIdx>0){
+              const [move]=QUEUE.splice(fairNextIdx,1);
+              QUEUE.unshift(move);
+              addRoomEvent('fair','FairSing 下一位是 '+r.next_singer.name+'（'+r.message+'）');
+            }
+          }
+        }
+      }
+    }catch(e){/* FairSing 挂了就自然 FIFO */}
+  }
+
   renderQueue();renderSongs();renderFavUI(); // 出队后按钮恢复"＋ 点唱"
   // 队列空了：清空"正在唱"行，停止播放
   if(!QUEUE.length){
@@ -532,7 +579,8 @@ async function renderFairTurnAsync(){
     const [mRes, qRes, dRes] = await Promise.all([
       cloud.database.from('ktv_room_members').select('user_id,display_name,active,joined_at').eq('room_code',code),
       cloud.database.from('ktv_room_queue').select('id,user_id,song_title,status,singer,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true}),
-      cloud.database.from('ktv_room_queue').select('user_id,singer,status,created_at').eq('room_code',code).eq('status','done'),
+      // done 队列按时间倒序 + 带 finished_at（真实唱完时间）
+      cloud.database.from('ktv_room_queue').select('user_id,singer,status,created_at,finished_at').eq('room_code',code).eq('status','done').order('created_at',{ascending:false}),
     ]);
     const members=(mRes.data||[]).map(m=>({
       id:m.user_id, name:m.display_name||m.user_id,
@@ -542,15 +590,18 @@ async function renderFairTurnAsync(){
     const queue=(qRes.data||[]).map(q=>({
       user_id:q.user_id, status:'pending', created_at:q.created_at||null,
     }));
-    // 用 done 队列推断演唱记录 + 轮次（简化版，不存 round_no）
-    const done=(dRes.data||[]);
-    const records=done.map((d,i)=>({
-      user_id:d.user_id, sung_at:d.created_at||null, round_no:0,
+    // records: sung_at 优先用 finished_at（真实唱完时间），round_no 用位置语义
+    const sortedDone=(dRes.data||[]);
+    const doneCount=sortedDone.length;
+    const records=sortedDone.map((d,i)=>({
+      user_id:d.user_id,
+      sung_at:d.finished_at||d.created_at||null,
+      round_no:doneCount-i,
     }));
-    // 后端 FairSing 排序
+    // 后端 FairSing 排序（不再硬编码 round_no，后端自己从 records 算当前轮次）
     const res=await fetch('/schedule',{
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({members,queue,records,round_no:0,scheduled_user_id:null}),
+      body:JSON.stringify({members,queue,records,scheduled_user_id:null}),
     });
     if(!res.ok){renderFairTurnFallback();return}
     const r=await res.json();
@@ -1072,7 +1123,13 @@ async function cloudQueueSyncPositions(){
   }
 }
 async function cloudQueueRemove(id){if(id&&CURRENT_ROOM&&SESSION){const {error}=await cloud.database.from('ktv_room_queue').delete().eq('id',id);if(error)toast('删除失败：只能删除自己点的歌或房主才能删除')}}
-async function cloudQueueFinish(id){if(id&&CURRENT_ROOM&&SESSION)await cloud.database.from('ktv_room_queue').update({status:'done'}).eq('id',id)}
+// 唱完时写入 status='done' + 真实完成时间戳（用于 FairSing 计算正确的"等待时长"锚点）
+async function cloudQueueFinish(id){
+  if(!id||!CURRENT_ROOM||!SESSION)return;
+  try{await cloud.database.from('ktv_room_queue').update({status:'done',finished_at:new Date().toISOString()}).eq('id',id)}
+  catch(e){/* 旧 schema 无 finished_at 字段时退化为只改 status */
+    await cloud.database.from('ktv_room_queue').update({status:'done'}).eq('id',id)}
+}
 function queueSig(arr){return JSON.stringify(arr.map(q=>[q.cloud_id,q.title,q.artist,q.singer,!!q.pinned]))}
 async function loadRoomState(){
   if(!CURRENT_ROOM||!SESSION)return;

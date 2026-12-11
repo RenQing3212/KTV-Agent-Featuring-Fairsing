@@ -224,7 +224,10 @@ def schedule():
     members = data.get("members") or []
     queue = data.get("queue") or []
     records = data.get("records") or []
-    round_no = int(data.get("round_no") or 0)
+    # round_no: 优先从 records 里取最大值（前端已按位置语义标注），
+    # 兜底用 records 数量（等价于"已完成几首=当前轮次"），不再依赖前端硬编码
+    max_record_round = max((int(r.get("round_no", 0) or 0) for r in records), default=0)
+    round_no = int(data.get("round_no") or max_record_round or len(records))
     scheduled_id = data.get("scheduled_user_id") or None
 
     stats = _build_stats_from_cloud(members, queue, records, round_no, scheduled_id)
