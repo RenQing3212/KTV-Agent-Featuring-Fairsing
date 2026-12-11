@@ -374,10 +374,18 @@ function startPlay(){
 // FAIR_TURN=true 时：后端 FairSing 算真正的下一位，把该人的下一首歌排到队首
 // FAIR_TURN=false 时：保持 FIFO，QUEUE.shift() 后 QUEUE[0] 自然是下一首
 async function playNext(){
+  // 本地锁：防止同设备快速连点 / audio.ended 与手动 next 同时触发
+  // 两台设备同时 playNext 不在此层防（workbuddy 云端会各自写 status='done'，
+  // 但锁 + await cloudQueueFinish 保证下一次拉快照时 done 队列已包含最新条目）
+  if(_NEXTING){return}
+  _NEXTING=true;
+  try{
   if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false);return}
   const done=QUEUE.shift(); // 唱完即出队
   delete done.pinned;
-  cloudQueueFinish(done.cloud_id);addRoomEvent('finish','「'+done.title+'」已唱完，从队列出队');
+  // 关键：await 云端写入完成再拉快照，让 FairSing 拿到包含最新 done 的完整 records
+  await cloudQueueFinish(done.cloud_id).catch(()=>{});
+  addRoomEvent('finish','「'+done.title+'」已唱完，从队列出队');
 
   // FAIR_TURN: 公平轮麦重排——不是 QUEUE[0] 而是 FairSing 算出来的下一位
   if(FAIR_TURN&&CURRENT_ROOM&&SESSION){
@@ -391,27 +399,23 @@ async function playNext(){
       ]);
       const members=(mRes.data||[]).map(m=>({id:m.user_id,name:m.display_name||m.user_id,active:m.active===true,status:m.active?'active':'left',joined_at:m.joined_at||null}));
       const queueSnap=(qRes.data||[]).map(q=>({user_id:q.user_id,status:'pending',created_at:q.created_at||null}));
-      // records: sung_at 优先用真实唱完时间 finished_at（cloudQueueFinish 刚写入的），回退到 created_at（点歌时间）
-      // round_no 语义：records 已按时间倒序 → 最新完成 = done_count = 当轮，向后依次递减
+      // records: sung_at 优先用真实唱完时间 finished_at，回退到 created_at（点歌时间）
+      // round_no 语义：records 已按时间倒序 → 最新完成 = done_count = 当轮
       const sortedDone=(dRes.data||[]);
       const doneCount=sortedDone.length;
       const records=sortedDone.map((d,i)=>({
         user_id:d.user_id,
         sung_at:d.finished_at||d.created_at||null,
-        round_no:doneCount-i,   // 最新完成的那首 round_no=doneCount（当前轮）
+        round_no:doneCount-i,
       }));
-      // 不再硬编码 round_no:0 —— 后端 /schedule 自己从 records 里算当前轮次
       const res=await fetch('/schedule',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:done.owner_id||''})});
       if(res.ok){
         const r=await res.json();
         if(r.ok&&r.next_singer){
-          // FairSing 选出来的下一位的 user_id
           const nextUid=r.next_singer.user_id;
-          // 从 Cloud waiting 队列找到这个人最早（position 最小）的一首歌
           const fairNextCloud=(qRes.data||[]).find(q=>String(q.user_id||'')===String(nextUid||''));
           if(fairNextCloud){
-            // 同步重排本地 QUEUE：把 fairNextCloud 对应的条目移到 QUEUE[0]
             const fairNextIdx=QUEUE.findIndex(q=>q.cloud_id===fairNextCloud.id);
             if(fairNextIdx>0){
               const [move]=QUEUE.splice(fairNextIdx,1);
@@ -450,6 +454,7 @@ async function playNext(){
   }
   if(!audio.getAttribute('src')){toast('队列里都没有试唱版');setPlayState(false);return}
   startPlay();
+  }finally{_NEXTING=false;}
 }
 audio.addEventListener('loadedmetadata',()=>{
   if(!isFinite(audio.duration)||audio.duration<=0)return;
@@ -524,6 +529,9 @@ const FAIR_KEY='ktv_fair_turn_v1';
 let FAIR_TURN=true;
 try{const v=localStorage.getItem(FAIR_KEY);if(v!==null)FAIR_TURN=(v==='1')}catch(e){}
 function saveFairTurn(){try{localStorage.setItem(FAIR_KEY,FAIR_TURN?'1':'0')}catch(e){}}
+// playNext 并发锁：防止同设备快速连点 / audio.ended 与手动 next 几乎同时触发时
+// 重复 shift 出队 + 重复 FairSing 重排（避免跳过歌曲或重复安排）
+let _NEXTING=false;
 // FairSing 调度依据：按当前房间真实队列实时计算下一位及排名
 // 已唱次数来自本房间 status=done 记录；等待时间来自入队 created_at
 let SUNG_MAP={};

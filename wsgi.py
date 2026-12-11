@@ -122,8 +122,30 @@ def _parse_ts(value):
 
 
 def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now=None):
-    """Build singer stats from cloud JSON (no SQLite dependency)."""
+    """Build singer stats from cloud JSON (no SQLite dependency).
+
+    等待锚点优先级：用户最早待唱歌曲的入队时间 → 上次唱歌完成时间 → 入房时间
+    这样避免"早进房但迟迟不点歌的人被不公平插队"。
+    """
     now = now or datetime.now()
+
+    # 预计算：每个用户最早待唱歌曲的 created_at（入队时间）
+    # queue 已经是 waiting/pending 状态的快照，直接用
+    earliest_pending: dict[str, str] = {}
+    pending_counts: dict[str, int] = {}
+    for q in queue:
+        uid = str(q.get("user_id") or q.get("owner_id") or "")
+        if not uid:
+            continue
+        if str(q.get("status", "pending")) not in ("pending", "waiting"):
+            continue
+        pending_counts[uid] = pending_counts.get(uid, 0) + 1
+        created = q.get("created_at")
+        if created:
+            prev = earliest_pending.get(uid)
+            if not prev or str(created) < str(prev):
+                earliest_pending[uid] = str(created)
+
     stats = []
     for m in members:
         uid = str(m.get("id") or m.get("user_id") or "")
@@ -140,19 +162,16 @@ def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now
         if user_records:
             last_sung_at = user_records[0].get("sung_at") or user_records[0].get("created_at")
 
-        # Wait anchor: last sung time, or join time if never sung
-        anchor = last_sung_at or joined_at
+        # 等待锚点（三级回退，语义升级：更早入队的待唱 = 更该先排）
+        earliest_pending_created = earliest_pending.get(uid)
+        anchor = earliest_pending_created or last_sung_at or joined_at
         anchor_dt = _parse_ts(anchor)
         wait_minutes = 0
         if anchor_dt:
             wait_minutes = max(0, int((now - anchor_dt).total_seconds() // 60))
 
-        # Pending songs count (queue items for this user not singing/done)
-        pending = sum(
-            1 for q in queue
-            if str(q.get("user_id") or q.get("owner_id") or "") == uid
-            and q.get("status", "pending") in ("pending", "waiting")
-        )
+        # Pending songs count
+        pending = pending_counts.get(uid, 0)
 
         # Sung in current round?
         sung_this_round = any(
@@ -167,6 +186,7 @@ def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now
             "total_sings": total,
             "wait_minutes": wait_minutes,
             "last_sung_at": last_sung_at,
+            "earliest_pending_at": earliest_pending_created,  # 最早待唱入队时间（可能为空）
             "pending_songs": pending,
             "sung_in_current_round": sung_this_round,
             "is_scheduled": str(scheduled_id or "") == uid,
@@ -193,9 +213,15 @@ def _explain(candidate, candidates):
     same_level = [c for c in candidates if c["total_sings"] == candidate["total_sings"]]
     max_wait = max(c["wait_minutes"] for c in same_level) if same_level else 0
     if candidate["wait_minutes"] == max_wait and len(same_level) > 1:
-        parts.append(f"同次数里等待最久（{candidate['wait_minutes']} 分钟）")
+        # 区分等待起点：有待唱歌时从入队时间算，没有待唱时回退到上次唱完/入房时间
+        if candidate.get("earliest_pending_at"):
+            parts.append(f"同次数里最早入队的歌等了 {candidate['wait_minutes']} 分钟")
+        else:
+            parts.append(f"同次数里等待最久（{candidate['wait_minutes']} 分钟）")
     if not candidate["sung_in_current_round"]:
         parts.append("本轮还没有演唱")
+    if candidate.get("is_scheduled"):
+        parts.append("正在唱或已被标记为下一位")
     return "，".join(parts) if parts else "按稳定顺序排到队首"
 
 
