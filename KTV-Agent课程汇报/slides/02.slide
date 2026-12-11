@@ -1,0 +1,28 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F9FC', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 58, paddingBottom: 40 }}>
+    <Box style={{ flexDirection: 'column', gap: 6, marginBottom: 24 }}>
+      <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#0E3F8C' }}>目录 <span style={{ fontSize: 20, color: '#8B97A8', fontWeight: 'normal' }}>CONTENTS</span></Text>
+      <Text style={{ fontSize: 18, color: '#4A5568' }}>从"做了什么"到"为什么这么做"，逐条回应老师要求</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 14, flex: 1 }}>
+      {[
+        { n: '01', t: '项目概览 · 要求对照', d: '一句话讲清项目，逐条对齐作业硬性要求' },
+        { n: '02', t: '系统架构 · 从单机到云端', d: '技术选型与架构演进，读懂整体设计' },
+        { n: '03', t: '必做功能 · 循环 / 工具 / CPS', d: '逐行定位源码，讲清框架帮我做了什么' },
+        { n: '04', t: '加分与差异化 · 子 Agent / FairSing', d: '层级调度与完全自研的公平轮麦算法' },
+        { n: '05', t: '开发过程 · 难点攻关 · 源码地图', d: '投入、踩坑与独立思考的证据' },
+      ].map((it, i) => (
+        <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 22, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '18px 24px', flex: 1 }}>
+          <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#3D7BD9', width: 62 }}>{it.n}</Text>
+          <Box style={{ width: 4, height: 46, background: '#1E4FA8' }} />
+          <Box style={{ flexDirection: 'column', gap: 4, flex: 1 }}>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1A2230' }}>{it.t}</Text>
+            <Text style={{ fontSize: 17, color: '#4A5568' }}>{it.d}</Text>
+          </Box>
+          <FAIcon name='chevron-right' style={{ fill: '#1E4FA8', width: 24, height: 24 }} />
+        </Box>
+      ))}
+    </Box>
+  </Box>
+</Slide>

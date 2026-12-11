@@ -1,0 +1,39 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 6 }}>开发过程记录：投入与独立思考</Text>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 14 }}>完整对话与代码修改记录已归档在 docs/，这里给出浓缩时间线与四个关键踩坑</Text>
+    <Box style={{ flexDirection: 'row', gap: 14, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 4 }}>开发时间线</Text>
+        {[
+          { w: '第 1 周', t: '技术选型 + 单机原型：跑通循环 / 工具 / CPS，32 测试通过' },
+          { w: '第 1 周末', t: '真实 LLM 接入，四个子 Agent 端到端，FairSing 深化' },
+          { w: '第 2 周', t: '真实曲库 423 首、播放/收藏/登录/房间、云端同步' },
+          { w: '第 2 周末', t: '数据链路统一、AI 意图执行、实时调度面板、Render 上线' },
+        ].map((it, i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+            <Box style={{ background: '#1E4FA8', borderRadius: 5, padding: '3px 8px' }}><Text style={{ fontSize: 13, color: '#FFFFFF', fontWeight: 'bold' }}>{it.w}</Text></Box>
+            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.45, flex: 1 }}>{it.t}</Text>
+          </Box>
+        ))}
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 'auto' }}>记录文件：development_log.md · ai_conversations.md</Text>
+      </Box>
+      <Box style={{ flex: 1.1, flexDirection: 'column', gap: 8, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#A31F34', marginBottom: 4 }}>四个关键踩坑（问我最想听的）</Text>
+        {[
+          'Python 3.15 + smolagents 注解冲突 → 换 3.13 独立 venv',
+          '写事务里再开连接 → database is locked → 改单连接',
+          '工具调用必须 final_answer 才结束 → 假模型冒烟测试发现',
+          '"推荐并点歌"被识别成单纯点歌 → 调整意图顺序 + 先搜再点兜底',
+        ].map((t, i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+            <Text style={{ fontSize: 16, color: '#D9534F', fontWeight: 'bold' }}>{i + 1}.</Text>
+            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.45, flex: 1 }}>{t}</Text>
+          </Box>
+        ))}
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 'auto' }}>每个坑都定位到根因，不是绕过——这是独立思考的证据</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

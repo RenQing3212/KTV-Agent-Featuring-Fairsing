@@ -1,0 +1,29 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E3F8C', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 10, background: '#FFC107' }} />
+  <Box style={{ flexDirection: 'column', justifyContent: 'space-between', height: '100%', paddingTop: 96, paddingBottom: 52 }}>
+    <Box style={{ flexDirection: 'column', gap: 18 }}>
+      <Text style={{ fontSize: 58, fontWeight: 'bold', color: '#FFFFFF' }}>总结</Text>
+      <Text style={{ fontSize: 26, color: '#E8EFF8', lineHeight: 1.7 }}>我没有只把开源项目跑起来，而是<span style={{ fontWeight: 'bold', color: '#FFC107' }}>读懂了它的工作循环、工具机制与 CPS</span>，</Text>
+      <Text style={{ fontSize: 26, color: '#E8EFF8', lineHeight: 1.7 }}>再在此基础上做出<span style={{ fontWeight: 'bold', color: '#FFC107' }}>完全自研的 FairSing 公平轮麦</span>与云端协同架构。</Text>
+      <Box style={{ flexDirection: 'row', gap: 16, marginTop: 10 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.12)', borderRadius: 8, padding: '12px 18px' }}>
+          <FAIcon name='check-circle' style={{ fill: '#FFC107', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 18, color: '#FFFFFF' }}>必做三项：循环 · 工具 · CPS</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.12)', borderRadius: 8, padding: '12px 18px' }}>
+          <FAIcon name='check-circle' style={{ fill: '#FFC107', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 18, color: '#FFFFFF' }}>加分：四个子 Agent 层级调度</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.12)', borderRadius: 8, padding: '12px 18px' }}>
+          <FAIcon name='check-circle' style={{ fill: '#FFC107', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 18, color: '#FFFFFF' }}>差异化：FairSing 公平轮麦</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontSize: 46, fontWeight: 'bold', color: '#FFFFFF' }}>谢谢老师，欢迎提问</Text>
+      <Box style={{ height: 2, background: 'rgba(255,255,255,0.3)' }} />
+      <Text style={{ fontSize: 17, color: '#E8EFF8' }}>源码：github.com/RenQing3212/KTV-Agent-Featuring-Fairsing　·　演示：ktv-agent-featuring-fairsing.onrender.com</Text>
+    </Box>
+  </Box>
+</Slide>

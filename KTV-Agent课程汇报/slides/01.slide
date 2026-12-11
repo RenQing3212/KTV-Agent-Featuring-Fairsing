@@ -1,0 +1,21 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 14, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', justifyContent: 'space-between', height: '100%', paddingTop: 78, paddingBottom: 44 }}>
+    <Box style={{ flexDirection: 'column', gap: 16 }}>
+      <Text style={{ fontSize: 18, color: '#1E4FA8', letterSpacing: 3, fontWeight: 'bold' }}>OPEN AGENT COURSE · FINAL PROJECT</Text>
+      <Text style={{ fontSize: 64, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.15 }}>声场 · KTV 智能点歌 Agent</Text>
+      <Text style={{ fontSize: 24, color: '#3D7BD9', fontFamily: 'Times New Roman, serif' }}>An LLM-Powered KTV Agent Built on smolagents</Text>
+      <Box style={{ width: 96, height: 5, background: '#FFC107', marginTop: 4 }} />
+      <Text style={{ fontSize: 23, color: '#4A5568', lineHeight: 1.6 }}>用大模型听懂一句话，完成找歌、点歌、排麦、播放的完整工作循环</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 12 }}>
+      <Box style={{ height: 1, background: '#D6DCE5' }} />
+      <Box style={{ flexDirection: 'row', gap: 56, alignItems: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#1A2230' }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>汇报人 </span>RenQing3212</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230' }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>课程 </span>Agent 开放性大作业</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230' }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>时间 </span>2026 年 12 月</Text>
+      </Box>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>源码：github.com/RenQing3212/KTV-Agent-Featuring-Fairsing　·　在线演示：ktv-agent-featuring-fairsing.onrender.com</Text>
+    </Box>
+  </Box>
+</Slide>

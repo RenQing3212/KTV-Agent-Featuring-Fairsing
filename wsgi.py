@@ -379,61 +379,66 @@ def _serve_file(name):
     return resp
 
 
-# ---------- WorkBuddy API Proxy ----------
-# Frontend calls /api/wb/* which Flask forwards to workbuddy.host
-# This bypasses workbuddy's broken OPTIONS preflight handling (returns 403)
-
-_WB_ORIGIN = "https://ktv-room.app.workbuddy.host"
-_PROXY_HEADERS_FORWARD = {
-    "authorization", "content-type", "apikey", "x-workbuddy-publishable-key",
-    "x-request-id", "x-client-info",
-}
-
+# ---------- Local KTV Storage (replaces WorkBuddy Cloud) ----------
+# 原 proxy 转发到 workbuddy.host 已被其"链接已失效"取消，
+# 现在 Flask 内置 SQLite 存储 + WorkBuddy SDK 兼容层，
+# 前端 SDK endpoint 和调用方式完全不变。
 
 @app.route("/api/wb/<path:wb_path>", methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"])
 def proxy_workbuddy(wb_path):
-    """Reverse proxy for WorkBuddy Cloud SDK API calls."""
-    # Build upstream URL
-    upstream = f"{_WB_ORIGIN}/{wb_path}"
-    if request.query_string:
-        upstream += "?" + request.query_string.decode("utf-8", errors="replace")
+    """Intercept WorkBuddy Cloud SDK calls — dispatch to local SQLite handlers.
 
-    # Forward selected headers (strip hop-by-hop + host/origin)
-    fwd_headers = {}
-    for k, v in request.headers:
-        kl = k.lower()
-        if kl in _PROXY_HEADERS_FORWARD or kl.startswith("x-"):
-            fwd_headers[k] = v
-    fwd_headers["Host"] = "ktv-room.app.workbuddy.host"
-
-    body = request.get_data() if request.method != "GET" else None
+    SDK path patterns (wb_path after /api/wb/ prefix stripped):
+      /.cloud/database/rest     → ktv_local_store.handle_database_rest
+      /.cloud/auth/v1/*         → ktv_local_auth.handle_auth
+      /.cloud/storage/*         → stub (returns empty success, frontend doesn't use storage)
+      /.cloud/llm/*             → stub (frontend doesn't use LLM path)
+    """
+    # OPTIONS preflight → let Flask after_request handle it
+    if request.method == "OPTIONS":
+        return _make_wb_response({"data": None, "error": None})
 
     try:
-        req = urllib.request.Request(upstream, data=body, headers=fwd_headers, method=request.method)
-        resp = urllib.request.urlopen(req, timeout=30)
-        status = resp.status
-        upstream_body = resp.read()
-        upstream_headers = dict(resp.headers)
-    except urllib.error.HTTPError as e:
-        status = e.code
-        upstream_body = e.read() if hasattr(e, "read") else b""
-        upstream_headers = dict(e.headers) if hasattr(e, "headers") else {}
+        body = request.get_json(force=True, silent=True) or {}
+    except Exception:
+        body = {}
+    headers = {k: v for k, v in request.headers}
+
+    try:
+        if ".cloud/database/rest" in wb_path or wb_path.endswith("/database/rest"):
+            from ktv_local_store import handle_database_rest
+            resp_data = handle_database_rest(body)
+            return _make_wb_response(resp_data)
+
+        if ".cloud/auth" in wb_path or "/auth/" in wb_path:
+            from ktv_local_auth import handle_auth, _extract_session_from_response
+            # Extract path suffix after ".cloud/auth/"
+            auth_path = wb_path.split(".cloud/auth/", 1)[-1] if ".cloud/auth/" in wb_path else wb_path.split("/auth/", 1)[-1]
+            resp_data = handle_auth(auth_path, body, headers)
+            # Set session token on response header if auth returned one
+            session_token = _extract_session_from_response(resp_data)
+            return _make_wb_response(resp_data, session_token=session_token)
+
+        # storage, llm — return empty success (frontend doesn't use these)
+        return _make_wb_response({"data": None, "error": None})
+
     except Exception as e:
-        return jsonify({"error": f"proxy upstream error: {e}"}), 502
+        import traceback
+        traceback.print_exc()
+        return _make_wb_response({"data": None, "error": {"code": "internal_error", "message": str(e)}}, status=500)
 
-    # Build response — forward body + safe headers
-    skip_hop = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization",
-                "te", "trailers", "transfer-encoding", "upgrade", "content-encoding",
-                "server", "date", "access-control-allow-origin", "set-cookie"}
-    out_headers = {}
-    for k, v in upstream_headers.items():
-        if k.lower() not in skip_hop:
-            out_headers[k] = v
 
-    # Always add CORS headers (Flask already handles OPTIONS via after_request too)
-    out_headers["Access-Control-Allow-Origin"] = "*"
-
-    return Response(upstream_body, status=status, headers=out_headers)
+def _make_wb_response(data: dict, status=200, session_token: str | None = None):
+    """Build WorkBuddy-compatible JSON response."""
+    resp = jsonify(data)
+    resp.status_code = status
+    resp.headers["Access-Control-Allow-Origin"] = "*"
+    resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, x-wb-webapp-access-key"
+    resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, PATCH, OPTIONS"
+    # Set-Cookie for session if present — SDK reads it from response cookie
+    if session_token:
+        resp.set_cookie("wb_session", session_token, httponly=False, samesite="Lax")
+    return resp
 
 
 # ---------- CORS (for local dev only — on Render same origin) ----------

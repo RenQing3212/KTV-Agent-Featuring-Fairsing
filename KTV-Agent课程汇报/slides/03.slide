@@ -1,0 +1,28 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 36 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 8 }}>项目概览：一句话，三个亮点</Text>
+    <Box style={{ background: '#E8EFF8', borderLeft: '6px solid #1E4FA8', borderRadius: 6, padding: '18px 24px', marginBottom: 22 }}>
+      <Text style={{ fontSize: 23, color: '#1A2230', lineHeight: 1.55 }}>这是一个<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>真正能多人一起用</span>的智能 KTV：说出"推荐三首适合聚会的中文歌并加入队列"，Agent 会自己分多步找歌、点歌、排麦、播放。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      {[
+        { icon: 'comment', t: '自然语言驱动', d: 'DeepSeek + smolagents，听懂一句话就完成多步操作；思考过程可折叠展开，看得见每一步。' },
+        { icon: 'users', t: '多人房间实时同步', d: '云端唯一权威队列，2 秒轮询；登录、房间、收藏、个人统计全部真实落库。' },
+        { icon: 'balance-scale', t: 'FairSing 公平轮麦', d: '完全自研调度算法，回答"下一位是谁、为什么是他"，同唱次数比等待时长。' },
+      ].map((it, i) => (
+        <Box key={i} style={{ flex: 1, flexDirection: 'column', gap: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 22 }}>
+          <Box style={{ width: 54, height: 54, borderRadius: 12, background: '#E8EFF8', justifyContent: 'center', alignItems: 'center' }}>
+            <FAIcon name={it.icon} style={{ fill: '#1E4FA8', width: 28, height: 28 }} />
+          </Box>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>{it.t}</Text>
+          <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6, flex: 1 }}>{it.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 18, background: '#0E3F8C', borderRadius: 8, padding: '14px 22px' }}>
+      <FAIcon name='globe' style={{ fill: '#FFFFFF', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#FFFFFF' }}>在线演示：ktv-agent-featuring-fairsing.onrender.com　（我已完成上台汇报准备）</Text>
+    </Box>
+  </Box>
+</Slide>

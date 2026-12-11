@@ -1,0 +1,49 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>必做② 工具使用</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>老师必考</Text></Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1.05, flexDirection: 'column', gap: 10 }}>
+        <Box style={{ background: '#E8EFF8', border: '1px solid #1E4FA8', borderRadius: 10, padding: 16, flex: 1 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 8 }}>@tool 装饰器做了什么？</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.7 }}>本质是<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>读函数签名 + docstring，反射生成 JSON Schema</span>。所以工具函数必须写类型注解、docstring 必须有 Args 段，否则注册时报 TypeHintParsingException。</Text>
+        </Box>
+        <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16, flex: 1 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 8 }}>为什么返回 JSON 字符串？</Text>
+          <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.7 }}>模型看到的是文本，字符串最稳定；长字段做截断，避免一次工具返回几千 token 撑爆上下文。业务函数统一返回 <span style={{ fontWeight: 'bold' }}>{'{"ok":false,"message":"..."}'}</span>，不抛异常。</Text>
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+        <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16, flex: 1 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 10 }}>工具清单（本地模式 9 个）</Text>
+          <Box style={{ flexDirection: 'column', gap: 7 }}>
+            {[
+              'search_songs · 多条件检索',
+              'recommend_songs · 场景加权推荐',
+              'add / remove / get_queue · 队列',
+              'schedule_next · FairSing 轮麦',
+              'mark_song_sung · 记录演唱',
+              'play_song · 播放控制',
+            ].map((t, i) => (
+              <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <FAIcon name='check' style={{ fill: '#1E4FA8', width: 18, height: 18 }} />
+                <Text style={{ fontSize: 16, color: '#1A2230' }}>{t}</Text>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+        <Box style={{ background: '#FFFFFF', border: '2px solid #3D7BD9', borderRadius: 10, padding: 16, flex: 1 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 6 }}>云端模式的巧思：写操作变意图</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.6 }}>cloud_tools.py 里写工具只记录 add/remove/pin/play <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>intents</span>，由前端执行并写回云端——避免 Agent 和手动点歌出现两套队列。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>工具层全部是普通 Python 函数，不依赖框架——所以 32 个测试能脱离大模型快速跑完。</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -12,6 +12,9 @@ __pycache__/
 # Data
 data/*.db
 data/*.db-journal
+ktv_local.db
+ktv_local.db-wal
+ktv_local.db-shm
 
 # OS
 .DS_Store

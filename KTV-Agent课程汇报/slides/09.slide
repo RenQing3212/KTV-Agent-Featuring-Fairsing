@@ -1,0 +1,37 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>加分项 · 子 Agent 层级调度</Text>
+      <Box style={{ background: '#FFC107', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#1A2230', fontWeight: 'bold' }}>加分</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 14 }}>主 Agent 负责分派，四个专职子 Agent 各司其职——职责边界清晰，可组合完成多步任务</Text>
+    <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 18px', marginBottom: 14 }}>
+      <svg width={1120} height={92} viewBox='0 0 1120 92'>
+        <rect x='445' y='12' width='230' height='44' rx='10' fill='#0E3F8C' stroke='#0E3F8C' strokeWidth='2' />
+        <text x='560' y='40' fontSize='17' fill='#FFFFFF' textAnchor='middle' fontWeight='bold'>主 Agent · 任务分派</text>
+        <path d='M560 56 L560 70 M160 70 L960 70 M160 70 L160 78 M400 70 L400 78 M720 70 L720 78 M960 70 L960 78' stroke='#3D7BD9' strokeWidth='2' fill='none' />
+        <text x='560' y='69' fontSize='12' fill='#4A5568' textAnchor='middle'>managed_agents</text>
+      </svg>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 14, flex: 1 }}>
+      {[
+        { n: 'song_finder', t: '找歌专员', d: '只拿搜索 + 推荐工具；给它歌手、场景、语种，返回候选清单。它不会点歌。', icon: 'search' },
+        { n: 'queue_manager', t: '队列专员', d: '只负责把歌加入 / 删除 / 查看队列；不推荐歌，也不判断谁先唱。', icon: 'list' },
+        { n: 'fair_scheduler', t: '轮麦专员', d: '只负责按 FairSing 安排下一位、把歌唱完记为一条记录。', icon: 'balance-scale' },
+        { n: 'playback_controller', t: '播放专员', d: '用户说"播放 / 唱 X / 下一首 / 切歌"时交给它，不碰找歌和队列。', icon: 'play' },
+      ].map((it, i) => (
+        <Box key={i} style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#E8EFF8', border: '1px solid #1E4FA8', borderRadius: 10, padding: 16 }}>
+          <FAIcon name={it.icon} style={{ fill: '#1E4FA8', width: 28, height: 28 }} />
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>{it.t}</Text>
+          <Text style={{ fontSize: 13, color: '#3D7BD9', fontFamily: 'Consolas, monospace' }}>{it.n}</Text>
+          <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.55, flex: 1 }}>{it.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14, background: '#FFF8E1', borderRadius: 8, padding: '12px 18px' }}>
+      <FAIcon name='info-circle' style={{ fill: '#B8860B', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 17, color: '#1A2230' }}>默认关闭、可用 KTV_SUB_AGENTS=1 开启：每个子 Agent 都是独立多步循环，token 与延迟翻倍；单 Agent + 全量工具已能完成同样任务，演示更稳。</Text>
+    </Box>
+  </Box>
+</Slide>

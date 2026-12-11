@@ -1,0 +1,49 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>必做① 工作循环</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>老师必考</Text></Box>
+    </Box>
+    <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '14px 18px', marginBottom: 14 }}>
+      <svg width={1120} height={132} viewBox='0 0 1120 132'>
+        <rect x='8' y='28' width='150' height='52' rx='10' fill='#E8EFF8' stroke='#1E4FA8' strokeWidth='2' />
+        <text x='83' y='60' fontSize='16' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>用户任务</text>
+        <path d='M158 54 L198 54' stroke='#1E4FA8' strokeWidth='2' fill='none' /><polygon points='198,54 190,49 190,59' fill='#1E4FA8' />
+        <rect x='204' y='28' width='215' height='52' rx='10' fill='#FFFFFF' stroke='#3D7BD9' strokeWidth='2' />
+        <text x='311' y='53' fontSize='15' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>拼上下文 → 模型生成</text>
+        <text x='311' y='71' fontSize='12' fill='#4A5568' textAnchor='middle'>write_memory → generate()</text>
+        <path d='M419 54 L459 54' stroke='#1E4FA8' strokeWidth='2' fill='none' /><polygon points='459,54 451,49 451,59' fill='#1E4FA8' />
+        <rect x='465' y='28' width='200' height='52' rx='10' fill='#FFFFFF' stroke='#3D7BD9' strokeWidth='2' />
+        <text x='565' y='53' fontSize='15' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>解析并执行工具</text>
+        <text x='565' y='71' fontSize='12' fill='#4A5568' textAnchor='middle'>tool_calls → forward()</text>
+        <path d='M665 54 L705 54' stroke='#1E4FA8' strokeWidth='2' fill='none' /><polygon points='705,54 697,49 697,59' fill='#1E4FA8' />
+        <rect x='711' y='28' width='205' height='52' rx='10' fill='#FFFFFF' stroke='#3D7BD9' strokeWidth='2' />
+        <text x='813' y='53' fontSize='15' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>写回观察 → 判断</text>
+        <text x='813' y='71' fontSize='12' fill='#4A5568' textAnchor='middle'>ActionStep.observations</text>
+        <path d='M916 54 L956 54' stroke='#1E4FA8' strokeWidth='2' fill='none' /><polygon points='956,54 948,49 948,59' fill='#1E4FA8' />
+        <rect x='962' y='28' width='150' height='52' rx='10' fill='#E8EFF8' stroke='#1E4FA8' strokeWidth='2' />
+        <text x='1037' y='53' fontSize='15' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>final_answer</text>
+        <text x='1037' y='71' fontSize='12' fill='#4A5568' textAnchor='middle'>终止循环</text>
+        <path d='M565 80 C565 116 311 116 311 82' stroke='#D9534F' strokeWidth='2' fill='none' strokeDasharray='5,4' />
+        <text x='440' y='124' fontSize='13' fill='#D9534F' textAnchor='middle'>未结束 → 带着观察继续下一轮（max_steps=8 防死循环）</text>
+      </svg>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>LLM 路径 · 框架驱动</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.7 }}>循环由 smolagents 的 <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>_run_stream()</span> 驱动，核心循环体在 <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>_step_stream()</span>：拼上下文、生成、解析工具调用、执行、写回观察，直到调用 final_answer。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>源码：source_analysis.md 第 1 节（逐行读过）</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>离线路径 · 我自己写的</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.7 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>offline_agent.py</span> 用关键词识别意图，再调用<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>同一套工具</span>。例如"推荐并点歌"会产生两步工具调用，不是一次回答。没有 API Key 也能完整演示。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>价值：两条路径共用 tools/，差异只在"谁决策"</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>可观测性：extract_steps() 把每个 ActionStep 摊开，前端逐条展示"第几步调了什么、拿到什么"。</Text>
+    </Box>
+  </Box>
+</Slide>

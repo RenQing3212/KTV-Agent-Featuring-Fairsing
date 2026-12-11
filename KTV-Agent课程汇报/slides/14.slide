@@ -1,0 +1,29 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 6 }}>源码地图：老师问到哪，我指到哪</Text>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 14 }}>"深度提问源码"的应对表——每个功能都有唯一明确的源码位置</Text>
+    <Box style={{ flex: 1 }}>
+      <Table
+        style={{ width: '100%', height: '100%' }}
+        defaultTextStyle={{ fontSize: 16, textAlign: 'left', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E5E7EB' }, right: { width: 1, color: '#E5E7EB' }, top: { width: 1, color: '#E5E7EB' }, bottom: { width: 1, color: '#E5E7EB' } } }}
+        cells={[
+          [ { text: '老师可能问', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }, { text: '源码文件', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }, { text: '关键函数 / 类', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } } ],
+          [ { text: '工作循环在哪？' }, { text: 'agent/ktv_agent.py', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'build_agent / extract_steps', cellStyle: { background: { color: '#F7F9FC' } } } ],
+          [ { text: '框架循环源码读过吗？' }, { text: 'docs/source_analysis.md' }, { text: '_run_stream / _step_stream' } ],
+          [ { text: '工具怎么注册？', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'agent/tool_registry.py', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '@tool 反射 schema', cellStyle: { background: { color: '#F7F9FC' } } } ],
+          [ { text: 'CPS / 设备驱动？' }, { text: 'agent/cps.py · cps/' }, { text: 'CPSScheduler / BaseDeviceDriver' } ],
+          [ { text: '子 Agent 怎么分层？', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'agent/ktv_agent.py', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'build_specialist_agents', cellStyle: { background: { color: '#F7F9FC' } } } ],
+          [ { text: 'FairSing 算法？' }, { text: 'tools/fair_scheduler.py' }, { text: '排序键 / _maybe_advance_round' } ],
+          [ { text: 'AI 与手动队列一致？', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'agent/cloud_tools.py', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'drain_intents', cellStyle: { background: { color: '#F7F9FC' } } } ],
+          [ { text: '部署 / 云代理？' }, { text: 'wsgi.py · render.yaml' }, { text: 'proxy_workbuddy / gunicorn' } ],
+        ]}
+      />
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>docs/ 里另有 defense_questions.md（逐问逐答）与 development_log.md（完整过程记录）。</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,33 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 16 }}>测试与线上验证：能跑、能用、能演示</Text>
+    <Box style={{ flexDirection: 'row', gap: 18, marginBottom: 16 }}>
+      {[
+        { n: '32', u: '个单元测试', d: '调度 / 工具 / Agent / CPS 全覆盖', icon: 'check-circle' },
+        { n: '423', u: '首真实曲库', d: '带标签、分风格、真实专辑封面', icon: 'music' },
+        { n: '4', u: '个专职子 Agent', d: '层级调度，职责边界清晰', icon: 'sitemap' },
+        { n: '2s', u: '房间轮询同步', d: '多人实时看到同一队列', icon: 'sync' },
+      ].map((k, i) => (
+        <Box key={i} style={{ flex: 1, flexDirection: 'column', alignItems: 'center', gap: 4, background: '#E8EFF8', border: '1px solid #1E4FA8', borderRadius: 10, padding: '16px 10px' }}>
+          <FAIcon name={k.icon} style={{ fill: '#1E4FA8', width: 26, height: 26 }} />
+          <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#0E3F8C' }}>{k.n}</Text>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>{k.u}</Text>
+          <Text style={{ fontSize: 14, color: '#4A5568', textAlign: 'center' }}>{k.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 4 }}>测试怎么做的</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.65 }}>pytest tests -q 全通过。每个用例用 tmp_path + KTV_DB_PATH 隔离数据库，互不干扰；调度算法测试不碰大模型，2 秒内跑完。异常隔离、服务降级、优先级顺序都有专门断言。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>tests/test_scheduler.py · test_tools.py · test_agent.py</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#E8EFF8', border: '1px solid #1E4FA8', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 4 }}>线上真实链路验证</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.65 }}>Render 部署（git push 自动发布）：页面 HTTP 200、/health 正常、/chat 代理可通；手机号验证码注册、登录、创建/加入房间、同房同步、AI 点歌全部走通真实云服务。</Text>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold', marginTop: 'auto' }}>ktv-agent-featuring-fairsing.onrender.com</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

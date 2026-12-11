@@ -1,0 +1,27 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 36 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 4 }}>作业要求 → 我的实现：逐条对齐</Text>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 16 }}>老师的每一项要求，都能在源码里找到对应位置</Text>
+    <Box style={{ flex: 1 }}>
+      <Table
+        style={{ width: '100%', height: '100%' }}
+        defaultTextStyle={{ fontSize: 17, textAlign: 'left', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E5E7EB' }, right: { width: 1, color: '#E5E7EB' }, top: { width: 1, color: '#E5E7EB' }, bottom: { width: 1, color: '#E5E7EB' } } }}
+        cells={[
+          [ { text: '老师要求', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }, { text: '我的实现', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }, { text: '源码位置', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } } ],
+          [ { text: '必做 · 工作循环' }, { text: 'smolagents 多步循环 + 离线兜底，每步可观测' }, { text: 'ktv_agent.py' } ],
+          [ { text: '必做 · 工具使用', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '@tool 反射生成 schema，工具层与框架解耦', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'tool_registry.py', cellStyle: { background: { color: '#F7F9FC' } } } ],
+          [ { text: '必做 · CPS' }, { text: '优先级仲裁 + 协同切换 + 可插拔设备驱动' }, { text: 'cps.py / cps/' } ],
+          [ { text: '加分 · 子Agent层级', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '4 个专职子 Agent，managed_agents 层级调度', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'ktv_agent.py', cellStyle: { background: { color: '#F7F9FC' } } } ],
+          [ { text: '硬性 · 自定义功能' }, { text: 'FairSing 公平轮麦，约 250 行完全自研' }, { text: 'fair_scheduler.py' } ],
+          [ { text: '提交 · 源码 + 过程记录', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '完整仓库 + 开发日志 + 答辩问答 + 对话记录', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'docs/', cellStyle: { background: { color: '#F7F9FC' } } } ],
+        ]}
+      />
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：不做"聊天机器人"，而是做一个能读源码、能讲清每一步的 Agent APP。</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,43 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>硬性差异化 · FairSing 公平轮麦</Text>
+      <Box style={{ background: '#D9534F', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>完全自研</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 14 }}>普通点歌只往队尾追加；FairSing 决定"谁先唱"，并回答"为什么是他"</Text>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 2 }}>排序键（稳定全序）</Text>
+        <Box style={{ background: '#0E3F8C', borderRadius: 6, padding: '10px 12px' }}>
+          <Text style={{ fontSize: 15, color: '#FFFFFF', fontFamily: 'Consolas, monospace', lineHeight: 1.5 }}>(是否已安排, 演唱总次数,<br />最近演唱时间, 本轮是否唱过, user_id)</Text>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>次数少的优先 → 等得久的优先 → 本轮没唱过的优先 → <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>user_id 兜底保证稳定</span>：相同输入永远相同输出，可以直接写断言测试。</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 7, background: '#E8EFF8', border: '1px solid #1E4FA8', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 2 }}>五条公平规则</Text>
+        {[
+          '① 演唱次数最少的人优先',
+          '② 次数相同，等待最久的优先',
+          '③ 仍相同，本轮没唱过的优先',
+          '④ 已离场 / 没点歌的人跳过',
+          '⑤ 已安排未开唱者本轮不重复',
+        ].map((r, i) => (
+          <Text key={i} style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.4 }}>{r}</Text>
+        ))}
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 2 }}>页面上的"调度依据"</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>演唱队列右侧实时面板，最多 4 位：歌手 / 已唱 / 等待时间 / 排名。数据来自当前房间真实队列，无人时为空。</Text>
+        <Box style={{ background: '#FFFFFF', border: '1px solid #E5E7EB', borderRadius: 6, padding: 8 }}>
+          <Text style={{ fontSize: 13, color: '#1A2230', fontFamily: 'Consolas, monospace', lineHeight: 1.5 }}>已唱次数 ← 云端 done 记录<br />等待时间 ← created_at 实时算<br />排名 ← 已唱少 / 等待久</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 'auto' }}>核心：tools/fair_scheduler.py 约 250 行，全部自研</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>老师能看到"下一位是谁 + 为什么是他"，让"算法公平"有现场证据，不是一张示意图。</Text>
+    </Box>
+  </Box>
+</Slide>
