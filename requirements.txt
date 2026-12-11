@@ -1,15 +1,18 @@
-# Agent 框架：工作循环、工具调用、多步执行。
-# [openai] extra 拉起 OpenAIModel 所需的 openai + pydantic + tiktoken。
-# 若跑离线 Agent（KTV_API_KEY 留空），去掉 [openai] 也能启动。
-smolagents[openai]>=1.26.0
-# 前端（>=1.37 提供 st.fragment(run_every=...)，用于多端同房间定时同步共享数据）
-streamlit>=1.68.0
-# 环境变量
-python-dotenv>=1.0.0
-# HTTP 中控驱动（接真实外设/中控服务时用到）
-requests>=2.28
-# Render 云部署：Flask + gunicorn
+# === Render 生产必需 ===
+# Flask + gunicorn — wsgi.py 入口
 flask>=2.3
 gunicorn>=21.2
-# 测试
-pytest>=8.0.0
+
+# Agent 框架：工作循环、工具调用、多步执行
+# [openai] extra 拉起 OpenAIModel 所需的 openai + pydantic + tiktoken
+smolagents[openai]>=1.26.0
+
+# 环境变量
+python-dotenv>=1.0.0
+
+# HTTP 中控驱动（接真实外设/中控服务时用到）
+requests>=2.28
+
+# === 以下仅本地调试用，Render 不装 ===
+# streamlit>=1.68.0   # app.py (Streamlit 调试入口) 用，非交付
+# pytest>=8.0.0       # tests/ 单元测试用

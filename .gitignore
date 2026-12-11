@@ -1,21 +1,44 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
-data/*.db
-data/*.db-journal
+
+# Env & secrets
 .env
 .streamlit/secrets.toml
+
+# Data
+data/*.db
+data/*.db-journal
+
+# OS
 .DS_Store
 .idea/
 .vscode/
+
+# Logs
 *.log
 .bak_songs/
+
+# Tunnel tools & temp
 cloudflared.exe
 cloudflared-windows-amd64.exe
 lt_stdout.txt
 lt*.txt
+
+# Node (used for localtunnel only)
 node_modules/
 package.json
 package-lock.json
+
+# One-off debugging scripts (not part of deliverable)
+check_*.py
+test_*.py
+wait_and_check.py
+debug_sdk.py
+deploy_vercel.py
+final_check.py
+serveo_via_proxy.py
+proxy_tunnel.py
