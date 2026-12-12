@@ -159,7 +159,7 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 .fair-demo-table th:last-child,.fair-demo-table td:last-child{text-align:center}
 .fair-demo-foot{margin-top:12px;font-size:9px;color:#77717b;line-height:1.6}
 </style></head>
-<body><button class="ai-fab" id="ai-fab" title="和 AI 说一句点歌">✦</button><section class="ai-panel" id="ai-panel"><div class="ai-head"><span class="dot off" id="ai-dot"></span><div><b>AI 点歌助手</b><small id="ai-mode">连接中…</small></div><span class="spacer"></span><button class="close" id="ai-close" title="收起">×</button></div><div class="ai-msgs" id="ai-msgs"><div class="ai-msg system">用一句话点歌、删歌、播放，例如"推荐三首周杰伦的歌加到队列"。</div></div><div class="ai-quick"><button>推荐三首周杰伦的歌加到队列</button><button>播放晴天</button><button>删掉我的队列里的后来</button><button>下一首</button></div><div class="ai-input"><input id="ai-text" placeholder="说一句话点歌…" autocomplete="off"><button id="ai-mic" class="mic-btn" title="语音输入" aria-label="语音输入">🎤</button><button id="ai-send" title="发送">➤</button></div></section><div class="auth-shell" id="auth-screen"><div class="auth-layout"><section class="auth-showcase"><a class="auth-brand" href="#"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></a><div class="auth-showcase-copy"><div class="eyebrow">YOUR NIGHT · YOUR STAGE</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。登录声场，和喜欢的人一起唱喜欢的歌。</p><div class="auth-feature"><span>01</span><div><b>一首歌，点亮整个夜晚</b><small>海量曲库 · 智能推荐 · 公平轮麦</small></div></div></div><div class="auth-orbit"><span>♫</span></div><div class="auth-footnote">SING TOGETHER, STAY FOREVER.</div></section><section class="auth-panel-wrap"><div class="auth-panel"><div class="auth-panel-heading"><div class="eyebrow">WELCOME BACK</div><h2>欢迎回来</h2><p>登录账号，继续今晚的音乐。</p></div><div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-view="login">密码登录</button><button type="button" class="auth-tab" data-auth-view="otp">验证码登录</button><button type="button" class="auth-tab" data-auth-view="register">立即注册</button></div><div id="auth-message" class="auth-message" role="status"></div><div id="login-pane"><form id="account-login-form" class="auth-form"><label for="login-account">账号</label><input id="login-account" autocomplete="username" placeholder="请输入注册时的手机号或邮箱"><label for="login-password">密码</label><input id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码"><div class="form-help">手机号或邮箱 + 密码登录</div><button class="auth-submit" type="submit">登 录 <span>→</span></button></form><div class="auth-switch">还没有账号？ <button type="button" data-auth-view="register">立即注册</button></div></div><div id="otp-pane" class="hidden"><form id="otp-login-form" class="auth-form"><label for="otp-phone">手机号</label><input id="otp-phone" inputmode="numeric" autocomplete="tel" placeholder="请输入 11 位手机号"><div id="otp-code-wrap" class="code-field"><input id="otp-code" inputmode="numeric" placeholder="请输入验证码"><button type="button" id="otp-code-btn">获取验证码</button></div><div class="form-help" id="otp-help">输入手机号获取验证码即可登录，没有账号会自动创建</div><button class="auth-submit" type="submit">登 录 <span>→</span></button></form><div class="auth-switch">还没有账号？ <button type="button" data-auth-view="register">立即注册</button> · <button type="button" data-auth-view="login">密码登录</button></div></div><div id="register-pane" class="hidden"><form id="register-form" class="auth-form"><label for="register-name">账号名称</label><input id="register-name" autocomplete="nickname" placeholder="登录后在房间显示的名称"><label for="register-account">手机号或邮箱</label><input id="register-account" autocomplete="username" placeholder="11 位手机号或电子邮箱"><label for="register-password">设置密码</label><input id="register-password" type="password" autocomplete="new-password" placeholder="至少 6 位密码"><label for="register-confirm">确认密码</label><input id="register-confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码"><div id="register-code-wrap" class="code-field hidden"><input id="register-code" inputmode="numeric" placeholder="请输入验证码"><button type="button" id="register-code-btn">获取验证码</button></div><div class="form-help" id="register-help">账号名称会显示在房间中；手机号或邮箱作为登录账号</div><button class="auth-submit" type="submit">创建账号 <span>→</span></button></form><div class="auth-switch">已经有账号？ <button type="button" data-auth-view="login">返回登录</button></div></div><div class="auth-legal">继续即表示你同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a></div></div></section></div></div><div class="app auth-locked"><header class="site-header"><div class="site-header-inner"><button class="site-brand" data-page="home"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></button><nav class="site-nav"><button class="active" data-page="home">首页</button><button data-page="songs">点歌</button><button data-page="playlists">歌单</button><button data-page="queue">演唱队列</button><button data-page="room">房间设备</button></nav><div class="site-tools"><button class="account-link" data-page="account"><span class="avatar" id="header-avatar" data-editable title="点击编辑账户名称">林</span><span id="header-account">个人中心　⌄</span></button><button id="logout-button" class="logout-link">退出登录</button></div></div></header>
+<body><button class="ai-fab" id="ai-fab" title="和 AI 说一句点歌">✦</button><section class="ai-panel" id="ai-panel"><div class="ai-head"><span class="dot off" id="ai-dot"></span><div><b>AI 点歌助手</b><small id="ai-mode">连接中…</small></div><span class="spacer"></span><button class="close" id="ai-close" title="收起">×</button></div><div class="ai-msgs" id="ai-msgs"><div class="ai-msg system">用一句话点歌、删歌、播放，例如"推荐三首周杰伦的歌加到队列"。</div></div><div class="ai-quick"><button>推荐三首周杰伦的歌加到队列</button><button>播放晴天</button><button>删掉我的队列里的后来</button><button>下一首</button></div><div class="ai-input"><input id="ai-text" placeholder="说一句话点歌…" autocomplete="off"><button id="ai-mic" class="mic-btn" title="语音输入" aria-label="语音输入">🎤</button><button id="ai-send" title="发送">➤</button></div></section><div class="auth-shell" id="auth-screen"><div class="auth-layout"><section class="auth-showcase"><a class="auth-brand" href="#"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></a><div class="auth-showcase-copy"><div class="eyebrow">YOUR NIGHT · YOUR STAGE</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。登录声场，和喜欢的人一起唱喜欢的歌。</p><div class="auth-feature"><span>01</span><div><b>一首歌，点亮整个夜晚</b><small>海量曲库 · 智能推荐 · 公平轮麦</small></div></div></div><div class="auth-orbit"><span>♫</span></div><div class="auth-footnote">SING TOGETHER, STAY FOREVER.</div></section><section class="auth-panel-wrap"><div class="auth-panel"><div class="auth-panel-heading"><div class="eyebrow">WELCOME BACK</div><h2>欢迎回来</h2><p>登录账号，继续今晚的音乐。</p></div><div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-view="login">密码登录</button><button type="button" class="auth-tab" data-auth-view="register">立即注册</button></div><div id="auth-message" class="auth-message" role="status"></div><div id="login-pane"><form id="account-login-form" class="auth-form"><label for="login-account">账号</label><input id="login-account" autocomplete="username" placeholder="请输入注册时的手机号或邮箱"><label for="login-password">密码</label><input id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码"><div class="form-help">手机号或邮箱 + 密码登录</div><button class="auth-submit" type="submit">登 录 <span>→</span></button></form><div class="auth-switch">还没有账号？ <button type="button" data-auth-view="register">立即注册</button></div></div><div id="register-pane" class="hidden"><form id="register-form" class="auth-form"><label for="register-name">账号名称</label><input id="register-name" autocomplete="nickname" placeholder="登录后在房间显示的名称"><label for="register-account">手机号或邮箱</label><input id="register-account" autocomplete="username" placeholder="11 位手机号或电子邮箱"><label for="register-password">设置密码</label><input id="register-password" type="password" autocomplete="new-password" placeholder="至少 6 位密码"><label for="register-confirm">确认密码</label><input id="register-confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码"><div class="form-help" id="register-help">账号名称会显示在房间中；手机号或邮箱作为登录账号</div><button class="auth-submit" type="submit">创建账号 <span>→</span></button></form><div class="auth-switch">已经有账号？ <button type="button" data-auth-view="login">返回登录</button></div></div><div class="auth-legal">继续即表示你同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a></div></div></section></div></div><div class="app auth-locked"><header class="site-header"><div class="site-header-inner"><button class="site-brand" data-page="home"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></button><nav class="site-nav"><button class="active" data-page="home">首页</button><button data-page="songs">点歌</button><button data-page="playlists">歌单</button><button data-page="queue">演唱队列</button><button data-page="room">房间设备</button></nav><div class="site-tools"><button class="account-link" data-page="account"><span class="avatar" id="header-avatar" data-editable title="点击编辑账户名称">林</span><span id="header-account">个人中心　⌄</span></button><button id="logout-button" class="logout-link">退出登录</button></div></div></header>
 <main>
 <section class="page active" id="page-home"><div class="eyebrow">YOUR NIGHT, YOUR STAGE</div><div class="hero"><div class="hero-copy"><div class="eyebrow" id="hero-time">TONIGHT · --:--</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。挑一首熟悉的，或者让灵感替你开场。</p><div class="hero-buttons" id="hero-buttons"><button class="primary" data-go="songs">开始点歌　↗</button><span id="room-entry-buttons" style="display:flex;gap:10px"></span></div></div><div class="hero-art"><span>♫</span></div></div>
 <div class="section-head"><div><h2>此刻想唱</h2><div class="sub">按心情选一组，让气氛自然发生</div></div><button class="text-button" data-go="playlists">全部歌单　→</button></div><div class="mood-row"><button class="chip selected">全部推荐</button><button class="chip">🎙 华语热唱</button><button class="chip">✦ 深夜抒情</button><button class="chip">◉ 派对升温</button><button class="chip">♡ 双人合唱</button></div>
@@ -222,6 +222,7 @@ if(cloud){
   }
   // 强制覆盖 —— SDK 原生 sendOtp/verifyOtp 仍调旧 WorkBuddy 云端（已失效），
   // 即使方法已存在也要用我们的本地 handler 版本替换
+  cloud.auth.signUp     = payload => _authPost('/v1/signup', payload);
   cloud.auth.sendOtp    = payload => _authPost('/v1/verification', payload);
   cloud.auth.verifyOtp  = payload => _authPost('/v1/verification/verify', payload);
   cloud.auth.getSession = ()      => _authPost('/v1/user/me');
@@ -940,7 +941,7 @@ aiHealth();
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();go('songs');$('#song-search').focus()}});
 // ===== 云服务登录、房间状态与同房点歌同步 =====
 let SESSION=null, USER=null, CURRENT_UID=null, CURRENT_ROOM=null, ROOM_POLL_TIMER=null, EVENT_LAST_ID=0;
-let PENDING_REGISTER_OTP=null, PENDING_LOGIN_OTP=null, AUTH_BUSY=false, USER_PROFILE=null, OTP_COUNTDOWN=0, OTP_TIMER=null;
+let AUTH_BUSY=false, USER_PROFILE=null;
 const PHONE_RE=/^1\d{10}$/, EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function requireCloud(){if(!cloud){authMsg('云登录组件未加载，请检查网络；本地预览无法完成真实登录','error');return false}return true}
 // 云接口偶尔会卡住：给每个请求加超时，避免主页房间按钮一直不出现
@@ -987,20 +988,6 @@ function setAuthBusy(btn,busy,label){
   if(!btn)return;btn.disabled=busy;
   if(busy){btn.dataset.oldHtml=btn.innerHTML;btn.textContent=label||'处理中…'}
   else if(btn.dataset.oldHtml){btn.innerHTML=btn.dataset.oldHtml;delete btn.dataset.oldHtml}
-}
-function startOtpCountdown(btn){
-  btn=btn||$('#register-code-btn');if(!btn)return;
-  clearInterval(OTP_TIMER);OTP_COUNTDOWN=60;
-  btn.disabled=true;btn.textContent='重新获取（60s）';
-  OTP_TIMER=setInterval(()=>{
-    OTP_COUNTDOWN--;
-    if(OTP_COUNTDOWN<=0){
-      clearInterval(OTP_TIMER);OTP_TIMER=null;OTP_COUNTDOWN=0;
-      btn.disabled=false;btn.textContent='获取验证码';
-    }else{
-      btn.textContent='重新获取（'+OTP_COUNTDOWN+'s）';
-    }
-  },1000);
 }
 async function currentUid(){
   if(USER&&(USER.id||USER.sub))return USER.id||USER.sub;
@@ -1075,9 +1062,8 @@ async function loadStats(){
   fixes.forEach(f=>{cloud.database.from('ktv_user_songs').update({song_title:f.song_title}).eq('id',f.id).catch(()=>{})});
 }
 function showAuthView(view){
-  const reg=view==='register',otp=view==='otp';
-  $('#login-pane').classList.toggle('hidden',reg||otp);
-  $('#otp-pane').classList.toggle('hidden',!otp);
+  const reg=view==='register';
+  $('#login-pane').classList.toggle('hidden',reg);
   $('#register-pane').classList.toggle('hidden',!reg);
   document.querySelectorAll('.auth-tabs [data-auth-view]').forEach(b=>b.classList.toggle('active',b.dataset.authView===view));
   authMsg('');
@@ -1345,42 +1331,6 @@ $('#account-login-form').addEventListener('submit',async e=>{
     authMsg('登录成功','success');await enterApp(session);
   }finally{AUTH_BUSY=false;setAuthBusy(btn,false)}
 });
-// ===== 手机号验证码登录：发码 → 填码 → verifyOtp 直接登录（老用户）或自动建号（新用户） =====
-$('#otp-phone').addEventListener('input',()=>{PENDING_LOGIN_OTP=null;$('#otp-help').textContent='输入手机号获取验证码即可登录，没有账号会自动创建'});
-async function sendLoginCode(){
-  if(!requireCloud())return;
-  const phone=$('#otp-phone').value.trim();
-  if(!PHONE_RE.test(phone)){authMsg('请输入正确的 11 位手机号','error');$('#otp-phone').focus();return}
-  if(AUTH_BUSY)return;AUTH_BUSY=true;
-  const btn=$('#otp-code-btn');setAuthBusy(btn,true,'发送中');
-  try{
-    const sent=await cloud.auth.sendOtp({phone});
-    if(sent.error){authMsg(sent.error.message||'验证码发送失败','error');return}
-    PENDING_LOGIN_OTP={phone,verificationId:sent.data&&sent.data.verificationId};
-    const code=sent.data&&sent.data.otp_code;
-    if(code){$('#otp-code').value=code;$('#otp-help').innerHTML='演示验证码：<b style="color:#ff8bc1">'+code+'</b>（课程演示直接填入，真实环境以短信为准）'}
-    else{$('#otp-help').textContent='验证码已发送到手机，请输入后登录'}
-    authMsg('验证码已发送','success');startOtpCountdown();
-  }finally{AUTH_BUSY=false;setAuthBusy(btn,false)}
-}
-$('#otp-code-btn').addEventListener('click',sendLoginCode);
-$('#otp-login-form').addEventListener('submit',async e=>{
-  e.preventDefault();if(AUTH_BUSY||!requireCloud())return;
-  const phone=$('#otp-phone').value.trim(),token=$('#otp-code').value.trim();
-  if(!PHONE_RE.test(phone)){authMsg('请输入正确的 11 位手机号','error');return}
-  if(!/^\d{6}$/.test(token)){authMsg('请输入 6 位验证码','error');return}
-  if(!PENDING_LOGIN_OTP||PENDING_LOGIN_OTP.phone!==phone){authMsg('请先点击「获取验证码」','error');return}
-  AUTH_BUSY=true;const btn=e.currentTarget.querySelector('.auth-submit');setAuthBusy(btn,true,'登录中');
-  try{
-    const done=await cloud.auth.verifyOtp({phone,verificationId:PENDING_LOGIN_OTP.verificationId,token});
-    if(done.error){authMsg(done.error.message||'验证码错误或已过期','error');return}
-    const sess=(done.data&&done.data.session)||(await cloud.auth.getSession()).data;
-    // 后端 verifyOtp 已按手机号建好账号/资料，这里只管进主页（老用户昵称不会被覆盖）
-    PENDING_LOGIN_OTP=null;
-    authMsg('登录成功','success');await enterApp(sess);
-  }finally{AUTH_BUSY=false;setAuthBusy(btn,false)}
-});
-
 function validateRegister(){
   const name=$('#register-name').value.trim(),account=$('#register-account').value.trim();
   const password=$('#register-password').value,confirm=$('#register-confirm').value;
@@ -1390,44 +1340,16 @@ function validateRegister(){
   if(password!==confirm){authMsg('两次输入的密码不一致','error');return null}
   return {name,account,password,useEmail:EMAIL_RE.test(account)};
 }
-$('#register-account').addEventListener('input',()=>{PENDING_REGISTER_OTP=null;$('#register-code-wrap').classList.add('hidden');$('#register-help').textContent='账号名称会显示在房间中；手机号或邮箱作为登录账号'});
-async function sendRegisterCode(){
-  if(!requireCloud())return;
-  if(OTP_COUNTDOWN>0){authMsg('请 '+OTP_COUNTDOWN+' 秒后再获取验证码','error');return}
-  const v=validateRegister();if(!v)return;
-  if(AUTH_BUSY)return;AUTH_BUSY=true;const btn=$('#register-code-btn');setAuthBusy(btn,true,'发送中');
-  try{
-    const sent=v.useEmail?await cloud.auth.sendOtp({email:v.account}):await cloud.auth.sendOtp({phone:v.account});
-    if(sent.error){authMsg(sent.error.message,'error');return}
-    PENDING_REGISTER_OTP={...v,verificationId:sent.data.verificationId,isExistingUser:sent.data.isExistingUser};
-    $('#register-code-wrap').classList.remove('hidden');
-    // 课程演示用：本地 SQLite auth handler 把验证码直接返回，toast 显示让用户手动输
-    const otp=sent.data.otp_code;
-    if(otp){
-      $('#register-help').textContent=('验证码已生成：'+otp+'（本地演示模式，无需真发短信/邮箱）');
-      authMsg('验证码：'+otp,'success',8000);
-    }else{
-      $('#register-help').textContent=(v.useEmail?'验证码已发送到邮箱':'验证码已发送到手机')+'，请输入后再次点击创建账号';
-      authMsg('验证码已发送','success');
-    }
-    startOtpCountdown();
-  }finally{AUTH_BUSY=false;if(!OTP_COUNTDOWN)setAuthBusy(btn,false)}
-}
-$('#register-code-btn').addEventListener('click',sendRegisterCode);
 $('#register-form').addEventListener('submit',async e=>{
   e.preventDefault();if(AUTH_BUSY||!requireCloud())return;
   const v=validateRegister();if(!v)return;
-  if(!PENDING_REGISTER_OTP||PENDING_REGISTER_OTP.account!==v.account){await sendRegisterCode();return}
-  const token=$('#register-code').value.trim();if(!token){authMsg('请输入验证码','error');return}
-  const p=PENDING_REGISTER_OTP;
-  if(p.isExistingUser){showAuthView('login');authMsg('该账号已注册，请直接登录','error');return}
   AUTH_BUSY=true;const btn=e.currentTarget.querySelector('.auth-submit');setAuthBusy(btn,true,'创建中');
   try{
-    const payload={verificationId:p.verificationId,isExistingUser:p.isExistingUser,token,password:p.password};
-    const done=p.useEmail?await cloud.auth.verifyOtp({email:p.account,...payload}):await cloud.auth.verifyOtp({phone:p.account,...payload});
-    if(done.error){authMsg(done.error.message,'error');return}
-    PENDING_REGISTER_OTP=null;const sess=(done.data&&done.data.session)||(await cloud.auth.getSession()).data;
-    await saveProfile(sess,p.name,p.account);
+    const payload=v.useEmail?{email:v.account,password:v.password}:{phone:v.account,password:v.password};
+    const done=await cloud.auth.signUp(payload);
+    if(done.error){authMsg(done.error.message||'注册失败，账号可能已存在','error');return}
+    const sess=(done.data&&done.data.session)||(await cloud.auth.getSession()).data;
+    await saveProfile(sess,v.name,v.account);
     authMsg('账号创建成功','success');await enterApp(sess);
   }finally{AUTH_BUSY=false;setAuthBusy(btn,false)}
 });
