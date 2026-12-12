@@ -188,9 +188,9 @@ const PUBLIC_CONFIG={
 };
 const cloud=window.WorkBuddyCloud?WorkBuddyCloud.createWorkBuddyCloud({endpoint:PUBLIC_CONFIG.endpoint,oauthRelayBaseUrl:PUBLIC_CONFIG.oauthRelayBaseUrl,publishableKey:PUBLIC_CONFIG.publishableKey}):null;
 
-// ---- 补齐 WorkBuddy Cloud SDK @dev 版缺失的 auth 方法 ----
-// SDK AuthModule 只有 signInWithPassword/signUp/getAccessToken 等 6 个方法，
-// 没有 sendOtp/verifyOtp/getSession/signOut/getUser —— 直接走本地 Flask auth handler。
+// ---- 覆盖 WorkBuddy Cloud SDK @dev 版 auth 方法 ----
+// SDK prototype 上有 sendOtp/verifyOtp 等方法，但内部仍调旧 WorkBuddy 云端（已失效）。
+// 必须强制覆盖（不能用 if(!cloud.auth.sendOtp)），让它们走本地 Flask auth handler。
 // Flask handler 返回 {data, error} 格式，和 SDK 原生返回值一致。
 if(cloud){
   const _authBase = PUBLIC_CONFIG.endpoint + '/.cloud/auth';
@@ -208,14 +208,13 @@ if(cloud){
       return {data:null, error:{message:'网络请求失败: '+e.message}};
     }
   }
-  if(!cloud.auth.sendOtp)     cloud.auth.sendOtp     = payload => _authPost('/v1/verification', payload);
-  if(!cloud.auth.verifyOtp)   cloud.auth.verifyOtp   = payload => _authPost('/v1/verification/verify', payload);
-  if(!cloud.auth.getSession)  cloud.auth.getSession  = () => _authPost('/v1/user/me');
-  if(!cloud.auth.getUser)     cloud.auth.getUser     = () => _authPost('/v1/user/me');
-  if(!cloud.auth.signOut)     cloud.auth.signOut     = () => _authPost('/v1/user/signout');
-  // signInWithPassword 是 SDK 原生方法，但我们需要本地 handler 支持 signin 路径
-  // SDK signInWithPassword 内部调 postForSession(b.signIn, ...) → /.cloud/auth/v1/signin
-  // 我们 ktv_local_auth._auth_signin 已经处理了这个路径，所以不用补
+  // 强制覆盖 —— SDK 原生 sendOtp/verifyOtp 仍调旧 WorkBuddy 云端（已失效），
+  // 即使方法已存在也要用我们的本地 handler 版本替换
+  cloud.auth.sendOtp    = payload => _authPost('/v1/verification', payload);
+  cloud.auth.verifyOtp  = payload => _authPost('/v1/verification/verify', payload);
+  cloud.auth.getSession = ()      => _authPost('/v1/user/me');
+  cloud.auth.getUser    = ()      => _authPost('/v1/user/me');
+  cloud.auth.signOut    = ()      => _authPost('/v1/user/signout');
 }
 
 </script>
