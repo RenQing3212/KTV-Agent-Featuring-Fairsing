@@ -1320,8 +1320,15 @@ async function sendRegisterCode(){
     if(sent.error){authMsg(sent.error.message,'error');return}
     PENDING_REGISTER_OTP={...v,verificationId:sent.data.verificationId,isExistingUser:sent.data.isExistingUser};
     $('#register-code-wrap').classList.remove('hidden');
-    $('#register-help').textContent=(v.useEmail?'验证码已发送到邮箱':'验证码已发送到手机')+'，请输入后再次点击创建账号';
-    authMsg('验证码已发送','success');
+    // 课程演示用：本地 SQLite auth handler 把验证码直接返回，toast 显示让用户手动输
+    const otp=sent.data.otp_code;
+    if(otp){
+      $('#register-help').textContent=('验证码已生成：'+otp+'（本地演示模式，无需真发短信/邮箱）');
+      authMsg('验证码：'+otp,'success',8000);
+    }else{
+      $('#register-help').textContent=(v.useEmail?'验证码已发送到邮箱':'验证码已发送到手机')+'，请输入后再次点击创建账号';
+      authMsg('验证码已发送','success');
+    }
     startOtpCountdown();
   }finally{AUTH_BUSY=false;if(!OTP_COUNTDOWN)setAuthBusy(btn,false)}
 }

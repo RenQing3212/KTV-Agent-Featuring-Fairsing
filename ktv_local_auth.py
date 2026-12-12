@@ -185,7 +185,12 @@ def _auth_get_session(token: str | None) -> dict:
 
 
 def _auth_send_otp(body: dict) -> dict:
-    """Send OTP (we just auto-generate and return it — course project, no real SMS/email)."""
+    """Send OTP — course demo: auto-generate and include it in response.
+
+    WorkBuddy SDK 期望 data 里有 verificationId 和 isExistingUser，
+    前端 toast 会显示"验证码已发送"——但演示用必须让用户看到验证码。
+    所以我们把 otp_code 也放进 data，前端专门加一行 toast 提示。
+    """
     account = body.get("email") or body.get("phone") or body.get("account") or ""
     if not account:
         return _error("invalid_request", "account required")
@@ -193,6 +198,13 @@ def _auth_send_otp(body: dict) -> dict:
     expires = (datetime.now() + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%S")
     conn = _conn()
     try:
+        conn.row_factory = None
+        existing = conn.execute(
+            "SELECT owner_id FROM ktv_user_profiles WHERE login_id = ?", [account]
+        ).fetchone()
+        is_existing = bool(existing)
+
+        verification_id = _make_session_token()
         conn.execute(
             "INSERT OR REPLACE INTO ktv_otp_cache (account, code, purpose, created_at, expires_at) VALUES (?, ?, ?, ?, ?)",
             [account, code, "register", _now_iso(), expires]
@@ -200,15 +212,25 @@ def _auth_send_otp(body: dict) -> dict:
         conn.commit()
     finally:
         conn.close()
-    # For course demo, return the OTP in the response so user can see it
-    # (real production would send via SMS/email)
-    return {"data": {"otp_code": code, "sent_to": account}, "error": None}
+    return {
+        "data": {
+            "verificationId": verification_id,
+            "isExistingUser": is_existing,
+            # 课程演示用：验证码直接返回，前端 toast 会显示给用户
+            "otp_code": code,
+            "sent_to": account,
+        },
+        "error": None,
+    }
 
 
 def _auth_verify_otp(body: dict) -> dict:
-    """Verify OTP and auto-register or sign in."""
+    """Verify OTP and auto-register or sign in.
+
+    前端传 payload = {verificationId, isExistingUser, token, password} + email/phone
+    """
     account = body.get("email") or body.get("phone") or body.get("account") or ""
-    code = str(body.get("code") or body.get("otp") or "")
+    code = str(body.get("token") or body.get("code") or "")
     if not account or not code:
         return _error("invalid_request", "account and code required")
 
@@ -223,7 +245,6 @@ def _auth_verify_otp(body: dict) -> dict:
         if row[1] < _now_iso():
             return _error("invalid_otp", "OTP expired")
 
-        # OTP verified — auto create account if not exists
         conn.execute("DELETE FROM ktv_otp_cache WHERE account = ?", [account])
 
         existing = conn.execute(
@@ -234,9 +255,10 @@ def _auth_verify_otp(body: dict) -> dict:
         else:
             uid = _make_id()
             name = account[:20]
+            password = body.get("password") or ""
             conn.execute(
-                "INSERT INTO ktv_user_profiles (owner_id, display_name, login_id, updated_at) VALUES (?, ?, ?, ?)",
-                [uid, name, account, _now_iso()]
+                "INSERT INTO ktv_user_profiles (owner_id, display_name, login_id, password_hash, updated_at) VALUES (?, ?, ?, ?, ?)",
+                [uid, name, account, _hash_password(password) if password else None, _now_iso()]
             )
         conn.commit()
         token = _create_session(uid)

@@ -30,19 +30,12 @@ class ChatResult:
 
 
 def get_llm_config() -> dict[str, str | None]:
-    """读取 API 配置。优先级：session_state → st.secrets → os.environ → .env → 默认值。"""
-    try:
-        import streamlit as st
+    """读取 API 配置。优先级：环境变量 → .env → 默认值。
 
-        ss_key = (st.session_state.get("_api_key") or "").strip()
-        if ss_key:
-            return {
-                "api_key": ss_key or None,
-                "api_base": (st.session_state.get("_api_base") or "").strip() or None,
-                "model_id": (st.session_state.get("_api_model") or "").strip() or "deepseek-chat",
-            }
-    except Exception:
-        pass
+    注意：已移除 st.secrets / st.session_state 优先逻辑，
+    因为 Streamlit 入口（app.py）已废弃——现在生产部署用 Flask + gunicorn，
+    配置来源统一用 Render 环境变量或本地 .env。
+    """
     cfg = load_from_env()
     return {
         "api_key": cfg.api_key.strip() or None,
