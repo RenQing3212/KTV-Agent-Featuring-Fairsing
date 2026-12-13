@@ -34,7 +34,7 @@ body{background:#0c0b0e}
 main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!important}
 .page{padding-top:35px}.page#page-home{padding-top:0}
 .hero{min-height:410px;margin:25px 0 50px;padding:52px 58px;border-radius:3px 3px 18px 18px;border:0;background:radial-gradient(ellipse at 78% 42%,#79324c88,transparent 36%),radial-gradient(ellipse at 62% 125%,#8a327980,transparent 48%),linear-gradient(105deg,#251720,#161219 58%,#27141f)}
-.hero h1{font-size:clamp(48px,6.2vw,78px)}.hero p{font-size:14px;max-width:440px}.hero-art{right:13%;width:220px;height:220px}
+.hero h1{font-size:clamp(48px,6.2vw,78px)}.hero p{font-size:14px;max-width:440px}.hero-art{right:13%;width:220px;height:220px}.hero-art>span{animation:heroSpin 12s linear infinite;display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff72b5,#f23991 55%,#7d1d4f);display:flex;align-items:center;justify-content:center;font-size:80px;color:rgba(255,255,255,.7);box-shadow:0 0 60px #f2399155,inset 0 0 40px rgba(0,0,0,.3)}@keyframes heroSpin{to{transform:rotate(360deg)}}
 .section-head h2{font-size:21px}.section-head{margin-bottom:20px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:23px}.cover{border-radius:3px;margin-bottom:12px}.cover b{font-size:clamp(20px,2vw,29px)}
 .page-title{font-size:38px}.sub{font-size:13px}.eyebrow{font-size:10px}
 .song{padding:13px 10px}.song-list{margin-top:24px}.search{max-width:780px;height:50px}.filters{margin:23px 0}.feature-card{padding:28px;border-radius:3px 14px 14px 3px}.feature-card .cover{border-radius:3px}.queue-layout{margin-top:30px}.queue-box,.side-box,.account-card,.settings-card{border-radius:4px 14px 14px 14px}.room-hero{padding:28px 30px;border-radius:4px 14px 14px 4px}
@@ -260,9 +260,21 @@ const CATEGORIES = [
   {key:'duet',  label:'双人合唱', tag:'DUET',      test:s=>s.genre==='对唱'},
 ];
 const FILTERS = {
-  '推荐':()=>true, '华语':s=>s.language==='中文', '流行':s=>s.genre==='流行',
+  '推荐':null, // 动态随机采样，见 renderSongs
+  '华语':s=>s.language==='中文', '流行':s=>s.genre==='流行',
   '摇滚':s=>s.genre==='摇滚', '合唱':s=>s.genre==='对唱', '经典':s=>(s.year||0)<2010,
 };
+// 每次切到"推荐"，从曲库随机抽 6 首不重复的歌
+function pickRandomRecommend(n=6){
+  const pool=[...SONGS];
+  const picked=[];
+  while(pool.length&&picked.length<n){
+    const i=Math.floor(Math.random()*pool.length);
+    picked.push(pool.splice(i,1)[0]);
+  }
+  return picked;
+}
+let recommendCache=null, recommendKey=''; // 避免每次 renderSongs 都重新抽
 let activeCat='all', activeFilter='推荐';
 const currentCat=()=>CATEGORIES.find(c=>c.key===activeCat)||CATEGORIES[0];
 
@@ -324,11 +336,26 @@ function renderHome(){
 }
 function renderSongs(){
   const q=($('#song-search')?.value||'').trim().toLowerCase();
-  let list=SONGS.filter(FILTERS[activeFilter]||FILTERS['推荐']);
+  let list;
+  if(activeFilter==='推荐'){
+    // 推荐：每次切到这个 tab 随机抽 6 首，renderSongs 被轮询重复调用时缓存同一份
+    if(recommendKey!=='recommend_once'){
+      recommendCache=pickRandomRecommend(6);
+      recommendKey='recommend_once';
+    }
+    list=recommendCache;
+  }else{
+    list=SONGS.filter(FILTERS[activeFilter]||FILTERS['推荐']);
+  }
   if(q) list=list.filter(s=>((s.title||'')+' '+(s.artist||'')+' '+(s.genre||'')).toLowerCase().includes(q));
   list=list.slice(0,60);
   $('#song-list').innerHTML=list.map(songHTML).join('')||'<div style="padding:28px;color:#918b98;font-size:12px">没有找到这首歌，试试歌名或歌手。</div>';
 }
+// 切换 tab 时重置推荐缓存，保证下次进推荐是新抽的
+document.addEventListener('click',e=>{
+  const chip=e.target.closest('.filters .chip');
+  if(chip){recommendKey='';}
+});
 function renderPlaylists(){
   const g=$('#playlist-grid'), d=$('#playlist-detail'), f=$('#playlist-feature');
   g.style.display='grid'; d.style.display='none'; f.style.display='';
@@ -1127,7 +1154,7 @@ async function loadFavorites(){
   if(!SESSION)return;
   const {data,error}=await _db(cloud.database.from('ktv_user_favorites').select('song_title'));
   if(error)return;
-  FAVS=(data||[]).map(r=>r.song_title);saveFavs();renderFavUI();
+  FAVS=[...new Set((data||[]).map(r=>r.song_title))];saveFavs();renderFavUI();
 }
 async function cloudFavSync(title,add){
   if(!SESSION)return;
@@ -1254,7 +1281,14 @@ async function loadRoomState(){
   // 把修正后的歌名/歌手写回云端，避免下次拉取又是脏数据
   fixRows.forEach(async f=>{try{await _db(cloud.database.from('ktv_room_queue').update({song_title:f.song_title,artist:f.artist}).eq('id',f.id))}catch(_){}});
   if(queueSig(next)!==queueSig(QUEUE)){
-    QUEUE=next;renderQueue();renderSongs();renderFavUI();
+    // 轮询回来的 next 可能缺本地刚 push 但云端还没 insert 的项
+    // 做 merge：保留本地没有 cloud_id 的 optimistic 项 + 云端回来的权威项
+    const localOnly=QUEUE.filter(q=>!q.cloud_id);
+    const merged=[...next];
+    localOnly.forEach(lq=>{
+      if(!merged.some(mq=>mq.title===lq.title))merged.push(lq);
+    });
+    QUEUE=merged;renderQueue();renderSongs();renderFavUI();
     if(QUEUE.length){if(QUEUE[0].title!==songTitle)loadNowPlaying()}
     else{audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false)}
   }
