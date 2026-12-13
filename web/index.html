@@ -34,7 +34,7 @@ body{background:#0c0b0e}
 main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!important}
 .page{padding-top:35px}.page#page-home{padding-top:0}
 .hero{min-height:410px;margin:25px 0 50px;padding:52px 58px;border-radius:3px 3px 18px 18px;border:0;background:radial-gradient(ellipse at 78% 42%,#79324c88,transparent 36%),radial-gradient(ellipse at 62% 125%,#8a327980,transparent 48%),linear-gradient(105deg,#251720,#161219 58%,#27141f)}
-.hero h1{font-size:clamp(48px,6.2vw,78px)}.hero p{font-size:14px;max-width:440px}.hero-art{right:13%;width:220px;height:220px;background:transparent!important;box-shadow:none!important;animation:heroSpin 12s linear infinite;transform:none!important}.hero-art>span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;font-size:80px;color:rgba(255,255,255,.7)}@keyframes heroSpin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(48px,6.2vw,78px)}.hero p{font-size:14px;max-width:440px}.hero-art{right:13%;width:220px;height:220px;background:radial-gradient(circle at 38% 35%,#ffabcb,#ed378e 27%,#6c1a59 52%,#251321 72%);box-shadow:0 0 85px #f2399140,inset -22px -25px 40px #150b19;transform:rotate(-15deg);border-radius:50%}.hero-art>span{display:grid;place-items:center;font-size:48px;filter:drop-shadow(0 0 16px #fff)}
 .section-head h2{font-size:21px}.section-head{margin-bottom:20px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:23px}.cover{border-radius:3px;margin-bottom:12px}.cover b{font-size:clamp(20px,2vw,29px)}
 .page-title{font-size:38px}.sub{font-size:13px}.eyebrow{font-size:10px}
 .song{padding:13px 10px}.song-list{margin-top:24px}.search{max-width:780px;height:50px}.filters{margin:23px 0}.feature-card{padding:28px;border-radius:3px 14px 14px 3px}.feature-card .cover{border-radius:3px}.queue-layout{margin-top:30px}.queue-box,.side-box,.account-card,.settings-card{border-radius:4px 14px 14px 14px}.room-hero{padding:28px 30px;border-radius:4px 14px 14px 4px}
@@ -337,17 +337,18 @@ function renderHome(){
 function renderSongs(){
   const q=($('#song-search')?.value||'').trim().toLowerCase();
   let list;
-  if(activeFilter==='推荐'){
-    // 推荐：每次切到这个 tab 随机抽 6 首，renderSongs 被轮询重复调用时缓存同一份
+  if(q){
+    // 有关键词：忽略 filter，从全曲库按 歌名+歌手+歌词 搜
+    list=SONGS.filter(s=>((s.title||'')+' '+(s.artist||'')+' '+(s.artist_en||'')+' '+(s.genre||'')).toLowerCase().includes(q));
+  }else if(activeFilter==='推荐'){
+    // 推荐 tab 无关键词：随机抽 6 首
     if(recommendKey!=='recommend_once'){
-      recommendCache=pickRandomRecommend(6);
-      recommendKey='recommend_once';
+      recommendCache=pickRandomRecommend(6);recommendKey='recommend_once';
     }
     list=recommendCache;
   }else{
     list=SONGS.filter(FILTERS[activeFilter]||FILTERS['推荐']);
   }
-  if(q) list=list.filter(s=>((s.title||'')+' '+(s.artist||'')+' '+(s.genre||'')).toLowerCase().includes(q));
   list=list.slice(0,60);
   $('#song-list').innerHTML=list.map(songHTML).join('')||'<div style="padding:28px;color:#918b98;font-size:12px">没有找到这首歌，试试歌名或歌手。</div>';
 }
@@ -458,19 +459,16 @@ function startPlay(){
 // FAIR_TURN=true 时：后端 FairSing 算真正的下一位，把该人的下一首歌排到队首
 // FAIR_TURN=false 时：保持 FIFO，QUEUE.shift() 后 QUEUE[0] 自然是下一首
 async function playNext(){
-  // 本地锁：防止同设备快速连点 / audio.ended 与手动 next 同时触发
-  // 两台设备同时 playNext 不在此层防（workbuddy 云端会各自写 status='done'，
-  // 但锁 + await cloudQueueFinish 保证下一次拉快照时 done 队列已包含最新条目）
   if(_NEXTING){return}
   _NEXTING=true;
   try{
   if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false);return}
-  const done=QUEUE.shift(); // 唱完即出队
-  delete done.pinned;
-  // 记录上一位刚唱完的歌手——FairSing 排除此人，避免连续演唱
+  const done=QUEUE.shift();delete done.pinned;
   LAST_FINISHED_SINGER=done.owner_id||null;
-  // 关键：await 云端写入完成再拉快照，让 FairSing 拿到包含最新 done 的完整 records
-  await cloudQueueFinish(done.cloud_id).catch(()=>{});
+  // cloud_id 可能是 undefined（optimistic item 还没 sync 到云端），跳过写
+  if(done.cloud_id){
+    try{await cloudQueueFinish(done.cloud_id)}catch(e){}
+  }
   addRoomEvent('finish','「'+done.title+'」已唱完，从队列出队');
 
   // FAIR_TURN: 公平轮麦重排——不是 QUEUE[0] 而是 FairSing 算出来的下一位
@@ -1163,14 +1161,16 @@ async function submitProfileEdit(){
 }
 async function loadFavorites(){
   if(!SESSION)return;
-  const {data,error}=await _db(cloud.database.from('ktv_user_favorites').select('song_title'));
-  if(error)return;
+  const uid=await currentUid();if(!uid){FAVS=[];renderFavUI();return}
+  const {data,error}=await _db(cloud.database.from('ktv_user_favorites').select('song_title').eq('owner_id',uid));
+  if(error){FAVS=[];renderFavUI();return}
   FAVS=[...new Set((data||[]).map(r=>r.song_title))];saveFavs();renderFavUI();
 }
 async function cloudFavSync(title,add){
   if(!SESSION)return;
-  if(add){const {error}=await _db(cloud.database.from('ktv_user_favorites').insert({song_title:title}));if(error&&error.code!=='23505')toast('收藏云端同步失败');}
-  else{await _db(cloud.database.from('ktv_user_favorites').delete().eq('song_title',title))}
+  const uid=await currentUid();if(!uid)return;
+  if(add){const {error}=await _db(cloud.database.from('ktv_user_favorites').insert({owner_id:uid,song_title:title}));if(error&&error.code!=='23505')toast('收藏云端同步失败');}
+  else{await _db(cloud.database.from('ktv_user_favorites').delete().eq('owner_id',uid).eq('song_title',title))}
 }
 async function findActiveMembership(){
   const uid=await currentUid();if(!uid)return null;
