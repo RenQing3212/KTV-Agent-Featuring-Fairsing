@@ -11,23 +11,73 @@ https://ktv-agent-featuring-fairsing.onrender.com
 ```
 
 - ✅ 零验证页，打开即登录页
-- ✅ 登录/注册 → WorkBuddy 云服务（手机号验证码）
+- ✅ 登录/注册 → 本地 SQLite 鉴权（账号 + 密码，已实现重复注册提示）
 - ✅ AI 自然语言点歌 → DeepSeek + smolagents ToolCallingAgent
-- ✅ 多人房间同步 → 云端 `ktv_room_queue` 实时共享
-- ⚠️ 免费 tier 15 分钟无流量休眠，**使用前先自己打开一次唤醒**
+- ✅ 多人房间同步 → `ktv_room_queue` 实时共享
+- ⚠️ Render Free Tier 15 分钟无流量休眠，使用前先自己打开一次唤醒
 
-### 为什么需要 Flask 代理？
+---
 
-WorkBuddy 云服务（`ktv-room.app.workbuddy.host`）对浏览器 CORS OPTIONS 预检返回 **403**（不返回 ACAO 头）。本地 `localhost` 因为浏览器宽松策略能绕过，但 Render 的 `onrender.com` 域名不行。
-
-**解决方案**：前端请求同域 `/api/wb/*`，Flask 在后端代理转发到 `workbuddy.host`——同域请求，零 CORS 问题。
+## 架构总览
 
 ```
-浏览器 → /api/wb/.cloud/auth/v1/signin
-       → Flask wsgi.py proxy_workbuddy()
-       → https://ktv-room.app.workbuddy.host/.cloud/auth/v1/signin
-       → 响应带 ACAO 头 → Flask 原样转发回浏览器
+┌─────────────────────────────────────────────────────────────────┐
+│                     Flask (wsgi.py)                             │
+│                                                                 │
+│  GET  /                  → web/index.html (静态前端)              │
+│  GET  /songs_data.js     → 前端曲库                               │
+│  GET  /health            → 健康检查                              │
+│  POST /chat              → KTVAgentService (DeepSeek + smolagents)│
+│  POST /schedule          → FairSing 公平轮麦算法                  │
+│  POST /queue             → 队列操作                              │
+│                                                                 │
+│  ┌─────────────────── /api/wb/* ───────────────────────────┐    │
+│  │                                                         │    │
+│  │  SDK endpoint = location.origin + '/api/wb'              │    │
+│  │                                                         │    │
+│  │  前端 WorkBuddy Cloud SDK  → Flask 解析 → SQLite 本地实现 │    │
+│  │                                                         │    │
+│  │  ┌─ ktv_local_store.py ────────────────────────────┐    │    │
+│  │  │  Supabase REST 兼容层：                          │    │    │
+│  │  │    - URL path 提取表名                           │    │    │
+│  │  │    - query string 解析 Supabase 操作符            │    │    │
+│  │  │      (col=eq.val, col=like.*, col=order.desc)    │    │    │
+│  │  │    - maybeSingle / limit / order 正确翻译        │    │    │
+│  │  │    - ktv_user_favorites 自动 DISTINCT 去重       │    │    │
+│  │  │    - created_at 存北京时区 +08:00                 │    │    │
+│  │  └──────────────────────────────────────────────────┘    │    │
+│  │                                                         │    │
+│  │  ┌─ ktv_local_auth.py ─────────────────────────────┐    │    │
+│  │  │  本地鉴权：                                       │    │    │
+│  │  │    - signup: 注册（重复 → 中文提示"该账号已注册"） │    │    │
+│  │  │    - signin: 登录（账号 + 密码）                  │    │    │
+│  │  │    - session: JWT-like 本地 session              │    │    │
+│  │  │    - getUser / signOut                            │    │    │
+│  │  └──────────────────────────────────────────────────┘    │    │
+│  │                                                         │    │
+│  └─────────────────────────────────────────────────────────┘    │
+│                                                                 │
+│  ┌───────────────── SQLite 本地数据库 ────────────────────┐    │
+│  │  ktv_users                账号（username, password_hash）│    │
+│  │  ktv_user_profiles        昵称 display_name              │    │
+│  │  ktv_user_favorites       收藏（owner_id + song_title）  │    │
+│  │  ktv_user_songs           点歌历史                       │    │
+│  │  ktv_rooms / ktv_room_members   房间 + 成员              │    │
+│  │  ktv_room_queue           演唱队列（status: waiting/done）│    │
+│  │  ktv_room_events          房间事件日志                    │    │
+│  └─────────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────────┘
 ```
+
+### 为什么叫 "ktv_local" 而不是 "WorkBuddy"？
+
+**WorkBuddy Cloud Service 已永久下线**，全部替换成本地 Flask + SQLite。SDK 保留 `@tencent-ai/workbuddy-cloud-sdk` 仅因为前端接口统一 — 后端不再有任何外部云依赖。
+
+Flask `/api/wb/*` 路由是一个完整的 **Supabase REST API 兼容层**：
+- 解析 SDK 发的 Supabase 格式请求（`/rest/ktv_rooms?room_code=eq.123456&order=id.desc`）
+- 翻译成本地 SQLite SQL
+- 返回 SDK 期望的 `{data, error}` 格式
+- 前端**零改动**就能继续用 WorkBuddy SDK
 
 ---
 
@@ -36,35 +86,24 @@ WorkBuddy 云服务（`ktv-room.app.workbuddy.host`）对浏览器 CORS OPTIONS 
 ```
 KTV-Agent/
 ├── wsgi.py                      Render 生产入口（Flask 单端口）
-│                                / 静态 index.html
-│                                /chat AI 对话 POST
-│                                /health 健康检查
-│                                /api/wb/* → WorkBuddy 代理
-├── serve_combined.py            本地演示入口（stdlib HTTP，单端口）
+├── serve_combined.py            本地演示入口（stdlib HTTP）
+├── ktv_local_store.py           SQLite Supabase REST 兼容层（核心）
+├── ktv_local_auth.py            本地鉴权（signup/signin/session）
 ├── render.yaml                  Render 部署配置
-├── requirements.txt             Render 生产依赖（flask + gunicorn + smolagents）
-├── start_all.ps1                本地一键启动（端口 + localtunnel）
+├── requirements.txt             依赖（flask + gunicorn + smolagents）
 ├── web/
 │   ├── index.html               唯一正式前端（~15K 行）
-│   │   SDK endpoint = location.origin + '/api/wb'（绝对 URL，SDK 强制）
-│   │   AI_API = ''（同域 fetch('/chat')）
-│   ├── songs_data.js            前端曲库（423 首）
-│   └── audio/                   本地音频素材
+│   │   SDK endpoint = location.origin + '/api/wb'
+│   └── songs_data.js            前端曲库（423 首）
 ├── agent/
-│   ├── ktv_agent.py             Agent 装配、子 Agent 调度
-│   ├── cloud_tools.py           云端意图工具（只读快照 + 输出 intents）
-│   ├── prompt.py                系统提示词（云端模式约束）
-│   ├── tool_registry.py         业务工具适配
-│   └── api_config.py            API Key / Base URL 自动探测
-├── tools/                       纯 Python 业务工具：搜索、推荐、队列、轮麦
-├── cps/                         可插拔设备驱动层（HTTP / 模拟器，可选）
-├── database/                    SQLite（本地调试用）
-├── scripts/                     曲库维护脚本
-├── tests/                       pytest 单元测试
-└── docs/                        架构、开发日志、项目文档
+│   ├── ktv_agent.py             Agent 装配
+│   ├── cloud_tools.py           云端意图工具
+│   ├── prompt.py                系统提示词
+│   ├── tool_registry.py         业务工具
+│   └── api_config.py            API Key 自动探测
+├── docs/                        架构、开发日志
+└── ktv_local.db                 SQLite 数据库（自动创建）
 ```
-
-**废弃但保留的文件**：`serve_web.py`（旧静态服务）、`agent_chat_api.py`（旧独立 AI API）、`app.py`（Streamlit 调试，非交付）。
 
 ---
 
@@ -78,73 +117,74 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-启用大模型（复制 `.env.example` → `.env`）：
+启动（单端口 8510，同域）：
+
+```bash
+python serve_combined.py        # http://127.0.0.1:8510
+```
+
+启用大模型（可选，离线规则模式也能完整跑）：
 
 ```
+# .env
 KTV_API_KEY=你的deepseek key
 KTV_API_BASE=https://api.deepseek.com/v1
 KTV_MODEL_ID=deepseek-chat
 ```
 
-启动（单端口 8510，同域）：
-
-```bash
-python serve_combined.py        # 本地预览 http://127.0.0.1:8510
-```
-
-一键启动 + 本地 tunnel（给同学访问）：
-
-```powershell
-.\start_all.ps1
-# 打印 PUBLIC URL → 发给同学
-```
-
 ---
 
-## 数据链路
+## 前端 API 使用约定
 
+### WorkBuddy SDK 覆盖
+
+前端 `web/index.html` 里手动覆盖了 SDK 核心方法：
+
+```javascript
+// 所有 SDK auth 调用走 /api/wb/.cloud/auth/v1/*
+cloud.auth.signInWithPassword = payload => _authPost('/v1/signin', payload);
+cloud.auth.signUp            = payload => _authPost('/v1/signup', payload);
+cloud.auth.getSession        = ()      => _authPost('/v1/user/me');
+cloud.auth.getUser           = ()      => _authPost('/v1/user/me');
+cloud.auth.signOut           = ()      => _authPost('/v1/user/signout');
+cloud.auth.sendOtp           = payload => _authPost('/v1/verification', payload);
+
+// 所有 database 调用走 /api/wb/.cloud/database/rest/<table>
+// 返回值必须通过 _db() 解包 SDK 双层包装
+const {data, error} = await _db(cloud.database.from('ktv_user_profiles')
+  .select('display_name').eq('owner_id', uid).maybeSingle());
 ```
-用户手动点歌 ─┐
-              ├─> web/index.html 的 addSongToQueue / removeSongFromQueue
-AI 自然语言 ──┘   pinSongByTitle / playNext
-                         │
-                         ▼
-                 云端 ktv_room_queue   ← 唯一权威队列
-                         ▲
-                         │ 2 秒轮询读回
-                         │
- wsgi.py /chat ──> Agent（DeepSeek + 4 子 Agent）
-                         │ 读：前端传来的云端队列快照
-                         │ 写：只输出 intents（add/remove/pin/play）
-                         └──────> 前端执行 intents，写回云端
+
+### `_db()` 解包函数
+
+SDK 把后端 `{data, error}` 又包一层成 `{success, error, data: {data, error}}`，所有 `cloud.database` 调用必须套：
+
+```javascript
+function _unwrapSdk(res){
+  if(!res||typeof res!=='object')return {data:null,error:res};
+  // SDK 格式：{success, error, data: {data, error}}
+  if('data' in res&&'error' in res){
+    const d=res.data;
+    if(d&&typeof d==='object'&&('data' in d||'error' in d)) return d;
+  }
+  return res;
+}
+async function _db(promise){return _unwrapSdk(await promise);}
 ```
 
-### 云端表（WorkBuddy Cloud Service）
+### `loadFavorites` 必须加 owner_id 过滤
 
-| 表 | 用途 |
-|---|---|
-| `ktv_rooms` / `ktv_room_members` / `ktv_room_queue` / `ktv_room_events` | 房间、成员、共享队列与事件 |
-| `ktv_user_profiles` | 账号展示名 |
-| `ktv_user_favorites` | 个人收藏 |
-| `ktv_user_songs` | 个人点歌历史 |
+**严禁** 无过滤查询 `ktv_user_favorites` — 会拉全库所有用户的收藏：
 
-全部开启 RLS：队列仅同房 active 成员可见，删歌限本人或房主，个人数据仅本人可读写。
+```javascript
+// ✅ 正确：按 owner_id 过滤
+const {data, error} = await _db(cloud.database.from('ktv_user_favorites')
+  .select('song_title').eq('owner_id', uid));
 
-### AI 后端（同域，Render 部署）
-
-前端 `fetch('/chat')` → wsgi.py `/chat` 路由 → `agent.ktv_agent` → DeepSeek API。
-
-- **同域零跨域**：`AI_API=''` 空字符串 = 同域
-- **Flask 代理 WorkBuddy**：`/api/wb/*` 转发到 `ktv-room.app.workbuddy.host`
-- **SDK endpoint**：`location.origin + '/api/wb'`（SDK 强制要求绝对 URL）
-
-### 本地开发 vs 云部署的差异
-
-| | 本地 `127.0.0.1` | Render `onrender.com` |
-|---|---|---|
-| SDK endpoint | 直连 `workbuddy.host`（localhost 绕过 CORS） | `location.origin + '/api/wb'` → Flask 代理 |
-| AI API | 同域 `fetch('/chat')` | 同域 `fetch('/chat')` |
-| WorkBuddy CORS | 浏览器宽松策略绕过 | Flask `/api/wb/*` 代理转发 |
+// ❌ 错误：无 owner_id 过滤会显示别人的收藏
+const {data, error} = await _db(cloud.database.from('ktv_user_favorites')
+  .select('song_title'));
+```
 
 ---
 
@@ -158,32 +198,123 @@ AI 自然语言 ──┘   pinSongByTitle / playNext
 
 稳定全序排序（末尾 `user_id` 兜底），相同输入永远相同输出。
 
+### 调度触发时机
+
+- 每首歌唱完（`playNext` → `POST /schedule`）
+- 顶歌后（`pinSongByTitle` → `POST /schedule`）
+- 点歌到队列第一位时
+
+---
+
+## 数据库 Schema
+
+```sql
+-- 鉴权
+CREATE TABLE ktv_users (
+  id TEXT PRIMARY KEY,           -- UUID
+  username TEXT UNIQUE NOT NULL,  -- 账号（邮箱或手机号）
+  password_hash TEXT NOT NULL,    -- SHA256
+  created_at TEXT
+);
+
+-- 个人资料
+CREATE TABLE ktv_user_profiles (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  owner_id TEXT UNIQUE,           -- → ktv_users.id
+  display_name TEXT,              -- 昵称（头像从这里取末字/前2字母）
+  login_id TEXT                   -- 掩码显示用
+);
+
+-- 收藏
+CREATE TABLE ktv_user_favorites (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  owner_id TEXT,                  -- → ktv_users.id（必须加此过滤查询）
+  song_title TEXT UNIQUE          -- 一首歌只能收藏一次
+);
+
+-- 房间
+CREATE TABLE ktv_rooms (
+  room_code TEXT PRIMARY KEY,     -- 6 位数字
+  name TEXT,
+  owner_id TEXT,
+  fair_mode INTEGER DEFAULT 1
+);
+
+-- 房间成员
+CREATE TABLE ktv_room_members (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  room_code TEXT,
+  user_id TEXT,
+  display_name TEXT,
+  active INTEGER DEFAULT 1,
+  joined_at TEXT,
+  updated_at TEXT
+);
+
+-- 演唱队列
+CREATE TABLE ktv_room_queue (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  room_code TEXT,
+  user_id TEXT,
+  song_title TEXT,
+  artist TEXT,
+  duration INTEGER,
+  singer TEXT,
+  position INTEGER,
+  pinned INTEGER DEFAULT 0,
+  status TEXT DEFAULT 'waiting',  -- 'waiting' | 'done'
+  created_at TEXT,                -- 北京时区 +08:00
+  finished_at TEXT
+);
+
+-- 事件日志
+CREATE TABLE ktv_room_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  room_code TEXT,
+  type TEXT,                      -- 'pin' | 'finish' | 'enter' | 'add'
+  message TEXT,
+  created_at TEXT
+);
+```
+
 ---
 
 ## Render 云部署
 
-自动部署——git push main 分支即触发构建。
+自动部署 — `git push main` 即触发构建。
 
 **服务配置**（render.yaml）：
 - Build: `pip install -r requirements.txt`
 - Start: `gunicorn wsgi:app --bind 0.0.0.0:$PORT`
-- Health: `/health`
 - Region: Singapore
 - Plan: Free
 
-**环境变量（在 Render 控制台配置）**：
+**环境变量（Render 控制台）**：
 ```
 DEEPSEEK_API_KEY = sk-你的deepseek key
 ```
 
-**部署步骤**：
-1. GitHub 授权 Render 访问 `KTV-Agent-Featuring-Fairsing`
-2. New → Web Service → 选仓库
-3. Environment Variables 加 `DEEPSEEK_API_KEY`
-4. Create Web Service → 等构建 → 拿到 `xxx.onrender.com` URL
+**注意**：Render Free Tier 休眠后 SQLite 数据不丢失（持久化在 `/tmp` 外的永久存储），但 IP 会变。
 
-**本地测试**：
-```bash
-pytest tests -q                   # 单元测试（不需要 API Key）
-python serve_combined.py          # 本地预览 http://127.0.0.1:8510
-```
+---
+
+## 已知坑 & 避坑指南
+
+| 坑 | 现象 | 解法 |
+|----|------|------|
+| `created_at` 无时区 | 前端 Date.parse 当 UTC → +8h 偏移 → 等待时间显示 480 min | `_now_iso()` 存 `+08:00`，前端旧数据补丁 |
+| `maybeSingle` 返回数组 | `USER_PROFILE.display_name` undefined → 头像显示 `TE`（邮箱前缀） | `Array.isArray(data) ? data[0] : data` |
+| 收藏没加 owner_id | 新建账号显示 1 首收藏（别人的） | loadFavorites/cloudFavSync 都加 `.eq('owner_id', uid)` |
+| pin 不写云端 pinned 字段 | 多次顶歌后"失效" | pinSongByTitle 先清所有 pinned=false，再设目标 true，最后重排 position |
+| `_NEXTING` 锁泄漏 | 手动切歌无反应（锁没释放） | finally 里 `_NEXTING=false`，cloud_id falsy 时跳过云端写 |
+| `cloudQueueFinish(undefined)` | 乐观项没 cloud_id → 云端报 INTEGRITY 错 | `if(done.cloud_id)` 才写 |
+| 搜索只在推荐缓存里搜 | 切到"推荐"tab 后搜索失败 | 关键词优先：有 q 时忽略 filter，全 SONGS 库搜 |
+| SDK 双层包装 | `data.length=undefined` | 所有 `cloud.database` 调用套 `_db()` |
+| 推荐固定 6 首 | 每次 renderSongs 被轮询重新抽 → 按钮抖动 | 切到推荐才抽，缓存 `recommendKey` 控制 |
+| WorkBuddy CORS OPTIONS 403 | 本地 localhost 能绕过，Render 不行 | 所有请求走同域 `/api/wb/*` 代理（已固化，不用再改） |
+
+---
+
+## License
+
+MIT — 课程项目演示用，曲库版权归原唱片公司所有。
