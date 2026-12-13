@@ -161,15 +161,165 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
             return val[:6] + "****" + val[-4:]
         return val
 
+    # === WorkBuddy Cloud SDK proxy (routes to local SQLite) ===
+    def _read_body(self) -> dict:
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            raw = self.rfile.read(length).decode("utf-8") if length else ""
+            return json.loads(raw) if raw else {}
+        except Exception:
+            return {}
+
+    @staticmethod
+    def _parse_rest_table_and_query(wb_path: str, query_string: str):
+        """Extract table name and filters from Supabase-style REST URL.
+
+        SDK sends URLs like:
+          /.cloud/database/rest/ktv_rooms?select=*&room_code=eq.123456
+        We parse out the table name from the path and eq filters from query.
+
+        Returns (table_name: str, filters: dict, select_fields: str|None).
+        """
+        table = ""
+        # Table is the last path segment after "/rest/"
+        rest_idx = wb_path.find("/rest/")
+        if rest_idx >= 0:
+            after_rest = wb_path[rest_idx + len("/rest/"):]
+            # Cut off anything after another "/" (shouldn't happen but be safe)
+            table = after_rest.split("/")[0]
+
+        # Parse query string: Supabase uses "col=op.value" format
+        filters = {}
+        select_fields = None
+        if query_string:
+            from urllib.parse import parse_qsl, unquote
+            for key, val in parse_qsl(query_string, keep_blank_values=True):
+                key = unquote(key)
+                val = unquote(val)
+                if key == "select":
+                    select_fields = val
+                    continue
+                # Handle Supabase operators: col=eq.value, col=gte.value, col=ilike.*value*
+                if "." in val:
+                    op_part, _, real_val = val.partition(".")
+                    op_map = {"eq": "=", "neq": "!=", "gt": ">", "lt": "<", "gte": ">=", "lte": "<=", "like": "LIKE", "ilike": "LIKE"}
+                    sql_op = op_map.get(op_part, "=")
+                    # For now simplify eq/other into a flat dict — ktv_local_store handles eq specially
+                    if sql_op == "=":
+                        filters[key] = real_val
+                    else:
+                        filters[key] = real_val
+                else:
+                    filters[key] = val
+
+        return table, filters, select_fields
+
+    def _proxy_wb(self, method: str):
+        """Dispatch /api/wb/* requests to local ktv_local_store / ktv_local_auth.
+
+        WorkBuddy SDK uses Supabase REST format:
+          POST   /.cloud/database/rest/{table}  body={pure data fields}            — insert
+          PATCH  /.cloud/database/rest/{table}?id=eq.5  body={fields to update}   — update
+          DELETE /.cloud/database/rest/{table}?id=eq.5                           — delete
+          GET    /.cloud/database/rest/{table}?select=*&col=eq.value              — select
+        ktv_local_store expects a normalized JSON body with explicit table/data/query keys.
+        """
+        u = urlparse(self.path)
+        wb_path = u.path[len("/api/wb/"):] if u.path.startswith("/api/wb/") else u.path
+
+        # OPTIONS preflight
+        if method == "OPTIONS":
+            self.send_response(204)
+            self._cors()
+            self.end_headers()
+            return
+
+        body = self._read_body()
+
+        try:
+            # Database REST
+            if ".cloud/database/rest" in wb_path or wb_path.endswith("/database/rest") or "/rest/" in wb_path:
+                from ktv_local_store import handle_database_rest
+
+                # Extract table name + filters from URL
+                table, filters, select_fields = self._parse_rest_table_and_query(wb_path, u.query)
+
+                # Build normalized request body for ktv_local_store
+                norm = {"table": table}
+
+                if method == "GET":
+                    # Pure select — body carries no data
+                    norm["select"] = select_fields or "*"
+                    if filters:
+                        norm["eq"] = filters
+                elif method == "DELETE":
+                    norm["delete"] = True
+                    if filters:
+                        norm["eq"] = filters
+                elif method in ("POST", "PUT", "PATCH"):
+                    # insert or update — body is pure data
+                    if method == "POST" and not filters:
+                        # INSERT: body is the data
+                        norm["data"] = body
+                        norm["select"] = True  # SDK chains .insert().select()
+                    else:
+                        # UPDATE (PATCH/PUT with filters, or POST with filters)
+                        norm["updates"] = body
+                        if filters:
+                            norm["eq"] = filters
+                        # SDK chains .update().eq().select()
+                        norm["select"] = True
+
+                resp_data = handle_database_rest(norm)
+                self._wb_response(resp_data)
+                return
+
+            # Auth: /.cloud/auth/v1/*
+            if ".cloud/auth" in wb_path or "/auth/" in wb_path:
+                from ktv_local_auth import handle_auth, _extract_session_from_response
+                auth_path = wb_path.split(".cloud/auth/", 1)[-1] if ".cloud/auth/" in wb_path else wb_path.split("/auth/", 1)[-1]
+                headers = {k: v for k, v in self.headers.items()}
+                resp_data = handle_auth(auth_path, body, headers)
+                self._wb_response(resp_data, session_token=_extract_session_from_response(resp_data))
+                return
+
+            # storage, llm — return empty success
+            self._wb_response({"data": None, "error": None})
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            self._wb_response({"data": None, "error": {"code": "internal_error", "message": str(e)}}, status=500)
+
+    def _wb_response(self, data: dict, status=200, session_token: str | None = None):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, x-wb-webapp-access-key")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, PATCH, OPTIONS")
+        if session_token:
+            self.send_header("Set-Cookie", f"wb_session={session_token}; HttpOnly=False; SameSite=Lax; Path=/")
+        self.end_headers()
+        self.wfile.write(body)
+
+    # === Routing ===
+    def _is_wb_path(self) -> bool:
+        return self.path.startswith("/api/wb")
+
     def do_OPTIONS(self):
+        if self._is_wb_path():
+            self._proxy_wb("OPTIONS")
+            return
         self.send_response(204)
         self._cors()
         self.end_headers()
 
     def do_GET(self):
+        if self._is_wb_path():
+            self._proxy_wb("GET")
+            return
         u = urlparse(self.path)
-
-        # --- API routes (same-origin, no tunnel needed) ---
         if u.path == "/health":
             try:
                 from agent.api_config import load_from_env
@@ -189,11 +339,12 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
         if u.path == "/queue":
             self._json({"ok": False, "error": "queue lives in cloud ktv_room_queue"}, 410)
             return
-
-        # --- Everything else = static file ---
         super().do_GET()
 
     def do_POST(self):
+        if self._is_wb_path():
+            self._proxy_wb("POST")
+            return
         u = urlparse(self.path)
         if u.path != "/chat":
             self._json({"ok": False, "error": "not found"}, 404)
@@ -236,6 +387,24 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
             self._json({"ok": False, "error": f"agent fail: {exc}", "intents": []}, 500)
         finally:
             drain_intents(tools)
+
+    def do_PUT(self):
+        if self._is_wb_path():
+            self._proxy_wb("PUT")
+            return
+        self._json({"ok": False, "error": "not found"}, 404)
+
+    def do_DELETE(self):
+        if self._is_wb_path():
+            self._proxy_wb("DELETE")
+            return
+        self._json({"ok": False, "error": "not found"}, 404)
+
+    def do_PATCH(self):
+        if self._is_wb_path():
+            self._proxy_wb("PATCH")
+            return
+        self._json({"ok": False, "error": "not found"}, 404)
 
     def log_message(self, fmt, *args):
         msg = args[1] if len(args) > 1 else ""

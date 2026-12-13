@@ -388,13 +388,15 @@ def _serve_file(name):
 def proxy_workbuddy(wb_path):
     """Intercept WorkBuddy Cloud SDK calls — dispatch to local SQLite handlers.
 
-    SDK path patterns (wb_path after /api/wb/ prefix stripped):
-      /.cloud/database/rest     → ktv_local_store.handle_database_rest
-      /.cloud/auth/v1/*         → ktv_local_auth.handle_auth
-      /.cloud/storage/*         → stub (returns empty success, frontend doesn't use storage)
-      /.cloud/llm/*             → stub (frontend doesn't use LLM path)
+    SDK uses Supabase REST format:
+      POST   /.cloud/database/rest/{table}?select=*  body={pure data fields}   — insert
+      PATCH  /.cloud/database/rest/{table}?id=eq.5   body={fields to update}   — update
+      DELETE /.cloud/database/rest/{table}?id=eq.5                            — delete
+      GET    /.cloud/database/rest/{table}?select=*&col=eq.value               — select
+
+    We parse table name from URL path + filters from query string, then normalize
+    to ktv_local_store's expected format {table, data/updates, eq, select}.
     """
-    # OPTIONS preflight → let Flask after_request handle it
     if request.method == "OPTIONS":
         return _make_wb_response({"data": None, "error": None})
 
@@ -405,21 +407,70 @@ def proxy_workbuddy(wb_path):
     headers = {k: v for k, v in request.headers}
 
     try:
-        if ".cloud/database/rest" in wb_path or wb_path.endswith("/database/rest"):
+        # Database REST — needs URL→table + query→filters parsing
+        if ".cloud/database/rest" in wb_path or wb_path.endswith("/database/rest") or "/rest/" in wb_path:
             from ktv_local_store import handle_database_rest
-            resp_data = handle_database_rest(body)
+            from urllib.parse import parse_qsl, unquote
+
+            # Extract table name from URL path (segment after "/rest/")
+            table = ""
+            rest_idx = wb_path.find("/rest/")
+            if rest_idx >= 0:
+                after_rest = wb_path[rest_idx + len("/rest/"):]
+                table = after_rest.split("/")[0]
+
+            # Parse query string: Supabase uses "col=op.value" format (e.g. room_code=eq.123456)
+            filters = {}
+            select_fields = None
+            query_string = request.query_string.decode("utf-8") if request.query_string else ""
+            for key, val in parse_qsl(query_string, keep_blank_values=True):
+                key = unquote(key); val = unquote(val)
+                if key == "select":
+                    select_fields = val
+                    continue
+                # Handle Supabase operators: col=eq.value, col=gte.value, etc.
+                if "." in val:
+                    op_part, _, real_val = val.partition(".")
+                    # For now simplify all operators — ktv_local_store handles eq specially
+                    filters[key] = real_val
+                else:
+                    filters[key] = val
+
+            # Build normalized request body for ktv_local_store
+            norm = {"table": table}
+            method = request.method
+
+            if method == "GET":
+                norm["select"] = select_fields or "*"
+                if filters:
+                    norm["eq"] = filters
+            elif method == "DELETE":
+                norm["delete"] = True
+                if filters:
+                    norm["eq"] = filters
+            elif method in ("POST", "PUT", "PATCH"):
+                if method == "POST" and not filters:
+                    # INSERT: body carries pure data, SDK chains .insert().select()
+                    norm["data"] = body
+                    norm["select"] = True
+                else:
+                    # UPDATE (PATCH/PUT with filters)
+                    norm["updates"] = body
+                    if filters:
+                        norm["eq"] = filters
+                    norm["select"] = True
+
+            resp_data = handle_database_rest(norm)
             return _make_wb_response(resp_data)
 
         if ".cloud/auth" in wb_path or "/auth/" in wb_path:
             from ktv_local_auth import handle_auth, _extract_session_from_response
-            # Extract path suffix after ".cloud/auth/"
             auth_path = wb_path.split(".cloud/auth/", 1)[-1] if ".cloud/auth/" in wb_path else wb_path.split("/auth/", 1)[-1]
             resp_data = handle_auth(auth_path, body, headers)
-            # Set session token on response header if auth returned one
             session_token = _extract_session_from_response(resp_data)
             return _make_wb_response(resp_data, session_token=session_token)
 
-        # storage, llm — return empty success (frontend doesn't use these)
+        # storage, llm — stub
         return _make_wb_response({"data": None, "error": None})
 
     except Exception as e:

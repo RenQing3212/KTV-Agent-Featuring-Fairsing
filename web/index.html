@@ -173,20 +173,33 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 </main><div class="toast" id="toast">已加入播放队列</div></div><div class="profile-modal" id="profile-modal" hidden><div class="profile-modal-card"><h3>编辑资料</h3><p>账户名称会显示在你进入的房间里，也会作为你点歌时的署名。</p><label for="profile-name-input">账户名称</label><input id="profile-name-input" maxlength="20" placeholder="请输入新的账户名称"><div class="profile-modal-actions"><button class="cancel" id="profile-cancel">取消</button><button class="save" id="profile-save">保存</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
-// 来自已开通云服务的 publicConfig；endpoint / publishableKey 均由工具返回，非手写猜测
-// SDK requires ABSOLUTE URL for endpoint! Build from current origin.
-// On Render: https://ktv-agent-featuring-fairsing.onrender.com/api/wb → Flask proxy → workbuddy.host
-// On local:  http://127.0.0.1:8510 (no proxy needed, localhost bypasses WB CORS issue)
-const WB_ORIGIN='https://ktv-room.app.workbuddy.host';
-const _IS_HTTPS = (location.protocol === 'https:');
-const _PROXY_BASE = location.origin + '/api/wb';
+// WorkBuddy Cloud SDK endpoint — 统一走本地 Flask /api/wb 代理
+// 本地开发（http://127.0.0.1:8510）和线上部署都走同一条路径，
+// Flask 代理层把所有 database/auth 请求转给本地 SQLite 处理器
+const PROXY_BASE = location.origin + '/api/wb';
 const PUBLIC_CONFIG={
   resourceId:'wbcs_8dL4XP7XqWgsdIAzhsm52a',
-  endpoint: _IS_HTTPS ? _PROXY_BASE : WB_ORIGIN,
-  oauthRelayBaseUrl: _IS_HTTPS ? (_PROXY_BASE + '/oauth-relay') : 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+  endpoint: PROXY_BASE,
+  oauthRelayBaseUrl: PROXY_BASE + '/oauth-relay',
   publishableKey:'wbpk_AWJTvF5vHq1wq2Fm0WyeW2_hTwkvG48pJ6xf1tcg1KMwnSAZJBSC5aa'
 };
 const cloud=window.WorkBuddyCloud?WorkBuddyCloud.createWorkBuddyCloud({endpoint:PUBLIC_CONFIG.endpoint,oauthRelayBaseUrl:PUBLIC_CONFIG.oauthRelayBaseUrl,publishableKey:PUBLIC_CONFIG.publishableKey}):null;
+
+// ---- SDK 返回值解包 ----
+// WorkBuddy Cloud SDK 把后端 {data, error} 包装成 {success, error, data: {data, error}}
+// 这里统一解包，让调用方拿到后端原始的 {data, error} 结构
+function _unwrapSdk(res){
+  if(!res||typeof res!=='object')return {data:null,error:{message:'invalid response'}};
+  // 两种可能：已经是后端格式 {data, error}，或 SDK 包装格式 {success, error, data: {data, error}}
+  if(res.data&&('data' in res.data||'error' in res.data)){
+    // SDK 包装格式 → 解包
+    return {data:res.data.data, error:res.data.error};
+  }
+  // 已经是后端格式，直接返回
+  return {data:res.data, error:res.error};
+}
+// 便捷方法：调用 cloud.database 链式 API 后自动解包
+async function _db(op){const r=await op;return _unwrapSdk(r)}
 
 // ---- 覆盖 WorkBuddy Cloud SDK @dev 版 auth 方法 ----
 // SDK prototype 上有 sendOtp/verifyOtp 等方法，但内部仍调旧 WorkBuddy 云端（已失效）。
@@ -1209,11 +1222,11 @@ function queueSig(arr){return JSON.stringify(arr.map(q=>[q.cloud_id,q.title,q.ar
 async function loadRoomState(){
   if(!CURRENT_ROOM||!SESSION)return;
   const code=CURRENT_ROOM.code;
-  const {data:members}=await cloud.database.from('ktv_room_members').select('user_id,display_name,active').eq('room_code',code).eq('active',true).order('joined_at',{ascending:true});
+  const {data:members}=await _db(cloud.database.from('ktv_room_members').select('user_id,display_name,active').eq('room_code',code).eq('active',true).order('joined_at',{ascending:true}));
   renderPeople(members||[]);
-  const {data:rows}=await cloud.database.from('ktv_room_queue').select('id,user_id,song_title,artist,duration,singer,position,pinned,status,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true});
+  const {data:rows}=await _db(cloud.database.from('ktv_room_queue').select('id,user_id,song_title,artist,duration,singer,position,pinned,status,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true}));
   // 本房间已唱完记录：按歌手统计已唱次数，作为轮麦排序依据
-  const {data:doneRows}=await cloud.database.from('ktv_room_queue').select('singer').eq('room_code',code).eq('status','done');
+  const {data:doneRows}=await _db(cloud.database.from('ktv_room_queue').select('singer').eq('room_code',code).eq('status','done'));
   const dmap={};
   (doneRows||[]).forEach(d=>{const n=d.singer||'朋友';dmap[n]=(dmap[n]||0)+1});
   SUNG_MAP=dmap;
@@ -1241,7 +1254,7 @@ async function loadRoomState(){
     if(QUEUE.length){if(QUEUE[0].title!==songTitle)loadNowPlaying()}
     else{audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false)}
   }
-  const {data:events}=await cloud.database.from('ktv_room_events').select('id,message,created_at').eq('room_code',code).order('id',{ascending:false}).limit(8);
+  const {data:events}=await _db(cloud.database.from('ktv_room_events').select('id,message,created_at').eq('room_code',code).order('id',{ascending:false}).limit(8));
   renderEvents(events||[]);
   renderFairDemo(); // 等待时间随时间变化，轮询时刷新调度依据面板
 }
@@ -1251,19 +1264,19 @@ async function enterRoom(rawCode){
   const code=String(rawCode||'').trim().toUpperCase();if(!code)return;
   const uid=await currentUid();if(!uid){authMsg('登录状态失效，请重新登录','error');return}
   CURRENT_UID=uid;
-  const {data:room,error}=await cloud.database.from('ktv_rooms').select('room_code,name,owner_id,fair_mode').eq('room_code',code).maybeSingle();
+  const {data:room,error}=await _db(cloud.database.from('ktv_rooms').select('room_code,name,owner_id,fair_mode').eq('room_code',code).maybeSingle());
   if(error||!room){toast('房间号不存在，请先创建房间');return}
   const name=currentName();
-  const {data:existing}=await cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle();
+  const {data:existing}=await _db(cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle());
   if(existing){
-    const {error:ue}=await cloud.database.from('ktv_room_members').update({display_name:name,active:true,updated_at:new Date().toISOString()}).eq('id',existing.id);
+    const {error:ue}=await _db(cloud.database.from('ktv_room_members').update({display_name:name,active:true,updated_at:new Date().toISOString()}).eq('id',existing.id));
     if(ue){toast('进入房间失败：'+ue.message);return}
   }else{
-    const {error:ie}=await cloud.database.from('ktv_room_members').insert({room_code:code,user_id:uid,display_name:name,active:false});
+    const {error:ie}=await _db(cloud.database.from('ktv_room_members').insert({room_code:code,user_id:uid,display_name:name,active:false}));
     if(ie){toast('进入房间失败：'+ie.message);return}
-    const {data:created,error:ae}=await cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle();
+    const {data:created,error:ae}=await _db(cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle());
     if(ae||!created){toast('进入房间失败：无法激活成员');return}
-    const {error:ue}=await cloud.database.from('ktv_room_members').update({display_name:name,active:true,updated_at:new Date().toISOString()}).eq('id',created.id);
+    const {error:ue}=await _db(cloud.database.from('ktv_room_members').update({display_name:name,active:true,updated_at:new Date().toISOString()}).eq('id',created.id));
     if(ue){toast('进入房间失败：'+ue.message);return}
   }
   CURRENT_ROOM={code,name:room.name||'月光放映室',owner_id:room.owner_id,fair_mode:room.fair_mode};
@@ -1272,24 +1285,23 @@ async function enterRoom(rawCode){
   if(room.fair_mode!==null&&room.fair_mode!==undefined){
     FAIR_TURN=!!room.fair_mode;saveFairTurn();
   }
-  const {data:last}=await cloud.database.from('ktv_room_events').select('id').eq('room_code',code).order('id',{ascending:false}).limit(1);
+  const {data:last}=await _db(cloud.database.from('ktv_room_events').select('id').eq('room_code',code).order('id',{ascending:false}).limit(1));
   EVENT_LAST_ID=last&&last.length?last[0].id:0;
   await addRoomEvent('join',name+'已经进入房间');
   await loadRoomState();renderRoomUI();startRoomPolling();
-  toast(name+'已经进入房间');
+  go('room');toast(name+'已经进入房间');
 }
 async function createRoom(){
   const uid=await currentUid();if(!uid){authMsg('登录状态失效，请重新登录','error');return}
   let code=null;
   for(let i=0;i<6;i++){
     const candidate=String(Math.floor(100000+Math.random()*900000));
-    const {data,error}=await cloud.database.from('ktv_rooms').insert({room_code:candidate,name:'月光放映室'}).select();
+    const {data,error}=await _db(cloud.database.from('ktv_rooms').insert({room_code:candidate,name:'月光放映室'}).select());
     if(!error&&data&&data.length){code=candidate;break}
   }
   if(!code){toast('房间号生成失败，请重试');return}
-  await enterRoom(code);
-  await loadRoomState();
   toast('房间已创建 · 房间号 '+code);
+  await enterRoom(code);
 }
 async function leaveRoom(){
   if(!CURRENT_ROOM)return;
@@ -1312,8 +1324,8 @@ $('#profile-save').addEventListener('click',submitProfileEdit);
 $('#profile-modal').addEventListener('click',e=>{if(e.target.id==='profile-modal')closeProfileEditor()});
 $('#profile-name-input').addEventListener('keydown',e=>{if(e.key==='Enter')submitProfileEdit();if(e.key==='Escape')closeProfileEditor()});
 document.addEventListener('click',async e=>{
-  if(e.target.closest('#join-room-btn')){if(!requireCloud())return;const code=prompt('请输入 6 位房间号');if(code&&code.trim()){const r=await withTimeout(enterRoom(code.trim()),10000);if(r===null)toast('云端未响应，请检查网络或改用已发布域名')}return}
-  if(e.target.closest('#create-room-btn')){if(requireCloud()){const r=await withTimeout(createRoom(),10000);if(r===null)toast('云端未响应，请检查网络或改用已发布域名')}return}
+  if(e.target.closest('#join-room-btn')){if(!requireCloud())return;const code=prompt('请输入 6 位房间号');if(code&&code.trim()){enterRoom(code.trim())}return}
+  if(e.target.closest('#create-room-btn')){if(requireCloud()){createRoom()}return}
   const action=e.target.closest('#room-action-btn');
   if(action){if(action.dataset.action==='leave')leaveRoom();else toast('创建房间后，在房间设备页查看房间号');return}
 });
