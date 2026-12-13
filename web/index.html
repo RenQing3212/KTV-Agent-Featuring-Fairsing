@@ -1,4 +1,4 @@
-﻿﻿﻿﻿<!doctype html>
+﻿﻿﻿﻿﻿﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a0e">
@@ -458,6 +458,7 @@ function startPlay(){
 // 一首唱完：从队列删除（不再排回队尾），自动切下一首，无需手动点
 // FAIR_TURN=true 时：后端 FairSing 算真正的下一位，把该人的下一首歌排到队首
 // FAIR_TURN=false 时：保持 FIFO，QUEUE.shift() 后 QUEUE[0] 自然是下一首
+const _FINISHED_TITLES = new Set(); // 已 shift 掉但云端还没改 status='done' 的歌，防轮询拉回
 async function playNext(){
   if(_NEXTING){return}
   _NEXTING=true;
@@ -465,6 +466,8 @@ async function playNext(){
   if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false);return}
   const done=QUEUE.shift();delete done.pinned;
   LAST_FINISHED_SINGER=done.owner_id||null;
+  // 标记：已从本地出队，即使云端还没标 done 也不能被轮询拉回
+  _FINISHED_TITLES.add(done.title);
   // cloud_id 可能是 undefined（optimistic item 还没 sync 到云端），跳过写
   if(done.cloud_id){
     try{await cloudQueueFinish(done.cloud_id)}catch(e){}
@@ -798,6 +801,7 @@ function addSongToQueue(title,singer){
   // 歌手名优先取曲库真实值（含多个歌手/团队名），其次用从标题拆出的歌手，不受点歌人影响
   const item={title:t,artist:s.artist||fallbackArtist||'',singer:String(singer||'').trim()||displayName(),duration:s.duration||240};
   const wasEmpty=QUEUE.length===0;
+  _FINISHED_TITLES.delete(t); // 允许重新点一首刚唱完的歌
   QUEUE.push(item);recordSongStat(item);
   renderQueue();renderSongs();renderFavUI();
   // 云端写入：成功则同步位置，失败则回滚本地（避免"本地有云端无"的不一致）
@@ -1289,6 +1293,9 @@ async function loadRoomState(){
     if(dirty)fixRows.push({id:r.id,song_title:title,artist});
     return {cloud_id:r.id,owner_id:r.user_id,title,artist,duration:r.duration||240,singer,pinned:!!r.pinned,created_at:r.created_at};
   });
+  // 关键：过滤掉本地已 shift 但云端 status 还没来得及改成 done 的歌
+  // 防止 loadRoomState 轮询把刚唱完的歌又拉回来 → 循环播放
+  const filteredNext=next.filter(q=>!_FINISHED_TITLES.has(q.title));
   // 把修正后的歌名/歌手写回云端，避免下次拉取又是脏数据
   fixRows.forEach(async f=>{try{await _db(cloud.database.from('ktv_room_queue').update({song_title:f.song_title,artist:f.artist}).eq('id',f.id))}catch(_){}});
   if(queueSig(next)!==queueSig(QUEUE)){
