@@ -448,6 +448,10 @@ function setPlayState(on){
   btn.setAttribute('aria-label',on?'暂停':'播放试唱');
   $('#play-state').textContent=on?'正在唱':(npCur>0?'已暂停':'点击试唱');
   $('#now-rank').textContent=on?'♫':'▶';
+  // 同步到云端让其他设备看到：暂停/继续都广播一条 play/pause 事件
+  if(CURRENT_ROOM&&SESSION){
+    addRoomEvent(on?'play':'pause',on?'「'+songTitle+'」正在播放':'「'+songTitle+'」已暂停');
+  }
 }
 function startPlay(){
   if(!audio.getAttribute('src')){toast('「'+songTitle+'」暂无试唱版');return}
@@ -1223,10 +1227,46 @@ function renderPeople(members){
 }
 function renderEvents(events){
   const box=$('#room-activity');if(!box)return;
-  const list=(events||[]).slice().reverse();
+  const visible=(events||[]).filter(e=>e.kind!=='play'&&e.kind!=='pause'); // play/pause 是广播信号，不显示活动墙
+  const list=visible.slice().reverse();
   box.innerHTML=list.length?list.map(e=>`<div style="padding:4px 0">${esc(e.message)} <span style="color:#6f6874;font-size:9px">${new Date(e.created_at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''):'暂无动态';
-  const fresh=(events||[]).filter(e=>e.id>EVENT_LAST_ID);
+  const fresh=(events||[]).filter(e=>e.id>EVENT_LAST_ID&&e.kind!=='play'&&e.kind!=='pause'); // play/pause 不弹 toast
   if(fresh.length){fresh.slice(0,3).forEach(e=>toast(e.message));EVENT_LAST_ID=Math.max(EVENT_LAST_ID,...(events||[]).map(e=>e.id))}
+  // 关键：检测 play/pause 事件，同步其他设备的播放状态到本地
+  syncPlayStateFromEvents(events||[]);
+}
+// 从 events 里提取最新的 play/pause 事件，应用到本地 audio（跨设备同步）
+function syncPlayStateFromEvents(events){
+  const uid=CURRENT_UID;
+  // 找最新的 play/pause 事件（排除自己发的）
+  const latest=[...events].reverse().find(e=>(e.kind==='play'||e.kind==='pause')&&e.user_id!==uid);
+  if(!latest)return;
+  // 从 message 里解析歌名："「歌名」正在播放" 或 "「歌名」已暂停"
+  const m=/「(.+?)」/.exec(latest.message);
+  if(!m)return;
+  const remoteTitle=m[1];
+  const remotePlaying=latest.kind==='play';
+  // 如果远程状态和本地不同步，强制同步
+  // 注：我们不自动播放音频（浏览器限制），但会更新 UI 状态
+  if(remoteTitle!==songTitle){
+    // 远程正在播放另一首歌：本地切过去
+    const song=SONGS.find(s=>s.title===remoteTitle);
+    if(song){
+      loadAudioFor(song);
+      // 自动播放会被浏览器拦截，只设 UI 状态让用户手动点
+      setPlayState(false);
+      toast('其他设备正在播放「'+remoteTitle+'」，点击 ▶ 加入演唱');
+    }
+  }else if(remotePlaying!==isPlaying){
+    // 同一首歌但播放状态不同
+    setPlayState(remotePlaying);
+    if(remotePlaying){
+      // 远程在播，本地也应该播（如果浏览器允许）
+      audio.play().then(()=>toast('已与其他设备同步播放')).catch(()=>{});
+    }else{
+      audio.pause();
+    }
+  }
 }
 async function addRoomEvent(kind,message){
   if(!CURRENT_ROOM||!SESSION)return;
@@ -1310,7 +1350,7 @@ async function loadRoomState(){
     if(QUEUE.length){if(QUEUE[0].title!==songTitle)loadNowPlaying()}
     else{audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false)}
   }
-  const {data:events}=await _db(cloud.database.from('ktv_room_events').select('id,message,created_at').eq('room_code',code).order('id',{ascending:false}).limit(8));
+  const {data:events}=await _db(cloud.database.from('ktv_room_events').select('id,kind,user_id,message,created_at').eq('room_code',code).order('id',{ascending:false}).limit(12));
   renderEvents(events||[]);
   renderFairDemo(); // 等待时间随时间变化，轮询时刷新调度依据面板
 }
