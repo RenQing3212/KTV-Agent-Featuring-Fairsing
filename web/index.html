@@ -677,7 +677,7 @@ function renderFairTurnFallback(){
   if(!next){box.style.display='none';return}
   box.style.display='';
   const singer=next.singer||'朋友';
-  $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(singer)}</b><div class="sub">按队列顺序 · ${Math.max(0,QUEUE.length-1)} 首待唱</div></div></div><div class="sub">${FAIR_TURN?'公平轮麦已开启':'公平轮麦已关闭'}</div>`;
+  $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(singer)}</b><div class="sub">${esc(next.title)} · 按队列顺序</div></div></div><div class="sub">${FAIR_TURN?'公平轮麦已开启':'公平轮麦已关闭'}</div>`;
   paintAvatar($('#next-avatar'),singer,next.owner_id||singer);
   const st=$('#fair-toggle-state');
   if(st){st.textContent=FAIR_TURN?'已开启\u3000●':'已关闭\u3000○';st.style.color=FAIR_TURN?'var(--green)':'#918b98'}
@@ -720,7 +720,10 @@ async function renderFairTurnAsync(){
     box.style.display='';
     const top=r.next_singer;
     const skipMsg=r.skipped&&r.skipped.length?`· ${r.skipped.length} 人暂不参与`:'';
-    $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(top.name)}</b><div class="sub">已唱 ${top.total_sings} 首${skipMsg}</div></div></div>`;
+    // 从本地 QUEUE 里找属于这位下一位歌手的那首歌（显示歌曲名）
+    const fairSong=QUEUE.find(q=>String(q.owner_id||'')===String(top.user_id||''))||QUEUE[1];
+    const fairSongTitle=fairSong?(fairSong.title||'').trim():'';
+    $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(top.name)}</b><div class="sub">${fairSongTitle?esc(fairSongTitle)+' · ':' '}已唱 ${top.total_sings} 首${skipMsg}</div></div></div>`;
     paintAvatar($('#next-avatar'),top.name,top.user_id);
     const st=$('#fair-toggle-state');
     if(st){st.textContent='公平轮麦\u3000●';st.style.color='var(--green)'}
