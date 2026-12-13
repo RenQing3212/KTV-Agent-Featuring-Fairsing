@@ -449,17 +449,16 @@ async function playNext(){
   if(FAIR_TURN&&CURRENT_ROOM&&SESSION){
     try{
       const code=CURRENT_ROOM.code;
-      const [mRes, qRes, dRes]=await Promise.all([
-        cloud.database.from('ktv_room_members').select('user_id,display_name,active,joined_at').eq('room_code',code),
-        cloud.database.from('ktv_room_queue').select('id,user_id,song_title,status,singer,position,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true}),
-        // done 队列按时间倒序 + 带上 finished_at（真实唱完时间），让 FairSing 用正确的"等待锚点"
-        cloud.database.from('ktv_room_queue').select('user_id,singer,status,created_at,finished_at').eq('room_code',code).eq('status','done').order('created_at',{ascending:false}),
+      const [{data:mRes},{data:qRes},{data:dRes}]=await Promise.all([
+        _db(cloud.database.from('ktv_room_members').select('user_id,display_name,active,joined_at').eq('room_code',code)),
+        _db(cloud.database.from('ktv_room_queue').select('id,user_id,song_title,status,singer,position,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true})),
+        _db(cloud.database.from('ktv_room_queue').select('user_id,singer,status,created_at,finished_at').eq('room_code',code).eq('status','done').order('created_at',{ascending:false})),
       ]);
-      const members=(mRes.data||[]).map(m=>({id:m.user_id,name:m.display_name||m.user_id,active:m.active===true,status:m.active?'active':'left',joined_at:m.joined_at||null}));
-      const queueSnap=(qRes.data||[]).map(q=>({user_id:q.user_id,status:'pending',created_at:q.created_at||null}));
+      const members=(mRes||[]).map(m=>({id:m.user_id,name:m.display_name||m.user_id,active:m.active===true,status:m.active?'active':'left',joined_at:m.joined_at||null}));
+      const queueSnap=(qRes||[]).map(q=>({user_id:q.user_id,status:'pending',created_at:q.created_at||null}));
       // records: sung_at 优先用真实唱完时间 finished_at，回退到 created_at（点歌时间）
       // round_no 由后端 _assign_real_rounds 从时间倒序 records 推断真实轮次，前端不再计算
-      const records=(dRes.data||[]).map(d=>({
+      const records=(dRes||[]).map(d=>({
         user_id:d.user_id,
         sung_at:d.finished_at||d.created_at||null,
       }));
@@ -645,24 +644,20 @@ async function renderFairTurnAsync(){
 
   try{
     const code=CURRENT_ROOM.code;
-    // 并行拿 members + queue(waiting) + queue(done 统计)
-    const [mRes, qRes, dRes] = await Promise.all([
-      cloud.database.from('ktv_room_members').select('user_id,display_name,active,joined_at').eq('room_code',code),
-      cloud.database.from('ktv_room_queue').select('id,user_id,song_title,status,singer,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true}),
-      // done 队列按时间倒序 + 带 finished_at（真实唱完时间）
-      cloud.database.from('ktv_room_queue').select('user_id,singer,status,created_at,finished_at').eq('room_code',code).eq('status','done').order('created_at',{ascending:false}),
+    const [{data:mRes},{data:qRes},{data:dRes}] = await Promise.all([
+      _db(cloud.database.from('ktv_room_members').select('user_id,display_name,active,joined_at').eq('room_code',code)),
+      _db(cloud.database.from('ktv_room_queue').select('id,user_id,song_title,status,singer,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true})),
+      _db(cloud.database.from('ktv_room_queue').select('user_id,singer,status,created_at,finished_at').eq('room_code',code).eq('status','done').order('created_at',{ascending:false})),
     ]);
-    const members=(mRes.data||[]).map(m=>({
+    const members=(mRes||[]).map(m=>({
       id:m.user_id, name:m.display_name||m.user_id,
       active:m.active===true, status:m.active?'active':'left',
       joined_at:m.joined_at||null,
     }));
-    const queue=(qRes.data||[]).map(q=>({
+    const queue=(qRes||[]).map(q=>({
       user_id:q.user_id, status:'pending', created_at:q.created_at||null,
     }));
-    // records: sung_at 优先用 finished_at（真实唱完时间）
-    // round_no 由后端从时间倒序 records 推断真实轮次，前端不再计算
-    const records=(dRes.data||[]).map(d=>({
+    const records=(dRes||[]).map(d=>({
       user_id:d.user_id,
       sung_at:d.finished_at||d.created_at||null,
     }));
@@ -704,7 +699,7 @@ $('#fair-toggle').addEventListener('click',async ()=>{
   const isOwner=CURRENT_ROOM&&CURRENT_ROOM.owner_id&&(CURRENT_ROOM.owner_id===CURRENT_UID);
   if(isOwner&&CURRENT_ROOM&&SESSION){
     try{
-      const {error}=await cloud.database.from('ktv_rooms').update({fair_mode:FAIR_TURN}).eq('room_code',CURRENT_ROOM.code);
+      const {error}=await _db(cloud.database.from('ktv_rooms').update({fair_mode:FAIR_TURN}).eq('room_code',CURRENT_ROOM.code));
       if(error){/* 旧 schema 无 fair_mode 字段时忽略 */}
     }catch(e){}
   }
@@ -1012,7 +1007,7 @@ async function loadProfile(session){
   const u=(session&&session.user)||USER||{};
   const uid=u.id||u.sub||await currentUid();
   if(!uid){USER_PROFILE=null;return}
-  const {data,error}=await cloud.database.from('ktv_user_profiles').select('display_name,login_id').eq('owner_id',uid).maybeSingle();
+  const {data,error}=await _db(cloud.database.from('ktv_user_profiles').select('display_name,login_id').eq('owner_id',uid).maybeSingle());
   USER_PROFILE=!error&&data?data:null;
 }
 async function saveProfile(session,name,loginId){
@@ -1020,9 +1015,9 @@ async function saveProfile(session,name,loginId){
   const uid=u.id||u.sub||await currentUid();
   if(!uid)return;
   const display_name=String(name||'').trim().slice(0,20)||'声场用户';
-  const {data:existing}=await cloud.database.from('ktv_user_profiles').select('owner_id').eq('owner_id',uid).maybeSingle();
-  if(existing)await cloud.database.from('ktv_user_profiles').update({display_name,login_id:loginId,updated_at:new Date().toISOString()}).eq('owner_id',uid);
-  else await cloud.database.from('ktv_user_profiles').insert({display_name,login_id:loginId});
+  const {data:existing}=await _db(cloud.database.from('ktv_user_profiles').select('owner_id').eq('owner_id',uid).maybeSingle());
+  if(existing)await _db(cloud.database.from('ktv_user_profiles').update({display_name,login_id:loginId,updated_at:new Date().toISOString()}).eq('owner_id',uid));
+  else await _db(cloud.database.from('ktv_user_profiles').insert({owner_id:uid,display_name,login_id:loginId}));
   USER_PROFILE={display_name,login_id:loginId};
 }
 // ===== 个人统计：点唱次数 / 最常唱，按账号保存在云端，本地预览用 localStorage =====
@@ -1058,11 +1053,11 @@ async function recordSongStat(item){
   const artist=String(item.artist||'').trim()||'未知歌手';
   STATS.songs=STATS.songs||{};STATS.songs[title]=(STATS.songs[title]||0)+1;
   saveStatsLocal();renderStats();
-  if(SESSION){const uid=await currentUid();if(uid)await cloud.database.from('ktv_user_songs').insert({song_title:title,artist:artist})}
+  if(SESSION){const uid=await currentUid();if(uid)await _db(cloud.database.from('ktv_user_songs').insert({song_title:title,artist:artist}))}
 }
 async function loadStats(){
   if(!SESSION)return;
-  const {data,error}=await cloud.database.from('ktv_user_songs').select('id,song_title,artist');
+  const {data,error}=await _db(cloud.database.from('ktv_user_songs').select('id,song_title,artist'));
   if(error)return;
   const rows=data||[],songs={},fixes=[];
   rows.forEach(r=>{
@@ -1072,7 +1067,7 @@ async function loadStats(){
     if(raw!==title&&r.id)fixes.push({id:r.id,song_title:title});
   });
   STATS={count:rows.length,songs};saveStatsLocal();renderStats();
-  fixes.forEach(f=>{cloud.database.from('ktv_user_songs').update({song_title:f.song_title}).eq('id',f.id).catch(()=>{})});
+  fixes.forEach(async f=>{try{await _db(cloud.database.from('ktv_user_songs').update({song_title:f.song_title}).eq('id',f.id))}catch(_){}});
 }
 function showAuthView(view){
   const reg=view==='register';
@@ -1105,8 +1100,8 @@ async function submitProfileEdit(){
     await saveProfile(SESSION,name,(USER_PROFILE&&USER_PROFILE.login_id)||null);
     const uid=await currentUid();
     if(CURRENT_ROOM&&uid){
-      await cloud.database.from('ktv_room_members').update({display_name:name,updated_at:new Date().toISOString()}).eq('room_code',CURRENT_ROOM.code).eq('user_id',uid);
-      await cloud.database.from('ktv_room_queue').update({singer:name}).eq('room_code',CURRENT_ROOM.code).eq('user_id',uid).eq('status','waiting');
+      await _db(cloud.database.from('ktv_room_members').update({display_name:name,updated_at:new Date().toISOString()}).eq('room_code',CURRENT_ROOM.code).eq('user_id',uid));
+      await _db(cloud.database.from('ktv_room_queue').update({singer:name}).eq('room_code',CURRENT_ROOM.code).eq('user_id',uid).eq('status','waiting'));
     }
     QUEUE.forEach(q=>{if((uid&&q.owner_id===uid)||(!q.owner_id&&q.singer===old))q.singer=name});
     saveQueue();renderQueue();updateUserUI();
@@ -1120,18 +1115,18 @@ async function submitProfileEdit(){
 }
 async function loadFavorites(){
   if(!SESSION)return;
-  const {data,error}=await cloud.database.from('ktv_user_favorites').select('song_title');
+  const {data,error}=await _db(cloud.database.from('ktv_user_favorites').select('song_title'));
   if(error)return;
   FAVS=(data||[]).map(r=>r.song_title);saveFavs();renderFavUI();
 }
 async function cloudFavSync(title,add){
   if(!SESSION)return;
-  if(add){const {error}=await cloud.database.from('ktv_user_favorites').insert({song_title:title});if(error&&error.code!=='23505')toast('收藏云端同步失败');}
-  else{await cloud.database.from('ktv_user_favorites').delete().eq('song_title',title)}
+  if(add){const {error}=await _db(cloud.database.from('ktv_user_favorites').insert({song_title:title}));if(error&&error.code!=='23505')toast('收藏云端同步失败');}
+  else{await _db(cloud.database.from('ktv_user_favorites').delete().eq('song_title',title))}
 }
 async function findActiveMembership(){
   const uid=await currentUid();if(!uid)return null;
-  const {data,error}=await cloud.database.from('ktv_room_members').select('room_code,display_name').eq('user_id',uid).eq('active',true).order('updated_at',{ascending:false}).limit(1);
+  const {data,error}=await _db(cloud.database.from('ktv_room_members').select('room_code,display_name').eq('user_id',uid).eq('active',true).order('updated_at',{ascending:false}).limit(1));
   return error||!data||!data.length?null:data[0];
 }
 async function enterApp(session){
@@ -1144,8 +1139,7 @@ async function enterApp(session){
   await withTimeout(loadStats());
   const member=await withTimeout(findActiveMembership());
   if(member){
-    const res=await withTimeout(cloud.database.from('ktv_rooms').select('name,owner_id').eq('room_code',member.room_code).maybeSingle());
-    const room=res&&res.data;
+    const {data:room}=await withTimeout(_db(cloud.database.from('ktv_rooms').select('name,owner_id').eq('room_code',member.room_code).maybeSingle()));
     CURRENT_ROOM={code:member.room_code,name:(room&&room.name)||'月光放映室',owner_id:room&&room.owner_id};
     await withTimeout(loadRoomState());startRoomPolling();
   }else{
@@ -1185,21 +1179,21 @@ function renderEvents(events){
 async function addRoomEvent(kind,message){
   if(!CURRENT_ROOM||!SESSION)return;
   const uid=await currentUid();if(!uid)return;
-  await cloud.database.from('ktv_room_events').insert({room_code:CURRENT_ROOM.code,user_id:uid,kind,message});
+  await _db(cloud.database.from('ktv_room_events').insert({room_code:CURRENT_ROOM.code,user_id:uid,kind,message}));
 }
 // 新增歌曲：不再传 position（避免多人同时点歌时各自用旧 QUEUE.length 冲突），
 // 云端给默认值，随后 cloudQueueSyncPositions 统一重排
 async function cloudQueueAdd(item){
   if(!CURRENT_ROOM||!SESSION)return null;
-  const {data,error}=await cloud.database.from('ktv_room_queue').insert({
+  const uid=await currentUid();
+  const {data,error}=await _db(cloud.database.from('ktv_room_queue').insert({
     room_code:CURRENT_ROOM.code,
+    user_id:uid,
     song_title:item.title,
     artist:item.artist,
     duration:item.duration,
     singer:item.singer||currentName(),
-    // position 不再用 QUEUE.length（多人并发时各自算旧值），
-    // 让 WorkBuddy 给默认值（一般自增或 null），由 cloudQueueSyncPositions 统一排
-  }).select();
+  }).select());
   if(error){toast('云端同步失败：'+error.message);return null}
   return data&&data[0]?data[0].id:null;
 }
@@ -1207,16 +1201,16 @@ async function cloudQueueSyncPositions(){
   if(!CURRENT_ROOM||!SESSION)return;
   for(let i=0;i<QUEUE.length;i++){
     const q=QUEUE[i];if(!q.cloud_id)continue;
-    await cloud.database.from('ktv_room_queue').update({position:i+1,pinned:!!q.pinned,status:'waiting'}).eq('id',q.cloud_id);
+    await _db(cloud.database.from('ktv_room_queue').update({position:i+1,pinned:!!q.pinned,status:'waiting'}).eq('id',q.cloud_id));
   }
 }
-async function cloudQueueRemove(id){if(id&&CURRENT_ROOM&&SESSION){const {error}=await cloud.database.from('ktv_room_queue').delete().eq('id',id);if(error)toast('删除失败：只能删除自己点的歌或房主才能删除')}}
-// 唱完时写入 status='done' + 真实完成时间戳（用于 FairSing 计算正确的"等待时长"锚点）
+async function cloudQueueRemove(id){if(id&&CURRENT_ROOM&&SESSION){const {error}=await _db(cloud.database.from('ktv_room_queue').delete().eq('id',id));if(error)toast('删除失败：只能删除自己点的歌或房主才能删除')}}
 async function cloudQueueFinish(id){
   if(!id||!CURRENT_ROOM||!SESSION)return;
-  try{await cloud.database.from('ktv_room_queue').update({status:'done',finished_at:new Date().toISOString()}).eq('id',id)}
-  catch(e){/* 旧 schema 无 finished_at 字段时退化为只改 status */
-    await cloud.database.from('ktv_room_queue').update({status:'done'}).eq('id',id)}
+  try{await _db(cloud.database.from('ktv_room_queue').update({status:'done',finished_at:new Date().toISOString()}).eq('id',id))}
+  catch(e){
+    try{await _db(cloud.database.from('ktv_room_queue').update({status:'done'}).eq('id',id))}catch(_){}
+  }
 }
 function queueSig(arr){return JSON.stringify(arr.map(q=>[q.cloud_id,q.title,q.artist,q.singer,!!q.pinned]))}
 async function loadRoomState(){
@@ -1248,7 +1242,7 @@ async function loadRoomState(){
     return {cloud_id:r.id,owner_id:r.user_id,title,artist,duration:r.duration||240,singer,pinned:!!r.pinned,created_at:r.created_at};
   });
   // 把修正后的歌名/歌手写回云端，避免下次拉取又是脏数据
-  fixRows.forEach(f=>{cloud.database.from('ktv_room_queue').update({song_title:f.song_title,artist:f.artist}).eq('id',f.id).catch(()=>{})});
+  fixRows.forEach(async f=>{try{await _db(cloud.database.from('ktv_room_queue').update({song_title:f.song_title,artist:f.artist}).eq('id',f.id))}catch(_){}});
   if(queueSig(next)!==queueSig(QUEUE)){
     QUEUE=next;renderQueue();renderSongs();renderFavUI();
     if(QUEUE.length){if(QUEUE[0].title!==songTitle)loadNowPlaying()}
@@ -1304,7 +1298,7 @@ async function leaveRoom(){
   if(!CURRENT_ROOM)return;
   const code=CURRENT_ROOM.code,name=currentName(),uid=await currentUid();
   await addRoomEvent('leave',name+'已经退出房间');
-  await cloud.database.from('ktv_room_members').update({active:false,updated_at:new Date().toISOString()}).eq('room_code',code).eq('user_id',uid);
+  await _db(cloud.database.from('ktv_room_members').update({active:false,updated_at:new Date().toISOString()}).eq('room_code',code).eq('user_id',uid));
   stopRoomPolling();CURRENT_ROOM=null;EVENT_LAST_ID=0;
   QUEUE=[];saveQueue();renderQueue();renderSongs();renderFavUI();
   audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);
