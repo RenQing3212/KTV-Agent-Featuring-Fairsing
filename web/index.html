@@ -1268,16 +1268,13 @@ async function enterRoom(rawCode){
   if(error||!room){toast('房间号不存在，请先创建房间');return}
   const name=currentName();
   const {data:existing}=await _db(cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle());
-  if(existing){
+  if(existing&&existing.id){
     const {error:ue}=await _db(cloud.database.from('ktv_room_members').update({display_name:name,active:true,updated_at:new Date().toISOString()}).eq('id',existing.id));
     if(ue){toast('进入房间失败：'+ue.message);return}
   }else{
-    const {error:ie}=await _db(cloud.database.from('ktv_room_members').insert({room_code:code,user_id:uid,display_name:name,active:false}));
+    // 直接 insert active=true，省掉中间 select+patch
+    const {error:ie}=await _db(cloud.database.from('ktv_room_members').insert({room_code:code,user_id:uid,display_name:name,active:true,joined_at:new Date().toISOString()}));
     if(ie){toast('进入房间失败：'+ie.message);return}
-    const {data:created,error:ae}=await _db(cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle());
-    if(ae||!created){toast('进入房间失败：无法激活成员');return}
-    const {error:ue}=await _db(cloud.database.from('ktv_room_members').update({display_name:name,active:true,updated_at:new Date().toISOString()}).eq('id',created.id));
-    if(ue){toast('进入房间失败：'+ue.message);return}
   }
   CURRENT_ROOM={code,name:room.name||'月光放映室',owner_id:room.owner_id,fair_mode:room.fair_mode};
   // 房间级公平轮麦开关：房主在云端设的值覆盖个人 localStorage 偏好，

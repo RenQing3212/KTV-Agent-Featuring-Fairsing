@@ -420,21 +420,33 @@ def proxy_workbuddy(wb_path):
                 table = after_rest.split("/")[0]
 
             # Parse query string: Supabase uses "col=op.value" format (e.g. room_code=eq.123456)
-            filters = {}
+            filters = {}       # eq-style column filters
             select_fields = None
+            limit_val = None
+            order_val = None
             query_string = request.query_string.decode("utf-8") if request.query_string else ""
             for key, val in parse_qsl(query_string, keep_blank_values=True):
                 key = unquote(key); val = unquote(val)
                 if key == "select":
                     select_fields = val
                     continue
-                # Handle Supabase operators: col=eq.value, col=gte.value, etc.
+                if key == "limit":
+                    limit_val = int(val) if val.isdigit() else val
+                    continue
+                if key == "order":
+                    # Supabase format: order=col.desc or order=col.asc
+                    if "." in val:
+                        col, _, dir_ = val.partition(".")
+                        order_val = {col: {"ascending": dir_.lower() != "desc"}}
+                    else:
+                        order_val = val
+                    continue
+                # Everything else = column filter (col=eq.value, col=gte.value, etc.)
                 if "." in val:
-                    op_part, _, real_val = val.partition(".")
-                    # For now simplify all operators — ktv_local_store handles eq specially
-                    filters[key] = real_val
+                    _, _, real_val = val.partition(".")
+                    filters[key] = _coerce_val(real_val)
                 else:
-                    filters[key] = val
+                    filters[key] = _coerce_val(val)
 
             # Build normalized request body for ktv_local_store
             norm = {"table": table}
@@ -444,6 +456,10 @@ def proxy_workbuddy(wb_path):
                 norm["select"] = select_fields or "*"
                 if filters:
                     norm["eq"] = filters
+                if limit_val is not None:
+                    norm["limit"] = limit_val
+                if order_val is not None:
+                    norm["order"] = order_val
             elif method == "DELETE":
                 norm["delete"] = True
                 if filters:
@@ -477,6 +493,29 @@ def proxy_workbuddy(wb_path):
         import traceback
         traceback.print_exc()
         return _make_wb_response({"data": None, "error": {"code": "internal_error", "message": str(e)}}, status=500)
+
+
+def _coerce_val(val):
+    """Convert Supabase query string values to proper Python types.
+
+    SDK sends all query values as strings: 'true', 'false', 'null', '123', 'abc'
+    but ktv_local_store compares against real DB types (INTEGER, BOOLEAN, TEXT).
+    """
+    if not isinstance(val, str):
+        return val
+    low = val.lower()
+    if low == "true":
+        return True
+    if low == "false":
+        return False
+    if low in ("null", "none", ""):
+        return None
+    if val.isdigit() or (val.startswith("-") and val[1:].isdigit()):
+        return int(val)
+    try:
+        return float(val)
+    except ValueError:
+        return val
 
 
 def _make_wb_response(data: dict, status=200, session_token: str | None = None):

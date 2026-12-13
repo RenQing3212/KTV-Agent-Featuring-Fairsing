@@ -25,6 +25,26 @@ import sys
 from http.server import ThreadingHTTPServer
 from urllib.parse import urlparse
 
+
+def _coerce_val(val):
+    """Convert Supabase query string values to proper Python types."""
+    if not isinstance(val, str):
+        return val
+    low = val.lower()
+    if low == "true":
+        return True
+    if low == "false":
+        return False
+    if low in ("null", "none", ""):
+        return None
+    if val.isdigit() or (val.startswith("-") and val[1:].isdigit()):
+        return int(val)
+    try:
+        return float(val)
+    except ValueError:
+        return val
+
+
 ROOT = pathlib.Path(__file__).parent / "web"
 HOST = "0.0.0.0"
 PORT = int(os.environ.get("PORT", "8510"))
@@ -172,47 +192,45 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
 
     @staticmethod
     def _parse_rest_table_and_query(wb_path: str, query_string: str):
-        """Extract table name and filters from Supabase-style REST URL.
+        """Extract table name, filters, limit, order from Supabase-style REST URL.
 
-        SDK sends URLs like:
-          /.cloud/database/rest/ktv_rooms?select=*&room_code=eq.123456
-        We parse out the table name from the path and eq filters from query.
-
-        Returns (table_name: str, filters: dict, select_fields: str|None).
+        Returns (table, filters, select_fields, limit, order).
         """
         table = ""
-        # Table is the last path segment after "/rest/"
         rest_idx = wb_path.find("/rest/")
         if rest_idx >= 0:
             after_rest = wb_path[rest_idx + len("/rest/"):]
-            # Cut off anything after another "/" (shouldn't happen but be safe)
             table = after_rest.split("/")[0]
 
-        # Parse query string: Supabase uses "col=op.value" format
         filters = {}
         select_fields = None
+        limit_val = None
+        order_val = None
         if query_string:
             from urllib.parse import parse_qsl, unquote
             for key, val in parse_qsl(query_string, keep_blank_values=True):
-                key = unquote(key)
-                val = unquote(val)
+                key = unquote(key); val = unquote(val)
                 if key == "select":
                     select_fields = val
                     continue
-                # Handle Supabase operators: col=eq.value, col=gte.value, col=ilike.*value*
-                if "." in val:
-                    op_part, _, real_val = val.partition(".")
-                    op_map = {"eq": "=", "neq": "!=", "gt": ">", "lt": "<", "gte": ">=", "lte": "<=", "like": "LIKE", "ilike": "LIKE"}
-                    sql_op = op_map.get(op_part, "=")
-                    # For now simplify eq/other into a flat dict — ktv_local_store handles eq specially
-                    if sql_op == "=":
-                        filters[key] = real_val
+                if key == "limit":
+                    limit_val = int(val) if val.isdigit() else val
+                    continue
+                if key == "order":
+                    if "." in val:
+                        col, _, dir_ = val.partition(".")
+                        order_val = {col: {"ascending": dir_.lower() != "desc"}}
                     else:
-                        filters[key] = real_val
+                        order_val = val
+                    continue
+                # Column filters: col=eq.value, col=gte.value, etc.
+                if "." in val:
+                    _, _, real_val = val.partition(".")
+                    filters[key] = _coerce_val(real_val)
                 else:
-                    filters[key] = val
+                    filters[key] = _coerce_val(val)
 
-        return table, filters, select_fields
+        return table, filters, select_fields, limit_val, order_val
 
     def _proxy_wb(self, method: str):
         """Dispatch /api/wb/* requests to local ktv_local_store / ktv_local_auth.
@@ -242,32 +260,31 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
                 from ktv_local_store import handle_database_rest
 
                 # Extract table name + filters from URL
-                table, filters, select_fields = self._parse_rest_table_and_query(wb_path, u.query)
+                table, filters, select_fields, limit_val, order_val = self._parse_rest_table_and_query(wb_path, u.query)
 
                 # Build normalized request body for ktv_local_store
                 norm = {"table": table}
 
                 if method == "GET":
-                    # Pure select — body carries no data
                     norm["select"] = select_fields or "*"
                     if filters:
                         norm["eq"] = filters
+                    if limit_val is not None:
+                        norm["limit"] = limit_val
+                    if order_val is not None:
+                        norm["order"] = order_val
                 elif method == "DELETE":
                     norm["delete"] = True
                     if filters:
                         norm["eq"] = filters
                 elif method in ("POST", "PUT", "PATCH"):
-                    # insert or update — body is pure data
                     if method == "POST" and not filters:
-                        # INSERT: body is the data
                         norm["data"] = body
-                        norm["select"] = True  # SDK chains .insert().select()
+                        norm["select"] = True
                     else:
-                        # UPDATE (PATCH/PUT with filters, or POST with filters)
                         norm["updates"] = body
                         if filters:
                             norm["eq"] = filters
-                        # SDK chains .update().eq().select()
                         norm["select"] = True
 
                 resp_data = handle_database_rest(norm)
