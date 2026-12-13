@@ -1233,27 +1233,44 @@ function renderPeople(members){
 }
 function renderEvents(events){
   const box=$('#room-activity');if(!box)return;
-  const visible=(events||[]); // play/pause 也正常显示 — 这是活动，不是信号
+  const visible=(events||[]);
   const list=visible.slice().reverse();
   box.innerHTML=list.length?list.map(e=>`<div style="padding:4px 0">${esc(e.message)} <span style="color:#6f6874;font-size:9px">${new Date(e.created_at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''):'暂无动态';
-  // toast 提示：新的 play/pause 事件显示「操作人昵称 + 操作」，其他事件正常提示
   const fresh=(events||[]).filter(e=>e.id>EVENT_LAST_ID);
-  if(fresh.length){
-    fresh.forEach(e=>{
-      if(e.kind==='play'||e.kind==='pause'||e.kind==='seek'){
-        // 远程播放/暂停/拖动 — 只显示「操作人 做了什么」，不自动操作本地 audio
-        // 本地设备保持自己的播放状态独立运行
-        toast(e.message,2000); // 操作人昵称已经写在 message 里了
-      }else{
-        toast(e.message);
-      }
-    });
-    EVENT_LAST_ID=Math.max(EVENT_LAST_ID,...(events||[]).map(e=>e.id));
-  }
-  // 更新 EVENT_LAST_ID 到最新（避免下次重复 toast）
+  if(fresh.length){fresh.forEach(e=>toast(e.message,e.kind==='play'||e.kind==='pause'?2000:1500));EVENT_LAST_ID=Math.max(EVENT_LAST_ID,...(events||[]).map(e=>e.id))}
+  // 跨设备播放/暂停/切歌同步 — 但只处理远程操作，不自动远程播放（浏览器限制）
+  syncRemotePlayControl(events||[]);
 }
-// 旧的 syncPlayStateFromEvents 已删除 — 不再自动操作其他设备的 audio
-// 每个设备独立运行，仅通过活动墙事件互相"看见"对方的操作
+// 跨设备同步策略（最关键！解决"一边暂停一边播放"）：
+//   ✅ 远程暂停 → 本地也暂停（audio.pause() 无需用户手势，永远生效）
+//   ✅ 远程切歌 → 本地加载同一首（loadAudioFor，用户点 ▶ 跟上）
+//   ✅ 远程继续 → 尝试 audio.play()（如果用户之前交互过就能成功，失败静默）
+function syncRemotePlayControl(events){
+  const uid=CURRENT_UID;if(!uid)return;
+  // 最新的 play/pause 事件（排除自己发的）
+  const latest=[...events].reverse().find(e=>(e.kind==='play'||e.kind==='pause')&&String(e.user_id||'')!==String(uid||''));
+  if(!latest)return;
+  const m=/「(.+?)」/.exec(latest.message);if(!m)return;
+  const remoteTitle=m[1];
+  const remotePlaying=latest.kind==='play';
+  // 场景 1：远程在播放另一首歌 → 本地切音源
+  if(remoteTitle!==songTitle){
+    const song=SONGS.find(s=>s.title===remoteTitle);
+    if(song&&audio.getAttribute('src')!==(song.preview_url||'')){
+      loadAudioFor(song);
+      if(remotePlaying){
+        audio.play().then(()=>setPlayState(true)).catch(()=>{setPlayState(false);toast('其他设备在播「'+remoteTitle+'」，点 ▶ 跟上');});
+      }
+    }
+  } else if(remotePlaying!==isPlaying){
+    // 场景 2：同一首歌但播放状态不同 → 同步
+    if(remotePlaying){
+      audio.play().then(()=>setPlayState(true)).catch(()=>{toast('其他设备在播放，点 ▶ 跟上');});
+    }else{
+      audio.pause();setPlayState(false); // pause 永远生效，无浏览器限制
+    }
+  }
+}
 async function addRoomEvent(kind,message){
   if(!CURRENT_ROOM||!SESSION)return;
   const uid=await currentUid();if(!uid)return;
@@ -1340,7 +1357,7 @@ async function loadRoomState(){
   renderEvents(events||[]);
   renderFairDemo(); // 等待时间随时间变化，轮询时刷新调度依据面板
 }
-function startRoomPolling(){stopRoomPolling();if(CURRENT_ROOM)ROOM_POLL_TIMER=setInterval(loadRoomState,2000)}
+function startRoomPolling(){stopRoomPolling();if(CURRENT_ROOM)ROOM_POLL_TIMER=setInterval(loadRoomState,1500)} // 1.5s 轮询更快同步
 function stopRoomPolling(){if(ROOM_POLL_TIMER){clearInterval(ROOM_POLL_TIMER);ROOM_POLL_TIMER=null}}
 async function enterRoom(rawCode){
   const code=String(rawCode||'').trim().toUpperCase();if(!code)return;
