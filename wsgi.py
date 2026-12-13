@@ -348,6 +348,42 @@ def schedule():
     })
 
 
+@app.route("/cleanup-room/<room_code>", methods=["POST"])
+def cleanup_room(room_code):
+    """Auto-destroy room when all members have left (no active members).
+
+    Called by frontend on leaveRoom(). Checks ktv_room_members for active=true.
+    If zero active members remain, cascading-deletes from all room tables.
+    Returns {cleaned: true/false, reason: str}.
+    """
+    code = str(room_code or "").strip().upper()
+    if not code:
+        return jsonify({"cleaned": False, "reason": "no room_code"}), 400
+
+    from ktv_local_store import _conn
+
+    conn = _conn()
+    try:
+        active = conn.execute(
+            "SELECT COUNT(*) FROM ktv_room_members WHERE room_code=? AND active=1",
+            [code],
+        ).fetchone()[0]
+        if active > 0:
+            return jsonify({"cleaned": False, "reason": f"{active} active members remain", "active": active})
+
+        # No active members — destroy everything for this room
+        conn.execute("DELETE FROM ktv_room_queue WHERE room_code=?", [code])
+        conn.execute("DELETE FROM ktv_room_events WHERE room_code=?", [code])
+        conn.execute("DELETE FROM ktv_room_members WHERE room_code=?", [code])
+        conn.execute("DELETE FROM ktv_rooms WHERE room_code=?", [code])
+        conn.commit()
+        return jsonify({"cleaned": True, "reason": "all members left, room destroyed"})
+    except Exception as e:
+        return jsonify({"cleaned": False, "reason": str(e)}), 500
+    finally:
+        conn.close()
+
+
 # ---------- Static (SPA fallback + Range support) ----------
 
 _HTML_CACHE_KEY = threading.Event()  # never set, used as marker

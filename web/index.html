@@ -1320,6 +1320,12 @@ async function enterRoom(rawCode){
   const code=String(rawCode||'').trim().toUpperCase();if(!code)return;
   const uid=await currentUid();if(!uid){authMsg('登录状态失效，请重新登录','error');return}
   CURRENT_UID=uid;
+  // 关键：进入任意房间时，先清空本地 QUEUE 缓存
+  // localStorage 里可能存着上一个房间的队列，必须以云端数据为准
+  QUEUE=[];saveQueue();_FINISHED_TITLES.clear();
+  audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);
+  $('#now-title').textContent='—';paintNowCover('');
+  $('#now-artist-singer').textContent='暂无演唱';
   const {data:room,error}=await _db(cloud.database.from('ktv_rooms').select('room_code,name,owner_id,fair_mode').eq('room_code',code).maybeSingle());
   if(error||!room){toast('房间号不存在，请先创建房间');return}
   const name=currentName();
@@ -1361,8 +1367,10 @@ async function leaveRoom(){
   const code=CURRENT_ROOM.code,name=currentName(),uid=await currentUid();
   await addRoomEvent('leave',name+'已经退出房间');
   await _db(cloud.database.from('ktv_room_members').update({active:false,updated_at:new Date().toISOString()}).eq('room_code',code).eq('user_id',uid));
+  // 检查房间是否还有活跃成员，没有的话让后端销毁整个房间（含队列、事件）
+  try{await fetch('/cleanup-room/'+code,{method:'POST'})}catch(e){}
   stopRoomPolling();CURRENT_ROOM=null;EVENT_LAST_ID=0;
-  QUEUE=[];saveQueue();renderQueue();renderSongs();renderFavUI();
+  QUEUE=[];saveQueue();_FINISHED_TITLES.clear();renderQueue();renderSongs();renderFavUI();
   audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);
   $('#room-people').innerHTML='<div class="sub">加入房间后，这里会显示房间里的朋友。</div>';
   $('#room-activity').innerHTML='进入房间后，这里会显示大家的点歌动态。';
