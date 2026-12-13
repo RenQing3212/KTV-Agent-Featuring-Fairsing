@@ -177,9 +177,10 @@ def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now
         pending = pending_counts.get(uid, 0)
 
         # Sung in current round?
-        sung_this_round = any(
-            int(r.get("round_no", 0) or 0) == int(round_no)
-            for r in user_records
+        # 定义：records 按时间倒序（最新在前）。最新那一条就是刚唱完的人 → 本轮刚唱过
+        # 不再依赖 round_no 推断（小人数场景下 round_no 永远=1，全员 sung_in_current_round=True）
+        sung_this_round = bool(
+            records and str(records[0].get("user_id") or "") == uid
         )
 
         stats.append({

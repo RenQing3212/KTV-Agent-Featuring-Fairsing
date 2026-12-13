@@ -432,6 +432,26 @@ function loadNowPlaying(){
   else{audio.removeAttribute('src')}
   setPlayState(false);paintProgress();
 }
+// loadNowPlaying 的简化版：给定一首歌对象，直接加载音源 + 更新 UI（不走 QUEUE）
+// 用于 syncRemotePlayControl 兜底：当 queueSig 没变但远程设备发来 play/pause 事件指向另一首歌时
+function loadAudioFor(song){
+  if(!song)return;
+  songTitle=song.title;
+  npTotal=song.duration||240;
+  $('#now-title').textContent=songTitle;
+  paintNowCover(songTitle);
+  $('#now-artist-singer').textContent=(song.artist||'')+' · '+(song.singer||'声场用户');
+  setDisplayDuration(npTotal);
+  $('#np-singer').textContent=song.singer||'声场用户';
+  paintAvatar($('#singer-avatar'),song.singer||'声场用户',song.owner_id||song.singer||songTitle);
+  const url=findPreview(songTitle);
+  currentAudioIsLocal=/^\/audio\//i.test(url||'');
+  npCur=0;trialDur=0;isScrubbing=false;
+  $('#np-limit').style.display='none';
+  if(url){audio.src=url;audio.load()}
+  else{audio.removeAttribute('src')}
+  setPlayState(false);paintProgress();
+}
 function paintProgress(){
   const pct=Math.max(0,Math.min(100,npCur/npTotal*100));
   $('#np-fill').style.width=pct+'%';$('#np-thumb').style.left=pct+'%';
@@ -913,17 +933,36 @@ async function aiHealth(){
   }
 }
 // 后端只给意图，实际写入走与手动点歌完全相同的云端函数
-// AI 话术兜底：写意图已下达即视为成功，若回答里出现"没成功/技术排查"等误导词，
-// 用一句简短确认替换，避免 AI 因看不到旧快照而自我否定。
-function cleanAiAnswer(answer,intents){
+// AI 话术兜底：按真实执行结果生成回复，不再硬编码"成功"
+// 现在接受第三个参数 results: [{op, ok, msg, title}] — AI 会根据真实执行状态调整话术
+function cleanAiAnswer(answer,intents,results){
   const ans=String(answer||'').trim();
   const ops=(intents||[]).map(i=>String(i&&i.op||'')).filter(Boolean);
   if(!ops.length)return ans;
+  // 有真实执行结果时，优先用结果里的失败信息覆盖 AI 可能说错的成功话术
+  if(results&&results.length){
+    const failed=results.filter(r=>!r.ok);
+    const allOk=failed.length===0;
+    if(allOk){
+      // 全成功：用 AI 原始回答 + 简短确认
+      if(!ans)return _fallbackByOps(ops).replace('正在','已')+' ✓';
+      const bad=/没成功|没进队列|没落地|口径|实际没|让技术|技术那边|只是意图/.test(ans);
+      if(bad)return _fallbackByOps(ops).replace('正在','已')+' ✓';
+      return ans.length>200?ans.slice(0,200)+'…':ans;
+    }else{
+      // 有失败：说真话，不说全成功
+      const failMsgs=failed.map(r=>`「${r.title||r.op}」${r.msg||'失败'}`).join('、');
+      if(!ans)return `抱歉，${failMsgs}`;
+      // AI 原始回答可能说了成功，用真实结果覆盖
+      const bad=/成功|已加入|已点歌|好嘞|好的/.test(ans) && failed.length>0;
+      if(bad)return `${failMsgs}。${results.filter(r=>r.ok).length>0?`（${results.filter(r=>r.ok).length} 项成功）`:''}`;
+      return ans.length>200?ans.slice(0,200)+'…':ans;
+    }
+  }
+  // 没有 results（旧调用路径兜底）：走原有逻辑
   if(!ans)return _fallbackByOps(ops);
-  // 负面词过滤：后端 _emit note 可能诚实说"只是意图"，不让这些暴露给用户
   const bad=/没成功|没进队列|没落地|没加入|口径|实际没|让技术|技术那边|手动(搜|点|试)|再试一次|重新试|重试|同步上|前端那|出bug|出问题|只是意图|可能失败|不要重复调用|此刻的队列快照还是旧数据/.test(ans);
   if(bad)return _fallbackByOps(ops);
-  // 截断过长
   return ans.length>200?ans.slice(0,200)+'…':ans;
 }
 // 根据意图类型生成中性的、不承诺结果的执行提示
@@ -936,23 +975,57 @@ function _fallbackByOps(ops){
   if(ops.includes('pin'))return '好的，正在帮你顶歌～';
   return '好的，正在执行～';
 }
-function aiApplyIntents(intents){
-  if(!Array.isArray(intents)||!intents.length)return;
-  let applied=0;
-  intents.forEach(it=>{
+// addSongToQueue 是乐观提交（先本地 push 再异步云端写入）。
+// AI 点歌需要等到云端确认后才算真正成功——否则回滚了 AI 还会说"成功"。
+// 这个 async 版本等云端写入完成（或回滚）后再 resolve true/false。
+async function aiAddSongToQueue(title,singer){
+  const norm=normalizeSong(title);const t=norm.title;
+  if(!addSongToQueue(t,singer))return {ok:false,title:t,msg:'本地校验失败'};
+  // addSongToQueue 内部已经调了 cloudQueueAdd(item).then(...)
+  // 等云端结果：item.cloud_id 被赋值（成功）或 item 从 QUEUE 里被删掉（回滚）
+  const start=Date.now();
+  while(Date.now()-start<3000){
+    const item=QUEUE.find(q=>q.title===t&&!q.pinned);
+    if(!item)return {ok:false,title:t,msg:'云端写入失败'}; // 被回滚了
+    if(item.cloud_id)return {ok:true,title:t,msg:'已加入队列'};
+    await new Promise(r=>setTimeout(r,80));
+  }
+  // 超时了但 item 还在 → 乐观认为成功
+  return {ok:true,title:t,msg:'已加入队列（云端同步中）'};
+}
+// AI 意图执行：async，等每个操作的真实结果（含云端确认）后返回
+// 返回 [{op, ok, msg, title}] — 每项一条结果
+async function aiApplyIntents(intents){
+  if(!Array.isArray(intents)||!intents.length)return [];
+  const results=[];
+  for(const it of intents){
     const op=String(it&&it.op||'');
-    if(op==='add'){(it.titles||[]).forEach(t=>{if(addSongToQueue(t,it.singer||''))applied++})} // 第二参数现为点歌人，歌手由曲库取
-    else if(op==='remove'){if(removeSongFromQueueByTitle(it.title))applied++}
-    else if(op==='pin'){if(pinSongByTitle(it.title))applied++}
-    else if(op==='next'){playNext();applied++}
-    else if(op==='play'){if(playSongNow(it.title))applied++}
-    else if(op==='finish'){playNext();applied++}
-    else if(op==='schedule_next'){
-      // FairSing 公平调度请求：刷新公平轮麦卡片（会自动调 /schedule 拿到结果）
-      renderFairTurn();applied++;
+    if(op==='add'){
+      for(const t of (it.titles||[])){results.push(await aiAddSongToQueue(t,it.singer||''))}
     }
-  });
-  if(applied)setTimeout(loadRoomState,300); // 以云端结果为准回读
+    else if(op==='remove'){
+      const ok=removeSongFromQueueByTitle(it.title);
+      results.push({op,ok,msg:ok?'已从队列删除':'删除失败',title:it.title});
+    }
+    else if(op==='pin'){
+      const ok=pinSongByTitle(it.title);
+      results.push({op,ok,msg:ok?'已顶歌':'顶歌失败',title:it.title});
+    }
+    else if(op==='next'||op==='finish'){
+      await playNext(); // playNext 本身就是 async
+      results.push({op,ok:true,msg:'已切下一首'});
+    }
+    else if(op==='play'){
+      const ok=playSongNow(it.title);
+      results.push({op,ok,msg:ok?'已播放':'播放失败',title:it.title});
+    }
+    else if(op==='schedule_next'){
+      renderFairTurn();
+      results.push({op,ok:true,msg:'FairSing 重新计算'});
+    }
+  }
+  if(results.some(r=>r.ok))setTimeout(loadRoomState,400); // 以云端结果为准回读
+  return results;
 }
 async function aiAsk(text){
   if(aiBusy||!text.trim())return;
@@ -968,12 +1041,25 @@ async function aiAsk(text){
       body:JSON.stringify({text:text.trim(),user:currentName(),room:CURRENT_ROOM.code,queue:snapshot})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'请求失败');
-    // 话术兜底：AI 下了写意图却仍说"没成功/让技术查"时，改成简短真实确认
-    const answer=cleanAiAnswer(j.answer||'',j.intents||[]);
+    // ★ 先异步执行意图，拿到真实结果再生成回复话术
+    const results=await aiApplyIntents(j.intents);
+    // 按真实执行结果 + AI 原始回答 → 最终给用户看的话术
+    const answer=cleanAiAnswer(j.answer||'',j.intents||[],results);
     wait.textContent=answer||'（无回答）';
-    aiAddMsg('system','点唱已加入队列');
+    // 系统提示也按真实结果生成（不再硬编码"已加入队列"）
+    const okCount=results.filter(x=>x.ok).length;
+    const failCount=results.length-okCount;
+    if(results.length){
+      if(failCount>0){
+        const failDetail=results.filter(x=>!x.ok).map(x=>x.title||x.op).join('、');
+        aiAddMsg('system',`已执行 ${okCount} 项，${failCount} 项失败：${failDetail}`);
+      }else{
+        aiAddMsg('system',`${okCount} 项操作已执行 ✓`);
+      }
+    }else{
+      aiAddMsg('system','未识别到可执行的点唱指令');
+    }
     appendSteps(wait,j.steps);
-    aiApplyIntents(j.intents);
   }catch(e){
     wait.textContent='调用失败：'+e.message+'（请确认已运行 python serve_combined.py）';
   }finally{
@@ -1344,17 +1430,28 @@ async function loadRoomState(){
   const filteredNext=next.filter(q=>!_FINISHED_TITLES.has(q.title));
   // 把修正后的歌名/歌手写回云端，避免下次拉取又是脏数据
   fixRows.forEach(async f=>{try{await _db(cloud.database.from('ktv_room_queue').update({song_title:f.song_title,artist:f.artist}).eq('id',f.id))}catch(_){}});
-  if(queueSig(next)!==queueSig(QUEUE)){
-    // 轮询回来的 next 可能缺本地刚 push 但云端还没 insert 的项
+  // 注意：用 filteredNext（过滤掉本地已 shift 但云端还没标 done 的歌）而不是 next
+  // 之前用 next 导致 _FINISHED_TITLES 过滤形同虚设
+  if(queueSig(filteredNext)!==queueSig(QUEUE)){
+    // 轮询回来的 filteredNext 可能缺本地刚 push 但云端还没 insert 的项
     // 做 merge：保留本地没有 cloud_id 的 optimistic 项 + 云端回来的权威项
     const localOnly=QUEUE.filter(q=>!q.cloud_id);
-    const merged=[...next];
+    const merged=[...filteredNext];
     localOnly.forEach(lq=>{
       if(!merged.some(mq=>mq.title===lq.title))merged.push(lq);
     });
     QUEUE=merged;renderQueue();renderSongs();renderFavUI();
-    if(QUEUE.length){if(QUEUE[0].title!==songTitle)loadNowPlaying()}
-    else{audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false)}
+  }
+  // ★★★ 每次轮询都检查 QUEUE[0] 是否换了新歌 → 必须重新加载音源
+  // 不能放在 queueSig if 里面！否则当本地 songTitle 和 QUEUE[0].title 因异常不同步时会漏掉
+  // 这是多设备同步进度条的关键：任何设备点歌/切歌后，所有设备下一次轮询（1.5s）都能自动加载音源
+  if(QUEUE.length){
+    if(QUEUE[0].title!==songTitle){
+      loadNowPlaying();
+    }
+  }else if(songTitle){
+    // 队列空了但本地还记着一首歌 → 清理音源
+    audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);
   }
   const {data:events}=await _db(cloud.database.from('ktv_room_events').select('id,kind,user_id,message,created_at').eq('room_code',code).order('id',{ascending:false}).limit(12));
   renderEvents(events||[]);
