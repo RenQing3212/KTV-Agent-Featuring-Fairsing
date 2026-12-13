@@ -165,7 +165,7 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 <div class="section-head"><div><h2>此刻想唱</h2><div class="sub">按心情选一组，让气氛自然发生</div></div><button class="text-button" data-go="playlists">全部歌单　→</button></div><div class="mood-row"><button class="chip selected">全部推荐</button><button class="chip">🎙 华语热唱</button><button class="chip">✦ 深夜抒情</button><button class="chip">◉ 派对升温</button><button class="chip">♡ 双人合唱</button></div>
 <div class="grid" id="home-albums"></div><div class="section-head" style="margin-top:38px"><div><h2>大家正在唱</h2><div class="sub">熟悉的旋律，下一首就轮到你</div></div><button class="text-button" data-go="songs">去点歌　→</button></div><div class="song-list" id="home-songs"></div>
 </section>
-<section class="page" id="page-songs"><div class="eyebrow">MUSIC LIBRARY</div><h1 class="page-title">想唱哪一首？</h1><div class="sub">搜歌名、歌手或歌词，马上加入今晚的歌单。</div><div class="search"><span>⌕</span><input id="song-search" placeholder="搜歌名、歌手、歌词…"><span>⌘ K</span></div><div class="filters"><button class="chip selected">推荐</button><button class="chip">华语</button><button class="chip">流行</button><button class="chip">摇滚</button><button class="chip">合唱</button><button class="chip">经典</button></div><div class="song-list" id="song-list"></div></section>
+<section class="page" id="page-songs"><div class="eyebrow">MUSIC LIBRARY</div><h1 class="page-title">想唱哪一首？</h1><div class="sub">搜歌名、歌手或歌词，马上加入今晚的歌单。</div><div class="search"><span>⌕</span><input id="song-search" placeholder="搜歌名、歌手、歌词…"></div><div class="filters"><button class="chip selected">推荐</button><button class="chip">华语</button><button class="chip">流行</button><button class="chip">摇滚</button><button class="chip">合唱</button><button class="chip">经典</button></div><div class="song-list" id="song-list"></div></section>
 <section class="page" id="page-playlists"><div class="eyebrow">CURATED FOR THE ROOM</div><h1 class="page-title">歌单灵感</h1><div class="sub">不用想太多，让一组好歌带你进入状态。</div><div class="grid" id="playlist-grid" style="margin-top:26px"></div><div id="playlist-detail" style="display:none"></div><div class="feature-card" id="playlist-feature"><div class="cover c3"><b>把副歌<br>留给你</b><i>DUET MOMENTS</i></div><div class="playlist-info"><div class="eyebrow">ROOM FAVORITE · 18 TRACKS</div><h2>合唱，刚刚好</h2><p>从第一句到最后一个和声，适合两个人分享的熟悉旋律。把麦克风递给身边的人吧。</p><div class="statline"><span>18 首歌</span><span>约 67 分钟</span><span>本周 2.4k 次点唱</span></div><button class="primary" data-go="songs">打开歌单　→</button></div></div></section>
 <section class="page" id="page-queue"><div class="eyebrow">UP NEXT</div><h1 class="page-title">今晚的顺序</h1><div class="sub">轮到谁都不用抢，快乐按顺序来。</div><div class="queue-layout"><div class="queue-box"><h2>播放队列 <span id="queue-count" style="color:#918b98;font-size:11px;font-weight:400">· 5 首</span></h2><div class="sub">正在播放与即将上场的朋友</div><div class="queue-row now-playing" id="now-row"><span class="rank" id="now-rank">▶</span><div style="display:flex;align-items:center;gap:10px"><div class="q-cover c1" id="now-cover"></div><div><b id="now-title">—</b><small id="now-artist-singer">暂无点歌 · 去点歌页选一首吧</small></div></div><span class="duration" id="now-dur-top">00:00</span><span class="play-state" id="play-state">暂无歌曲</span><span class="play-actions"><button class="play-toggle" id="play-toggle" title="播放" aria-label="播放">▶</button><button class="next-song-btn" id="next-song-btn" title="下一首" aria-label="下一首">⏭</button></span></div><div class="now-progress" id="now-progress"><div class="np-top"><span class="np-singer"><span class="avatar" id="singer-avatar">—</span><span>点歌人 · <span id="np-singer">—</span></span></span><span class="np-time"><b id="np-cur">00:00</b> / <span id="np-dur">00:00</span><span class="np-trial-tag">试唱版</span></span></div><div class="np-track" id="np-track" title="试唱片段内可拖动，其余段落暂无版权"><div class="np-fill" id="np-fill"></div><div class="np-thumb" id="np-thumb"></div><div class="np-limit" id="np-limit"></div></div></div><audio id="now-audio" preload="metadata"></audio><div id="queue-rows"></div><button class="quiet" style="margin-top:17px" data-go="songs">＋ 继续点歌</button></div><div><div class="side-box" id="fair-turn-box"><div class="eyebrow">FAIR TURN</div><h3 style="margin-top:8px">下一位，该谁？</h3><div class="next-card" id="next-card"></div></div><div class="side-box" style="margin-top:15px"><div class="eyebrow">FAIRSING · 调度依据</div><h3 style="margin-top:8px">公平轮麦算法演示</h3><div class="sub" style="margin:6px 0 0">下一位是谁，以及为什么是他</div><div id="fair-demo-body"></div></div><div class="side-box" style="margin-top:15px"><h3>房间氛围</h3><div class="settings-row" id="fair-toggle" style="cursor:pointer" title="点击开启或关闭公平轮麦"><span>公平轮麦</span><span id="fair-toggle-state" style="color:var(--green)">已开启　●</span></div></div></div></div></section>
 <section class="page" id="page-room"><div class="eyebrow">ROOM CONTROL</div><h1 class="page-title">房间与设备</h1><div class="sub">舞台准备就绪，一切都在掌握之中。</div><div class="room-hero"><div><div class="eyebrow" id="room-private-label">PRIVATE ROOM · 未加入</div><h2 id="room-title">月光放映室</h2><div class="sub" id="room-status"><i class="room-dot"></i>尚未加入房间 · 输入房间号或创建房间</div></div><button class="quiet" id="room-action-btn">邀请好友　↗</button></div><div class="section-head"><div><h2>今晚的朋友</h2><div class="sub">一起来唱的人</div></div><button class="text-button">＋ 邀请加入</button></div><div class="people" id="room-people"><div class="sub">加入房间后，这里会显示房间里的朋友。</div></div><div class="side-box" style="margin-top:15px"><h3>房间动态</h3><div class="sub" id="room-activity" style="margin-top:10px;line-height:1.8">进入房间后，这里会显示大家的点歌动态。</div></div><div class="section-head"><div><h2>设备状态</h2><div class="sub">最近检查 · 刚刚</div></div><span class="tag">● 全部正常</span></div><div class="device-grid"><div class="device"><span class="ico">♩</span><b>无线麦克风</b><small>已连接 · 98%</small></div><div class="device"><span class="ico">◖))</span><b>音响系统</b><small>播放中 · 立体声</small></div><div class="device"><span class="ico">▣</span><b>主显示屏</b><small>歌词同步正常</small></div><div class="device"><span class="ico">✣</span><b>房间控制器</b><small>连接稳定</small></div></div></section>
@@ -235,12 +235,13 @@ if(cloud){
   }
   // 强制覆盖 —— SDK 原生 sendOtp/verifyOtp 仍调旧 WorkBuddy 云端（已失效），
   // 即使方法已存在也要用我们的本地 handler 版本替换
-  cloud.auth.signUp     = payload => _authPost('/v1/signup', payload);
-  cloud.auth.sendOtp    = payload => _authPost('/v1/verification', payload);
-  cloud.auth.verifyOtp  = payload => _authPost('/v1/verification/verify', payload);
-  cloud.auth.getSession = ()      => _authPost('/v1/user/me');
-  cloud.auth.getUser    = ()      => _authPost('/v1/user/me');
-  cloud.auth.signOut    = ()      => _authPost('/v1/user/signout');
+  cloud.auth.signUp                = payload => _authPost('/v1/signup', payload);
+  cloud.auth.signInWithPassword    = payload => _authPost('/v1/signin', payload);
+  cloud.auth.sendOtp               = payload => _authPost('/v1/verification', payload);
+  cloud.auth.verifyOtp             = payload => _authPost('/v1/verification/verify', payload);
+  cloud.auth.getSession            = ()      => _authPost('/v1/user/me');
+  cloud.auth.getUser               = ()      => _authPost('/v1/user/me');
+  cloud.auth.signOut               = ()      => _authPost('/v1/user/signout');
 }
 
 </script>
@@ -598,7 +599,13 @@ let LAST_FINISHED_SINGER=null;
 let SUNG_MAP={};
 function waitMinutes(createdAt){
   if(!createdAt)return 0;
-  const t=Date.parse(createdAt);
+  // Old SQLite data stored timestamps WITHOUT timezone offset like
+  // "2026-12-13T11:45:13". Date.parse interprets those as UTC, causing a
+  // +8h drift (= 480 min shown). New data has explicit "+08:00" suffix.
+  // Patch naive timestamps back to Beijing time before parsing.
+  let s=String(createdAt);
+  if(!/[Zz]$/.test(s)&&!/[+-]\d{2}:\d{2}$/.test(s)){s=s+"+08:00"}
+  const t=Date.parse(s);
   if(!t||isNaN(t))return 0;
   return Math.max(0,Math.round((Date.now()-t)/60000));
 }
@@ -846,7 +853,7 @@ async function aiHealth(){
   try{
     const r=await fetch(AI_API+'/health',{cache:'no-store'});const j=await r.json();
     $('#ai-dot').classList.toggle('off',!j.llm_configured);
-    $('#ai-mode').textContent=(j.llm_configured?'真实 LLM · '+(j.sub_agents||[]).length+' 个子 Agent · 云端队列':'模型未配置');
+    $('#ai-mode').textContent=(j.llm_configured?'AI 点唱助手':'模型未配置');
   }catch(e){
     $('#ai-dot').classList.add('off');
     $('#ai-mode').textContent='后端未启动（python serve_combined.py）';
@@ -911,7 +918,7 @@ async function aiAsk(text){
     // 话术兜底：AI 下了写意图却仍说"没成功/让技术查"时，改成简短真实确认
     const answer=cleanAiAnswer(j.answer||'',j.intents||[]);
     wait.textContent=answer||'（无回答）';
-    aiAddMsg('system','模式：'+(j.mode==='llm'?'真实 LLM':'规则')+' · 调度 '+(j.steps||[]).length+' 步 · 云端队列');
+    aiAddMsg('system','点唱已加入队列');
     appendSteps(wait,j.steps);
     aiApplyIntents(j.intents);
   }catch(e){

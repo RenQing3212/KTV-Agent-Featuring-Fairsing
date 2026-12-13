@@ -199,7 +199,13 @@ ensure_schema()
 # Helpers
 # ------------------------------------------------------------
 def _now_iso():
-    return datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    # Store as Beijing time (UTC+8) with explicit offset so browsers don't
+    # misinterpret naive ISO strings as UTC. This is critical for queue
+    # "wait time" calculation — otherwise Date.parse sees 11:45:13Z when
+    # the user meant 11:45 Beijing time, yielding +8h = 480 min drift.
+    import datetime as _dt
+    beijing = _dt.timezone(_dt.timedelta(hours=8))
+    return _dt.datetime.now(beijing).strftime("%Y-%m-%dT%H:%M:%S+08:00")
 
 
 def _row_to_dict(cur, row):

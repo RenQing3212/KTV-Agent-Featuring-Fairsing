@@ -104,7 +104,7 @@ def _auth_signup(body: dict) -> dict:
             "SELECT id FROM ktv_user_profiles WHERE login_id = ?", [username]
         ).fetchone()
         if existing:
-            return _error("user_exists", f"user {username} already exists")
+            return _error("user_exists", f"该账号已注册过，请直接登录或更换账号")
 
         uid = _make_id()
         display_name = username[:20]
