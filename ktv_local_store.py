@@ -344,8 +344,11 @@ def _db_select(table: str, query: dict) -> dict:
             cols = ["*"]
         cols_sql = ", ".join(cols)
 
-        # Build query
-        sql = f"SELECT {cols_sql} FROM {table}"
+        # Build query — favorites table always DISTINCT to dedupe accidental inserts
+        if table == "ktv_user_favorites":
+            sql = f"SELECT DISTINCT {cols_sql} FROM {table}"
+        else:
+            sql = f"SELECT {cols_sql} FROM {table}"
         if where_sql:
             sql += f" WHERE {where_sql}"
 
