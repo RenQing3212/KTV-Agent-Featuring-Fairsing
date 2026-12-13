@@ -682,7 +682,7 @@ async function renderFairTurnAsync(){
     box.style.display='';
     const top=r.next_singer;
     const skipMsg=r.skipped&&r.skipped.length?`· ${r.skipped.length} 人暂不参与`:'';
-    $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(top.name)}</b><div class="sub">已唱 ${top.total_sings} 首 · 等 ${top.wait_minutes} 分钟${skipMsg}</div></div></div><div class="sub">${r.reason?'推荐：'+esc(top.reason):''}</div>`;
+    $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(top.name)}</b><div class="sub">已唱 ${top.total_sings} 首${skipMsg}</div></div></div>`;
     paintAvatar($('#next-avatar'),top.name,top.user_id);
     const st=$('#fair-toggle-state');
     if(st){st.textContent='公平轮麦\u3000●';st.style.color='var(--green)'}
@@ -1015,7 +1015,10 @@ async function loadProfile(session){
   const uid=u.id||u.sub||await currentUid();
   if(!uid){USER_PROFILE=null;return}
   const {data,error}=await _db(cloud.database.from('ktv_user_profiles').select('display_name,login_id').eq('owner_id',uid).maybeSingle());
-  USER_PROFILE=!error&&data?data:null;
+  // maybeSingle 理论上返回单对象，但某些 SDK 版本会把 limit=1 包成数组
+  // 这里加兼容：数组取第一个，空数组 → null
+  const profile=Array.isArray(data)?(data[0]||null):data;
+  USER_PROFILE=!error&&profile?profile:null;
 }
 async function saveProfile(session,name,loginId){
   const u=(session&&session.user)||USER||{};
