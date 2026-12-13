@@ -448,10 +448,10 @@ function setPlayState(on){
   btn.setAttribute('aria-label',on?'暂停':'播放试唱');
   $('#play-state').textContent=on?'正在唱':(npCur>0?'已暂停':'点击试唱');
   $('#now-rank').textContent=on?'♫':'▶';
-  // 广播给其他设备：操作人昵称 + 操作 + 歌曲名
+  // 广播给其他设备：操作人昵称 + 动作 + 歌曲名（纯操作记录）
   if(CURRENT_ROOM&&SESSION){
     const nm=currentName()||'有人';
-    addRoomEvent(on?'play':'pause',nm+(on?' 正在唱「':' 暂停了演唱「')+songTitle+'」');
+    addRoomEvent(on?'play':'pause',nm+(on?' 继续播放「':' 暂停了「')+songTitle+'」');
   }
 }
 function startPlay(){
@@ -503,13 +503,18 @@ async function playNext(){
         const r=await res.json();
         if(r.ok&&r.next_singer){
           const nextUid=r.next_singer.user_id;
-          const fairNextCloud=(qRes.data||[]).find(q=>String(q.user_id||'')===String(nextUid||''));
+          // qRes 已经是解包后的数组（_db 帮我们拆掉了 SDK 双层），直接 .find
+          const fairNextCloud=(qRes||[]).find(q=>String(q.user_id||'')===String(nextUid||''));
           if(fairNextCloud){
-            const fairNextIdx=QUEUE.findIndex(q=>q.cloud_id===fairNextCloud.id);
+            // 找本地 QUEUE 里属于下一位歌手的那首歌（优先按 cloud_id，回退按 owner_id）
+            let fairNextIdx=QUEUE.findIndex(q=>q.cloud_id===fairNextCloud.id);
+            if(fairNextIdx<0)fairNextIdx=QUEUE.findIndex(q=>String(q.owner_id||'')===String(nextUid||''));
             if(fairNextIdx>0){
               const [move]=QUEUE.splice(fairNextIdx,1);
               QUEUE.unshift(move);
               addRoomEvent('fair','FairSing 下一位是 '+r.next_singer.name+'（'+r.message+'）');
+            }else{
+              // 没找到该歌手的歌（可能 queue 快照里有但本地还没 sync），FIFO 继续
             }
           }
         }
@@ -749,7 +754,7 @@ $('#fair-toggle').addEventListener('click',async ()=>{
 function renderQueue(){
   saveQueue(); // 队列变化即持久化
   $('#queue-count').textContent='· '+QUEUE.length+' 首';
-  const rows=QUEUE.slice(1).map((s,i)=>`<div class="queue-row song-row${s.pinned?' pinned':''}"><span class="rank">${String(i+2).padStart(2,'0')}</span><div style="display:flex;align-items:center;gap:10px"><div class="q-cover c${(i%10)+1}"${coverBg(s.title)}>${coverOf(s.title)?'':esc(String(s.title||'').slice(0,1))}</div><div><b>${esc(s.title)}</b><small>${esc(s.artist)} · ${esc(s.singer)}${s.owner_id&&s.owner_id!==CURRENT_UID?' · <span style="color:#ed378e">'+(s.singer||'他/她')+'点</span>':''}</small></div></div><span class="duration">${fmt(s.duration)}</span><span class="q-action"><span class="tag next-tag" style="display:${i===0?'':'none'}">下一首</span><button class="add-btn top-btn" title="顶到下一首" style="display:${i===0?'none':''}">顶歌</button><button class="add-btn del-btn" title="从队列移除" style="display:${''}">删除</button></span></div>`).join('');
+  const rows=QUEUE.slice(1).map((s,i)=>`<div class="queue-row song-row${s.pinned?' pinned':''}"><span class="rank">${String(i+2).padStart(2,'0')}</span><div style="display:flex;align-items:center;gap:10px"><div class="q-cover c${(i%10)+1}"${coverBg(s.title)}>${coverOf(s.title)?'':esc(String(s.title||'').slice(0,1))}</div><div><b>${esc(s.title)}</b><small>${esc(s.artist)} · ${esc(s.singer)}</small></div></div><span class="duration">${fmt(s.duration)}</span><span class="q-action"><span class="tag next-tag" style="display:${i===0?'':'none'}">下一首</span><button class="add-btn top-btn" title="顶到下一首" style="display:${i===0?'none':''}">顶歌</button><button class="add-btn del-btn" title="从队列移除" style="display:${''}">删除</button></span></div>`).join('');
   $('#queue-rows').innerHTML=rows;
   renderFairTurn();
   renderFairDemo();
