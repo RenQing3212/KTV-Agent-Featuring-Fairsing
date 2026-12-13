@@ -264,11 +264,14 @@ def handle_database_rest(body: dict) -> dict:
         if key in params and key not in query:
             query[key] = params[key]
 
-    # Determine operation type from merged keys
+    # Determine operation type from merged keys.
+    # IMPORTANT: write ops take precedence over .select() (WorkBuddy SDK lets
+    # you chain .insert({...}).select() / .update({...}).select() — both
+    # produce a body that carries BOTH data/updates AND select keys).
     has_delete = bool(query.get("delete")) or "delete" in query
-    has_select = "select" in query and not has_delete
-    has_insert = ("values" in query or "data" in query) and not has_select and not has_delete
+    has_insert = ("values" in query or "data" in query) and not has_delete
     has_update = ("updates" in query or "set" in query) and ("where" in query or "eq" in query)
+    has_select = "select" in query and not has_delete and not has_insert and not has_update
 
     if has_delete:
         return _db_delete(table, query)
