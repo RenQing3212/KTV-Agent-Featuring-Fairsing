@@ -289,12 +289,42 @@ CREATE TABLE ktv_room_events (
 - Region: Singapore
 - Plan: Free
 
-**环境变量（Render 控制台）**：
+### ⚠️ 关键：必须配 Turso 云数据库
+
+Render Free Tier 用**临时文件系统** — 15 分钟无流量休眠 → 容器销毁 → 本地 SQLite 文件丢失。
+**不配 Turso = 每次唤醒后数据库是空的**，新注册的账号/收藏/房间全没了。
+
+#### Turso 注册（5 分钟，免费额度足够课程用）
+
 ```
-DEEPSEEK_API_KEY = sk-你的deepseek key
+1. 打开 https://turso.tech → Sign up with GitHub
+2. 创建数据库：
+   点击 "Create new database" → 名字填 ktv-agent → Region 选 Singapore（离 Render 最近）
+3. 拿到两个值：
+   TURSO_DATABASE_URL = libsql://ktv-agent-xxx.turso.io
+   TURSO_AUTH_TOKEN   = 一长串密钥（点击 "Generate token" 复制）
 ```
 
-**注意**：Render Free Tier 休眠后 SQLite 数据不丢失（持久化在 `/tmp` 外的永久存储），但 IP 会变。
+#### Render 环境变量
+
+Render 控制台 → 你的服务 → Environment：
+
+```
+DEEPSEEK_API_KEY = sk-你的deepseek key
+TURSO_DATABASE_URL = libsql://ktv-agent-xxx.turso.io
+TURSO_AUTH_TOKEN   = （刚才复制的那串）
+```
+
+保存后 Render 会**自动重新部署**（env 变更触发 rebuild）。启动时：
+- `ensure_schema()` 自动在 Turso 上建 8 张表（`CREATE TABLE IF NOT EXISTS`）
+- 不再创建本地 SQLite 文件
+- 所有账号/收藏/房间数据永久存在 Turso 云上
+
+#### 本地开发不受影响
+
+本地没配 `TURSO_DATABASE_URL` 环境变量 → 自动回退 `./ktv_local.db`，零改动。
+
+**环境变量优先级**：`TURSO_DATABASE_URL` 存在 → Turso；不存在 → 本地 SQLite。
 
 ---
 
