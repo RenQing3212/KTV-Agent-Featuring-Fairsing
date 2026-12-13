@@ -13,6 +13,10 @@ python-dotenv>=1.0.0
 # HTTP 中控驱动（接真实外设/中控服务时用到）
 requests>=2.28
 
+# Turso 云数据库（libSQL，SQLite 兼容，API 与 sqlite3 对齐）：
+# 配了 TURSO_DATABASE_URL 就走云端，没配则自动回退本地 ktv_local.db，本地开发无需改动
+libsql>=0.1.11
+
 # === 以下仅本地调试用，Render 不装 ===
 # streamlit>=1.68.0   # app.py (Streamlit 调试入口) 用，非交付
 # pytest>=8.0.0       # tests/ 单元测试用

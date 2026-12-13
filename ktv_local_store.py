@@ -1,15 +1,19 @@
-"""KTV local SQLite storage + WorkBuddy Cloud SDK compatible handlers.
+"""KTV storage layer + WorkBuddy Cloud SDK compatible handlers.
 
 WorkBuddy SDK 的 cloud.database.* 方法最终发 POST 到 /.cloud/database/rest，
 body 格式大致是 JSON-RPC 风格：{id, method: "from", params: {table, query}}
 或者直接就是操作描述对象。这个模块接收 Flask 传来的 JSON body，
-执行 SQLite CRUD，返回 WorkBuddy 兼容的 {data, error} 格式。
+执行 SQL CRUD，返回 WorkBuddy 兼容的 {data, error} 格式。
 
-所有数据存在 ./ktv_local.db（本地 SQLite 文件）。
+双后端自动切换（SQL 方言完全一致，业务代码零改动）：
+  - 配了环境变量 TURSO_DATABASE_URL（+TURSO_AUTH_TOKEN）→ 连 Turso 云端 libSQL，
+    容器重建/重新部署数据都在，满足永久持久化；
+  - 没配 → 回退本地 ./ktv_local.db（SQLite 文件），本地开发不受影响。
 """
 
 import json
 import os
+import re
 import sqlite3
 import time
 import uuid
@@ -22,11 +26,39 @@ from pathlib import Path
 _PROJECT_ROOT = Path(__file__).parent.parent
 _DB_PATH = _PROJECT_ROOT / "ktv_local.db"
 
+# ------------------------------------------------------------
+# Backend selection: Turso cloud libSQL vs local SQLite file
+# ------------------------------------------------------------
+_TURSO_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
+_TURSO_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
+USE_REMOTE_DB = bool(_TURSO_URL)
+
+
+if USE_REMOTE_DB:
+    import libsql  # type: ignore
+
+    # 稳定版 libsql 驱动把所有 SQL 错误（含 UNIQUE 约束冲突、缺表等）都抛成内置
+    # ValueError；libsql.Error 是独立基类、并不参与这些错误的继承链，两者都要兜住。
+    # 没有专属 IntegrityError，唯一约束靠报错文案里的 "UNIQUE" 关键字区分。
+    _DB_ERRORS = tuple(
+        x for x in (getattr(libsql, "Error", None), ValueError)
+        if isinstance(x, type)
+    )
+    _INTEGRITY_ERRORS = _DB_ERRORS
+else:
+    _DB_ERRORS = (sqlite3.Error,)
+    _INTEGRITY_ERRORS = (sqlite3.IntegrityError,)
+
 
 def _conn():
-    """Get SQLite connection with row_factory for dict-like access."""
+    """Get a DB connection. Turso remote when configured, else local SQLite."""
+    if USE_REMOTE_DB:
+        # libSQL 远程连接：每条 SQL 走 HTTPS，数据独立于 Render 容器生命周期。
+        # auth_token 缺省给空串（与驱动签名默认值一致），本地 file: 库不需要 token。
+        return libsql.connect(database=_TURSO_URL, auth_token=_TURSO_TOKEN)
     conn = sqlite3.connect(str(_DB_PATH))
     conn.row_factory = sqlite3.Row
+    # 远程 libSQL 不接受文件级 PRAGMA，仅本地模式设置
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
     return conn
@@ -120,6 +152,34 @@ _SCHEMA = [
 ]
 
 
+def _parse_schema_cols() -> dict:
+    """Parse column names from the CREATE TABLE statements above.
+
+    Used as fallback when PRAGMA table_info is unavailable (remote libSQL).
+    """
+    out = {}
+    for ddl in _SCHEMA:
+        m = re.search(r"CREATE TABLE IF NOT EXISTS\s+(\w+)\s*\((.*?)\)",
+                      ddl, re.S | re.I)
+        if not m:
+            continue
+        table, body = m.group(1), m.group(2)
+        cols = []
+        for raw in body.splitlines():
+            line = raw.strip().rstrip(",").strip()
+            if not line:
+                continue
+            head = line.split()[0].upper()
+            if head in ("UNIQUE", "PRIMARY", "FOREIGN", "CONSTRAINT", "CHECK"):
+                continue
+            cols.append(line.split()[0])
+        out[table] = cols
+    return out
+
+
+_SCHEMA_COLS = _parse_schema_cols()
+
+
 def ensure_schema():
     """Create all tables if missing."""
     conn = _conn()
@@ -142,14 +202,27 @@ def _now_iso():
     return datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
 
 
-def _row_to_dict(row):
+def _row_to_dict(cur, row):
+    """Normalize a driver row to a plain dict.
+
+    sqlite3 backend returns sqlite3.Row (dict-like directly); libsql returns
+    plain tuples, so column names must come from cursor.description (DB-API).
+    """
     if row is None:
         return None
-    return dict(row)
+    if isinstance(row, sqlite3.Row):
+        return dict(row)
+    cols = [d[0] for d in (getattr(cur, "description", None) or [])]
+    return dict(zip(cols, row))
 
 
-def _rows_to_list(rows):
-    return [dict(r) for r in rows]
+def _rows_to_list(cur, rows):
+    if not rows:
+        return []
+    if isinstance(rows[0], sqlite3.Row):
+        return [dict(r) for r in rows]
+    cols = [d[0] for d in (getattr(cur, "description", None) or [])]
+    return [dict(zip(cols, r)) for r in rows]
 
 
 def _make_id():
@@ -283,14 +356,14 @@ def _db_select(table: str, query: dict) -> dict:
             sql += f" LIMIT {int(query['limit'])}"
 
         cur = conn.execute(sql, args)
-        rows = _rows_to_list(cur.fetchall())
+        rows = _rows_to_list(cur, cur.fetchall())
 
         # maybeSingle() — return single row or null
         if query.get("maybeSingle") or (query.get("limit") == 1 and not query.get("order")):
             return {"data": rows[0] if rows else None, "error": None}
 
         return {"data": rows, "error": None}
-    except sqlite3.Error as e:
+    except _DB_ERRORS as e:
         return _error("db_error", str(e))
     finally:
         conn.close()
@@ -328,12 +401,14 @@ def _db_insert(table: str, query: dict) -> dict:
         placeholders = ", ".join(["?"] * len(cols))
         cols_sql = ", ".join(cols)
 
-        cur = conn.execute(f"INSERT INTO {table} ({cols_sql}) VALUES ({placeholders})", vals)
+        conn.execute(f"INSERT INTO {table} ({cols_sql}) VALUES ({placeholders})", vals)
         conn.commit()
 
         # Return inserted row (WorkBuddy .insert({...}).select() pattern)
-        new_id = cur.lastrowid
-        row = conn.execute(f"SELECT * FROM {table} WHERE id = ?", [new_id]).fetchone()
+        # last_insert_rowid() 在 sqlite3 与 libSQL 上均可移植（cur.lastrowid 并非所有驱动都支持）
+        new_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+        sel = conn.execute(f"SELECT * FROM {table} WHERE id = ?", [new_id])
+        row = sel.fetchone()
 
         # For queue items, also auto-assign position = current max + 1
         if table == "ktv_room_queue" and "room_code" in data:
@@ -342,14 +417,15 @@ def _db_insert(table: str, query: dict) -> dict:
                 [data["room_code"], new_id]
             )
             conn.commit()
-            row = conn.execute(f"SELECT * FROM {table} WHERE id = ?", [new_id]).fetchone()
+            sel = conn.execute(f"SELECT * FROM {table} WHERE id = ?", [new_id])
+            row = sel.fetchone()
 
-        return {"data": [_row_to_dict(row)] if row else None, "error": None}
-    except sqlite3.IntegrityError as e:
+        return {"data": [_row_to_dict(sel, row)] if row else None, "error": None}
+    except _INTEGRITY_ERRORS as e:
         # Map to WorkBuddy unique constraint error code 23505
         err_code = "23505" if "UNIQUE" in str(e).upper() or "unique" in str(e).lower() else "23503"
         return _error(err_code, str(e))
-    except sqlite3.Error as e:
+    except _DB_ERRORS as e:
         return _error("db_error", str(e))
     finally:
         conn.close()
@@ -377,7 +453,7 @@ def _db_update(table: str, query: dict) -> dict:
         conn.commit()
 
         return {"data": {"affected_rows": cur.rowcount}, "error": None}
-    except sqlite3.Error as e:
+    except _DB_ERRORS as e:
         return _error("db_error", str(e))
     finally:
         conn.close()
@@ -394,7 +470,7 @@ def _db_delete(table: str, query: dict) -> dict:
         conn.commit()
 
         return {"data": {"affected_rows": cur.rowcount}, "error": None}
-    except sqlite3.Error as e:
+    except _DB_ERRORS as e:
         return _error("db_error", str(e))
     finally:
         conn.close()
@@ -408,12 +484,17 @@ _TABLE_CACHE = {}
 
 def _table_cols(table: str) -> list[str]:
     if table not in _TABLE_CACHE:
-        conn = _conn()
         try:
-            cur = conn.execute(f"PRAGMA table_info({table})")
-            _TABLE_CACHE[table] = [r[1] for r in cur.fetchall()]
-        finally:
-            conn.close()
+            conn = _conn()
+            try:
+                cur = conn.execute(f"PRAGMA table_info({table})")
+                cols = [r[1] for r in cur.fetchall()]
+            finally:
+                conn.close()
+            # 远程 libSQL 可能不支持 PRAGMA table_info，回退到 DDL 解析结果
+            _TABLE_CACHE[table] = cols or _SCHEMA_COLS.get(table, [])
+        except _DB_ERRORS:
+            _TABLE_CACHE[table] = _SCHEMA_COLS.get(table, [])
     return _TABLE_CACHE[table]
 
 

@@ -29,7 +29,6 @@ def _validate_session(token: str | None) -> dict | None:
         return None
     conn = _conn()
     try:
-        conn.row_factory = None
         # Strip "Bearer " prefix if present
         real_token = token.replace("Bearer ", "")
         cur = conn.execute(
@@ -101,7 +100,6 @@ def _auth_signup(body: dict) -> dict:
 
     conn = _conn()
     try:
-        conn.row_factory = None
         existing = conn.execute(
             "SELECT id FROM ktv_user_profiles WHERE login_id = ?", [username]
         ).fetchone()
@@ -136,7 +134,6 @@ def _auth_signin(body: dict) -> dict:
 
     conn = _conn()
     try:
-        conn.row_factory = None
         row = conn.execute(
             "SELECT owner_id, display_name, password_hash FROM ktv_user_profiles WHERE login_id = ?",
             [username]
@@ -198,7 +195,6 @@ def _auth_send_otp(body: dict) -> dict:
     expires = (datetime.now() + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%S")
     conn = _conn()
     try:
-        conn.row_factory = None
         existing = conn.execute(
             "SELECT owner_id FROM ktv_user_profiles WHERE login_id = ?", [account]
         ).fetchone()
@@ -236,7 +232,6 @@ def _auth_verify_otp(body: dict) -> dict:
 
     conn = _conn()
     try:
-        conn.row_factory = None
         row = conn.execute(
             "SELECT code, expires_at FROM ktv_otp_cache WHERE account = ?", [account]
         ).fetchone()
