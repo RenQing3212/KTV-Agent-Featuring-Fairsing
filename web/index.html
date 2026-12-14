@@ -890,15 +890,16 @@ async function pinSongByTitle(title){
   const item=QUEUE.splice(idx,1)[0];item.pinned=true;QUEUE.splice(1,0,item);
   renderQueue();renderSongs();
   // 云端 pin 同步：① 先清所有 pinned ② 再给目标设 pinned=true ③ 重排 position
+  // ★ 关键：必须 await 云端写完 position，否则下一次 poll 拉到旧顺序 → 本地 pinned 被覆盖
   if(CURRENT_ROOM&&SESSION){
     try{
       const {data:allRows}=await _db(cloud.database.from('ktv_room_queue').select('id').eq('room_code',CURRENT_ROOM.code).eq('status','waiting'));
-      (allRows||[]).forEach(async r=>{try{await _db(cloud.database.from('ktv_room_queue').update({pinned:false}).eq('id',r.id))}catch(e){}});
+      await Promise.all((allRows||[]).map(r=>_db(cloud.database.from('ktv_room_queue').update({pinned:false}).eq('id',r.id)).catch(e=>null)));
       if(item.cloud_id)await _db(cloud.database.from('ktv_room_queue').update({pinned:true}).eq('id',item.cloud_id));
-      cloudQueueSyncPositions();
-    }catch(e){cloudQueueSyncPositions()}
+      await cloudQueueSyncPositions(); // ★ await！让云端 position 先更新，减少 poll 竞态窗口
+    }catch(e){await cloudQueueSyncPositions().catch(_=>_)}
   }else{
-    cloudQueueSyncPositions();
+    await cloudQueueSyncPositions();
   }
   addRoomEvent('pin','「'+t+'」被顶歌，下一首就轮到它');
   toast('「'+t+'」已顶歌，这首唱完就轮到它');return true;
@@ -1486,6 +1487,21 @@ async function loadRoomState(){
     localOnly.forEach(lq=>{
       if(!merged.some(mq=>mq.title===lq.title))merged.push(lq);
     });
+    // ★ 保留本地 pinned 状态！
+    // pinSongByTitle 是乐观更新（本地先 splice 顶上去，云端 position 异步写）
+    // 如果 poll 在 cloudQueueSyncPositions 前到达，云端 position 还是旧值 → merge 后 pinned 丢了
+    const pinnedLocal=QUEUE.find(q=>q.pinned);
+    if(pinnedLocal){
+      const matchIdx=merged.findIndex(m=>m.title===pinnedLocal.title||m.cloud_id===pinnedLocal.cloud_id);
+      if(matchIdx>=0){
+        merged[matchIdx].pinned=true;
+        // 顶歌语义：移到 QUEUE[1]（正在唱的 QUEUE[0] 不动）
+        if(matchIdx>1){
+          const [pinnedItem]=merged.splice(matchIdx,1);
+          merged.splice(1,0,pinnedItem);
+        }
+      }
+    }
     QUEUE=merged;renderQueue();renderSongs();renderFavUI();
   }
   // ★★★ 每次轮询都检查 QUEUE[0] 是否换了新歌 → 必须重新加载音源
