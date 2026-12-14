@@ -716,6 +716,8 @@ function renderFairTurnFallback(){
   paintAvatar($('#next-avatar'),singer,next.owner_id||singer);
   const st=$('#fair-toggle-state');
   if(st){st.textContent=FAIR_TURN?'已开启\u3000●':'已关闭\u3000○';st.style.color=FAIR_TURN?'var(--green)':'#918b98'}
+  // ★ Fallback 时清空 demo 面板——避免 demo 还显示上一次 FairSing 结果，与大卡片不一致
+  const body=$('#fair-demo-body');if(body)body.innerHTML='<div class="sub" style="padding:20px;text-align:center">按队列顺序演唱</div>';
 }
 async function renderFairTurnAsync(){
   const box=$('#fair-turn-box');if(!box)return;
@@ -1542,7 +1544,9 @@ async function loadRoomState(){
   }
   const {data:events}=await _db(cloud.database.from('ktv_room_events').select('id,kind,user_id,message,created_at').eq('room_code',code).order('id',{ascending:false}).limit(12));
   renderEvents(events||[]);
-  renderFairDemo(); // 等待时间随时间变化，轮询时刷新调度依据面板
+  // ★ 删掉 renderFairDemo()！demo 面板只由 renderFairTurnAsync 更新（走 FairSing /schedule 后端）
+  // 之前这里用本地简单排序覆盖 demo → demo 和大卡片（FIFO fallback）算出来不一样
+  renderFairTurn(); // 统一刷新 FairSing 大卡片 + demo 面板（同后端 /schedule 结果，永远一致）
 }
 function startRoomPolling(){stopRoomPolling();if(CURRENT_ROOM)ROOM_POLL_TIMER=setInterval(loadRoomState,1500)} // 1.5s 轮询更快同步
 function stopRoomPolling(){if(ROOM_POLL_TIMER){clearInterval(ROOM_POLL_TIMER);ROOM_POLL_TIMER=null}}
