@@ -483,8 +483,10 @@ function setPlayState(on, opts){
 }
 function startPlay(){
   if(!audio.getAttribute('src')){toast('「'+songTitle+'」暂无试唱版');return}
-  const p=audio.play(); // 用户手势/续播触发，浏览器允许出声
-  if(p&&p.then){p.then(()=>{setPlayState(true);skipCount=0;toast('正在唱「'+songTitle+'」'+(currentAudioIsLocal?'': ' · 前 '+fmt(Math.round(trialDur||30))))}).catch(()=>toast('「'+songTitle+'」已就位，点播放键 ▶ 开始唱'))}
+  const p=audio.play();
+  // 注意：setPlayState(true, broadcast=true) 已经写了 play 事件
+  // renderEvents 会 toast "小明 继续播放「歌名」" → 这里不再重复 toast
+  if(p&&p.then){p.then(()=>{setPlayState(true);skipCount=0}).catch(()=>{toast('「'+songTitle+'」已就位，点播放键 ▶ 开始唱')})}
   else{setPlayState(true)}
 }
 // 一首唱完：从队列删除（不再排回队尾），自动切下一首，无需手动点
@@ -602,8 +604,8 @@ audio.addEventListener('ended',()=>{setPlayState(false,{broadcast:false});toast(
 audio.addEventListener('error',()=>{setPlayState(false,{broadcast:false});toast('试唱加载失败，已切下一首');setTimeout(playNext,600)});
 $('#play-toggle').addEventListener('click',()=>{
   if(!audio.getAttribute('src')){toast('这首歌暂无试唱版');return}
-  if(isPlaying){audio.pause();setPlayState(false);toast('已暂停');return}
-  startPlay();
+  if(isPlaying){audio.pause();setPlayState(false);return} // setPlayState 会写 pause 事件 → renderEvents toast "小明 暂停了「歌名」"
+  startPlay(); // startPlay → setPlayState(true) 写 play 事件 → toast "小明 继续播放「歌名」"
 });
 $('#next-song-btn').addEventListener('click',()=>{toast('切到下一首');playNext()});
 function warnSeekLimit(){
