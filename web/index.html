@@ -529,12 +529,19 @@ function startPlay(){
 // FAIR_TURN=true 时：后端 FairSing 算真正的下一位，把该人的下一首歌排到队首
 // FAIR_TURN=false 时：保持 FIFO，QUEUE.shift() 后 QUEUE[0] 自然是下一首
 const _FINISHED_TITLES = new Set(); // 已 shift 掉但云端还没改 status='done' 的歌，防轮询拉回
+const _FINISHING_IDS = new Set();    // 正在/已经调用 cloudQueueFinish 的 queue id，防重复 finish
+const _ROOM_LOADING = { v: false };  // loadRoomState 防重入
+function _amOwner(){return CURRENT_ROOM&&CURRENT_ROOM.owner_id&&String(CURRENT_ROOM.owner_id)===String(CURRENT_UID)}
 async function playNext(){
+  // ★ 房主唯一播放控制：只有房主可以推进队列
+  if(CURRENT_ROOM&&!_amOwner())return;
   if(_NEXTING){return}
   _NEXTING=true;
   _POLL_BLOCKED=true; // ★ playNext 全程阻塞 poll：防止旧 position 的 queueSnap 拉回来覆盖 FairSing 重排结果
   try{
   if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false,{broadcast:false});return}
+  // ★ 关键：shift 之前先存"刚唱完的人"——shift 后 QUEUE[0] 变成下一首待唱
+  const justFinishedOwnerId=QUEUE[0]?.owner_id||null;
   const done=QUEUE.shift();delete done.pinned;
   LAST_FINISHED_SINGER=done.owner_id||null;
   // 标记：已从本地出队，即使云端还没标 done 也不能被轮询拉回
@@ -564,8 +571,9 @@ async function playNext(){
       }));
       const res=await fetch('/schedule',{method:'POST',headers:{'Content-Type':'application/json'},
         // scheduled_user_id = 上一位刚唱完的歌手（让 FairSing 排除此人，避免连续演唱）
-        // current_singer_id = 正在唱的人（QUEUE[0].owner_id，本地最权威），不依赖云端 queue position
-        body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:LAST_FINISHED_SINGER,current_singer_id:QUEUE[0]?.owner_id||null})});
+        // current_singer_id = 刚唱完的那位的 owner_id（和 scheduled_user_id 同一人，双保险）
+        // ★ 关键：不能用 shift 后的 QUEUE[0]——那是下一首待唱的人，排除他就错了！
+        body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:LAST_FINISHED_SINGER,current_singer_id:justFinishedOwnerId})});
       if(res.ok){
         const r=await res.json();
         if(r.ok&&r.next_singer){
@@ -648,14 +656,29 @@ audio.addEventListener('loadedmetadata',()=>{
 });
 audio.addEventListener('timeupdate',()=>{if(!isScrubbing){npCur=audio.currentTime||0;paintProgress()}});
 audio.addEventListener('seeked',()=>{npCur=audio.currentTime||0;paintProgress()});
-audio.addEventListener('ended',()=>{setPlayState(false,{broadcast:false});toast('「'+songTitle+'」试唱结束 · 自动下一首');setTimeout(playNext,600)});
-audio.addEventListener('error',()=>{setPlayState(false,{broadcast:false});toast('试唱加载失败，已切下一首');setTimeout(playNext,600)});
+audio.addEventListener('ended',()=>{
+  setPlayState(false,{broadcast:false});
+  if(_amOwner()){
+    toast('「'+songTitle+'」试唱结束 · 自动下一首');
+    setTimeout(playNext,600);
+  }
+});
+audio.addEventListener('error',()=>{
+  setPlayState(false,{broadcast:false});
+  if(_amOwner()){
+    toast('试唱加载失败，已切下一首');
+    setTimeout(playNext,600);
+  }
+});
 $('#play-toggle').addEventListener('click',()=>{
   if(!audio.getAttribute('src')){toast('这首歌暂无试唱版');return}
   if(isPlaying){audio.pause();setPlayState(false);return} // setPlayState 会写 pause 事件 → renderEvents toast "小明 暂停了「歌名」"
   startPlay(); // startPlay → setPlayState(true) 写 play 事件 → toast "小明 继续播放「歌名」"
 });
-$('#next-song-btn').addEventListener('click',()=>{toast('切到下一首');playNext()});
+$('#next-song-btn').addEventListener('click',()=>{
+  if(!_amOwner()){toast('只有房主可以手动切歌');return}
+  toast('切到下一首');playNext()
+});
 function warnSeekLimit(){
   const now=Date.now();
   if(now-seekWarnAt<1500)return;
@@ -1173,6 +1196,7 @@ async function aiApplyIntents(intents){
       results.push({op,ok,msg:ok?'已顶歌':'顶歌失败',title:it.title});
     }
     else if(op==='next'||op==='finish'){
+      if(CURRENT_ROOM&&!_amOwner()){results.push({op,ok:false,msg:'只有房主可以切歌'});continue}
       await playNext(); // playNext 本身就是 async
       results.push({op,ok:true,msg:'已切下一首'});
     }
@@ -1513,20 +1537,19 @@ function renderEvents(events){
 //   同时 loadRoomState 的 QUEUE[0] 检查也会先 loadNowPlaying() 切换到正确音源
 function syncRemotePlayControl(events){
   const uid=CURRENT_UID;if(!uid)return;
-  // ★ 先处理 heartbeat 事件（轻量位置对齐，不触发 play/pause）
-  // heartbeat 频率 5s 一次，用来持续校正漂移
-  const latestHb=[...events].reverse().find(e=>e.kind==='heartbeat'&&String(e.user_id||'')!==String(uid||''));
+  // ★ events 来自 loadRoomState，已按 id 降序排列（最新在前）
+  // 之前写 [...events].reverse().find() 等于"先翻成最旧在前，再 find"
+  // 现在直接 events.find() 就能拿到真正最新的匹配事件
+  const latestHb=events.find(e=>e.kind==='heartbeat'&&String(e.user_id||'')!==String(uid||''));
   if(latestHb){
     const m=/「(.+?)」/.exec(latestHb.message);
     const tMatch=/\|t=([^|]+)/.exec(latestHb.message);
     const posMatch=/\|pos=([\d.]+)/.exec(latestHb.message);
     if(m&&tMatch&&posMatch){
       const hbTitle=m[1];
-      // 历史事件保护：heartbeat 对应的歌不在 QUEUE 里 → 跳过
       if(QUEUE.some(q=>q.title===hbTitle)){
         const eventTimeMs=new Date(tMatch[1]).getTime();
         const origPos=parseFloat(posMatch[1]);
-        // 只对正在播放的同一首歌做轻量对齐（漂移 > 3s 才 seek）
         if(isPlaying&&hbTitle===songTitle){
           const elapsed=(Date.now()-eventTimeMs)/1000;
           const targetPos=Math.min(Math.max(0,origPos+elapsed),npTotal||300);
@@ -1538,7 +1561,7 @@ function syncRemotePlayControl(events){
   }
 
   // 最新的 play/pause 事件（排除自己发的）
-  const latest=[...events].reverse().find(e=>(e.kind==='play'||e.kind==='pause')&&String(e.user_id||'')!==String(uid||''));
+  const latest=events.find(e=>(e.kind==='play'||e.kind==='pause')&&String(e.user_id||'')!==String(uid||''));
   if(!latest)return;
   // ★ 去重：每条远程 play/pause 事件只处理一次
   if(latest.id===_LAST_REMOTE_PLAY_EVENT_ID)return;
@@ -1628,15 +1651,30 @@ async function cloudQueueSyncPositions(){
 async function cloudQueueRemove(id){if(id&&CURRENT_ROOM&&SESSION){const {error}=await _db(cloud.database.from('ktv_room_queue').delete().eq('id',id));if(error)toast('删除失败：只能删除自己点的歌或房主才能删除')}}
 async function cloudQueueFinish(id){
   if(!id||!CURRENT_ROOM||!SESSION)return;
-  try{await _db(cloud.database.from('ktv_room_queue').update({status:'done',finished_at:new Date().toISOString()}).eq('id',id))}
-  catch(e){
-    try{await _db(cloud.database.from('ktv_room_queue').update({status:'done'}).eq('id',id))}catch(_){}
+  // ★ 前端幂等：同一首歌只 finish 一次
+  if(_FINISHING_IDS.has(id))return;
+  _FINISHING_IDS.add(id);
+  try{
+    // ★ 用 .eq('status','waiting') 加条件：只有云端状态还是 waiting 才更新
+    // 避免多房主竞态或浏览器重试时重复 finish 同一首歌
+    try{await _db(cloud.database.from('ktv_room_queue').update({status:'done',finished_at:new Date().toISOString()}).eq('id',id).eq('status','waiting'))}
+    catch(e){
+      // 有些 Supabase 版本不支持 where 链式，退回基础 update
+      try{await _db(cloud.database.from('ktv_room_queue').update({status:'done'}).eq('id',id))}catch(_){}
+    }
+  }finally{
+    // 留 3 秒窗口防止极短时间内重复触发，然后释放
+    setTimeout(()=>_FINISHING_IDS.delete(id),3000);
   }
 }
 function queueSig(arr){return JSON.stringify(arr.map(q=>[q.cloud_id,q.title,q.artist,q.singer,!!q.pinned]))}
 async function loadRoomState(){
   if(!CURRENT_ROOM||!SESSION)return;
   if(_POLL_BLOCKED)return; // ★ pin/remove 等乐观更新期间阻塞 poll，避免拉旧数据覆盖
+  // ★ 防重入：上一次轮询还没结束（网络慢）就又来了 → 跳过
+  if(_ROOM_LOADING.v)return;
+  _ROOM_LOADING.v=true;
+  try{
   const code=CURRENT_ROOM.code;
   const {data:members}=await _db(cloud.database.from('ktv_room_members').select('user_id,display_name,active').eq('room_code',code).eq('active',true).order('joined_at',{ascending:true}));
   renderPeople(members||[]);
@@ -1711,6 +1749,9 @@ async function loadRoomState(){
   // ★ 删掉 renderFairDemo()！demo 面板只由 renderFairTurnAsync 更新（走 FairSing /schedule 后端）
   // 之前这里用本地简单排序覆盖 demo → demo 和大卡片（FIFO fallback）算出来不一样
   renderFairTurn(); // 统一刷新 FairSing 大卡片 + demo 面板（同后端 /schedule 结果，永远一致）
+  }finally{
+    _ROOM_LOADING.v=false; // 无论成功/异常，防重入锁都释放
+  }
 }
 function startRoomPolling(){
   stopRoomPolling();
