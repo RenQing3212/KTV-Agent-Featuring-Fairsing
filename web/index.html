@@ -158,6 +158,42 @@ main{margin:0 auto!important;padding:0 34px 80px!important;max-width:1320px!impo
 .fair-demo-table tr.top td:first-child{font-weight:700}
 .fair-demo-table th:last-child,.fair-demo-table td:last-child{text-align:center}
 .fair-demo-foot{margin-top:12px;font-size:9px;color:#77717b;line-height:1.6}
+/* FairSing 算法步骤演示 */
+.algo-step{border:1px solid #ffffff12;border-radius:10px;background:#ffffff05;padding:11px 13px;margin-bottom:8px;position:relative}
+.algo-step-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.algo-step-num{width:20px;height:20px;border-radius:50%;background:#f2399125;color:#ff9ccb;font-size:10px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.algo-step-title{font-size:11px;font-weight:600;color:#e9dfee;letter-spacing:-.02em}
+.algo-step-title.win{color:#ff9ccb}
+.algo-step-desc{font-size:9px;color:#a89fae;line-height:1.6;margin-bottom:8px}
+.algo-step-desc b{color:#c4bdc6;font-weight:600}
+.algo-rule-tag{display:inline-block;margin-left:auto;font-size:8px;color:#8b8490;background:#ffffff09;border:1px solid #ffffff12;padding:2px 6px;border-radius:4px;font-family:monospace}
+/* 步骤 1：统计表 */
+.algo-stat-table{width:100%;border-collapse:collapse;font-size:9px;margin-top:4px}
+.algo-stat-table th{text-align:left;color:#777;font-weight:500;padding:4px 3px;border-bottom:1px solid #ffffff10}
+.algo-stat-table td{padding:4px 3px;border-bottom:1px solid #ffffff08;color:#cdc5d0}
+.algo-stat-table .muted{color:#777}
+.algo-stat-table .warn{color:#ff8fa3}
+.algo-stat-table .ok{color:#72e0b3}
+/* 步骤 2：筛选 */
+.algo-filter-skipped{font-size:9px;color:#a89fae;line-height:1.8;margin-bottom:6px}
+.algo-filter-skipped b{color:#cdc5d0}
+.algo-filter-skipped .tag-skipped{display:inline-block;background:#ff5c7a1a;color:#ff8fa3;border:1px solid #ff5c7a30;border-radius:3px;padding:0 5px;font-size:8px;margin-left:4px}
+.algo-filter-pass{font-size:9px;color:#cfc6d1;line-height:1.8}
+.algo-filter-pass b{color:#72e0b3}
+.algo-filter-pass .tag-pass{display:inline-block;background:#72e0b31a;color:#72e0b3;border:1px solid #72e0b330;border-radius:3px;padding:0 5px;font-size:8px;margin-left:4px}
+/* 步骤 3/4/5：规则 pass/elim */
+.algo-rule-body{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.algo-rule-pass{font-size:9px;color:#cfc6d1;line-height:1.7}
+.algo-rule-pass b{color:#72e0b3;font-weight:600}
+.algo-rule-pass .chip{display:inline-block;background:#72e0b318;color:#72e0b3;border:1px solid #72e0b325;border-radius:3px;padding:0 6px;font-size:8px;margin:0 2px}
+.algo-rule-elim{font-size:9px;color:#8b8490;line-height:1.7}
+.algo-rule-elim b{color:#ff8fa3;font-weight:500}
+.algo-rule-elim .chip{display:inline-block;background:#ff5c7a12;color:#a87a83;border:1px solid #ff5c7a18;border-radius:3px;padding:0 6px;font-size:8px;margin:0 2px;text-decoration:line-through}
+/* 步骤 6：结果 */
+.algo-result{text-align:center;padding:14px 10px;background:linear-gradient(140deg,#2b1d2c,#1b1820);border:1px solid #f2399124;border-radius:10px;margin-bottom:8px}
+.algo-result-winner{font-size:18px;font-weight:700;color:#ff85bd;letter-spacing:-.03em;margin:4px 0 2px}
+.algo-result-winner:before{content:'🎤';margin-right:6px}
+.algo-result-reason{font-size:9px;color:#cfc6d1;line-height:1.6}
 </style></head>
 <body><button class="ai-fab" id="ai-fab" title="和 AI 说一句点歌">✦</button><section class="ai-panel" id="ai-panel"><div class="ai-head"><span class="dot off" id="ai-dot"></span><div><b>AI 点歌助手</b><small id="ai-mode">连接中…</small></div><span class="spacer"></span><button class="close" id="ai-close" title="收起">×</button></div><div class="ai-msgs" id="ai-msgs"><div class="ai-msg system">用一句话点歌、删歌、播放，例如"推荐三首周杰伦的歌加到队列"。</div></div><div class="ai-quick"><button>推荐三首周杰伦的歌加到队列</button><button>播放晴天</button><button>删掉我的队列里的后来</button><button>下一首</button></div><div class="ai-input"><input id="ai-text" placeholder="说一句话点歌…" autocomplete="off"><button id="ai-mic" class="mic-btn" title="语音输入" aria-label="语音输入">🎤</button><button id="ai-send" title="发送">➤</button></div></section><div class="auth-shell" id="auth-screen"><div class="auth-layout"><section class="auth-showcase"><a class="auth-brand" href="#"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></a><div class="auth-showcase-copy"><div class="eyebrow">YOUR NIGHT · YOUR STAGE</div><h1>把今晚，<br><em>唱成主场。</em></h1><p>好歌已就位，朋友都在线。登录声场，和喜欢的人一起唱喜欢的歌。</p><div class="auth-feature"><span>01</span><div><b>一首歌，点亮整个夜晚</b><small>海量曲库 · 智能推荐 · 公平轮麦</small></div></div></div><div class="auth-orbit"><span>♫</span></div><div class="auth-footnote">SING TOGETHER, STAY FOREVER.</div></section><section class="auth-panel-wrap"><div class="auth-panel"><div class="auth-panel-heading"><div class="eyebrow">WELCOME BACK</div><h2>欢迎回来</h2><p>登录账号，继续今晚的音乐。</p></div><div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-view="login">密码登录</button><button type="button" class="auth-tab" data-auth-view="register">立即注册</button></div><div id="auth-message" class="auth-message" role="status"></div><div id="login-pane"><form id="account-login-form" class="auth-form"><label for="login-account">账号</label><input id="login-account" autocomplete="username" placeholder="请输入注册时的手机号或邮箱"><label for="login-password">密码</label><input id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码"><div class="form-help">手机号或邮箱 + 密码登录</div><button class="auth-submit" type="submit">登 录 <span>→</span></button></form><div class="auth-switch">还没有账号？ <button type="button" data-auth-view="register">立即注册</button></div></div><div id="register-pane" class="hidden"><form id="register-form" class="auth-form"><label for="register-name">账号名称</label><input id="register-name" autocomplete="nickname" placeholder="登录后在房间显示的名称"><label for="register-account">手机号或邮箱</label><input id="register-account" autocomplete="username" placeholder="11 位手机号或电子邮箱"><label for="register-password">设置密码</label><input id="register-password" type="password" autocomplete="new-password" placeholder="至少 6 位密码"><label for="register-confirm">确认密码</label><input id="register-confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码"><div class="form-help" id="register-help">账号名称会显示在房间中；手机号或邮箱作为登录账号</div><button class="auth-submit" type="submit">创建账号 <span>→</span></button></form><div class="auth-switch">已经有账号？ <button type="button" data-auth-view="login">返回登录</button></div></div><div class="auth-legal">继续即表示你同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a></div></div></section></div></div><div class="app auth-locked"><header class="site-header"><div class="site-header-inner"><button class="site-brand" data-page="home"><span class="brand-mark">♫</span><span>声场<small>LIVE KTV</small></span></button><nav class="site-nav"><button class="active" data-page="home">首页</button><button data-page="songs">点歌</button><button data-page="playlists">歌单</button><button data-page="queue">演唱队列</button><button data-page="room">房间设备</button></nav><div class="site-tools"><button class="account-link" data-page="account"><span class="avatar" id="header-avatar" data-editable title="点击编辑账户名称">林</span><span id="header-account">个人中心　⌄</span></button><button id="logout-button" class="logout-link">退出登录</button></div></div></header>
 <main>
@@ -687,40 +723,112 @@ function waitMinutes(createdAt){
 }
 function renderFairDemo(){
   const body=$('#fair-demo-body');if(!body)return;
-  const waiting=QUEUE.slice(1); // QUEUE[0] 是正在唱，待唱从第二首算起
-  if(!waiting.length){body.innerHTML='';return} // 初始没人就为空
+  // ★ 收集所有应该上榜的人：
+  //   1. 整个 QUEUE 里有名字的点歌人（包括 QUEUE[0] 正在唱的，以及 QUEUE[1..] 待唱的）
+  //   2. SUNG_MAP 里唱过的人（历史歌手也要上榜）
   const bySinger={};
-  waiting.forEach(q=>{
+  QUEUE.forEach(q=>{
     const name=q.singer||'朋友';
     const w=waitMinutes(q.created_at);
-    if(!bySinger[name])bySinger[name]={singer:name,sung:(SUNG_MAP[name]||0),wait:w};
-    else if(w>bySinger[name].wait)bySinger[name].wait=w;
+    if(!bySinger[name])bySinger[name]={singer:name,sung:(SUNG_MAP[name]||0),wait:w||0,hasSong:true};
+    else{bySinger[name].hasSong=true;if(w>bySinger[name].wait)bySinger[name].wait=w}
+  });
+  Object.keys(SUNG_MAP).forEach(n=>{
+    if(!bySinger[n])bySinger[n]={singer:n,sung:(SUNG_MAP[n]||0),wait:0,hasSong:false};
   });
   const list=Object.values(bySinger);
-  list.sort((a,b)=>a.sung-b.sung || b.wait-a.wait); // 已唱少优先，同次数等待久优先
-  const top=list.slice(0,4);
+  if(!list.length){
+    body.innerHTML='<div class="sub" style="padding:20px;text-align:center">队列里还没有点歌人</div>';
+    return;
+  }
+  list.sort((a,b)=>a.sung-b.sung || b.wait-a.wait); // FairSing 本地近似规则
+  const top=list.slice(0,6);
   const first=list[0];
+  const rows=top.map((r,i)=>`<tr class="${i===0?'top':''}"><td>${esc(r.singer)}${r.hasSong?'':'<span style="color:#777;font-size:8px;margin-left:3px">（已唱完）</span>'}</td><td>${r.sung} 首</td><td>${r.wait} 分钟</td><td>${i+1}</td></tr>`).join('');
   const minSung=first.sung;
   const tied=list.filter(x=>x.sung===minSung).length>1;
   const reason=`演唱次数最少（${minSung} 首）`+(tied?`，同次数中等待时间最长（${first.wait} 分钟）`:'');
-  const rows=top.map((r,i)=>`<tr class="${i===0?'top':''}"><td>${esc(r.singer)}</td><td>${r.sung} 首</td><td>${r.wait} 分钟</td><td>${i+1}</td></tr>`).join('');
-  body.innerHTML=`<div class="fair-demo-next"><div class="sub">下一位演唱者</div><div class="fair-demo-name">${esc(first.singer)}</div><div class="fair-demo-reason">推荐依据：${reason}</div></div><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待时间</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">来自当前房间实时队列 · 最多显示 4 位</div>`;
+  body.innerHTML=`<div class="fair-demo-next"><div class="sub">FairSing 下一位（本地近似算法）</div><div class="fair-demo-name">${esc(first.singer)}</div><div class="fair-demo-reason">${reason}</div></div><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">当前队列 + 历史演唱 · 最多显示 6 位</div>`;
 }
+// FairSing 面板永不消失的核心：缓存上一次成功的后端结果
+// renderFairTurnAsync 成功 → 存入 _LAST_FAIR_RESULT
+// renderFairTurnFallback → 优先用 _LAST_FAIR_RESULT 渲染真正的算法可视化（不是本地近似）
+let _LAST_FAIR_RESULT=null;
+
 function renderFairTurn(){
   renderFairTurnAsync().catch(e=>{console.log('[FairSing] renderFairTurn catch: '+e.message);renderFairTurnFallback();});
 }
 function renderFairTurnFallback(){
   const box=$('#fair-turn-box');if(!box)return;
-  const next=QUEUE[1]; // QUEUE[0] 是正在唱，下一位是队列第二首
-  if(!next){box.style.display='none';return}
-  box.style.display='';
-  const singer=next.singer||'朋友';
-  $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(singer)}</b><div class="sub">${esc(next.title)} · 按队列顺序</div></div></div><div class="sub">${FAIR_TURN?'公平轮麦已开启':'公平轮麦已关闭'}</div>`;
-  paintAvatar($('#next-avatar'),singer,next.owner_id||singer);
+  box.style.display=''; // ★ 永不隐藏
+  const cached=_LAST_FAIR_RESULT;
+  if(cached&&cached.next_singer){
+    // 有缓存 → 用缓存的 FairSing 算法结果（真正的算法，不是本地近似）
+    const top=cached.next_singer;
+    const waitingQueue=QUEUE.slice(1);
+    const fairSong=waitingQueue.find(q=>String(q.owner_id||'')===String(top.user_id||''))||QUEUE[1];
+    const fairSongTitle=fairSong?(fairSong.title||'').trim():'';
+    $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(top.name)}</b><div class="sub">${fairSongTitle?esc(fairSongTitle)+' · ':' '}已唱 ${top.total_sings} 首 · 上次算法结果</div></div></div>`;
+    paintAvatar($('#next-avatar'),top.name,top.user_id);
+    // demo 面板也用缓存的 FairSing 可视化（步骤 + 排名）
+    const body=$('#fair-demo-body');
+    if(body&&cached.order){
+      let html='';
+      if(cached.demo_steps&&cached.demo_steps.length)html=renderAlgoSteps(cached.demo_steps);
+      const rows=cached.order.slice(0,6).map((s,i)=>{
+        const highlight=i===0?'top':'';
+        return `<tr class="${highlight}"><td>${esc(s.name)}</td><td>${s.total_sings} 首</td><td>${s.wait_minutes} 分钟</td><td>${i+1}</td></tr>`;
+      }).join('');
+      html+=`<div style="margin-top:12px"><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">FairSing 实时排名（上次结果）· 最多显示 6 位</div></div>`;
+      body.innerHTML=html;
+    }
+  }else{
+    // 无缓存 → 首次进入房间，显示初始化提示
+    const next=QUEUE[1]||QUEUE[0];
+    const singer=(QUEUE[1]?.singer)||QUEUE[0]?.singer||'朋友';
+    const title=QUEUE[1]?.title||QUEUE[0]?.title||'';
+    const tagLine=QUEUE[1]?'等待 FairSing 计算':'正在唱的点歌人';
+    $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(singer)}</b><div class="sub">${title?esc(title)+' · ':' '}${tagLine}</div></div></div><div class="sub">公平轮麦 ${FAIR_TURN?'● 已开启':'○ 已关闭'}</div>`;
+    paintAvatar($('#next-avatar'),singer,QUEUE[1]?.owner_id||QUEUE[0]?.owner_id||singer);
+    const body=$('#fair-demo-body');
+    if(body)body.innerHTML='<div class="sub" style="padding:20px;text-align:center">FairSing 算法正在初始化...<br>点歌或等其他人点歌后自动显示排名</div>';
+  }
   const st=$('#fair-toggle-state');
   if(st){st.textContent=FAIR_TURN?'已开启\u3000●':'已关闭\u3000○';st.style.color=FAIR_TURN?'var(--green)':'#918b98'}
-  // ★ Fallback 时清空 demo 面板——避免 demo 还显示上一次 FairSing 结果，与大卡片不一致
-  const body=$('#fair-demo-body');if(body)body.innerHTML='<div class="sub" style="padding:20px;text-align:center">按队列顺序演唱</div>';
+}
+// ---- FairSing 算法步骤可视化 ----
+function renderAlgoSteps(steps){
+  return steps.map(s=>{
+    const num=s.step;
+    const title=s.title;
+    const desc=s.desc||'';
+    const rt=s.rule_text||'';
+    switch(s.type){
+      case 'stats':{
+        const rows=s.rows||[];
+        const tr=rows.map(r=>{
+          const statCls=v=>v>0?'ok':'muted';
+          return `<tr><td>${esc(r.name)}</td><td class="${statCls(r.total_sings)}">${r.total_sings}</td><td class="${statCls(r.wait_minutes)}">${r.wait_minutes}min</td><td class="${statCls(r.pending_songs)}">${r.pending_songs}</td><td>${r.sung_in_current_round?'<span style="color:#ff8fa3">是</span>':'<span style="color:#72e0b3">否</span>'}</td></tr>`;
+        }).join('');
+        return `<div class="algo-step"><div class="algo-step-head"><span class="algo-step-num">${num}</span><span class="algo-step-title">${esc(title)}</span></div><div class="algo-step-desc">${desc}</div><table class="algo-stat-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待</th><th>待唱</th><th>本轮已唱</th></tr></thead><tbody>${tr}</tbody></table></div>`;
+      }
+      case 'filter':{
+        const skipped=(s.skipped||[]).map(x=>`<b>${esc(x.name)}</b><span class="tag-skipped">${esc(x.reason)}</span>`).join('  ');
+        const pass=(s.candidate_names||[]).map(n=>`<b>${esc(n)}</b>`).join(' · ');
+        return `<div class="algo-step"><div class="algo-step-head"><span class="algo-step-num">${num}</span><span class="algo-step-title">${esc(title)}</span></div><div class="algo-step-desc">${desc}</div>${skipped?`<div class="algo-filter-skipped">✕ 排除：${skipped}</div>`:''}<div class="algo-filter-pass">✓ 候选人：${pass}</div></div>`;
+      }
+      case 'rule':{
+        const pass=(s.pass||[]).map(n=>`<span class="chip">${esc(n)}</span>`).join('');
+        const elim=(s.elim||[]).map(n=>`<span class="chip">${esc(n)}</span>`).join('');
+        return `<div class="algo-step"><div class="algo-step-head"><span class="algo-step-num">${num}</span><span class="algo-step-title">${esc(title)}</span>${rt?`<span class="algo-rule-tag">${esc(rt)}</span>`:''}</div><div class="algo-step-desc">${desc}</div><div class="algo-rule-body">${pass?`<div class="algo-rule-pass">✓ 通过：${pass}</div>`:''}${elim?`<div class="algo-rule-elim">✕ 淘汰：${elim}</div>`:''}</div></div>`;
+      }
+      case 'result':{
+        return `<div class="algo-result"><div class="algo-step-num" style="margin:0 auto 6px;width:26px;height:26px;font-size:12px">${num}</div><div class="algo-step-title win" style="text-align:center">${esc(title)}</div><div class="algo-result-winner">${esc(s.winner)}</div><div class="algo-result-reason">${esc(desc)}${s.reason?' · '+esc(s.reason):''}</div></div>`;
+      }
+      default:
+        return '';
+    }
+  }).join('');
 }
 async function renderFairTurnAsync(){
   const box=$('#fair-turn-box');if(!box)return;
@@ -752,9 +860,12 @@ async function renderFairTurnAsync(){
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({members,queue,records,scheduled_user_id:LAST_FINISHED_SINGER,current_singer_id:QUEUE[0]?.owner_id||null}),
     });
-    if(!res.ok){console.log('[FairSing] fallback: res.status='+res.status);renderFairTurnFallback();return}
+    if(!res.ok){renderFairTurnFallback();return}
     const r=await res.json();
-    if(!r.ok||!r.next_singer){console.log('[FairSing] fallback: r.ok='+r.ok+' next_singer='+!!r.next_singer+' msg='+(r.message||''));renderFairTurnFallback();return}
+    if(!r.ok||!r.next_singer){renderFairTurnFallback();return}
+
+    // ★ 缓存成功的 FairSing 结果——Fallback 时用这个而不是本地近似
+    _LAST_FAIR_RESULT=r;
 
     // 用后端公平排序结果渲染面板
     // ★ 注意：这里不重排 QUEUE！队列保持原始点歌顺序（FIFO）。
@@ -771,13 +882,23 @@ async function renderFairTurnAsync(){
     const st=$('#fair-toggle-state');
     if(st){st.textContent='公平轮麦\u3000●';st.style.color='var(--green)'}
 
-    // 同时更新 fairness 榜单（公平排序的完整列表）
-    if(r.order&&r.order.length){
-      const body=$('#fair-demo-body');
-      if(body){
-        const rows=r.order.slice(0,4).map((s,i)=>`<tr class="${i===0?'top':''}"><td>${esc(s.name)}</td><td>${s.total_sings} 首</td><td>${s.wait_minutes} 分钟</td><td>${i+1}</td></tr>`).join('');
-        body.innerHTML=`<div class="fair-demo-next"><div class="sub">FairSing 下一位</div><div class="fair-demo-name">${esc(top.name)}</div><div class="fair-demo-reason">${esc(r.message||top.reason||'')}</div></div><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">FairSing 算法 · 云端实时快照</div>`;
+    // 算法演示：步骤可视化 + 完整排名表格（始终显示排名）
+    const body=$('#fair-demo-body');
+    if(body){
+      let html='';
+      if(r.demo_steps&&r.demo_steps.length){
+        html=renderAlgoSteps(r.demo_steps);
       }
+      // 完整排名表格 —— 无论有没有步骤都追加
+      if(r.order&&r.order.length){
+        const rows=r.order.slice(0,6).map((s,i)=>{
+          const highlight=i===0?'top':'';
+          return `<tr class="${highlight}"><td>${esc(s.name)}</td><td>${s.total_sings} 首</td><td>${s.wait_minutes} 分钟</td><td>${i+1}</td></tr>`;
+        }).join('');
+        html+=`<div style="margin-top:12px"><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">FairSing 实时排名 · 最多显示 6 位</div></div>`;
+      }
+      if(!html){ html='<div class="sub" style="padding:20px;text-align:center">暂无可显示的排名</div>' }
+      body.innerHTML=html;
     }
   }catch(e){
     renderFairTurnFallback();
@@ -802,8 +923,9 @@ function renderQueue(){
   $('#queue-count').textContent='· '+QUEUE.length+' 首';
   const rows=QUEUE.slice(1).map((s,i)=>`<div class="queue-row song-row${s.pinned?' pinned':''}"><span class="rank">${String(i+2).padStart(2,'0')}</span><div style="display:flex;align-items:center;gap:10px"><div class="q-cover c${(i%10)+1}"${coverBg(s.title)}>${coverOf(s.title)?'':esc(String(s.title||'').slice(0,1))}</div><div><b>${esc(s.title)}</b><small>${esc(s.artist)} · ${esc(s.singer)}</small></div></div><span class="duration">${fmt(s.duration)}</span><span class="q-action"><span class="tag next-tag" style="display:${i===0?'':'none'}">下一首</span><button class="add-btn top-btn" title="顶到下一首" style="display:${i===0?'none':''}">顶歌</button><button class="add-btn del-btn" title="从队列移除" style="display:${''}">删除</button></span></div>`).join('');
   $('#queue-rows').innerHTML=rows;
+  // ★ 不要再调 renderFairDemo()！它会同步覆盖掉 renderFairTurn 异步写入的内容。
+  // demo 面板的唯一入口是 renderFairTurn → renderFairTurnAsync 或 renderFairTurnFallback
   renderFairTurn();
-  renderFairDemo();
 }
 document.addEventListener('click',e=>{
   const top=e.target.closest('.top-btn');

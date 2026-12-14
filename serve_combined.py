@@ -363,6 +363,9 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
             self._proxy_wb("POST")
             return
         u = urlparse(self.path)
+        if u.path == "/schedule":
+            self._handle_schedule()
+            return
         if u.path != "/chat":
             self._json({"ok": False, "error": "not found"}, 404)
             return
@@ -425,8 +428,252 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
 
     def log_message(self, fmt, *args):
         msg = args[1] if len(args) > 1 else ""
-        if "/chat" in msg or "/health" in msg or "GET / " in msg or "GET /index.html" in msg:
+        if "/chat" in msg or "/health" in msg or "/schedule" in msg or "GET / " in msg or "GET /index.html" in msg:
             super().log_message(fmt, *args)
+
+    # === FairSing /schedule (mirrors wsgi.py's schedule route) ===
+    def _parse_ts(self, s):
+        if not s:
+            return None
+        try:
+            from datetime import datetime
+            return datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except Exception:
+            return None
+
+    def _assign_real_rounds(self, records):
+        if not records:
+            return {}, 0
+        rounds_by_user = {}
+        round_no = 1
+        seen = set()
+        for r in records:
+            uid = str(r.get("user_id") or "")
+            if not uid:
+                continue
+            if uid in seen:
+                round_no += 1
+                seen.clear()
+            rounds_by_user[uid] = round_no
+            seen.add(uid)
+            r["round_no"] = round_no
+        return rounds_by_user, round_no
+
+    def _build_stats_from_cloud(self, members, queue, records, scheduled_id):
+        from datetime import datetime, timezone
+        # 统一用 aware now（本地时区），避免和 ISO +08:00 时间戳相减时报 TypeError
+        now = datetime.now().astimezone()
+        earliest_pending, pending_counts = {}, {}
+        for q in queue:
+            uid = str(q.get("user_id") or q.get("owner_id") or "")
+            if not uid:
+                continue
+            if str(q.get("status", "pending")) not in ("pending", "waiting"):
+                continue
+            pending_counts[uid] = pending_counts.get(uid, 0) + 1
+            created = q.get("created_at")
+            if created:
+                prev = earliest_pending.get(uid)
+                if not prev or str(created) < str(prev):
+                    earliest_pending[uid] = str(created)
+
+        stats = []
+        for m in members:
+            uid = str(m.get("id") or m.get("user_id") or "")
+            if not uid:
+                continue
+            name = m.get("name") or m.get("display_name") or uid
+            status = m.get("status", "active")
+            joined_at = m.get("joined_at") or m.get("created_at")
+            user_records = [r for r in records if str(r.get("user_id") or "") == uid]
+            total = len(user_records)
+            last_sung_at = (user_records[0].get("sung_at") or user_records[0].get("created_at")) if user_records else None
+            earliest_pending_created = earliest_pending.get(uid)
+            anchor = earliest_pending_created
+            if anchor and last_sung_at:
+                pending_dt = self._parse_ts(anchor)
+                last_dt = self._parse_ts(last_sung_at)
+                if pending_dt and last_dt and last_dt >= pending_dt:
+                    anchor = last_sung_at
+            anchor_dt = self._parse_ts(anchor)
+            wait_minutes = 0
+            if anchor_dt:
+                wait_minutes = max(0, int((now - anchor_dt).total_seconds() // 60))
+            pending = pending_counts.get(uid, 0)
+            sung_this_round = bool(records and str(records[0].get("user_id") or "") == uid)
+            stats.append({
+                "user_id": uid, "name": name, "status": status,
+                "total_sings": total, "wait_minutes": wait_minutes,
+                "last_sung_at": last_sung_at,
+                "earliest_pending_at": earliest_pending_created,
+                "pending_songs": pending, "sung_in_current_round": sung_this_round,
+                "is_scheduled": str(scheduled_id or "") == uid,
+                "_anchor": anchor or "",
+            })
+        return stats
+
+    def _fair_sort_key(self, item):
+        return (
+            1 if item["is_scheduled"] else 0,
+            item["total_sings"],
+            -item["wait_minutes"],
+            1 if item["sung_in_current_round"] else 0,
+            item["user_id"],
+        )
+
+    def _explain(self, candidate, candidates):
+        parts = []
+        min_total = min((c["total_sings"] for c in candidates), default=0)
+        if candidate["total_sings"] == min_total:
+            parts.append(f"演唱次数最少（{candidate['total_sings']} 首）")
+        same_level = [c for c in candidates if c["total_sings"] == candidate["total_sings"]]
+        max_wait = max((c["wait_minutes"] for c in same_level), default=0)
+        if candidate["wait_minutes"] == max_wait and len(same_level) > 1:
+            parts.append(f"同次数里等待最久（{candidate['wait_minutes']} 分钟）")
+        if not candidate["sung_in_current_round"]:
+            parts.append("本轮还没有演唱")
+        return "，".join(parts) if parts else "按稳定顺序排到队首"
+
+    def _build_demo_steps(self, all_stats, candidates, skipped, top):
+        steps = []
+        stat_rows = []
+        for s in all_stats:
+            stat_rows.append({
+                "name": s["name"], "status": s["status"],
+                "total_sings": s["total_sings"], "wait_minutes": s["wait_minutes"],
+                "pending_songs": s["pending_songs"],
+                "sung_in_current_round": s["sung_in_current_round"],
+            })
+        steps.append({"step": 1, "title": "收集数据",
+                      "desc": f"房间共 {len(all_stats)} 位成员，每位的演唱次数、等待时间、待唱歌曲数如下",
+                      "type": "stats", "rows": stat_rows})
+        if skipped or len(candidates) != len(all_stats):
+            steps.append({"step": 2, "title": "筛选候选人",
+                          "desc": f"排除 {len(skipped)} 位不参与调度的成员 → 剩余 {len(candidates)} 位候选人",
+                          "type": "filter", "skipped": skipped,
+                          "candidate_names": [c["name"] for c in candidates]})
+        current = list(candidates)
+        step_no = 3
+        if len(candidates) > 1:
+            min_sings = min(c["total_sings"] for c in candidates)
+            g_pass = [c for c in candidates if c["total_sings"] == min_sings]
+            g_elim = [c for c in candidates if c["total_sings"] > min_sings]
+            steps.append({"step": step_no, "title": "规则 1 · 演唱次数少优先",
+                          "desc": f"已唱 {min_sings} 首 → 通过；{len(g_elim)} 人因次数更多淘汰",
+                          "type": "rule", "rule_text": "total_sings 升序",
+                          "pass": [c["name"] for c in g_pass], "elim": [c["name"] for c in g_elim]})
+            current = g_pass; step_no += 1
+        if len(current) > 1:
+            max_wait = max(c["wait_minutes"] for c in current)
+            g_pass = [c for c in current if c["wait_minutes"] == max_wait]
+            g_elim = [c for c in current if c["wait_minutes"] < max_wait]
+            steps.append({"step": step_no, "title": "规则 2 · 等待时间久优先",
+                          "desc": f"等待 {max_wait} 分钟 → 通过；{len(g_elim)} 人等待较短淘汰",
+                          "type": "rule", "rule_text": "wait_minutes 降序",
+                          "pass": [c["name"] for c in g_pass], "elim": [c["name"] for c in g_elim]})
+            current = g_pass; step_no += 1
+        if len(current) > 1:
+            g_pass = [c for c in current if not c["sung_in_current_round"]]
+            g_elim = [c for c in current if c["sung_in_current_round"]]
+            if g_pass and g_elim:
+                steps.append({"step": step_no, "title": "规则 3 · 本轮未唱优先",
+                              "desc": f"{len(g_pass)} 人本轮还没唱 → 通过；{len(g_elim)} 人本轮已唱淘汰",
+                              "type": "rule", "rule_text": "sung_in_current_round = False 优先",
+                              "pass": [c["name"] for c in g_pass], "elim": [c["name"] for c in g_elim]})
+                current = g_pass; step_no += 1
+        top_final = current[0] if current else top
+        steps.append({"step": step_no, "title": "✓ 下一位",
+                      "desc": f"经过 FairSing 规则比较，{top_final['name']} 胜出",
+                      "type": "result", "winner": top_final["name"],
+                      "reason": top_final.get("reason", "")})
+        return steps
+
+    def _handle_schedule(self):
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            data = json.loads(self.rfile.read(length).decode("utf-8")) if length else {}
+        except Exception as exc:
+            self._json({"ok": False, "error": f"bad json: {exc}"}, 400)
+            return
+        members = data.get("members") or []
+        queue = data.get("queue") or []
+        records = list(data.get("records") or [])
+        scheduled_id = data.get("scheduled_user_id") or None
+        current_singer_id = data.get("current_singer_id") or None
+        exclude_ids = set()
+        if scheduled_id:
+            exclude_ids.add(str(scheduled_id))
+        if current_singer_id:
+            exclude_ids.add(str(current_singer_id))
+        elif queue:
+            q0 = str(queue[0].get("user_id") or "")
+            if q0:
+                exclude_ids.add(q0)
+        _, round_no = self._assign_real_rounds(records)
+        stats = self._build_stats_from_cloud(members, queue, records, scheduled_id)
+        candidates, skipped = [], []
+        for s in stats:
+            if s["status"] != "active":
+                skipped.append({"name": s["name"], "reason": "已离开房间", "user_id": s["user_id"]})
+            elif s["user_id"] in exclude_ids:
+                skipped.append({"name": s["name"], "reason": "正在唱或已安排", "user_id": s["user_id"]})
+            elif s["pending_songs"] <= 0:
+                skipped.append({"name": s["name"], "reason": "没有待唱歌曲", "user_id": s["user_id"]})
+            else:
+                candidates.append(s)
+        candidates.sort(key=self._fair_sort_key)
+        for i, c in enumerate(candidates, 1):
+            c["rank"] = i
+            c["reason"] = self._explain(c, candidates)
+
+        if not candidates:
+            fallback_singer = None
+            for q in queue:
+                uid = str(q.get("user_id") or q.get("owner_id") or "")
+                if uid:
+                    fname = uid
+                    for m in members:
+                        if str(m.get("id") or m.get("user_id") or "") == uid:
+                            fname = m.get("name") or uid
+                            break
+                    fallback_singer = {
+                        "user_id": uid, "name": fname, "total_sings": 0,
+                        "pending_songs": 1, "wait_minutes": 0, "rank": 1,
+                        "reason": "队列里只剩这位成员有歌（公平轮麦暂无人可选，按 FIFO）",
+                        "status": "active",
+                    }
+                    break
+            if fallback_singer:
+                self._json({
+                    "ok": True, "next_singer": fallback_singer, "order": [fallback_singer],
+                    "skipped": skipped, "round_no": round_no,
+                    "message": f"暂时安排不了下一位，按 FIFO 显示队列第一位：{fallback_singer['name']}",
+                    "demo_steps": [{
+                        "step": 1, "title": "候选人筛选", "type": "filter",
+                        "desc": "公平轮麦规则下暂时无人可选 → 按 FIFO 取队列第一位",
+                        "skipped": skipped, "candidate_names": [fallback_singer["name"]],
+                    }, {
+                        "step": 2, "title": "✓ 下一位", "type": "result",
+                        "desc": f"{fallback_singer['name']}（FIFO 兜底）",
+                        "winner": fallback_singer["name"],
+                        "reason": fallback_singer.get("reason", ""),
+                    }],
+                })
+                return
+            self._json({"ok": False, "next_singer": None, "order": [], "skipped": skipped,
+                        "round_no": round_no, "message": "暂时安排不了下一位：房间里没有人有待唱歌曲。"})
+            return
+
+        top = candidates[0]
+        demo_steps = self._build_demo_steps(stats, candidates, skipped, top)
+        self._json({
+            "ok": True, "next_singer": top,
+            "order": [{k: v for k, v in c.items() if not k.startswith("_")} for c in candidates],
+            "skipped": skipped, "round_no": round_no,
+            "message": (f"下一位是 {top['name']}：已唱 {top['total_sings']} 首，"
+                        f"等待 {top['wait_minutes']} 分钟。{top.get('reason', '')}"),
+            "demo_steps": demo_steps,
+        })
 
 
 if __name__ == "__main__":

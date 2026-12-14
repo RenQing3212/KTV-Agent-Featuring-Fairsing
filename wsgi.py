@@ -245,6 +245,104 @@ def _explain(candidate, candidates):
     return "，".join(parts) if parts else "按稳定顺序排到队首"
 
 
+def _build_demo_steps(all_stats, candidates, skipped, top):
+    """构建 FairSing 算法逐步演示数据（前端可据此展示推导过程）。"""
+    steps = []
+
+    # Step 1: 统计数据汇总
+    stat_rows = []
+    for s in all_stats:
+        stat_rows.append({
+            "name": s["name"],
+            "status": s["status"],
+            "total_sings": s["total_sings"],
+            "wait_minutes": s["wait_minutes"],
+            "pending_songs": s["pending_songs"],
+            "sung_in_current_round": s["sung_in_current_round"],
+        })
+    steps.append({
+        "step": 1,
+        "title": "收集数据",
+        "desc": f"房间共 {len(all_stats)} 位成员，每位的演唱次数、等待时间、待唱歌曲数如下",
+        "type": "stats",
+        "rows": stat_rows,
+    })
+
+    # Step 2: 筛选候选人
+    if skipped or len(candidates) != len(all_stats):
+        steps.append({
+            "step": 2,
+            "title": "筛选候选人",
+            "desc": f"排除 {len(skipped)} 位不参与调度的成员 → 剩余 {len(candidates)} 位候选人",
+            "type": "filter",
+            "skipped": skipped,
+            "candidate_names": [c["name"] for c in candidates],
+        })
+
+    # Step 3: 规则 1 — 演唱次数最少优先
+    if len(candidates) > 1:
+        min_sings = min(c["total_sings"] for c in candidates)
+        group1_pass = [c for c in candidates if c["total_sings"] == min_sings]
+        group1_elim = [c for c in candidates if c["total_sings"] > min_sings]
+        steps.append({
+            "step": 3,
+            "title": "规则 1 · 演唱次数少优先",
+            "desc": f"已唱 {min_sings} 首 → 通过；{len(group1_elim)} 人因次数更多淘汰",
+            "type": "rule",
+            "rule_text": "total_sings 升序",
+            "pass": [c["name"] for c in group1_pass],
+            "elim": [c["name"] for c in group1_elim],
+        })
+        current = group1_pass
+    else:
+        current = list(candidates)
+
+    # Step 4: 规则 2 — 等待最久优先
+    if len(current) > 1:
+        max_wait = max(c["wait_minutes"] for c in current)
+        group2_pass = [c for c in current if c["wait_minutes"] == max_wait]
+        group2_elim = [c for c in current if c["wait_minutes"] < max_wait]
+        steps.append({
+            "step": 4,
+            "title": "规则 2 · 等待时间久优先",
+            "desc": f"等待 {max_wait} 分钟 → 通过；{len(group2_elim)} 人等待较短淘汰",
+            "type": "rule",
+            "rule_text": "wait_minutes 降序",
+            "pass": [c["name"] for c in group2_pass],
+            "elim": [c["name"] for c in group2_elim],
+        })
+        current = group2_pass
+
+    # Step 5: 规则 3 — 本轮还没唱优先
+    if len(current) > 1:
+        group3_pass = [c for c in current if not c["sung_in_current_round"]]
+        group3_elim = [c for c in current if c["sung_in_current_round"]]
+        if group3_pass and group3_elim:
+            steps.append({
+                "step": 5,
+                "title": "规则 3 · 本轮未唱优先",
+                "desc": f"{len(group3_pass)} 人本轮还没唱 → 通过；{len(group3_elim)} 人本轮已唱淘汰",
+                "type": "rule",
+                "rule_text": "sung_in_current_round = False 优先",
+                "pass": [c["name"] for c in group3_pass],
+                "elim": [c["name"] for c in group3_elim],
+            })
+            current = group3_pass
+
+    # Step 6: 结论
+    top_final = current[0] if current else top
+    steps.append({
+        "step": 6,
+        "title": "✓ 下一位",
+        "desc": f"经过三轮比较，{top_final['name']} 胜出，获得下一次演唱机会",
+        "type": "result",
+        "winner": top_final["name"],
+        "reason": top_final.get("reason", ""),
+    })
+
+    return steps
+
+
 def _assign_real_rounds(records):
     """从已按时间倒序排列的 records 推断真实轮次。
 
@@ -327,6 +425,7 @@ def schedule():
         if q0:
             exclude_ids.add(q0)
 
+    _, round_no = _assign_real_rounds(records)
     stats = _build_stats_from_cloud(members, queue, records, round_no, scheduled_id)
 
     candidates, skipped = [], []
@@ -385,6 +484,17 @@ def schedule():
                 "skipped": skipped,
                 "round_no": round_no,
                 "message": f"暂时安排不了下一位，按 FIFO 显示队列第一位：{fallback_name}",
+                "demo_steps": [{
+                    "step": 1, "title": "候选人筛选",
+                    "desc": "公平轮麦规则下暂时无人可选 → 按 FIFO 取队列第一位",
+                    "type": "filter", "skipped": skipped,
+                    "candidate_names": [fallback_name],
+                }, {
+                    "step": 2, "title": "✓ 下一位",
+                    "desc": f"{fallback_name}（FIFO 兜底）",
+                    "type": "result", "winner": fallback_name,
+                    "reason": fallback_singer.get("reason", "公平轮麦暂无人可选"),
+                }],
             })
         # 真·完全没歌没成员
         return jsonify({
@@ -397,6 +507,7 @@ def schedule():
         })
 
     top = candidates[0]
+    demo_steps = _build_demo_steps(stats, candidates, skipped, top)
     return jsonify({
         "ok": True,
         "next_singer": top,
@@ -410,6 +521,7 @@ def schedule():
             f"下一位是 {top['name']}：已唱 {top['total_sings']} 首，"
             f"等待 {top['wait_minutes']} 分钟。{top.get('reason', '')}"
         ),
+        "demo_steps": demo_steps,
     })
 
 
