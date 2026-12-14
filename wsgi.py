@@ -308,19 +308,24 @@ def schedule():
     queue = data.get("queue") or []
     records = list(data.get("records") or [])
     scheduled_id = data.get("scheduled_user_id") or None
+    # ★ current_singer_id：前端直接传正在唱的人的 user_id（QUEUE[0].owner_id）
+    # 不依赖 queue[0].user_id——queue 可能因为 poll 竞态导致 position 还没同步完
+    current_singer_id = data.get("current_singer_id") or None
 
     # ★ 排除集合：
     # 1. scheduled_user_id — 上一位刚唱完的（前端 LAST_FINISHED_SINGER）
-    # 2. queue[0].user_id — 正在唱的（无论 scheduled_id 是否存在都要排除！）
-    #    因为 playNext shift 掉 done 后，新的 QUEUE[0].owner_id 才是真正正在唱的，
-    #    scheduled_id 可能是 done.owner_id ≠ QUEUE[0].owner_id
+    # 2. current_singer_id — 正在唱的（前端直接传，最可靠）
+    # 3. queue[0].user_id — 兜底：如果前端没传 current_singer_id，从 queue 推断
     exclude_ids = set()
     if scheduled_id:
         exclude_ids.add(str(scheduled_id))
-    if queue:
-        current_singer = str(queue[0].get("user_id") or "")
-        if current_singer:
-            exclude_ids.add(current_singer)
+    if current_singer_id:
+        exclude_ids.add(str(current_singer_id))
+    elif queue:
+        # 兜底：从 queue 推断（前端没传 current_singer_id 时）
+        q0 = str(queue[0].get("user_id") or "")
+        if q0:
+            exclude_ids.add(q0)
 
     stats = _build_stats_from_cloud(members, queue, records, round_no, scheduled_id)
 

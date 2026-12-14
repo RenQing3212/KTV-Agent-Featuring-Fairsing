@@ -496,6 +496,7 @@ const _FINISHED_TITLES = new Set(); // 已 shift 掉但云端还没改 status='d
 async function playNext(){
   if(_NEXTING){return}
   _NEXTING=true;
+  _POLL_BLOCKED=true; // ★ playNext 全程阻塞 poll：防止旧 position 的 queueSnap 拉回来覆盖 FairSing 重排结果
   try{
   if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false,{broadcast:false});return}
   const done=QUEUE.shift();delete done.pinned;
@@ -527,7 +528,8 @@ async function playNext(){
       }));
       const res=await fetch('/schedule',{method:'POST',headers:{'Content-Type':'application/json'},
         // scheduled_user_id = 上一位刚唱完的歌手（让 FairSing 排除此人，避免连续演唱）
-        body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:LAST_FINISHED_SINGER})});
+        // current_singer_id = 正在唱的人（QUEUE[0].owner_id，本地最权威），不依赖云端 queue position
+        body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:LAST_FINISHED_SINGER,current_singer_id:QUEUE[0]?.owner_id||null})});
       if(res.ok){
         const r=await res.json();
         if(r.ok&&r.next_singer){
@@ -581,7 +583,11 @@ async function playNext(){
   }
   if(!audio.getAttribute('src')){toast('队列里都没有试唱版');setPlayState(false,{broadcast:false});return}
   startPlay();
-  }finally{_NEXTING=false;}
+  }finally{
+    _NEXTING=false;
+    // ★ 等云端 position 稳定后再解锁 poll（给 500ms 缓冲）
+    setTimeout(()=>{_POLL_BLOCKED=false},500);
+  }
 }
 audio.addEventListener('loadedmetadata',()=>{
   if(!isFinite(audio.duration)||audio.duration<=0)return;
@@ -739,7 +745,7 @@ async function renderFairTurnAsync(){
     // scheduled_user_id = 上一位刚唱完的歌手（与 playNext 统一语义，显示和执行结果一致）
     const res=await fetch('/schedule',{
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({members,queue,records,scheduled_user_id:LAST_FINISHED_SINGER}),
+      body:JSON.stringify({members,queue,records,scheduled_user_id:LAST_FINISHED_SINGER,current_singer_id:QUEUE[0]?.owner_id||null}),
     });
     if(!res.ok){renderFairTurnFallback();return}
     const r=await res.json();
