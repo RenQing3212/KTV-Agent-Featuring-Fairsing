@@ -162,12 +162,19 @@ def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now
         if user_records:
             last_sung_at = user_records[0].get("sung_at") or user_records[0].get("created_at")
 
-        # 等待锚点：**只有当用户有待唱歌曲时才开始计时**
-        # 语义：从"点了这首歌"的时刻算到"现在"，唱完后自动清零
-        #   - 有待唱歌 → 锚点 = 该用户最早待唱歌的 created_at
-        #   - 没有待唱歌 → wait_minutes = 0（清零：要么刚唱完还没点新歌，要么没点过歌）
+        # 等待锚点：**唱完后清零，从唱完时刻重新开始计时**
+        # 语义：max(该用户最早待唱歌入队时刻, 该用户最后一次唱完时刻)
+        #   - 唱完后即使 queue 里还有歌，等待时间也从唱完时刻重新算（清零效果）
+        #   - 有待唱歌但从没唱过 → 锚点 = 待唱歌 created_at
+        #   - 没有待唱歌 → wait_minutes = 0
         earliest_pending_created = earliest_pending.get(uid)
-        anchor = earliest_pending_created  # 只有这一层，不回退！
+        anchor = earliest_pending_created  # 没有待唱歌就为 None
+        if anchor and last_sung_at:
+            # ★ 关键：唱完时刻 >= 待唱歌入队时刻 → 锚点 = last_sung_at（清零！）
+            pending_dt = _parse_ts(anchor)
+            last_dt = _parse_ts(last_sung_at)
+            if pending_dt and last_dt and last_dt >= pending_dt:
+                anchor = last_sung_at
         anchor_dt = _parse_ts(anchor)
         wait_minutes = 0
         if anchor_dt:
