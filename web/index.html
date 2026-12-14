@@ -1529,15 +1529,22 @@ function syncRemotePlayControl(events){
   const remotePlaying=latest.kind==='play';
 
   // ★ 历史事件保护：remoteTitle 不在 QUEUE 里 = 已唱完/被切走 → 跳过
-  // 切歌竞态的核心解法：events 里可能还有旧歌的 play 事件，但 QUEUE 已更新
   const remoteStillInQueue=QUEUE.some(q=>q.title===remoteTitle);
   if(!remoteStillInQueue)return;
 
-  // 情况 A：本地 songTitle 和 remoteTitle 不同步
-  // 这说明 loadRoomState 的 QUEUE[0] 检查还没触发 loadNowPlaying（极罕见，只在 poll 时序差里）
-  // 直接返回，让 loadNowPlaying 在下一次 poll 时处理切音源
-  // 不再像之前那样强行 loadAudioFor + play() — 那是"莫名其妙暂停"的根因
-  if(remoteTitle!==songTitle)return;
+  // ★ 关键修复：如果 remoteTitle !== songTitle，先强制 loadNowPlaying 切音源
+  // 之前只 return 等下一次 poll，但下一次 poll 可能又过了 1.5s
+  // 现在主动触发 loadNowPlaying，然后等音源加载完再同步
+  if(remoteTitle!==songTitle){
+    loadNowPlaying();
+    // 音源换了，audio 还没加载 → 注册 canplay 事件后再同步
+    const onReady=()=>{
+      audio.removeEventListener('canplay',onReady);
+      syncRemotePlayControl(events); // 递归调用（事件已处理，不会无限循环）
+    };
+    audio.addEventListener('canplay',onReady);
+    return;
+  }
 
   // 情况 B：同一首歌 — 状态和进度同步
   const elapsed=(Date.now()-eventTimeMs)/1000;
@@ -1545,12 +1552,37 @@ function syncRemotePlayControl(events){
 
   if(remotePlaying){
     if(!isPlaying){
-      // 远程在播，本地没播 → 先对齐进度再 play
-      const drift=Math.abs((audio.currentTime||0)-targetPos);
-      if(drift>2){try{audio.currentTime=targetPos}catch(e){}}
-      const p=audio.play();
-      if(p&&p.then){p.then(()=>setPlayState(true,{broadcast:false})).catch(()=>{toast('其他设备在播放，点 ▶ 跟上');})}
-      else{setPlayState(true,{broadcast:false})}
+      // ★ 关键修复：确保音源加载完再 seek + play
+      // audio.currentTime 在 canplay 之前赋值会被忽略！
+      const doSeekAndPlay=()=>{
+        try{
+          const drift=Math.abs((audio.currentTime||0)-targetPos);
+          if(drift>1){audio.currentTime=targetPos}
+        }catch(e){}
+        const p=audio.play();
+        if(p&&p.then){
+          p.then(()=>setPlayState(true,{broadcast:false}))
+           .catch(()=>{
+             // ★ 自动播放被浏览器拦截（移动端）→ 延迟重试 + toast
+             // 有些浏览器在用户已经和页面交互过的情况下会放行第二次 play()
+             setTimeout(()=>{
+               audio.play().then(()=>setPlayState(true,{broadcast:false})).catch(()=>{
+                 toast('其他设备在播放，请点 ▶ 跟上');
+               });
+             }, 400);
+           });
+        }else{
+          setPlayState(true,{broadcast:false});
+        }
+      };
+      // 检查音源是否已加载好
+      if(audio.readyState>=2){
+        doSeekAndPlay();
+      }else{
+        audio.addEventListener('canplay',doSeekAndPlay,{once:true});
+        // 超时保护：3s 后即使没 canplay 也尝试
+        setTimeout(doSeekAndPlay,3000);
+      }
     }else{
       // 都在播 → 只有漂移严重（>5s）才悄悄对齐，避免频繁 seek 卡顿
       const drift=Math.abs((audio.currentTime||0)-targetPos);
