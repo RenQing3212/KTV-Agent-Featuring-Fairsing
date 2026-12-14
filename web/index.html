@@ -532,22 +532,24 @@ async function playNext(){
         body:JSON.stringify({members,queue:queueSnap,records,scheduled_user_id:LAST_FINISHED_SINGER,current_singer_id:QUEUE[0]?.owner_id||null})});
       if(res.ok){
         const r=await res.json();
-        if(r.ok&&r.next_singer){
-          const nextUid=r.next_singer.user_id;
-          // qRes 已经是解包后的数组（_db 帮我们拆掉了 SDK 双层），直接 .find
-          const fairNextCloud=(qRes||[]).find(q=>String(q.user_id||'')===String(nextUid||''));
-          if(fairNextCloud){
-            // 找本地 QUEUE 里属于下一位歌手的那首歌（优先按 cloud_id，回退按 owner_id）
-            let fairNextIdx=QUEUE.findIndex(q=>q.cloud_id===fairNextCloud.id);
-            if(fairNextIdx<0)fairNextIdx=QUEUE.findIndex(q=>String(q.owner_id||'')===String(nextUid||''));
-            if(fairNextIdx>0){
-              const [move]=QUEUE.splice(fairNextIdx,1);
-              QUEUE.unshift(move);
-              addRoomEvent('fair','FairSing 下一位是 '+r.next_singer.name+'（'+r.message+'）');
-            }else{
-              // 没找到该歌手的歌（可能 queue 快照里有但本地还没 sync），FIFO 继续
-            }
-          }
+        if(r.ok&&r.next_singer&&r.order){
+          // ★ 按 FairSing 完整排序结果重排整个 QUEUE[1..]（QUEUE[0] 保持正在唱的不动）
+          // r.order 是完整排序：[排第1的人, 排第2的人, ...]，每个人带 user_id
+          const fairOrder=r.order.map(x=>String(x.user_id||''));
+          // 排序键：按 fairOrder 数组位置，越小越靠前
+          const waitingQueue=QUEUE.slice(1); // 排除 QUEUE[0]
+          waitingQueue.sort((a,b)=>{
+            const ai=fairOrder.indexOf(String(a.owner_id||''));
+            const bi=fairOrder.indexOf(String(b.owner_id||''));
+            // FairSing 没排到的（排除集里的）排最后
+            const aRank=ai>=0?ai:999;
+            const bRank=bi>=0?bi:999;
+            if(aRank!==bRank)return aRank-bRank;
+            return (a.position||0)-(b.position||0); // 同歌手保持原 position
+          });
+          QUEUE=[QUEUE[0],...waitingQueue]; // QUEUE[0] + 重排后的待唱队列
+          addRoomEvent('fair','FairSing 下一位是 '+r.next_singer.name+'（'+r.message+'）');
+          renderQueue();renderSongs();
         }
       }
     }catch(e){/* FairSing 挂了就自然 FIFO */}
@@ -757,6 +759,28 @@ async function renderFairTurnAsync(){
     box.style.display='';
     const top=r.next_singer;
     const skipMsg=r.skipped&&r.skipped.length?`· ${r.skipped.length} 人暂不参与`:'';
+
+    // ★ 关键：renderFairTurnAsync 不只是更新面板——还要重排本地 QUEUE[1..]
+    // poll 每 1.5s 调用它，所以 UI 队列会持续和 FairSing 对齐
+    if(r.order&&r.order.length){
+      const fairOrder=r.order.map(x=>String(x.user_id||''));
+      const waitingQueue=QUEUE.slice(1);
+      waitingQueue.sort((a,b)=>{
+        const ai=fairOrder.indexOf(String(a.owner_id||''));
+        const bi=fairOrder.indexOf(String(b.owner_id||''));
+        const aRank=ai>=0?ai:999;
+        const bRank=bi>=0?bi:999;
+        if(aRank!==bRank)return aRank-bRank;
+        return (a.position||0)-(b.position||0);
+      });
+      const newQueue=[QUEUE[0],...waitingQueue].filter(Boolean);
+      const changed=JSON.stringify(newQueue.map(q=>q.title+'|'+(q.owner_id||'')))!==
+                    JSON.stringify(QUEUE.map(q=>q.title+'|'+(q.owner_id||'')));
+      QUEUE=newQueue;
+      if(changed){renderQueue();renderSongs();saveQueue()}
+      try{cloudQueueSyncPositions().catch(()=>{})}catch(e){} // 异步同步云端
+    }
+
     // 从本地 QUEUE（排除 QUEUE[0] 正在唱的）里找属于这位下一位歌手的那首歌
     // ★ 必须从 QUEUE[1] 开始找！否则 FairSing 算出的下一位如果就是正在唱的那位，
     // QUEUE.find 会从 index 0 命中 → 显示正在唱的那首歌作为"下一位" → 截图里的 bug
