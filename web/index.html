@@ -707,7 +707,7 @@ function renderFairDemo(){
   body.innerHTML=`<div class="fair-demo-next"><div class="sub">下一位演唱者</div><div class="fair-demo-name">${esc(first.singer)}</div><div class="fair-demo-reason">推荐依据：${reason}</div></div><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待时间</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">来自当前房间实时队列 · 最多显示 4 位</div>`;
 }
 function renderFairTurn(){
-  renderFairTurnAsync().catch(()=>renderFairTurnFallback());
+  renderFairTurnAsync().catch(e=>{console.log('[FairSing] renderFairTurn catch: '+e.message);renderFairTurnFallback();});
 }
 function renderFairTurnFallback(){
   const box=$('#fair-turn-box');if(!box)return;
@@ -724,8 +724,8 @@ function renderFairTurnFallback(){
 }
 async function renderFairTurnAsync(){
   const box=$('#fair-turn-box');if(!box)return;
-  if(!FAIR_TURN){renderFairTurnFallback();return}
-  if(!CURRENT_ROOM||!SESSION){renderFairTurnFallback();return}
+  if(!FAIR_TURN){console.log('[FairSing] fallback: FAIR_TURN=false');renderFairTurnFallback();return}
+  if(!CURRENT_ROOM||!SESSION){console.log('[FairSing] fallback: CURRENT_ROOM/SESSION null');renderFairTurnFallback();return}
 
   try{
     const code=CURRENT_ROOM.code;
@@ -752,9 +752,9 @@ async function renderFairTurnAsync(){
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({members,queue,records,scheduled_user_id:LAST_FINISHED_SINGER,current_singer_id:QUEUE[0]?.owner_id||null}),
     });
-    if(!res.ok){renderFairTurnFallback();return}
+    if(!res.ok){console.log('[FairSing] fallback: res.status='+res.status);renderFairTurnFallback();return}
     const r=await res.json();
-    if(!r.ok||!r.next_singer){renderFairTurnFallback();return}
+    if(!r.ok||!r.next_singer){console.log('[FairSing] fallback: r.ok='+r.ok+' next_singer='+!!r.next_singer+' msg='+(r.message||''));renderFairTurnFallback();return}
 
     // 用后端公平排序结果渲染面板
     // ★ 注意：这里不重排 QUEUE！队列保持原始点歌顺序（FIFO）。
