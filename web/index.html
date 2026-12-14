@@ -874,7 +874,7 @@ async function removeSongFromQueueByTitle(title){
   // 先尝试云端删除，再解锁
   try{if(item.cloud_id)await cloudQueueRemove(item.cloud_id)}catch(e){}
   if(idx===0){audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false,{broadcast:false});loadNowPlaying()}
-  addRoomEvent('remove','「'+t+'」已从队列删除');toast('「'+t+'」已从队列删除，可重新点唱');
+  addRoomEvent('remove',currentName()+' 把「'+t+'」从队列删除');
   setTimeout(()=>{_POLL_BLOCKED=false},800);
   return true;
 }
@@ -914,8 +914,9 @@ async function pinSongByTitle(title){
   }else{
     await cloudQueueSyncPositions();
   }
-  addRoomEvent('pin','「'+t+'」被顶歌，下一首就轮到它');
-  toast('「'+t+'」已顶歌，这首唱完就轮到它');
+  addRoomEvent('pin',currentName()+' 把「'+t+'」顶到了第二位');
+  // 注意：不再本地 toast — addRoomEvent 写事件后 renderEvents 会 toast 事件消息
+  // 这样只提示一次，而且带操作人名，和 play/pause/remove 保持一致
   // ★ 云端写完后再阻塞 1s：让 position 稳定，解锁后第一次 poll 能拉到正确数据
   setTimeout(()=>{_POLL_BLOCKED=false},1000);
   return true;
