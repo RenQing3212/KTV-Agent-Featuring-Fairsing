@@ -1,0 +1,40 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Image src='assets/campus_background.png' style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', zIndex: 0 }} />
+  <Box style={{ zIndex: 1, position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'relative', zIndex: 1, flexDirection: 'column', height: '100%', paddingTop: 54, paddingBottom: 32 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 4 }}>系统架构：Flask 单端口 + 双后端</Text>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 12 }}>静态前端、AI 接口、存储代理同域运行；云服务下线后零改动迁移</Text>
+    <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 14px', marginBottom: 12 }}>
+      <svg width={1130} height={182} viewBox='0 0 1130 182'>
+        <rect x='10' y='18' width='1110' height='40' rx='8' fill='#E8EFF8' stroke='#1E4FA8' strokeWidth='2' />
+        <text fontFamily='Microsoft YaHei, sans-serif' x='565' y='44' fontSize='17' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>浏览器 · web/index.html（原生 JS，约 15K 行） + songs_data.js（423 首）</text>
+        <path d='M565 58 L565 76' stroke='#1E4FA8' strokeWidth='2' fill='none' /><polygon points='565,76 560,68 570,68' fill='#1E4FA8' />
+        <rect x='10' y='78' width='1110' height='40' rx='8' fill='#FFFFFF' stroke='#3D7BD9' strokeWidth='2' />
+        <text fontFamily='Microsoft YaHei, sans-serif' x='565' y='104' fontSize='16' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>Flask · wsgi.py（gunicorn，Render 单端口）</text>
+        <text fontFamily='Microsoft YaHei, sans-serif' x='565' y='118' fontSize='12' fill='#4A5568' textAnchor='middle'>/　/chat　/schedule　/cleanup-room　/api/wb/*　/health</text>
+        <path d='M290 118 L290 140' stroke='#1E4FA8' strokeWidth='2' fill='none' /><polygon points='290,140 285,132 295,132' fill='#1E4FA8' />
+        <path d='M840 118 L840 140' stroke='#1E4FA8' strokeWidth='2' fill='none' /><polygon points='840,140 835,132 845,132' fill='#1E4FA8' />
+        <rect x='10' y='142' width='545' height='34' rx='8' fill='#F0F5FC' stroke='#1E4FA8' strokeWidth='1.5' />
+        <text fontFamily='Microsoft YaHei, sans-serif' x='282' y='164' fontSize='14' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>ktv_local_auth.py · 账号密码鉴权 + session</text>
+        <rect x='575' y='142' width='545' height='34' rx='8' fill='#F0F5FC' stroke='#1E4FA8' strokeWidth='1.5' />
+        <text fontFamily='Microsoft YaHei, sans-serif' x='847' y='164' fontSize='14' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>ktv_local_store.py · Supabase REST / SQL 兼容层</text>
+      </svg>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>双后端自动切换</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>配 <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>TURSO_DATABASE_URL</span> → libsql 云端库，容器重建不丢数据；未配 → 本地 <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>ktv_local.db</span>。SQL 方言一致，业务代码零改动。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>9 张表：房间 / 成员 / 队列 / 事件 / 账号 / 收藏 / 历史 / 会话 / 验证码缓存；另保留 cps/ 外设接口（默认软件仿真）</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>为什么保留 SDK</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>前端继续用 WorkBuddy SDK 的接口形状，endpoint 指向 <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>/api/wb</span>。后端把 Supabase REST 格式翻译成 SQLite。SDK 双层包装由 _db() 统一解包。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>价值：云下线后前端业务代码一行未改</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：一个端口、一份数据、一条链路，部署与调试都简单。</Text>
+    </Box>
+  </Box>
+</Slide>

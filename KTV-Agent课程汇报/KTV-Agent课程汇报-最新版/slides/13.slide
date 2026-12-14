@@ -1,0 +1,30 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 4 }}>测试与线上验证</Text>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 14 }}>不只看单测通过，还要在公网真实链路上跑一遍</Text>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>单元测试</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>pytest tests -q</span> 覆盖公平排序三条规则、跳过规则、轮次推进、稳定全序；工具层搜索/推荐/队列/唱完；Agent 多步循环。</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>用 tmp_path + KTV_DB_PATH 隔离数据库，调度算法测试不碰大模型，跑得快、可重复。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>源码：tests/test_scheduler.py / test_agent.py</Text>
+      </Box>
+      <Box style={{ flex: 1.1, flexDirection: 'column', gap: 10, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>线上真实链路（Render）</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>· 新账号无验证码注册成功；账号密码登录成功、错误密码被拒</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>· 创建/加入/退出房间，6 位房号、2 秒轮询同步正常</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>· 点歌/顶歌/自动下一首/FairSing 面板按真实数据刷新</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>· AI 下意图后队列真实变化，话术不再出现"没成功/手动试"</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>· <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>最新提交</span>：播放/暂停广播事件，另一设备 2 秒内同步状态与曲目</Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 18px', marginTop: 12 }}>
+      <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.6 }}>部署形态：<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>render.yaml</span> → pip install -r requirements.txt → gunicorn wsgi:app，健康检查 /health，autoDeploy: true。Render 容器重建会丢本地文件，生产必须配 Turso 云库；本地不配则自动回退 ktv_local.db。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：从单元测试到公网链路，证据链完整可复核。</Text>
+    </Box>
+  </Box>
+</Slide>

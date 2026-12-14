@@ -1,0 +1,36 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>差异化功能：FairSing 公平轮麦</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>设计亮点</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 12 }}>普通点歌只往队尾追加；FairSing 决定"谁该先唱"，是可解释、可测试的稳定全序算法</Text>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1.15, flexDirection: 'column', gap: 8, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>排序键：从左到右依次比较</Text>
+        <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 12px' }}>
+          <Text style={{ fontSize: 17, color: '#0E3F8C', fontWeight: 'bold', fontFamily: 'Consolas, monospace' }}>(是否已安排, 演唱次数, −等待分钟, 本轮已唱, user_id)</Text>
+        </Box>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>① 已安排未唱的排最后，防连续轮到同一人；② 唱得少优先；③ 同次数等待久优先；④ 本轮唱过排后；⑤ user_id 兜底形成稳定全序，相同输入永远相同输出。</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>跳过：已离场、没有待唱歌曲。<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>等待锚点 = 最早待唱歌曲的入队时间</span>，唱完自动清零；真实轮次从唱完记录倒序推断。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>源码：wsgi.py _fair_sort_key / _assign_real_rounds</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>实时面板 · 来自房间真实数据</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>"下一位演唱者"卡片与公平榜单按当前房间成员、待唱队列、已唱记录计算，最多显示 4 位；空队列显示为空，不塞演示数据。</Text>
+        <Box style={{ flexDirection: 'column', gap: 6, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: 12 }}>
+          <Text style={{ fontSize: 16, color: '#1A2230' }}>排名　歌手　　已唱　　等待</Text>
+          <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>1　　张三　　1 首　　12 分钟</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230' }}>2　　李四　　1 首　　　8 分钟</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230' }}>3　　王五　　2 首　　20 分钟</Text>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>触发：唱完 / 顶歌 / AI 安排下一位；房主开关写云端全员可见</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：把"公平"从口号变成有排序依据、能解释、能写断言的算法。</Text>
+    </Box>
+  </Box>
+</Slide>

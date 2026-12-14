@@ -302,9 +302,18 @@ def schedule():
     records = list(data.get("records") or [])
     scheduled_id = data.get("scheduled_user_id") or None
 
-    # 真实轮次推断：从时间倒序的 records 计算每条的 round_no
-    # 不再依赖前端传入（前端可能传位置语义导致每首歌轮次不同）
-    _, round_no = _assign_real_rounds(records)
+    # ★ 排除集合：
+    # 1. scheduled_user_id — 上一位刚唱完的（前端 LAST_FINISHED_SINGER）
+    # 2. queue[0].user_id — 正在唱的（无论 scheduled_id 是否存在都要排除！）
+    #    因为 playNext shift 掉 done 后，新的 QUEUE[0].owner_id 才是真正正在唱的，
+    #    scheduled_id 可能是 done.owner_id ≠ QUEUE[0].owner_id
+    exclude_ids = set()
+    if scheduled_id:
+        exclude_ids.add(str(scheduled_id))
+    if queue:
+        current_singer = str(queue[0].get("user_id") or "")
+        if current_singer:
+            exclude_ids.add(current_singer)
 
     stats = _build_stats_from_cloud(members, queue, records, round_no, scheduled_id)
 
@@ -312,6 +321,9 @@ def schedule():
     for s in stats:
         if s["status"] != "active":
             skipped.append({"name": s["name"], "reason": "已离开房间", "user_id": s["user_id"]})
+        elif s["user_id"] in exclude_ids:
+            # ★ 正在唱的 + 已标记为下一位的 → 排除
+            skipped.append({"name": s["name"], "reason": "正在唱或已安排", "user_id": s["user_id"]})
         elif s["pending_songs"] <= 0:
             skipped.append({"name": s["name"], "reason": "没有待唱歌曲", "user_id": s["user_id"]})
         else:

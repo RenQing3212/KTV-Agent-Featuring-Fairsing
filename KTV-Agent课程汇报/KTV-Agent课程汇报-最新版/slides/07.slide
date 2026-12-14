@@ -1,0 +1,32 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>工具使用</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>核心机制</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 14 }}>工具定义 → JSON Schema → 模型调用 → 前端执行，一条链讲清楚</Text>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>工具怎么注册</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.65 }}>离线路径用 <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>@tool</span> 装饰器：读函数签名类型注解 + docstring 的 Args 段，反射生成 JSON Schema。所以必须写类型注解，否则报 TypeHintParsingException。</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.65 }}>云端路径继承 <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>Tool</span>，显式声明 name / description / inputs / forward()。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>返回值统一是 JSON 字符串 + ok 字段，不抛异常到框架层</Text>
+      </Box>
+      <Box style={{ flex: 1.25, flexDirection: 'column', gap: 10, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>云端 10 个工具 · 按职责分给子 Agent</Text>
+        <Box style={{ flexDirection: 'column', gap: 7 }}>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>只读</span>：cloud_search_songs / cloud_recommend_songs / cloud_get_queue</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>写意图</span>：add / remove / pin / play / next / finish / schedule_next</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.6 }}>写工具只往 ctx["intents"] 追加记录，返回 ok:true + note："意图已记录，前端稍后执行，不要重复调用，不要立刻查队列验证"。</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.6 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>_clean_title()</span> 处理模型误传"素颜 - 许嵩"，只留纯歌名；_split_titles() 支持顿号逗号分隔多首。</Text>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>请求级绑定 ctx 的工具实例，线程池并行不串话</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：工具层是"纯 Python 函数 + 薄适配"，换框架不用改业务逻辑。</Text>
+    </Box>
+  </Box>
+</Slide>

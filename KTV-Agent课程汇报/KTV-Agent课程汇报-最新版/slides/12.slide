@@ -1,0 +1,35 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 4 }}>完整开发过程记录</Text>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 12 }}>六个阶段，每一步都有提交记录；以下按仓库 git log 真实梳理</Text>
+    <Box style={{ flexDirection: 'row', gap: 12, marginBottom: 12 }}>
+      <Box style={{ flex: 1, background: '#E8EFF8', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>① 框架理解</Text><Text style={{ fontSize: 14, color: '#4A5568' }}>读 smolagents 源码，假模型冒烟测试，Python 3.15→3.13</Text></Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>② 离线 Agent</Text><Text style={{ fontSize: 14, color: '#4A5568' }}>database + tools + FairSing + 单测，Streamlit 界面</Text></Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>③ 网页化</Text><Text style={{ fontSize: 14, color: '#4A5568' }}>原生网页替代 Streamlit，曲库 65→423 首，真实封面/时间</Text></Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>④ 云迁移与回退</Text><Text style={{ fontSize: 14, color: '#4A5568' }}>WorkBuddy 云下线 → Flask + SQLite 兼容层，登录改纯密码</Text></Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>⑤ 链路统一</Text><Text style={{ fontSize: 14, color: '#4A5568' }}>intents 机制、时区/去重/顶歌/自动下一首一批修复</Text></Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>⑥ 持久化打磨</Text><Text style={{ fontSize: 14, color: '#4A5568' }}>Turso 文档、空房销毁、单曲循环修复、跨设备播放同步</Text></Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>代表性踩坑与解法</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>· created_at 无时区 → 等待显示 480 分钟：统一存 +08:00</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>· maybeSingle 返回数组 → 头像错乱：Array.isArray 判断</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>· 收藏未过滤 owner_id → 显示别人收藏：查询加过滤</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>· 单曲队列循环：_FINISHED_TITLES 防止轮询拉回</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>· SDK 双层包装：所有调用套 _db() 解包</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>投入与独立思考</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65 }}>每个阶段都保留了提交与文档：docs/development_log.md 记录技术选型与环境坑，docs/defense_questions.md 预设答辩问答，docs/source_analysis.md 记录逐行读框架源码的结论。</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65 }}>README 明确写出"为什么叫 ktv_local 而不是 WorkBuddy"、"已知坑与避坑指南"，把决策过程而非只有结果留在仓库里。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>源码理解文档-最新版.docx · 按 58f7005 全量重写</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：能力是逐步长出来的，每次重构都能说清"为什么改"。</Text>
+    </Box>
+  </Box>
+</Slide>

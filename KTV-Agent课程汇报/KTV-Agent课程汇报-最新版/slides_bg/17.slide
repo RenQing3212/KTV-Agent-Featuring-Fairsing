@@ -1,0 +1,35 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Image src='assets/campus_background.png' style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', zIndex: 0 }} />
+  <Box style={{ zIndex: 1, position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'relative', zIndex: 1, flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 30 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>前端三次迭代：从能跑通到能上线</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>技术框架 · 前端</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 16 }}>以下截图都是开发过程中的真实界面，不是设计稿</Text>
+    <Box style={{ flexDirection: 'row', gap: 16, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: 10 }}>
+        <Image src="assets/ui_v1.png" style={{ width: 369, height: 184, borderRadius: 6, border: '1px solid #E2E8F0' }} />
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>V1 · Streamlit 原型</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>Python 脚本 + 侧边栏，先跑通"LLM 调工具"这条链。侧栏已有正在播放、房间、快捷入口雏形。</Text>
+        <Text style={{ fontSize: 14, color: '#8B5A6B', marginTop: 'auto' }}>阶段目标：验证框架能不能用</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: 10 }}>
+        <Image src="assets/ui_v2.png" style={{ width: 369, height: 184, borderRadius: 6, border: '1px solid #E2E8F0' }} />
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>V2 · 原生网页 深色版</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>换成原生 JS 单页，玫红主色。补齐播放队列、FairSing 轮麦、房间、成员、快捷入口等标签页。</Text>
+        <Text style={{ fontSize: 14, color: '#8B5A6B', marginTop: 'auto' }}>阶段目标：把功能做全、做好看</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: 10 }}>
+        <Image src="assets/ui_v3.png" style={{ width: 369, height: 184, borderRadius: 6, border: '1px solid #E2E8F0' }} />
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>V3 · 完整可上线版</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>补上账号密码登录、6 位房间号、跨设备同步。单端口部署到公网，手机电脑都能打开。</Text>
+        <Text style={{ fontSize: 14, color: '#8B5A6B', marginTop: 'auto' }}>阶段目标：真正能给别人用</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>三次迭代一句话：跑通链路 → 做全功能 → 上线可用，每一版都留了真实截图。</Text>
+    </Box>
+  </Box>
+</Slide>

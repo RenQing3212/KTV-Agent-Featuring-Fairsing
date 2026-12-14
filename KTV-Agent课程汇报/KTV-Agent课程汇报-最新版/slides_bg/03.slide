@@ -1,0 +1,30 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Image src='assets/campus_background.png' style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', zIndex: 0 }} />
+  <Box style={{ zIndex: 1, position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'relative', zIndex: 1, flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>项目概览</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>我来汇报</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 19, color: '#4A5568', marginBottom: 18, lineHeight: 1.5 }}>一个跑在单个 Flask 端口上的原生网页应用：AI 只决策、不落地，队列只有一份真相。</Text>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>交付形态</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.7 }}>线上可访问：<span style={{ color: '#1E4FA8', fontWeight: 'bold' }}>ktv-agent-featuring-fairsing.onrender.com</span>。同一仓库 GitHub push 触发 Render 自动部署，单端口同时提供网页、AI 接口和存储代理。</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.7 }}>账户密码登录、6 位房间号、多人 2 秒轮询同步、点歌/顶歌/自动下一首全部可用。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>HEAD 58f7005 · 最新提交含跨设备播放同步</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>三个亮点</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.6 }}>① <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>意图机制</span>：AI 写操作只吐意图，前端执行，消除两套数据链路。</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.6 }}>② <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>FairSing</span>：稳定全序的公平轮麦，可解释、可测试。</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.6 }}>③ <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>双后端兼容层</span>：云服务下线后零改动迁移，Turso / 本地 SQLite 自动切换。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>曲库 423 首 · 前端约 15K 行 · 9 张数据表</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：这是一个能真实点歌的完整 Agent 应用，不是聊天演示。</Text>
+    </Box>
+  </Box>
+</Slide>

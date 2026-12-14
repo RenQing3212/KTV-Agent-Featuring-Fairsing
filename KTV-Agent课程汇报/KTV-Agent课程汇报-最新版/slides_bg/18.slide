@@ -1,0 +1,38 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Image src='assets/campus_background.png' style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', zIndex: 0 }} />
+  <Box style={{ zIndex: 1, position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'relative', zIndex: 1, flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>现场演示：一句话走完整个流程</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>LIVE DEMO</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 16 }}>打开线上地址，登录进房间，用一句话从"想唱"走到"排好队"</Text>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>演示步骤</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>① <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>登录进房</span>：账号密码登录，创建房间拿到 6 位房间号。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>② <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>说一句话</span>："推荐三首适合聚会的歌，加进我的队列"。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>③ <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>展开思考</span>：看 AI 一步步搜索、推荐、点歌、入队。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>④ <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>核对结果</span>：播放队列出现三首歌，点歌人带歌手名。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>⑤ <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>多人同步</span>：第二个设备加入同房，队列自动刷新。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>兜底：大模型不可用时走离线关键词识别，演示不中断</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>演示看什么</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>每一步都能在界面上找到对应位置，不说"看不到"的黑盒：</Text>
+        <Box style={{ flexDirection: 'column', gap: 8, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: 12 }}>
+          <Text style={{ fontSize: 16, color: '#1A2230' }}>· 自然语言输入框 → 用户原话</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230' }}>· 可折叠思考步骤 → 工具调用链</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230' }}>· 播放队列 → 入队结果与点歌人</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230' }}>· FairSing 面板 → 公平排序实时计算</Text>
+        </Box>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>线上地址：<span style={{ color: '#1E4FA8', fontWeight: 'bold' }}>ktv-agent-featuring-fairsing.onrender.com</span></Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>现场演示要求公网可访问，不依赖本地网络或本机服务</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>一句话总结：现场只演示真实链路——话说进去，队列变出来，多端同步看得见。</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,30 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>为什么需要它：从"点歌机"到"听得懂人的点歌搭子"</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>项目价值</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 18 }}>同一个包厢：传统流程要人适应机器，这个 Agent 让机器听懂人</Text>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#8B5A6B', marginBottom: 2 }}>传统 KTV 点歌 · 痛点</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}>① <span style={{ fontWeight: 'bold' }}>翻屏找歌</span>：按拼音首字母一页页翻，记不清歌名就点不到。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}>② <span style={{ fontWeight: 'bold' }}>排队靠喊</span>：谁先唱、谁插队全凭记忆，容易起争执。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}>③ <span style={{ fontWeight: 'bold' }}>一人盯屏</span>：点歌、切歌、下一首都得到点歌机前操作。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}>④ <span style={{ fontWeight: 'bold' }}>曲库死板</span>：只能按歌名搜，"适合聚会的歌"没法表达。</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 2 }}>这个 Agent · 带来的变化</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}>① <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>一句话点歌</span>："来三首适合聚会合唱的"，自动搜歌、入队。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}>② <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>公平排队</span>：FairSing 按"已唱少、等待久"排序，规则公开可解释。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}>③ <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>多人同房</span>：6 位房间号，各点各的，队列实时同步。</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}>④ <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>全程可说</span>：顶歌、下一首、唱完都能用自然语言完成。</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>一句话总结：把"人适应机器"变成"机器听懂人"，点歌从操作变成对话。</Text>
+    </Box>
+  </Box>
+</Slide>

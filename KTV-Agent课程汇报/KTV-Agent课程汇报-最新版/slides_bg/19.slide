@@ -1,0 +1,63 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Image src='assets/campus_background.png' style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', zIndex: 0 }} />
+  <Box style={{ zIndex: 1, position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'relative', zIndex: 1, flexDirection: 'column', height: '100%', paddingTop: 54, paddingBottom: 30 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>开源框架 smolagents：组织循环，项目定义业务</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>开源框架</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 16 }}>框架负责模型与工具之间的运行机制，业务规则和数据操作由项目提供。</Text>
+    <Box style={{ flexDirection: 'row', gap: 12, marginBottom: 16 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 6, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 10px' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>01</Text>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>接收任务</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>用户原话</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>+ 系统提示词</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 6, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 10px' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>02</Text>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>模型决策</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>选择工具</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>填写参数</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 6, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 10px' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>03</Text>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>执行工具</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>搜索 / 推荐</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>记录操作意图</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 6, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 10px' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>04</Text>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>返回观察</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>工具结果进入</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>下一轮上下文</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 6, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 10px' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>05</Text>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>结束回答</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>final_answer</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>停止循环</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>smolagents 提供</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.7 }}>· <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>ToolCallingAgent.run()</span> 的多步循环</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.7 }}>· 模型请求、工具分派</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.7 }}>· Observation 与记忆步骤</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>源码：agent/ktv_agent.py build_agent()</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>项目自己实现</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.7 }}>· 系统提示词、工具定义、KTV 规则</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.7 }}>· 云端写入与操作意图记录</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.7 }}>· <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>extract_steps()</span> 把调用轨迹交给界面展示</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>源码：agent/prompt.py / cloud_tools.py</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>一句话总结：循环框架借力开源，业务语义自己写清楚——会用框架，更懂框架。</Text>
+    </Box>
+  </Box>
+</Slide>

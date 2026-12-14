@@ -1,0 +1,27 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 4 }}>源码地图：按主题快速定位</Text>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 12 }}>功能 → 文件 → 函数，逐条定位（对应《源码理解文档-最新版.docx》第十五章）</Text>
+    <Box style={{ flex: 1 }}>
+      <Table
+        style={{ width: '100%', height: '100%' }}
+        defaultTextStyle={{ fontSize: 16, textAlign: 'left', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E5E7EB' }, right: { width: 1, color: '#E5E7EB' }, top: { width: 1, color: '#E5E7EB' }, bottom: { width: 1, color: '#E5E7EB' } } }}
+        cells={[
+          [ { text: '常见问题', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }, { text: '直接指向', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }, { text: '文件', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } } ],
+          [ { text: '工作循环在哪 / 怎么防死循环' }, { text: 'chat() → build_agent() → _run_stream()；max_steps=10' }, { text: 'ktv_agent.py / wsgi.py' } ],
+          [ { text: '工具怎么注册、schema 哪来', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '@tool 反射；_CtxTool.inputs', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'tool_registry.py / cloud_tools.py', cellStyle: { background: { color: '#F7F9FC' } } } ],
+          [ { text: '子 Agent 几个、怎么调度' }, { text: 'build_specialist_agents（4 个）、managed_agents' }, { text: 'ktv_agent.py' } ],
+          [ { text: 'FairSing 排序键 / 等待怎么算', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '_fair_sort_key、_build_stats_from_cloud、_assign_real_rounds', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'wsgi.py', cellStyle: { background: { color: '#F7F9FC' } } } ],
+          [ { text: 'AI 点歌为什么没落库', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '_emit + aiApplyIntents()；话术 cleanAiAnswer()', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'cloud_tools.py / index.html', cellStyle: { background: { color: '#F7F9FC' } } } ],
+          [ { text: '云/本地后端切换 / 部署' }, { text: '_conn 按 TURSO_DATABASE_URL 选 libsql 或 sqlite3' }, { text: 'ktv_local_store.py / render.yaml' } ],
+        ]}
+      />
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：能指到文件与函数，说明是真读懂了源码，而不是只会用框架。</Text>
+    </Box>
+  </Box>
+</Slide>

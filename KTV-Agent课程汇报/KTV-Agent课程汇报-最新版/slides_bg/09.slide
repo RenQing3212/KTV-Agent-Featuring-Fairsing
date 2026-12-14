@@ -1,0 +1,53 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Image src='assets/campus_background.png' style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', zIndex: 0 }} />
+  <Box style={{ zIndex: 1, position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'relative', zIndex: 1, flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>子 Agent 层级调度</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>架构设计</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 16 }}>主 Agent 不直接调内部工具，通过 managed_agents 把 4 个专职 Agent 当成"工具"分派</Text>
+    <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 14px', marginBottom: 12 }}>
+      <svg width={1120} height={92} viewBox='0 0 1120 92'>
+        <rect x='440' y='10' width='240' height='44' rx='10' fill='#E8EFF8' stroke='#1E4FA8' strokeWidth='2' />
+        <text fontFamily='Microsoft YaHei, sans-serif' x='560' y='38' fontSize='17' fill='#0E3F8C' textAnchor='middle' fontWeight='bold'>主 Agent（决策与分派）</text>
+        <path d='M560 54 L560 66' stroke='#1E4FA8' strokeWidth='2' fill='none' />
+        <path d='M140 66 L980 66' stroke='#1E4FA8' strokeWidth='2' fill='none' />
+        <path d='M140 66 L140 76' stroke='#1E4FA8' strokeWidth='2' fill='none' />
+        <path d='M420 66 L420 76' stroke='#1E4FA8' strokeWidth='2' fill='none' />
+        <path d='M700 66 L700 76' stroke='#1E4FA8' strokeWidth='2' fill='none' />
+        <path d='M980 66 L980 76' stroke='#1E4FA8' strokeWidth='2' fill='none' />
+        <rect x='30' y='76' width='220' height='12' rx='4' fill='#3D7BD9' />
+        <rect x='310' y='76' width='220' height='12' rx='4' fill='#3D7BD9' />
+        <rect x='590' y='76' width='220' height='12' rx='4' fill='#3D7BD9' />
+        <rect x='870' y='76' width='220' height='12' rx='4' fill='#3D7BD9' />
+      </svg>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 14, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>song_finder · 找歌</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>只拿搜索 + 推荐工具。给条件返回候选清单，它不点歌。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>cloud_search_songs / cloud_recommend_songs</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>queue_manager · 队列</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>只拿查队列 + 加 + 删 + 顶。不找歌，也不判断该谁唱。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>get_queue / add / remove / pin</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>fair_scheduler · 轮麦</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>只拿查队列 + 唱完 + FairSing 调度。负责顺序与记录。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>finish / schedule_next</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>playback · 播放</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>只拿播放 + 下一首。用户说"唱/播放/切歌"时交给它。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>cloud_play_song / cloud_next_song</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：工具边界清晰、可分派；代价是每个子 Agent 一轮独立循环，token 与延迟增加。</Text>
+    </Box>
+  </Box>
+</Slide>

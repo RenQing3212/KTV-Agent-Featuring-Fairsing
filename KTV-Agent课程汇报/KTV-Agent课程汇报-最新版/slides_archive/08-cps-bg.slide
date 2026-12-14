@@ -1,0 +1,35 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Image src='assets/campus_background.png' style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', zIndex: 0 }} />
+  <Box style={{ zIndex: 1, position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'relative', zIndex: 1, flexDirection: 'column', height: '100%', paddingTop: 56, paddingBottom: 34 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 }}>
+      <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C' }}>③ CPS</Text>
+      <Box style={{ background: '#1E4FA8', borderRadius: 20, padding: '4px 14px' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>核心机制</Text></Box>
+    </Box>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 14 }}>一个包厢多人同时说话：按优先级排队，全程记录切换过程</Text>
+    <Box style={{ flexDirection: 'row', gap: 14, marginBottom: 12 }}>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 16px' }}><Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1E4FA8' }}>0 · 紧急</Text><Text style={{ fontSize: 16, color: '#4A5568' }}>切歌 / 停止 / 故障</Text></Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 16px' }}><Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1E4FA8' }}>1 · 轮麦</Text><Text style={{ fontSize: 16, color: '#4A5568' }}>安排下一位 / 公平</Text></Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 16px' }}><Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1E4FA8' }}>2 · 队列</Text><Text style={{ fontSize: 16, color: '#4A5568' }}>点歌 / 删歌 / 取消</Text></Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 16px' }}><Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1E4FA8' }}>3 · 普通</Text><Text style={{ fontSize: 16, color: '#4A5568' }}>找歌 / 推荐 / 统计</Text></Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>调度器做了什么</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>classify_priority()</span> 按话术分级；<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>CPSScheduler.run()</span> 按 (优先级, 到达顺序) 排序，Semaphore 控制并发，dispatch / complete / failed 都写 switch_log；单请求异常隔离。</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>诚实说明：这是<span style={{ fontWeight: 'bold', color: '#D9534F' }}>协作式切换</span>，不是操作系统级抢占。要真抢占需多进程或任务队列。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>源码：agent/cps.py · 测试覆盖优先级与异常隔离</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>设备驱动层（可插拔）</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>cps/</span> 用 BaseDeviceDriver 定义 5 个接口；simulator_driver 软件仿真是默认，http_driver 接真实中控，由 CPS_DRIVER 环境变量切换。</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>读失败可降级仿真，写失败始终不降级；错误分型 network / timeout / auth / server，不静默失败。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 'auto' }}>上层工具统一从 cps 包导入，不关心底下是哪种设备</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>结论：CPS 落到了具体场景——多人抢麦时的优先级与上下文切换。</Text>
+    </Box>
+  </Box>
+</Slide>

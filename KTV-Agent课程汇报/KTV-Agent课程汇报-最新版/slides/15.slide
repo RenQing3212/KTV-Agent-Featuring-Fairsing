@@ -1,0 +1,20 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 14, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'column', justifyContent: 'space-between', height: '100%', paddingTop: 90, paddingBottom: 48 }}>
+    <Box style={{ flexDirection: 'column', gap: 18 }}>
+      <Text style={{ fontSize: 18, color: '#1E4FA8', letterSpacing: 3, fontWeight: 'bold' }}>SUMMARY · THANK YOU</Text>
+      <Text style={{ fontSize: 58, fontWeight: 'bold', color: '#0E3F8C' }}>从"会调框架"到"能讲清每一行"</Text>
+      <Text style={{ fontSize: 24, color: '#3D7BD9', fontFamily: 'Times New Roman, serif' }}>Understanding the framework, not just using it.</Text>
+      <Box style={{ width: 96, height: 5, background: '#FFC107', marginTop: 4 }} />
+      <Text style={{ fontSize: 22, color: '#4A5568', lineHeight: 1.7 }}>三个具体判断：用意图机制把 AI 决策与数据库实写解耦，保证只有一份真相；用稳定全序的 FairSing 把"公平"变成可测试的算法；用双后端兼容层在服务下线后零成本迁移。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 14 }}>
+      <Box style={{ height: 1, background: '#D6DCE5' }} />
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 40 }}>
+        <Text style={{ fontSize: 20, color: '#1A2230' }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>源码 </span>GitHub · RenQing3212/KTV-Agent-Featuring-Fairsing</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230' }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>在线 </span>ktv-agent-featuring-fairsing.onrender.com</Text>
+      </Box>
+      <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0E3F8C' }}>谢谢老师，欢迎提问</Text>
+    </Box>
+  </Box>
+</Slide>

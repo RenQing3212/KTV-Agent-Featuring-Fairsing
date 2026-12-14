@@ -1,0 +1,45 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px 40px', fontFamily: 'Microsoft YaHei, sans-serif' }}>
+  <Image src='assets/campus_background.png' style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', zIndex: 0 }} />
+  <Box style={{ zIndex: 1, position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'relative', zIndex: 1, flexDirection: 'column', height: '100%', paddingTop: 60, paddingBottom: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 6 }}>汇报提纲</Text>
+    <Text style={{ fontSize: 17, color: '#4A5568', marginBottom: 20 }}>五个板块，从"做什么用"到"怎么做到"</Text>
+    <Box style={{ flexDirection: 'column', gap: 12, flex: 1 }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 22px' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1E4FA8', width: 62 }}>01</Text>
+        <Box style={{ flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>项目定位与价值</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>对比传统点歌的痛点 · 一句话定位 · 设计要点对照</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 22px' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1E4FA8', width: 62 }}>02</Text>
+        <Box style={{ flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>系统架构与前端演进</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>Flask 单端口 + 双后端 · 前端三次迭代（V1→V2→V3）</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 22px' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1E4FA8', width: 62 }}>03</Text>
+        <Box style={{ flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>核心机制：smolagents · 工作循环 · 工具</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>开源框架职责边界 · 循环逐行理解 · @tool 反射生成 schema</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 22px' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1E4FA8', width: 62 }}>04</Text>
+        <Box style={{ flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>进阶功能与现场演示</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>子 Agent 层级调度 · FairSing 公平轮麦 · 一句话走完整流程</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 22px' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1E4FA8', width: 62 }}>05</Text>
+        <Box style={{ flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>难点攻关与验证</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>意图机制统一链路 · 开发过程 · 线上验证 · 源码地图</Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

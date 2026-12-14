@@ -747,8 +747,11 @@ async function renderFairTurnAsync(){
     box.style.display='';
     const top=r.next_singer;
     const skipMsg=r.skipped&&r.skipped.length?`· ${r.skipped.length} 人暂不参与`:'';
-    // 从本地 QUEUE 里找属于这位下一位歌手的那首歌（显示歌曲名）
-    const fairSong=QUEUE.find(q=>String(q.owner_id||'')===String(top.user_id||''))||QUEUE[1];
+    // 从本地 QUEUE（排除 QUEUE[0] 正在唱的）里找属于这位下一位歌手的那首歌
+    // ★ 必须从 QUEUE[1] 开始找！否则 FairSing 算出的下一位如果就是正在唱的那位，
+    // QUEUE.find 会从 index 0 命中 → 显示正在唱的那首歌作为"下一位" → 截图里的 bug
+    const waitingQueue=QUEUE.slice(1); // QUEUE[0] = 正在唱，排除
+    const fairSong=waitingQueue.find(q=>String(q.owner_id||'')===String(top.user_id||''))||QUEUE[1];
     const fairSongTitle=fairSong?(fairSong.title||'').trim():'';
     $('#next-card').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="next-avatar"></div><div><b style="font-size:13px">${esc(top.name)}</b><div class="sub">${fairSongTitle?esc(fairSongTitle)+' · ':' '}已唱 ${top.total_sings} 首${skipMsg}</div></div></div>`;
     paintAvatar($('#next-avatar'),top.name,top.user_id);
@@ -858,14 +861,20 @@ function addSongToQueue(title,singer){
   else{toast('「'+t+'」已加入队列 · 第 '+QUEUE.length+' 位')}
   return true;
 }
-function removeSongFromQueueByTitle(title){
+async function removeSongFromQueueByTitle(title){
   const t=String(title||'').trim();if(!t)return false;
+  // ★ 阻塞 poll：防止本地先 splice 后 poll 立刻拉旧 queue 把被删的歌又加回来
+  _POLL_BLOCKED=true;
   const idx=QUEUE.findIndex(q=>q.title===t);
-  if(idx<0){toast('队列里没有「'+t+'」');return false}
+  if(idx<0){toast('队列里没有「'+t+'」');_POLL_BLOCKED=false;return false}
   const item=QUEUE.splice(idx,1)[0];
-  renderQueue();renderSongs();renderFavUI();cloudQueueRemove(item.cloud_id);
+  renderQueue();renderSongs();renderFavUI();
+  // 先尝试云端删除，再解锁
+  try{if(item.cloud_id)await cloudQueueRemove(item.cloud_id)}catch(e){}
   if(idx===0){audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false,{broadcast:false});loadNowPlaying()}
-  addRoomEvent('remove','「'+t+'」已从队列删除');toast('「'+t+'」已从队列删除，可重新点唱');return true;
+  addRoomEvent('remove','「'+t+'」已从队列删除');toast('「'+t+'」已从队列删除，可重新点唱');
+  setTimeout(()=>{_POLL_BLOCKED=false},800);
+  return true;
 }
 // 立即播放某首歌：队列里没有就先点进来，再切到队首开唱（AI 说"播放X"必须真播 X）
 function playSongNow(title){
@@ -880,12 +889,14 @@ function playSongNow(title){
 }
 async function pinSongByTitle(title){
   const t=String(title||'').trim();if(!t)return false;
+  // ★ 阻塞 poll：防止本地乐观更新后 poll 立刻拉旧数据覆盖
+  _POLL_BLOCKED=true;
   // 队列里没有这首歌：先点进来，再顶歌
   if(!QUEUE.some(q=>q.title===t)){
-    if(!addSongToQueue(t))return false;
+    if(!addSongToQueue(t)){_POLL_BLOCKED=false;return false}
   }
   const idx=QUEUE.findIndex((q,i)=>i>0&&q.title===t);
-  if(idx<0){toast('「'+t+'」是当前正在唱的歌');return false}
+  if(idx<0){toast('「'+t+'」是当前正在唱的歌');_POLL_BLOCKED=false;return false}
   QUEUE.forEach(q=>delete q.pinned);
   const item=QUEUE.splice(idx,1)[0];item.pinned=true;QUEUE.splice(1,0,item);
   renderQueue();renderSongs();
@@ -896,13 +907,16 @@ async function pinSongByTitle(title){
       const {data:allRows}=await _db(cloud.database.from('ktv_room_queue').select('id').eq('room_code',CURRENT_ROOM.code).eq('status','waiting'));
       await Promise.all((allRows||[]).map(r=>_db(cloud.database.from('ktv_room_queue').update({pinned:false}).eq('id',r.id)).catch(e=>null)));
       if(item.cloud_id)await _db(cloud.database.from('ktv_room_queue').update({pinned:true}).eq('id',item.cloud_id));
-      await cloudQueueSyncPositions(); // ★ await！让云端 position 先更新，减少 poll 竞态窗口
+      await cloudQueueSyncPositions();
     }catch(e){await cloudQueueSyncPositions().catch(_=>_)}
   }else{
     await cloudQueueSyncPositions();
   }
   addRoomEvent('pin','「'+t+'」被顶歌，下一首就轮到它');
-  toast('「'+t+'」已顶歌，这首唱完就轮到它');return true;
+  toast('「'+t+'」已顶歌，这首唱完就轮到它');
+  // ★ 云端写完后再阻塞 1s：让 position 稳定，解锁后第一次 poll 能拉到正确数据
+  setTimeout(()=>{_POLL_BLOCKED=false},1000);
+  return true;
 }
 // ===== AI 对话窗：自然语言点歌 → 真实后端 Agent（意图写入云端队列）=====
 // COMBINED 单端口 / Render 云部署：静态前端 + AI API 同在 origin 下
@@ -1104,6 +1118,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 // ===== 云服务登录、房间状态与同房点歌同步 =====
 let SESSION=null, USER=null, CURRENT_UID=null, CURRENT_ROOM=null, ROOM_POLL_TIMER=null, EVENT_LAST_ID=0;
 let _LAST_REMOTE_PLAY_EVENT_ID=0; // 上一次处理过的远程 play/pause 事件 id — 用于去重，避免每次 poll 都对同一事件重复执行 pause/play
+let _POLL_BLOCKED=false; // ★ 乐观更新期间阻塞 poll：pin / remove 等本地操作后立即 await 云端写入，不让 poll 拉旧数据覆盖
 let AUTH_BUSY=false, USER_PROFILE=null;
 const PHONE_RE=/^1\d{10}$/, EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function requireCloud(){if(!cloud){authMsg('云登录组件未加载，请检查网络；本地预览无法完成真实登录','error');return false}return true}
@@ -1446,6 +1461,7 @@ async function cloudQueueFinish(id){
 function queueSig(arr){return JSON.stringify(arr.map(q=>[q.cloud_id,q.title,q.artist,q.singer,!!q.pinned]))}
 async function loadRoomState(){
   if(!CURRENT_ROOM||!SESSION)return;
+  if(_POLL_BLOCKED)return; // ★ pin/remove 等乐观更新期间阻塞 poll，避免拉旧数据覆盖
   const code=CURRENT_ROOM.code;
   const {data:members}=await _db(cloud.database.from('ktv_room_members').select('user_id,display_name,active').eq('room_code',code).eq('active',true).order('joined_at',{ascending:true}));
   renderPeople(members||[]);
