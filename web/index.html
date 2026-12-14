@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿<!doctype html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a0e">
@@ -413,7 +413,7 @@ function loadNowPlaying(){
     $('#np-singer').textContent='—';
     $('#singer-avatar').textContent='—';$('#singer-avatar').style.background='';
     $('#np-limit').style.display='none';
-    setDisplayDuration(0);setPlayState(false);paintProgress();
+    setDisplayDuration(0);setPlayState(false,{broadcast:false});paintProgress();
     $('#play-state').textContent='暂无歌曲';
     return;
   }
@@ -430,7 +430,7 @@ function loadNowPlaying(){
   currentAudioIsLocal=/^\/audio\//i.test(url||''); // 本地完整音频不按 30 秒试唱限制
   if(url){audio.src=url;audio.load()}
   else{audio.removeAttribute('src')}
-  setPlayState(false);paintProgress();
+  setPlayState(false,{broadcast:false});paintProgress();
 }
 // loadNowPlaying 的简化版：给定一首歌对象，直接加载音源 + 更新 UI（不走 QUEUE）
 // 用于 syncRemotePlayControl 兜底：当 queueSig 没变但远程设备发来 play/pause 事件指向另一首歌时
@@ -450,14 +450,16 @@ function loadAudioFor(song){
   $('#np-limit').style.display='none';
   if(url){audio.src=url;audio.load()}
   else{audio.removeAttribute('src')}
-  setPlayState(false);paintProgress();
+  setPlayState(false,{broadcast:false});paintProgress();
 }
 function paintProgress(){
   const pct=Math.max(0,Math.min(100,npCur/npTotal*100));
   $('#np-fill').style.width=pct+'%';$('#np-thumb').style.left=pct+'%';
   $('#np-cur').textContent=fmt(Math.floor(npCur));
 }
-function setPlayState(on){
+function setPlayState(on, opts){
+  opts=opts||{};
+  const broadcast=opts.broadcast!==false; // 默认 true — 只有显式传 broadcast:false 才不写事件
   isPlaying=on;
   const row=$('#now-row'),btn=$('#play-toggle');
   row.classList.toggle('is-paused',!on);
@@ -468,10 +470,15 @@ function setPlayState(on){
   btn.setAttribute('aria-label',on?'暂停':'播放试唱');
   $('#play-state').textContent=on?'正在唱':(npCur>0?'已暂停':'点击试唱');
   $('#now-rank').textContent=on?'♫':'▶';
-  // 广播给其他设备：操作人昵称 + 动作 + 歌曲名（纯操作记录）
-  if(CURRENT_ROOM&&SESSION){
+  // 广播给其他设备：只有用户主动操作才写云端事件
+  // 技术重置（loadNowPlaying、audio.ended、syncRemotePlayControl 镜像）不写 — 
+  // 否则其他设备会把技术事件当成用户操作跟着暂停/继续
+  // 消息末尾追加机器可解析元数据：|t=ISO时间|pos=秒数，用于远程设备对齐进度
+  if(broadcast&&CURRENT_ROOM&&SESSION){
     const nm=currentName()||'有人';
-    addRoomEvent(on?'play':'pause',nm+(on?' 继续播放「':' 暂停了「')+songTitle+'」');
+    const pos=Math.round(audio.currentTime||npCur||0);
+    const t=new Date().toISOString();
+    addRoomEvent(on?'play':'pause',nm+(on?' 继续播放「':' 暂停了「')+songTitle+'」|t='+t+'|pos='+pos);
   }
 }
 function startPlay(){
@@ -488,7 +495,7 @@ async function playNext(){
   if(_NEXTING){return}
   _NEXTING=true;
   try{
-  if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false);return}
+  if(!QUEUE.length){toast('队列已唱完，去点歌吧');setPlayState(false,{broadcast:false});return}
   const done=QUEUE.shift();delete done.pinned;
   LAST_FINISHED_SINGER=done.owner_id||null;
   // 标记：已从本地出队，即使云端还没标 done 也不能被轮询拉回
@@ -549,7 +556,7 @@ async function playNext(){
   renderQueue();renderSongs();renderFavUI(); // 出队后按钮恢复"＋ 点唱"
   // 队列空了：清空"正在唱"行，停止播放
   if(!QUEUE.length){
-    audio.pause();audio.removeAttribute('src');setPlayState(false);
+    audio.pause();audio.removeAttribute('src');setPlayState(false,{broadcast:false});
     $('#now-title').textContent='—';paintNowCover('');
     $('#now-artist-singer').textContent='暂无演唱';
     $('#now-dur-top').textContent='00:00';
@@ -567,10 +574,10 @@ async function playNext(){
     const skipped=QUEUE.shift();
     toast('「'+skipped.title+'」暂无试唱版，已跳过');
     renderQueue();renderSongs();
-    if(!QUEUE.length){setPlayState(false);return}
+    if(!QUEUE.length){setPlayState(false,{broadcast:false});return}
     loadNowPlaying();guard++;
   }
-  if(!audio.getAttribute('src')){toast('队列里都没有试唱版');setPlayState(false);return}
+  if(!audio.getAttribute('src')){toast('队列里都没有试唱版');setPlayState(false,{broadcast:false});return}
   startPlay();
   }finally{_NEXTING=false;}
 }
@@ -591,8 +598,8 @@ audio.addEventListener('loadedmetadata',()=>{
 });
 audio.addEventListener('timeupdate',()=>{if(!isScrubbing){npCur=audio.currentTime||0;paintProgress()}});
 audio.addEventListener('seeked',()=>{npCur=audio.currentTime||0;paintProgress()});
-audio.addEventListener('ended',()=>{setPlayState(false);toast('「'+songTitle+'」试唱结束 · 自动下一首');setTimeout(playNext,600)});
-audio.addEventListener('error',()=>{setPlayState(false);toast('试唱加载失败，已切下一首');setTimeout(playNext,600)});
+audio.addEventListener('ended',()=>{setPlayState(false,{broadcast:false});toast('「'+songTitle+'」试唱结束 · 自动下一首');setTimeout(playNext,600)});
+audio.addEventListener('error',()=>{setPlayState(false,{broadcast:false});toast('试唱加载失败，已切下一首');setTimeout(playNext,600)});
 $('#play-toggle').addEventListener('click',()=>{
   if(!audio.getAttribute('src')){toast('这首歌暂无试唱版');return}
   if(isPlaying){audio.pause();setPlayState(false);toast('已暂停');return}
@@ -857,7 +864,7 @@ function removeSongFromQueueByTitle(title){
   if(idx<0){toast('队列里没有「'+t+'」');return false}
   const item=QUEUE.splice(idx,1)[0];
   renderQueue();renderSongs();renderFavUI();cloudQueueRemove(item.cloud_id);
-  if(idx===0){audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);loadNowPlaying()}
+  if(idx===0){audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false,{broadcast:false});loadNowPlaying()}
   addRoomEvent('remove','「'+t+'」已从队列删除');toast('「'+t+'」已从队列删除，可重新点唱');return true;
 }
 // 立即播放某首歌：队列里没有就先点进来，再切到队首开唱（AI 说"播放X"必须真播 X）
@@ -1320,44 +1327,82 @@ function renderPeople(members){
   box.innerHTML=members.length?members.map((m,i)=>{const nm=m.display_name||'朋友';return `<div class="person"><div class="avatar" style="background:${avatarColor(m.user_id||nm)}">${esc(avatarInitial(nm))}</div><b>${esc(nm)}</b><small>${i===0?'房主 · ':''}${QUEUE[0]&&QUEUE[0].singer===m.display_name?'正在唱':'在线'}</small></div>`}).join(''):'<div class="sub">房间里还没有朋友。</div>';
   const status=$('#room-status');if(status&&CURRENT_ROOM)status.innerHTML='<i class="room-dot"></i>运行正常 · '+members.length+' 位好友在线 · 房间号 '+CURRENT_ROOM.code;
 }
+// 清理事件消息里的机器元数据（|t=...|pos=...），给用户看干净版本
+function _cleanMsg(msg){return String(msg||'').replace(/\|t=[^|]*(\|pos=[\d.]+)?$/,'')}
 function renderEvents(events){
   const box=$('#room-activity');if(!box)return;
   const visible=(events||[]);
   const list=visible.slice().reverse();
-  box.innerHTML=list.length?list.map(e=>`<div style="padding:4px 0">${esc(e.message)} <span style="color:#6f6874;font-size:9px">${new Date(e.created_at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''):'暂无动态';
+  box.innerHTML=list.length?list.map(e=>`<div style="padding:4px 0">${esc(_cleanMsg(e.message))} <span style="color:#6f6874;font-size:9px">${new Date(e.created_at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''):'暂无动态';
   const fresh=(events||[]).filter(e=>e.id>EVENT_LAST_ID);
-  if(fresh.length){fresh.forEach(e=>toast(e.message,e.kind==='play'||e.kind==='pause'?2000:1500));EVENT_LAST_ID=Math.max(EVENT_LAST_ID,...(events||[]).map(e=>e.id))}
+  if(fresh.length){fresh.forEach(e=>toast(_cleanMsg(e.message),e.kind==='play'||e.kind==='pause'?2000:1500));EVENT_LAST_ID=Math.max(EVENT_LAST_ID,...(events||[]).map(e=>e.id))}
   // 跨设备播放/暂停/切歌同步 — 但只处理远程操作，不自动远程播放（浏览器限制）
   syncRemotePlayControl(events||[]);
 }
-// 跨设备同步策略（最关键！解决"一边暂停一边播放"）：
-//   ✅ 远程暂停 → 本地也暂停（audio.pause() 无需用户手势，永远生效）
-//   ✅ 远程切歌 → 本地加载同一首（loadAudioFor，用户点 ▶ 跟上）
-//   ✅ 远程继续 → 尝试 audio.play()（如果用户之前交互过就能成功，失败静默）
+// 跨设备同步策略（最关键！解决"莫名其妙暂停 + 进度不统一"）：
+//   1. 事件消息格式：「歌名」|t=ISO时间|pos=秒数 — 机器可解析的时间戳和起始位置
+//   2. 远程播放 → 本地对齐 audio.currentTime = pos + elapsed_since_event，再 play()
+//   3. 远程暂停 → 本地暂停（无需时间对齐）
+//   4. 所有 setPlayState 调用 broadcast:false — 这是镜像不是用户操作，绝不能写新事件
+//      否则 A 镜像 B → 写事件 → C 看到 A 的镜像以为 A 操作了 → 级联混乱
+//   5. 只在本地状态真的不同时才执行 — 避免每次 poll 都调 audio.play()/pause()
 function syncRemotePlayControl(events){
   const uid=CURRENT_UID;if(!uid)return;
   // 最新的 play/pause 事件（排除自己发的）
   const latest=[...events].reverse().find(e=>(e.kind==='play'||e.kind==='pause')&&String(e.user_id||'')!==String(uid||''));
   if(!latest)return;
+  // 解析消息：「歌名」后可能跟 |t=ISO时间|pos=秒数（用户事件），也可能没有（旧事件）
   const m=/「(.+?)」/.exec(latest.message);if(!m)return;
   const remoteTitle=m[1];
+  // 提取时间戳和位置（新格式），或用事件 created_at 和 0 兜底
+  const tMatch=/\|t=([^|]+)/.exec(latest.message);
+  const posMatch=/\|pos=([\d.]+)/.exec(latest.message);
+  const eventTimeMs=tMatch?new Date(tMatch[1]).getTime():new Date(latest.created_at).getTime();
+  const origPos=posMatch?parseFloat(posMatch[1]):0;
   const remotePlaying=latest.kind==='play';
-  // 场景 1：远程在播放另一首歌 → 本地切音源
+
+  // 计算远程设备现在应该播放到的位置
+  const elapsed=(Date.now()-eventTimeMs)/1000;
+  const targetPos=remotePlaying?Math.min(Math.max(0,origPos+elapsed),npTotal||300):origPos;
+
+  // 场景 1：远程在播放另一首歌 → 本地切音源 + 对齐进度
   if(remoteTitle!==songTitle){
     const song=SONGS.find(s=>s.title===remoteTitle);
-    if(song&&audio.getAttribute('src')!==(song.preview_url||'')){
-      loadAudioFor(song);
+    if(song){
+      loadAudioFor(song);  // broadcast:false — 技术重置
       if(remotePlaying){
-        audio.play().then(()=>setPlayState(true)).catch(()=>{setPlayState(false);toast('其他设备在播「'+remoteTitle+'」，点 ▶ 跟上');});
+        // 给 audio 一点时间加载
+        const tryPlay=(retryLeft)=>{
+          if(audio.readyState<2&&retryLeft>0){setTimeout(()=>tryPlay(retryLeft-1),120);return}
+          // 设置对齐后的起始位置
+          try{audio.currentTime=targetPos}catch(e){}
+          const p=audio.play();
+          if(p&&p.then){p.then(()=>setPlayState(true,{broadcast:false})).catch(()=>{setPlayState(false,{broadcast:false});toast('其他设备在播「'+remoteTitle+'」，点 ▶ 跟上');})}
+          else{setPlayState(true,{broadcast:false})}
+        };
+        tryPlay(5);
       }
     }
-  } else if(remotePlaying!==isPlaying){
-    // 场景 2：同一首歌但播放状态不同 → 同步
+  } else {
+    // 场景 2：同一首歌 — 状态不同才同步，避免无意义的重复调用
     if(remotePlaying){
-      audio.play().then(()=>setPlayState(true)).catch(()=>{toast('其他设备在播放，点 ▶ 跟上');});
-    }else{
-      audio.pause();setPlayState(false); // pause 永远生效，无浏览器限制
+      if(!isPlaying){
+        // 先对齐进度（除非相差极小，避免频繁 seek）
+        const drift=Math.abs((audio.currentTime||0)-targetPos);
+        if(drift>2){try{audio.currentTime=targetPos}catch(e){}}
+        const p=audio.play();
+        if(p&&p.then){p.then(()=>setPlayState(true,{broadcast:false})).catch(()=>{toast('其他设备在播放，点 ▶ 跟上');})}
+        else{setPlayState(true,{broadcast:false})}
+      }else{
+        // 都在播放但进度漂移严重（>5s），悄悄对齐
+        const drift=Math.abs((audio.currentTime||0)-targetPos);
+        if(drift>5){try{audio.currentTime=targetPos}catch(e){}}
+      }
+    }else if(isPlaying){
+      // 远程暂停了 → 本地也暂停（pause 永远生效）
+      audio.pause();setPlayState(false,{broadcast:false});
     }
+    // else: remote 暂停 + 本地也暂停 → 什么都不做
   }
 }
 async function addRoomEvent(kind,message){
