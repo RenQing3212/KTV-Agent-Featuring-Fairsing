@@ -1255,7 +1255,7 @@ window.KTVAgent={ask:aiAsk,health:aiHealth,api:AI_API}; // 预留接口：外部
 aiHealth();
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();go('songs');$('#song-search').focus()}});
 // ===== 云服务登录、房间状态与同房点歌同步 =====
-let SESSION=null, USER=null, CURRENT_UID=null, CURRENT_ROOM=null, ROOM_POLL_TIMER=null, EVENT_LAST_ID=0;
+let SESSION=null, USER=null, CURRENT_UID=null, CURRENT_ROOM=null, ROOM_POLL_TIMER=null, EVENT_LAST_ID=0, _HEARTBEAT_TIMER=null;
 let _LAST_REMOTE_PLAY_EVENT_ID=0; // 上一次处理过的远程 play/pause 事件 id — 用于去重，避免每次 poll 都对同一事件重复执行 pause/play
 let _POLL_BLOCKED=false; // ★ 乐观更新期间阻塞 poll：pin / remove 等本地操作后立即 await 云端写入，不让 poll 拉旧数据覆盖
 let AUTH_BUSY=false, USER_PROFILE=null;
@@ -1513,6 +1513,30 @@ function renderEvents(events){
 //   同时 loadRoomState 的 QUEUE[0] 检查也会先 loadNowPlaying() 切换到正确音源
 function syncRemotePlayControl(events){
   const uid=CURRENT_UID;if(!uid)return;
+  // ★ 先处理 heartbeat 事件（轻量位置对齐，不触发 play/pause）
+  // heartbeat 频率 5s 一次，用来持续校正漂移
+  const latestHb=[...events].reverse().find(e=>e.kind==='heartbeat'&&String(e.user_id||'')!==String(uid||''));
+  if(latestHb){
+    const m=/「(.+?)」/.exec(latestHb.message);
+    const tMatch=/\|t=([^|]+)/.exec(latestHb.message);
+    const posMatch=/\|pos=([\d.]+)/.exec(latestHb.message);
+    if(m&&tMatch&&posMatch){
+      const hbTitle=m[1];
+      // 历史事件保护：heartbeat 对应的歌不在 QUEUE 里 → 跳过
+      if(QUEUE.some(q=>q.title===hbTitle)){
+        const eventTimeMs=new Date(tMatch[1]).getTime();
+        const origPos=parseFloat(posMatch[1]);
+        // 只对正在播放的同一首歌做轻量对齐（漂移 > 3s 才 seek）
+        if(isPlaying&&hbTitle===songTitle){
+          const elapsed=(Date.now()-eventTimeMs)/1000;
+          const targetPos=Math.min(Math.max(0,origPos+elapsed),npTotal||300);
+          const drift=Math.abs((audio.currentTime||0)-targetPos);
+          if(drift>3&&audio.readyState>=2){try{audio.currentTime=targetPos}catch(e){}}
+        }
+      }
+    }
+  }
+
   // 最新的 play/pause 事件（排除自己发的）
   const latest=[...events].reverse().find(e=>(e.kind==='play'||e.kind==='pause')&&String(e.user_id||'')!==String(uid||''));
   if(!latest)return;
@@ -1533,14 +1557,11 @@ function syncRemotePlayControl(events){
   if(!remoteStillInQueue)return;
 
   // ★ 关键修复：如果 remoteTitle !== songTitle，先强制 loadNowPlaying 切音源
-  // 之前只 return 等下一次 poll，但下一次 poll 可能又过了 1.5s
-  // 现在主动触发 loadNowPlaying，然后等音源加载完再同步
   if(remoteTitle!==songTitle){
     loadNowPlaying();
-    // 音源换了，audio 还没加载 → 注册 canplay 事件后再同步
     const onReady=()=>{
       audio.removeEventListener('canplay',onReady);
-      syncRemotePlayControl(events); // 递归调用（事件已处理，不会无限循环）
+      syncRemotePlayControl(events);
     };
     audio.addEventListener('canplay',onReady);
     return;
@@ -1552,44 +1573,27 @@ function syncRemotePlayControl(events){
 
   if(remotePlaying){
     if(!isPlaying){
-      // ★ 关键修复：确保音源加载完再 seek + play
-      // audio.currentTime 在 canplay 之前赋值会被忽略！
       const doSeekAndPlay=()=>{
-        try{
-          const drift=Math.abs((audio.currentTime||0)-targetPos);
-          if(drift>1){audio.currentTime=targetPos}
-        }catch(e){}
+        try{const drift=Math.abs((audio.currentTime||0)-targetPos);if(drift>1){audio.currentTime=targetPos}}catch(e){}
         const p=audio.play();
         if(p&&p.then){
           p.then(()=>setPlayState(true,{broadcast:false}))
            .catch(()=>{
-             // ★ 自动播放被浏览器拦截（移动端）→ 延迟重试 + toast
-             // 有些浏览器在用户已经和页面交互过的情况下会放行第二次 play()
              setTimeout(()=>{
                audio.play().then(()=>setPlayState(true,{broadcast:false})).catch(()=>{
                  toast('其他设备在播放，请点 ▶ 跟上');
                });
-             }, 400);
+             },400);
            });
-        }else{
-          setPlayState(true,{broadcast:false});
-        }
+        }else{setPlayState(true,{broadcast:false})}
       };
-      // 检查音源是否已加载好
-      if(audio.readyState>=2){
-        doSeekAndPlay();
-      }else{
-        audio.addEventListener('canplay',doSeekAndPlay,{once:true});
-        // 超时保护：3s 后即使没 canplay 也尝试
-        setTimeout(doSeekAndPlay,3000);
-      }
+      if(audio.readyState>=2){doSeekAndPlay()}
+      else{audio.addEventListener('canplay',doSeekAndPlay,{once:true});setTimeout(doSeekAndPlay,3000)}
     }else{
-      // 都在播 → 只有漂移严重（>5s）才悄悄对齐，避免频繁 seek 卡顿
       const drift=Math.abs((audio.currentTime||0)-targetPos);
       if(drift>5){try{audio.currentTime=targetPos}catch(e){}}
     }
   }else if(isPlaying){
-    // 远程暂停了 → 本地也暂停（pause 永远生效，无浏览器限制）
     audio.pause();setPlayState(false,{broadcast:false});
   }
 }
@@ -1708,8 +1712,28 @@ async function loadRoomState(){
   // 之前这里用本地简单排序覆盖 demo → demo 和大卡片（FIFO fallback）算出来不一样
   renderFairTurn(); // 统一刷新 FairSing 大卡片 + demo 面板（同后端 /schedule 结果，永远一致）
 }
-function startRoomPolling(){stopRoomPolling();if(CURRENT_ROOM)ROOM_POLL_TIMER=setInterval(loadRoomState,1500)} // 1.5s 轮询更快同步
-function stopRoomPolling(){if(ROOM_POLL_TIMER){clearInterval(ROOM_POLL_TIMER);ROOM_POLL_TIMER=null}}
+function startRoomPolling(){
+  stopRoomPolling();
+  if(CURRENT_ROOM){
+    ROOM_POLL_TIMER=setInterval(loadRoomState,800); // ★ 800ms 从 1500ms 降到 800ms — 跨设备延迟砍半
+    // ★ 每 5s 心跳一次当前播放位置 — 让旁观设备持续对齐
+    _HEARTBEAT_TIMER=setInterval(()=>{
+      if(isPlaying&&CURRENT_ROOM&&SESSION){
+        const nm=currentName()||'有人';
+        const pos=Math.round(audio.currentTime||npCur||0);
+        const t=new Date().toISOString();
+        _db(cloud.database.from('ktv_room_events').insert({
+          room_code:CURRENT_ROOM.code,user_id:CURRENT_UID,kind:'heartbeat',
+          message:nm+' 在「'+songTitle+'」|t='+t+'|pos='+pos
+        })).catch(()=>{}); // heartbeat 失败不影响主流程
+      }
+    },5000);
+  }
+}
+function stopRoomPolling(){
+  if(ROOM_POLL_TIMER){clearInterval(ROOM_POLL_TIMER);ROOM_POLL_TIMER=null}
+  if(_HEARTBEAT_TIMER){clearInterval(_HEARTBEAT_TIMER);_HEARTBEAT_TIMER=null}
+}
 async function enterRoom(rawCode){
   const code=String(rawCode||'').trim().toUpperCase();if(!code)return;
   const uid=await currentUid();if(!uid){authMsg('登录状态失效，请重新登录','error');return}
