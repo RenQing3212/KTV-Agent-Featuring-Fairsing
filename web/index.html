@@ -1102,6 +1102,7 @@ aiHealth();
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();go('songs');$('#song-search').focus()}});
 // ===== 云服务登录、房间状态与同房点歌同步 =====
 let SESSION=null, USER=null, CURRENT_UID=null, CURRENT_ROOM=null, ROOM_POLL_TIMER=null, EVENT_LAST_ID=0;
+let _LAST_REMOTE_PLAY_EVENT_ID=0; // 上一次处理过的远程 play/pause 事件 id — 用于去重，避免每次 poll 都对同一事件重复执行 pause/play
 let AUTH_BUSY=false, USER_PROFILE=null;
 const PHONE_RE=/^1\d{10}$/, EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function requireCloud(){if(!cloud){authMsg('云登录组件未加载，请检查网络；本地预览无法完成真实登录','error');return false}return true}
@@ -1339,70 +1340,70 @@ function renderEvents(events){
   // 跨设备播放/暂停/切歌同步 — 但只处理远程操作，不自动远程播放（浏览器限制）
   syncRemotePlayControl(events||[]);
 }
-// 跨设备同步策略（最关键！解决"莫名其妙暂停 + 进度不统一"）：
-//   1. 事件消息格式：「歌名」|t=ISO时间|pos=秒数 — 机器可解析的时间戳和起始位置
-//   2. 远程播放 → 本地对齐 audio.currentTime = pos + elapsed_since_event，再 play()
-//   3. 远程暂停 → 本地暂停（无需时间对齐）
-//   4. 所有 setPlayState 调用 broadcast:false — 这是镜像不是用户操作，绝不能写新事件
-//      否则 A 镜像 B → 写事件 → C 看到 A 的镜像以为 A 操作了 → 级联混乱
-//   5. 只在本地状态真的不同时才执行 — 避免每次 poll 都调 audio.play()/pause()
+// 跨设备同步策略（最关键！解决切歌时"莫名其妙暂停然后继续"）：
+//
+// 【架构约束】切歌由 loadRoomState 里的 loadNowPlaying() 负责
+//   （检查 QUEUE[0].title !== songTitle）。syncRemotePlayControl 只负责：
+//   - 同一首歌的播放/暂停状态同步
+//   - 同一首歌的进度对齐
+//   - 绝不主动切音源！
+//
+// 【去重】用 _LAST_REMOTE_PLAY_EVENT_ID 确保每条远程 play/pause 事件只处理一次
+//   否则 1.5s poll 每次都对同一个事件重复调 audio.play()/pause()/seek()，
+//   导致频繁 seek 解码卡顿 → 看起来像"莫名其妙暂停然后继续"
+//
+// 【历史事件保护】当 remoteTitle !== songTitle 时，先验证 remoteTitle 是否还在 QUEUE。
+//   切歌时 A 发了 finish + play(new)，但 events 里最新的远程 play/pause 可能还是旧 play(old)。
+//   此时 remoteTitle='old' 已不在 QUEUE 里 → 跳过，等下一次 poll 就能看到 A 的新 play(new)
+//   同时 loadRoomState 的 QUEUE[0] 检查也会先 loadNowPlaying() 切换到正确音源
 function syncRemotePlayControl(events){
   const uid=CURRENT_UID;if(!uid)return;
   // 最新的 play/pause 事件（排除自己发的）
   const latest=[...events].reverse().find(e=>(e.kind==='play'||e.kind==='pause')&&String(e.user_id||'')!==String(uid||''));
   if(!latest)return;
-  // 解析消息：「歌名」后可能跟 |t=ISO时间|pos=秒数（用户事件），也可能没有（旧事件）
+  // ★ 去重：每条远程 play/pause 事件只处理一次
+  if(latest.id===_LAST_REMOTE_PLAY_EVENT_ID)return;
+  _LAST_REMOTE_PLAY_EVENT_ID=latest.id;
+
   const m=/「(.+?)」/.exec(latest.message);if(!m)return;
   const remoteTitle=m[1];
-  // 提取时间戳和位置（新格式），或用事件 created_at 和 0 兜底
   const tMatch=/\|t=([^|]+)/.exec(latest.message);
   const posMatch=/\|pos=([\d.]+)/.exec(latest.message);
   const eventTimeMs=tMatch?new Date(tMatch[1]).getTime():new Date(latest.created_at).getTime();
   const origPos=posMatch?parseFloat(posMatch[1]):0;
   const remotePlaying=latest.kind==='play';
 
-  // 计算远程设备现在应该播放到的位置
+  // ★ 历史事件保护：remoteTitle 不在 QUEUE 里 = 已唱完/被切走 → 跳过
+  // 切歌竞态的核心解法：events 里可能还有旧歌的 play 事件，但 QUEUE 已更新
+  const remoteStillInQueue=QUEUE.some(q=>q.title===remoteTitle);
+  if(!remoteStillInQueue)return;
+
+  // 情况 A：本地 songTitle 和 remoteTitle 不同步
+  // 这说明 loadRoomState 的 QUEUE[0] 检查还没触发 loadNowPlaying（极罕见，只在 poll 时序差里）
+  // 直接返回，让 loadNowPlaying 在下一次 poll 时处理切音源
+  // 不再像之前那样强行 loadAudioFor + play() — 那是"莫名其妙暂停"的根因
+  if(remoteTitle!==songTitle)return;
+
+  // 情况 B：同一首歌 — 状态和进度同步
   const elapsed=(Date.now()-eventTimeMs)/1000;
   const targetPos=remotePlaying?Math.min(Math.max(0,origPos+elapsed),npTotal||300):origPos;
 
-  // 场景 1：远程在播放另一首歌 → 本地切音源 + 对齐进度
-  if(remoteTitle!==songTitle){
-    const song=SONGS.find(s=>s.title===remoteTitle);
-    if(song){
-      loadAudioFor(song);  // broadcast:false — 技术重置
-      if(remotePlaying){
-        // 给 audio 一点时间加载
-        const tryPlay=(retryLeft)=>{
-          if(audio.readyState<2&&retryLeft>0){setTimeout(()=>tryPlay(retryLeft-1),120);return}
-          // 设置对齐后的起始位置
-          try{audio.currentTime=targetPos}catch(e){}
-          const p=audio.play();
-          if(p&&p.then){p.then(()=>setPlayState(true,{broadcast:false})).catch(()=>{setPlayState(false,{broadcast:false});toast('其他设备在播「'+remoteTitle+'」，点 ▶ 跟上');})}
-          else{setPlayState(true,{broadcast:false})}
-        };
-        tryPlay(5);
-      }
+  if(remotePlaying){
+    if(!isPlaying){
+      // 远程在播，本地没播 → 先对齐进度再 play
+      const drift=Math.abs((audio.currentTime||0)-targetPos);
+      if(drift>2){try{audio.currentTime=targetPos}catch(e){}}
+      const p=audio.play();
+      if(p&&p.then){p.then(()=>setPlayState(true,{broadcast:false})).catch(()=>{toast('其他设备在播放，点 ▶ 跟上');})}
+      else{setPlayState(true,{broadcast:false})}
+    }else{
+      // 都在播 → 只有漂移严重（>5s）才悄悄对齐，避免频繁 seek 卡顿
+      const drift=Math.abs((audio.currentTime||0)-targetPos);
+      if(drift>5){try{audio.currentTime=targetPos}catch(e){}}
     }
-  } else {
-    // 场景 2：同一首歌 — 状态不同才同步，避免无意义的重复调用
-    if(remotePlaying){
-      if(!isPlaying){
-        // 先对齐进度（除非相差极小，避免频繁 seek）
-        const drift=Math.abs((audio.currentTime||0)-targetPos);
-        if(drift>2){try{audio.currentTime=targetPos}catch(e){}}
-        const p=audio.play();
-        if(p&&p.then){p.then(()=>setPlayState(true,{broadcast:false})).catch(()=>{toast('其他设备在播放，点 ▶ 跟上');})}
-        else{setPlayState(true,{broadcast:false})}
-      }else{
-        // 都在播放但进度漂移严重（>5s），悄悄对齐
-        const drift=Math.abs((audio.currentTime||0)-targetPos);
-        if(drift>5){try{audio.currentTime=targetPos}catch(e){}}
-      }
-    }else if(isPlaying){
-      // 远程暂停了 → 本地也暂停（pause 永远生效）
-      audio.pause();setPlayState(false,{broadcast:false});
-    }
-    // else: remote 暂停 + 本地也暂停 → 什么都不做
+  }else if(isPlaying){
+    // 远程暂停了 → 本地也暂停（pause 永远生效，无浏览器限制）
+    audio.pause();setPlayState(false,{broadcast:false});
   }
 }
 async function addRoomEvent(kind,message){
@@ -1557,7 +1558,7 @@ async function leaveRoom(){
   await _db(cloud.database.from('ktv_room_members').update({active:false,updated_at:new Date().toISOString()}).eq('room_code',code).eq('user_id',uid));
   // 检查房间是否还有活跃成员，没有的话让后端销毁整个房间（含队列、事件）
   try{await fetch('/cleanup-room/'+code,{method:'POST'})}catch(e){}
-  stopRoomPolling();CURRENT_ROOM=null;EVENT_LAST_ID=0;
+  stopRoomPolling();CURRENT_ROOM=null;EVENT_LAST_ID=0;_LAST_REMOTE_PLAY_EVENT_ID=0;
   QUEUE=[];saveQueue();_FINISHED_TITLES.clear();renderQueue();renderSongs();renderFavUI();
   audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);
   $('#room-people').innerHTML='<div class="sub">加入房间后，这里会显示房间里的朋友。</div>';
