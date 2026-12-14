@@ -570,22 +570,25 @@ async function playNext(){
         const r=await res.json();
         if(r.ok&&r.next_singer){
           // ★ FairSing 选下一位歌手 → 找他最早点的那首歌 → 移到 QUEUE[0] 播放
-          // 队列其他歌曲保持原始点歌顺序（FIFO），不做全量重排
+          // ★ 关键：shift 已经删掉了上一首正在唱的，QUEUE[0] 现在是"第一首待唱"，
+          // 所以必须从 i=0 开始找（旧代码从 i=1 开始会跳过刚好在 QUEUE[0] 的歌！）
           const nextUid=r.next_singer.user_id;
-          // 找本地 QUEUE[1..] 里属于下一位歌手的那首歌（最前面/最早的）
           let fairIdx=-1;
-          for(let i=1;i<QUEUE.length;i++){
+          for(let i=0;i<QUEUE.length;i++){
             if(String(QUEUE[i].owner_id||'')===String(nextUid||'')){fairIdx=i;break}
           }
           if(fairIdx>0){
             const [move]=QUEUE.splice(fairIdx,1); // 从原位置移除
             QUEUE.unshift(move);                  // 移到队首（新的正在唱）
-            // 云端：把这首 move 的 position 设为 0，其他按原始 position 保持
             try{await cloudQueueSyncPositions()}catch(e){}
             addRoomEvent('fair','FairSing 下一位：'+r.next_singer.name+'（'+r.message+'）');
             renderQueue();renderSongs();
+          }else if(fairIdx===0){
+            // 歌已经在 QUEUE[0] 了，不用移动，直接开始播放就行
+            try{await cloudQueueSyncPositions()}catch(e){}
+            addRoomEvent('fair','FairSing 下一位：'+r.next_singer.name+'（'+r.message+'）');
           }else{
-            // 本地没找到该歌手的歌（可能云端有但本地还没 sync），用 FIFO QUEUE[0]
+            // fairIdx=-1：本地 QUEUE 里没找到（可能云端有但本地还没 sync），用 FIFO QUEUE[0]
           }
         }
       }
