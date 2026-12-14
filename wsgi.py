@@ -346,14 +346,54 @@ def schedule():
         c["rank"] = i
         c["reason"] = _explain(c, candidates)
 
+    # ★ 永不返回 ok=false！即使 candidates 为空（所有人被排除 / 都没歌），
+    # 也 fallback 到 queue[0] 对应的成员（FIFO 下一位）。
+    # 这样前端 FairSing 面板永远有内容显示，不会 fallback 消失。
     if not candidates:
+        # Fallback：从 queue 找第一个有歌的成员（即使被排除）
+        fallback_uid = None
+        fallback_name = None
+        for q in queue:
+            uid = str(q.get("user_id") or q.get("owner_id") or "")
+            if uid:
+                fallback_uid = uid
+                for m in members:
+                    if str(m.get("id") or m.get("user_id") or "") == uid:
+                        fallback_name = m.get("name") or uid
+                        break
+                break
+        if not fallback_uid and queue:
+            fallback_uid = str(queue[0].get("user_id") or queue[0].get("owner_id") or "")
+            fallback_name = fallback_uid
+        if fallback_uid:
+            # 构建一个最小 candidate，让前端 panel 有东西渲染
+            fallback_singer = {
+                "user_id": fallback_uid,
+                "name": fallback_name or fallback_uid,
+                "total_sings": 0,
+                "pending_songs": 1,
+                "wait_minutes": 0,
+                "score": 0,
+                "rank": 1,
+                "reason": "队列里只剩这位成员有歌（公平轮麦暂无人可选，按 FIFO）",
+                "status": "active",
+            }
+            return jsonify({
+                "ok": True,
+                "next_singer": fallback_singer,
+                "order": [fallback_singer],
+                "skipped": skipped,
+                "round_no": round_no,
+                "message": f"暂时安排不了下一位，按 FIFO 显示队列第一位：{fallback_name}",
+            })
+        # 真·完全没歌没成员
         return jsonify({
             "ok": False,
             "next_singer": None,
             "order": [],
             "skipped": skipped,
             "round_no": round_no,
-            "message": "暂时安排不了下一位：没有可用的待唱歌曲。",
+            "message": "暂时安排不了下一位：房间里没有人有待唱歌曲。",
         })
 
     top = candidates[0]
