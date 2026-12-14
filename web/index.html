@@ -1594,17 +1594,28 @@ async function createRoom(){
 }
 async function leaveRoom(){
   if(!CURRENT_ROOM)return;
-  const code=CURRENT_ROOM.code,name=currentName(),uid=await currentUid();
+  // ★ 先关 poll + 置 CURRENT_ROOM=null + 阻塞 poll — 任何正在执行的 loadRoomState
+  // 在下一个 await 点后检查 CURRENT_ROOM=null 会立刻 return，不会把云端旧数据 merge 回来
+  const code=CURRENT_ROOM.code;
+  stopRoomPolling();
+  _POLL_BLOCKED=true;
+  CURRENT_ROOM=null;
+  EVENT_LAST_ID=0;_LAST_REMOTE_PLAY_EVENT_ID=0;
+  const name=currentName(),uid=await currentUid();
   await addRoomEvent('leave',name+'已经退出房间');
   await _db(cloud.database.from('ktv_room_members').update({active:false,updated_at:new Date().toISOString()}).eq('room_code',code).eq('user_id',uid));
   // 检查房间是否还有活跃成员，没有的话让后端销毁整个房间（含队列、事件）
   try{await fetch('/cleanup-room/'+code,{method:'POST'})}catch(e){}
-  stopRoomPolling();CURRENT_ROOM=null;EVENT_LAST_ID=0;_LAST_REMOTE_PLAY_EVENT_ID=0;
-  QUEUE=[];saveQueue();_FINISHED_TITLES.clear();renderQueue();renderSongs();renderFavUI();
-  audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false);
+  // ★ localStorage.removeItem 双重保险——下次页面加载 L657 读 null → QUEUE=[]
+  // saveQueue 写 '[]' 也对，但 removeItem 更彻底（不会让其他代码误以为有有效队列）
+  QUEUE=[];localStorage.removeItem(QUEUE_KEY);_FINISHED_TITLES.clear();
+  renderQueue();renderSongs();renderFavUI();
+  audio.pause();audio.removeAttribute('src');songTitle='';setPlayState(false,{broadcast:false});
   $('#room-people').innerHTML='<div class="sub">加入房间后，这里会显示房间里的朋友。</div>';
   $('#room-activity').innerHTML='进入房间后，这里会显示大家的点歌动态。';
-  renderRoomUI();toast('已退出房间，点歌前请先加入房间');
+  renderRoomUI();
+  _POLL_BLOCKED=false;
+  toast('已退出房间，点歌前请先加入房间');
 }
 document.querySelectorAll('[data-auth-view]').forEach(b=>b.addEventListener('click',()=>showAuthView(b.dataset.authView)));
 $('#header-avatar').addEventListener('click',e=>{e.stopPropagation();e.preventDefault();openProfileEditor()});
