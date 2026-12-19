@@ -547,12 +547,10 @@ async function _ensureRoomOwner(code,room){
 }
 async function playNext(){
   console.log('[playNext] ENTER uid=',CURRENT_UID,'room.owner=',CURRENT_ROOM?.owner_id,'Q=',QUEUE.length);
-  // ★ 确保 CURRENT_UID 已初始化（部分流程可能还没走到 L1506/L1820）
+  // ★ 确保 CURRENT_UID 已初始化（关键：async 等待 cloud.auth.getUser() 完成）
   if(!CURRENT_UID){CURRENT_UID=await currentUid();console.log('[playNext] uid resolved:',CURRENT_UID)}
-  // ★ 房主唯一播放控制：只有房主可以推进队列
-  if(!CURRENT_ROOM){toast('⚠️ 当前不在房间（CURRENT_ROOM=null），无法切歌');console.warn('[playNext] RETURN: NO ROOM');return}
-  if(!CURRENT_ROOM.owner_id){toast('⚠️ 房间缺少 owner_id，无法切歌');console.warn('[playNext] RETURN: NO OWNER_ID');return}
-  if(CURRENT_ROOM&&CURRENT_UID&&CURRENT_ROOM.owner_id&&String(CURRENT_ROOM.owner_id)!==String(CURRENT_UID)){toast('⚠️ 只有房主可以切歌（你='+CURRENT_UID+'房主='+CURRENT_ROOM.owner_id+'）');console.warn('[playNext] RETURN: NOT OWNER. room.owner=',CURRENT_ROOM.owner_id,'uid=',CURRENT_UID);return}
+  if(!CURRENT_ROOM){toast('⚠️ 当前不在房间，无法切歌');console.warn('[playNext] RETURN: NO ROOM');return}
+  if(!_amOwner()){toast('⚠️ 只有房主可以切歌（owner='+CURRENT_ROOM.owner_id+' uid='+CURRENT_UID+'）');console.warn('[playNext] RETURN: NOT OWNER');return}
   if(_NEXTING){console.warn('[playNext] RETURN: _NEXTING=true (prev still running?)');return}
   _NEXTING=true;
   _POLL_BLOCKED=true; // ★ playNext 全程阻塞 poll：防止旧 position 的 queueSnap 拉回来覆盖 FairSing 重排结果
@@ -698,8 +696,9 @@ $('#play-toggle').addEventListener('click',()=>{
   if(isPlaying){audio.pause();setPlayState(false);return} // setPlayState 会写 pause 事件 → renderEvents toast "小明 暂停了「歌名」"
   startPlay(); // startPlay → setPlayState(true) 写 play 事件 → toast "小明 继续播放「歌名」"
 });
-$('#next-song-btn').addEventListener('click',()=>{
-  if(!_amOwner()){toast('只有房主可以手动切歌');return}
+$('#next-song-btn').addEventListener('click',async ()=>{
+  if(!CURRENT_UID){CURRENT_UID=await currentUid()}
+  if(!_amOwner()){toast('只有房主可以手动切歌（owner='+CURRENT_ROOM?.owner_id+' uid='+CURRENT_UID+'）');return}
   toast('切到下一首');playNext()
 });
 function warnSeekLimit(){
@@ -1240,7 +1239,8 @@ async function aiApplyIntents(intents){
       results.push({op,ok,msg:ok?'已顶歌':'顶歌失败',title:it.title});
     }
     else if(op==='next'||op==='finish'){
-      if(CURRENT_ROOM&&!_amOwner()){results.push({op,ok:false,msg:'只有房主可以切歌'});continue}
+      if(!CURRENT_UID){CURRENT_UID=await currentUid()}
+      if(CURRENT_ROOM&&!_amOwner()){results.push({op,ok:false,msg:'只有房主可以切歌（owner='+CURRENT_ROOM?.owner_id+' uid='+CURRENT_UID+'）'});continue}
       await playNext(); // playNext 本身就是 async
       results.push({op,ok:true,msg:'已切下一首'});
     }
