@@ -546,8 +546,8 @@ def schedule():
         "skipped": skipped,
         "round_no": round_no,
         "message": (
-            f"下一位是 {top['name']}：已唱 {top['total_sings']} 首，"
-            f"等待 {top['wait_seconds']} 秒。{top.get('reason', '')}"
+            f"下一位是 {top['name']}：已唱 {top['total_sings']} 首。"
+            f"{top.get('reason', '')}"
         ),
         "demo_steps": demo_steps,
     })
