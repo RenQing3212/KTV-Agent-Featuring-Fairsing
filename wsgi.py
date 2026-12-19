@@ -121,11 +121,15 @@ def _parse_ts(value):
         return None
 
 
-def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now=None):
+def _build_stats_from_cloud(members, queue, records, rounds_by_user, scheduled_id, now=None):
     """Build singer stats from cloud JSON (no SQLite dependency).
 
     等待锚点优先级：用户最早待唱歌曲的入队时间 → 上次唱歌完成时间 → 入房时间
     这样避免"早进房但迟迟不点歌的人被不公平插队"。
+
+    rounds_by_user: {user_id → 该用户最新演唱所在的 round_no}
+        round_no=1 表示最新那轮，round_no=2 表示更早一轮，依此类推。
+        sung_in_current_round = rounds_by_user.get(uid) == 1
     """
     now = now or datetime.now()
 
@@ -186,15 +190,9 @@ def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now
         pending = pending_counts.get(uid, 0)
 
         # Sung in current round?
-        # 用 schedule() 开头 _assign_real_rounds() 推断出的 round_no（每条 record 已带 round_no 字段）：
-        # 当前轮次 = max round_no；某 user 在当前轮次里有记录 → sung_in_current_round = True
-        # 这样同一轮内所有唱过的人都会被标记 True，跨轮次后自动重置
-        sung_this_round = False
-        if round_no and records:
-            sung_this_round = any(
-                str(r.get("user_id") or "") == uid and r.get("round_no") == round_no
-                for r in records
-            )
+        # round=1 是最新那轮（_assign_real_rounds 从最新往前遍历）
+        # 该用户最新一次演唱在 round=1 → 本轮唱过
+        sung_this_round = rounds_by_user.get(uid) == 1 if rounds_by_user else False
 
         stats.append({
             "user_id": uid,
@@ -362,7 +360,11 @@ def _assign_real_rounds(records):
         if uid in seen:
             round_no += 1
             seen.clear()
-        rounds_by_user[uid] = round_no  # 如果同 user 在同一轮出现，保留第一轮次值
+        # ★ 只在首次遇到时赋值 —— 保留该用户**最新那次演唱**所在的轮次，
+        #   不被后面遇到的更旧那次覆盖。
+        #   同一 user 连唱多首（一轮内多条 record）时，首次遇到的那条就是最新的。
+        if uid not in rounds_by_user:
+            rounds_by_user[uid] = round_no
         seen.add(uid)
 
     # 也把每条 record 的 round_no 填回去（原地修改 records list 里的 dict）
@@ -417,8 +419,8 @@ def schedule():
         if q0:
             exclude_ids.add(q0)
 
-    _, round_no = _assign_real_rounds(records)
-    stats = _build_stats_from_cloud(members, queue, records, round_no, scheduled_id)
+    rounds_by_user, round_no = _assign_real_rounds(records)
+    stats = _build_stats_from_cloud(members, queue, records, rounds_by_user, scheduled_id)
 
     candidates, skipped = [], []
     for s in stats:
