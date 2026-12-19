@@ -222,7 +222,6 @@ def _fair_sort_key(item):
     """
     return (
         0 if item.get("is_candidate") else 1,
-        1 if item.get("is_scheduled") else 0,
         item["total_sings"],
         -item.get("wait_seconds", item.get("wait_minutes", 0) * 60),
         1 if item.get("sung_in_current_round") else 0,
@@ -416,17 +415,17 @@ def schedule():
     # 不依赖 queue[0].user_id——queue 可能因为 poll 竞态导致 position 还没同步完
     current_singer_id = data.get("current_singer_id") or None
 
-    # ★ 排除集合：
-    # 1. scheduled_user_id — 上一位刚唱完的（前端 LAST_FINISHED_SINGER）
-    # 2. current_singer_id — 正在唱的（前端直接传，最可靠）
-    # 3. queue[0].user_id — 兜底：如果前端没传 current_singer_id，从 queue 推断
+    # ★ 排除集合：只排除"正在唱的"人（绝对不能连续演唱）
+    # "上一位刚唱完的"不再硬排除——让 FairSing 的 sung_in_current_round 软排序处理
+    # （本轮已唱过的 → 排在"本轮没唱过的"后面，而不是直接不让他接）
     exclude_ids = set()
-    if scheduled_id:
-        exclude_ids.add(str(scheduled_id))
     if current_singer_id:
         exclude_ids.add(str(current_singer_id))
+    elif scheduled_id:
+        # 兜底：如果前端没传 current_singer_id，把 scheduled_user_id 当正在唱的
+        exclude_ids.add(str(scheduled_id))
     elif queue:
-        # 兜底：从 queue 推断（前端没传 current_singer_id 时）
+        # 最后兜底：从 queue 推断
         q0 = str(queue[0].get("user_id") or "")
         if q0:
             exclude_ids.add(q0)
