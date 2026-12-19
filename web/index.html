@@ -791,11 +791,10 @@ function renderFairDemo(){
   list.sort((a,b)=>a.sung-b.sung || b.wait-a.wait); // FairSing 本地近似规则
   const top=list.slice(0,6);
   const first=list[0];
-  const rows=top.map((r,i)=>`<tr class="${i===0?'top':''}"><td>${esc(r.singer)}${r.hasSong?'':'<span style="color:#777;font-size:8px;margin-left:3px">（已唱完）</span>'}</td><td>${r.sung} 首</td><td>${r.wait} 秒</td><td>${i+1}</td></tr>`).join('');
+  const rows=top.map((r,i)=>`<tr class="${i===0?'top':''}"><td>${esc(r.singer)}${r.hasSong?'':'<span style="color:#777;font-size:8px;margin-left:3px">（已唱完）</span>'}</td><td>${r.sung} 首</td><td>${i+1}</td></tr>`).join('');
   const minSung=first.sung;
-  const tied=list.filter(x=>x.sung===minSung).length>1;
-  const reason=`演唱次数最少（${minSung} 首）`+(tied?`，同次数中等待时间最长（${first.wait} 秒）`:'');
-  body.innerHTML=`<div class="fair-demo-next"><div class="sub">FairSing 下一位（本地近似算法）</div><div class="fair-demo-name">${esc(first.singer)}</div><div class="fair-demo-reason">${reason}</div></div><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待(秒)</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">当前队列 + 历史演唱 · 最多显示 6 位</div>`;
+  const reason=`演唱次数最少（${minSung} 首）`;
+  body.innerHTML=`<div class="fair-demo-next"><div class="sub">FairSing 下一位（本地近似算法）</div><div class="fair-demo-name">${esc(first.singer)}</div><div class="fair-demo-reason">${reason}</div></div><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">当前队列 + 历史演唱 · 最多显示 6 位</div>`;
 }
 // FairSing 面板永不消失的核心：缓存上一次成功的后端结果
 // renderFairTurnAsync 成功 → 存入 _LAST_FAIR_RESULT
@@ -824,9 +823,9 @@ function renderFairTurnFallback(){
       if(cached.demo_steps&&cached.demo_steps.length)html=renderAlgoSteps(cached.demo_steps);
       const rows=cached.order.slice(0,6).map((s,i)=>{
         const highlight=i===0?'top':'';
-        return `<tr class="${highlight}"><td>${esc(s.name)}</td><td>${s.total_sings} 首</td><td>${s.wait_minutes} 分钟</td><td>${i+1}</td></tr>`;
+        return `<tr class="${highlight}"><td>${esc(s.name)}</td><td>${s.total_sings} 首</td><td>${i+1}</td></tr>`;
       }).join('');
-      html+=`<div style="margin-top:12px"><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">FairSing 实时排名（上次结果）· 最多显示 6 位</div></div>`;
+      html+=`<div style="margin-top:12px"><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">FairSing 实时排名（上次结果）· 最多显示 6 位</div></div>`;
       body.innerHTML=html;
     }
   }else{
@@ -855,9 +854,9 @@ function renderAlgoSteps(steps){
         const rows=s.rows||[];
         const tr=rows.map(r=>{
           const statCls=v=>v>0?'ok':'muted';
-          return `<tr><td>${esc(r.name)}</td><td class="${statCls(r.total_sings)}">${r.total_sings}</td><td class="${statCls(r.wait_minutes)}">${r.wait_minutes}min</td><td class="${statCls(r.pending_songs)}">${r.pending_songs}</td><td>${r.sung_in_current_round?'<span style="color:#ff8fa3">是</span>':'<span style="color:#72e0b3">否</span>'}</td></tr>`;
+          return `<tr><td>${esc(r.name)}</td><td class="${statCls(r.total_sings)}">${r.total_sings}</td><td class="${statCls(r.pending_songs)}">${r.pending_songs}</td><td>${r.sung_in_current_round?'<span style="color:#ff8fa3">是</span>':'<span style="color:#72e0b3">否</span>'}</td></tr>`;
         }).join('');
-        return `<div class="algo-step"><div class="algo-step-head"><span class="algo-step-num">${num}</span><span class="algo-step-title">${esc(title)}</span></div><div class="algo-step-desc">${desc}</div><table class="algo-stat-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待</th><th>待唱</th><th>本轮已唱</th></tr></thead><tbody>${tr}</tbody></table></div>`;
+        return `<div class="algo-step"><div class="algo-step-head"><span class="algo-step-num">${num}</span><span class="algo-step-title">${esc(title)}</span></div><div class="algo-step-desc">${desc}</div><table class="algo-stat-table"><thead><tr><th>歌手</th><th>已唱</th><th>待唱</th><th>本轮已唱</th></tr></thead><tbody>${tr}</tbody></table></div>`;
       }
       case 'filter':{
         const skipped=(s.skipped||[]).map(x=>`<b>${esc(x.name)}</b><span class="tag-skipped">${esc(x.reason)}</span>`).join('  ');
@@ -936,21 +935,20 @@ async function renderFairTurnAsync(){
       if(r.demo_steps&&r.demo_steps.length){
         html=renderAlgoSteps(r.demo_steps);
       }
-      // 完整排名表格 —— 全局排名：显示所有成员（含正在唱/没歌的，灰显标注原因），等待时间用秒
+      // 完整排名表格 —— 全局排名：显示所有成员（含正在唱/没歌的，灰显标注原因），不显示等待时间
       if(r.order&&r.order.length){
         const rows=r.order.slice(0,6).map((s,i)=>{
-          const ws=(typeof s.wait_seconds==='number')?s.wait_seconds:((s.wait_minutes||0)*60);
           const cand=s.is_candidate!==false; // 旧缓存无此字段时默认当作候选人
           const rankVal=s.global_rank!=null?s.global_rank:(i+1);
           if(cand){
             const highlight=i===0?'top':'';
-            return `<tr class="${highlight}"><td>${esc(s.name)}</td><td>${s.total_sings} 首</td><td>${ws} 秒</td><td>${rankVal}</td></tr>`;
+            return `<tr class="${highlight}"><td>${esc(s.name)}</td><td>${s.total_sings} 首</td><td>${rankVal}</td></tr>`;
           }else{
             const reason=esc(s.skip_reason||'暂不参与');
-            return `<tr style="opacity:.55"><td>${esc(s.name)} <span class="chip" style="font-size:10px;padding:1px 6px">${reason}</span></td><td>${s.total_sings} 首</td><td>${ws} 秒</td><td>${rankVal}</td></tr>`;
+            return `<tr style="opacity:.55"><td>${esc(s.name)} <span class="chip" style="font-size:10px;padding:1px 6px">${reason}</span></td><td>${s.total_sings} 首</td><td>${rankVal}</td></tr>`;
           }
         }).join('');
-        html+=`<div style="margin-top:12px"><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>等待(秒)</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">FairSing 全局实时排名 · 灰色=本轮暂不参与调度 · 最多显示 6 位</div></div>`;
+        html+=`<div style="margin-top:12px"><table class="fair-demo-table"><thead><tr><th>歌手</th><th>已唱</th><th>排名</th></tr></thead><tbody>${rows}</tbody></table><div class="fair-demo-foot">FairSing 全局实时排名 · 灰色=本轮暂不参与调度 · 最多显示 6 位</div></div>`;
       }
       if(!html){ html='<div class="sub" style="padding:20px;text-align:center">暂无可显示的排名</div>' }
       body.innerHTML=html;
