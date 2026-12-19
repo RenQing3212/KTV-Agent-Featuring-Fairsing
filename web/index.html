@@ -1030,12 +1030,18 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show'
 // 只在前半段能在曲库精确命中时才拆，避免误伤歌名里本身带 " - " 的歌。
 function normalizeSong(raw){
   const t=String(raw||'').trim();
+  const cleaned=t.replace(/^[《》"'\s]+|[《》"'\s]+$/g,''); // 去书名号/引号
   const m=t.match(/^(.*?)\s+[-–—]\s+(.+)$/); // 歌名 - 歌手
   if(m){
     const head=m[1].trim().replace(/^[《》"'\s]+|[《》"'\s]+$/g,''),tail=m[2].trim();
     if(SONGS.some(x=>x.title===head))return {title:head,artist:tail};
   }
-  return {title:t,artist:''};
+  // 精确匹配
+  if(SONGS.some(x=>x.title===cleaned))return {title:cleaned,artist:''};
+  // 模糊匹配：曲库歌名包含用户输入 或 用户输入包含曲库歌名
+  const fuzzy=SONGS.find(x=>cleaned.length>=2&&(x.title.includes(cleaned)||cleaned.includes(x.title)));
+  if(fuzzy)return {title:fuzzy.title,artist:''};
+  return {title:cleaned,artist:''};
 }
 function addSongToQueue(title,singer){
   const norm=normalizeSong(title);
@@ -1043,7 +1049,12 @@ function addSongToQueue(title,singer){
   if(!t)return false;
   if(!CURRENT_ROOM){toast('您需要先加入房间才能开始点歌哦');return false}
   if(QUEUE.some(q=>q.title===t)){toast('「'+t+'」已在队列中');return false}
-  const s=SONGS.find(x=>x.title===t);
+  let s=SONGS.find(x=>x.title===t);
+  // 没找到精确匹配 → 再试一次模糊（标题含子串）
+  if(!s){
+    const cleaned=String(title||'').trim().replace(/^[《》"'\s]+|[《》"'\s]+$/g,'');
+    s=SONGS.find(x=>cleaned.length>=2&&(x.title.includes(cleaned)||cleaned.includes(x.title)));
+  }
   if(!s){toast('曲库里没找到「'+t+'」哦，换个歌名试试？');return false}
   // 歌手名优先取曲库真实值（含多个歌手/团队名），其次用从标题拆出的歌手，不受点歌人影响
   const item={title:t,artist:s.artist||fallbackArtist||'',singer:String(singer||'').trim()||displayName(),duration:s.duration||240};

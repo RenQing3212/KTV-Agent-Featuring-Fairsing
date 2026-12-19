@@ -81,8 +81,8 @@ def chat():
             room_id=room,
             current_user=user,
             prefer_llm=True,
-            max_steps=10,
-            use_sub_agents=True,
+            max_steps=6,
+            use_sub_agents=False,
             cloud_mode=True,
         )
         result = svc.chat(text, cloud_toolset=tools)
