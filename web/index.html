@@ -607,12 +607,10 @@ async function playNext(){
           if(fairIdx>0){
             const [move]=QUEUE.splice(fairIdx,1); // 从原位置移除
             QUEUE.unshift(move);                  // 移到队首（新的正在唱）
-            try{await cloudQueueSyncPositions()}catch(e){}
             addRoomEvent('fair','FairSing 下一位：'+r.next_singer.name+'（'+r.message+'）');
-            renderQueue();renderSongs();
+            // ★ 不在 FairSing 路径里 sync + render — 等下面统一做，避免中途多次渲染闪窗
           }else if(fairIdx===0){
-            // 歌已经在 QUEUE[0] 了，不用移动，直接开始播放就行
-            try{await cloudQueueSyncPositions()}catch(e){}
+            // 歌已经在 QUEUE[0] 了，不用移动
             addRoomEvent('fair','FairSing 下一位：'+r.next_singer.name+'（'+r.message+'）');
           }else{
             // fairIdx=-1：本地 QUEUE 里没找到（可能云端有但本地还没 sync），用 FIFO QUEUE[0]
@@ -622,8 +620,11 @@ async function playNext(){
     }catch(e){/* FairSing 挂了就自然 FIFO */}
   }
 
-  // 关键：本地 shift + 可能的 FairSing 重排后，云端 position 已经过时
-  // 同步云端位置——否则其他客户端轮询拉回来的是旧 position，本地 QUEUE 会被覆盖
+  // ★ 延迟 500ms 让 FairSing 内存重排稳定 + 给云端响应时间
+  // （防止"先按顺序切到 B，再跳转到 A"的闪窗）
+  await new Promise(r=>setTimeout(r,500));
+  // 关键：本地 shift + FairSing 重排后，云端 position 已经过时
+  // 统一同步一次——之前 FairSing 路径里的重复 sync 已删除
   try{await cloudQueueSyncPositions()}catch(e){}
 
   renderQueue();renderSongs();renderFavUI(); // 出队后按钮恢复"＋ 点唱"
