@@ -532,6 +532,19 @@ const _FINISHED_TITLES = new Set(); // 已 shift 掉但云端还没改 status='d
 const _FINISHING_IDS = new Set();    // 正在/已经调用 cloudQueueFinish 的 queue id，防重复 finish
 const _ROOM_LOADING = { v: false };  // loadRoomState 防重入
 function _amOwner(){return CURRENT_ROOM&&CURRENT_ROOM.owner_id&&String(CURRENT_ROOM.owner_id)===String(CURRENT_UID)}
+// ★ 补偿：历史房间 createRoom 时没写 owner_id，进入房间时若为空，把最早加入的 active 成员设为房主
+async function _ensureRoomOwner(code,room){
+  if(room&&room.owner_id) return room.owner_id;
+  try{
+    const {data:mems}=await _db(cloud.database.from('ktv_room_members').select('user_id').eq('room_code',code).eq('active',true).order('joined_at',{ascending:true}).limit(1));
+    if(mems&&mems.length&&mems[0].user_id){
+      const firstUid=mems[0].user_id;
+      await _db(cloud.database.from('ktv_rooms').update({owner_id:firstUid}).eq('room_code',code));
+      return firstUid;
+    }
+  }catch(e){console.warn('_ensureRoomOwner failed',e)}
+  return room&&room.owner_id?room.owner_id:null;
+}
 async function playNext(){
   // ★ 房主唯一播放控制：只有房主可以推进队列
   if(CURRENT_ROOM&&!_amOwner())return;
@@ -1478,7 +1491,8 @@ async function enterApp(session){
   const member=await withTimeout(findActiveMembership());
   if(member){
     const {data:room}=await withTimeout(_db(cloud.database.from('ktv_rooms').select('name,owner_id').eq('room_code',member.room_code).maybeSingle()));
-    CURRENT_ROOM={code:member.room_code,name:(room&&room.name)||'月光放映室',owner_id:room&&room.owner_id};
+    const ownerId=await withTimeout(_ensureRoomOwner(member.room_code,room));
+    CURRENT_ROOM={code:member.room_code,name:(room&&room.name)||'月光放映室',owner_id:ownerId};
     await withTimeout(loadRoomState());startRoomPolling();
   }else{
     CURRENT_ROOM=null;QUEUE=[];saveQueue();renderQueue();renderSongs();renderFavUI();
@@ -1791,6 +1805,7 @@ async function enterRoom(rawCode){
   $('#now-artist-singer').textContent='暂无演唱';
   const {data:room,error}=await _db(cloud.database.from('ktv_rooms').select('room_code,name,owner_id,fair_mode').eq('room_code',code).maybeSingle());
   if(error||!room){toast('房间号不存在，请先创建房间');return}
+  const ownerId=await _ensureRoomOwner(code,room); // 补偿历史空 owner
   const name=currentName();
   const {data:existing}=await _db(cloud.database.from('ktv_room_members').select('id').eq('room_code',code).eq('user_id',uid).maybeSingle());
   if(existing&&existing.id){
@@ -1801,7 +1816,7 @@ async function enterRoom(rawCode){
     const {error:ie}=await _db(cloud.database.from('ktv_room_members').insert({room_code:code,user_id:uid,display_name:name,active:true,joined_at:new Date().toISOString()}));
     if(ie){toast('进入房间失败：'+ie.message);return}
   }
-  CURRENT_ROOM={code,name:room.name||'月光放映室',owner_id:room.owner_id,fair_mode:room.fair_mode};
+  CURRENT_ROOM={code,name:room.name||'月光放映室',owner_id:ownerId,fair_mode:room.fair_mode};
   // 房间级公平轮麦开关：房主在云端设的值覆盖个人 localStorage 偏好，
   // 没有（null/undefined）时保持 localStorage 默认
   if(room.fair_mode!==null&&room.fair_mode!==undefined){
@@ -1818,7 +1833,7 @@ async function createRoom(){
   let code=null;
   for(let i=0;i<6;i++){
     const candidate=String(Math.floor(100000+Math.random()*900000));
-    const {data,error}=await _db(cloud.database.from('ktv_rooms').insert({room_code:candidate,name:'月光放映室'}).select());
+    const {data,error}=await _db(cloud.database.from('ktv_rooms').insert({room_code:candidate,name:'月光放映室',owner_id:uid}).select());
     if(!error&&data&&data.length){code=candidate;break}
   }
   if(!code){toast('房间号生成失败，请重试');return}
