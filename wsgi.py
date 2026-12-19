@@ -186,11 +186,15 @@ def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now
         pending = pending_counts.get(uid, 0)
 
         # Sung in current round?
-        # 定义：records 按时间倒序（最新在前）。最新那一条就是刚唱完的人 → 本轮刚唱过
-        # 不再依赖 round_no 推断（小人数场景下 round_no 永远=1，全员 sung_in_current_round=True）
-        sung_this_round = bool(
-            records and str(records[0].get("user_id") or "") == uid
-        )
+        # 用 schedule() 开头 _assign_real_rounds() 推断出的 round_no（每条 record 已带 round_no 字段）：
+        # 当前轮次 = max round_no；某 user 在当前轮次里有记录 → sung_in_current_round = True
+        # 这样同一轮内所有唱过的人都会被标记 True，跨轮次后自动重置
+        sung_this_round = False
+        if round_no and records:
+            sung_this_round = any(
+                str(r.get("user_id") or "") == uid and r.get("round_no") == round_no
+                for r in records
+            )
 
         stats.append({
             "user_id": uid,
@@ -212,19 +216,18 @@ def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now
 def _fair_sort_key(item):
     """FairSing 排序键（tuple 比较，从左到右依次优先）。
 
+    纯唱次数优先 —— 完全不看"本轮轮次"，累计唱得少的永远排在前面。
+
     优先级（升序，小 = 先排）：
     1. is_candidate: 非候选人（正在唱/没歌/已离开）= 排到最后（全局排名展示用）
-    2. is_scheduled: 正在唱或已标记下一位的人 = 跳过（排到最后）
-    3. total_sings:    唱得少的人先
-    4. wait_seconds:   等待久的人先（同 total_sings 内部排序，秒级精度）
-    5. sung_in_current_round: 本轮已唱过的人 = 后排
-    6. user_id:        稳定序兜底，避免同前面五项完全相同时抖动
+    2. total_sings:    累计唱得少的人先 ★ 核心规则，也是唯一的硬排序
+    3. wait_seconds:   同 total_sings 内部，等待久的人先（秒级精度）
+    4. user_id:        稳定序兜底，避免同前面三项完全相同时抖动
     """
     return (
         0 if item.get("is_candidate") else 1,
         item["total_sings"],
         -item.get("wait_seconds", item.get("wait_minutes", 0) * 60),
-        1 if item.get("sung_in_current_round") else 0,
         item["user_id"],
     )
 
@@ -242,8 +245,6 @@ def _explain(candidate, candidates):
             parts.append(f"同次数里最早入队的歌等了 {candidate['wait_seconds']} 秒")
         else:
             parts.append(f"同次数里等待最久（{candidate['wait_seconds']} 秒）")
-    if not candidate["sung_in_current_round"]:
-        parts.append("本轮还没有演唱")
     if candidate.get("is_scheduled"):
         parts.append("正在唱或已被标记为下一位")
     return "，".join(parts) if parts else "按稳定顺序排到队首"
@@ -318,28 +319,14 @@ def _build_demo_steps(all_stats, candidates, skipped, top):
         })
         current = group2_pass
 
-    # Step 5: 规则 3 — 本轮还没唱优先
-    if len(current) > 1:
-        group3_pass = [c for c in current if not c["sung_in_current_round"]]
-        group3_elim = [c for c in current if c["sung_in_current_round"]]
-        if group3_pass and group3_elim:
-            steps.append({
-                "step": 5,
-                "title": "规则 3 · 本轮未唱优先",
-                "desc": f"{len(group3_pass)} 人本轮还没唱 → 通过；{len(group3_elim)} 人本轮已唱淘汰",
-                "type": "rule",
-                "rule_text": "sung_in_current_round = False 优先",
-                "pass": [c["name"] for c in group3_pass],
-                "elim": [c["name"] for c in group3_elim],
-            })
-            current = group3_pass
+    # 规则 3 已移除：不再区分"本轮是否已唱"，累计唱次数是唯一硬排序
 
-    # Step 6: 结论
+    # Step 5: 结论
     top_final = current[0] if current else top
     steps.append({
-        "step": 6,
+        "step": 5,
         "title": "✓ 下一位",
-        "desc": f"经过三轮比较，{top_final['name']} 胜出，获得下一次演唱机会",
+        "desc": f"经过比较，{top_final['name']} 胜出，获得下一次演唱机会",
         "type": "result",
         "winner": top_final["name"],
         "reason": top_final.get("reason", ""),
