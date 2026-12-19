@@ -620,9 +620,9 @@ async function playNext(){
     }catch(e){/* FairSing 挂了就自然 FIFO */}
   }
 
-  // ★ 延迟 500ms 让 FairSing 内存重排稳定 + 给云端响应时间
+  // ★ 延迟 1000ms 让 FairSing 内存重排稳定 + 给云端响应时间
   // （防止"先按顺序切到 B，再跳转到 A"的闪窗）
-  await new Promise(r=>setTimeout(r,500));
+  await new Promise(r=>setTimeout(r,1000));
   // 关键：本地 shift + FairSing 重排后，云端 position 已经过时
   // 统一同步一次——之前 FairSing 路径里的重复 sync 已删除
   try{await cloudQueueSyncPositions()}catch(e){}
