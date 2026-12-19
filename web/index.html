@@ -546,11 +546,12 @@ async function _ensureRoomOwner(code,room){
   return room&&room.owner_id?room.owner_id:null;
 }
 async function playNext(){
+  console.log('[playNext] ENTER uid=',CURRENT_UID,'room.owner=',CURRENT_ROOM?.owner_id,'Q=',QUEUE.length);
   // ★ 确保 CURRENT_UID 已初始化（部分流程可能还没走到 L1506/L1820）
-  if(!CURRENT_UID){CURRENT_UID=await currentUid()}
+  if(!CURRENT_UID){CURRENT_UID=await currentUid();console.log('[playNext] uid resolved:',CURRENT_UID)}
   // ★ 房主唯一播放控制：只有房主可以推进队列
-  if(CURRENT_ROOM&&CURRENT_UID&&CURRENT_ROOM.owner_id&&String(CURRENT_ROOM.owner_id)!==String(CURRENT_UID)){return}
-  if(_NEXTING){return}
+  if(CURRENT_ROOM&&CURRENT_UID&&CURRENT_ROOM.owner_id&&String(CURRENT_ROOM.owner_id)!==String(CURRENT_UID)){console.warn('[playNext] RETURN: NOT OWNER. room.owner=',CURRENT_ROOM.owner_id,'uid=',CURRENT_UID);return}
+  if(_NEXTING){console.warn('[playNext] RETURN: _NEXTING=true (prev still running?)');return}
   _NEXTING=true;
   _POLL_BLOCKED=true; // ★ playNext 全程阻塞 poll：防止旧 position 的 queueSnap 拉回来覆盖 FairSing 重排结果
   try{
