@@ -546,8 +546,10 @@ async function _ensureRoomOwner(code,room){
   return room&&room.owner_id?room.owner_id:null;
 }
 async function playNext(){
+  // ★ 确保 CURRENT_UID 已初始化（部分流程可能还没走到 L1506/L1820）
+  if(!CURRENT_UID){CURRENT_UID=await currentUid()}
   // ★ 房主唯一播放控制：只有房主可以推进队列
-  if(CURRENT_ROOM&&!_amOwner())return;
+  if(CURRENT_ROOM&&CURRENT_UID&&CURRENT_ROOM.owner_id&&String(CURRENT_ROOM.owner_id)!==String(CURRENT_UID)){return}
   if(_NEXTING){return}
   _NEXTING=true;
   _POLL_BLOCKED=true; // ★ playNext 全程阻塞 poll：防止旧 position 的 queueSnap 拉回来覆盖 FairSing 重排结果
@@ -569,16 +571,20 @@ async function playNext(){
   if(FAIR_TURN&&CURRENT_ROOM&&SESSION){
     try{
       const code=CURRENT_ROOM.code;
-      const [{data:mRes},{data:qRes},{data:dRes}]=await Promise.all([
+      // 三个 Supabase 查询中任何一个 error → FairSing 路径直接跳过，自然走 FIFO
+      // （静默用空数组会让后端算出全员 total_sings=0，选错人或无候选人）
+      const [mR,qR,dR]=await Promise.all([
         _db(cloud.database.from('ktv_room_members').select('user_id,display_name,active,joined_at').eq('room_code',code)),
         _db(cloud.database.from('ktv_room_queue').select('id,user_id,song_title,status,singer,position,created_at').eq('room_code',code).eq('status','waiting').order('position',{ascending:true})),
         _db(cloud.database.from('ktv_room_queue').select('user_id,singer,status,created_at,finished_at').eq('room_code',code).eq('status','done').order('created_at',{ascending:false})),
       ]);
-      const members=(mRes||[]).map(m=>({id:m.user_id,name:m.display_name||m.user_id,active:m.active===true,status:m.active?'active':'left',joined_at:m.joined_at||null}));
-      const queueSnap=(qRes||[]).map(q=>({user_id:q.user_id,status:'pending',created_at:q.created_at||null}));
+      if(mR.error||qR.error||dR.error){console.warn('[FairSing] playNext query error, skip FairSing, fallback FIFO');throw new Error('fair_query_error')}
+      const mRes=mR.data||[], qRes=qR.data||[], dRes=dR.data||[];
+      const members=mRes.map(m=>({id:m.user_id,name:m.display_name||m.user_id,active:m.active===true,status:m.active?'active':'left',joined_at:m.joined_at||null}));
+      const queueSnap=qRes.map(q=>({user_id:q.user_id,status:'pending',created_at:q.created_at||null}));
       // records: sung_at 优先用真实唱完时间 finished_at，回退到 created_at（点歌时间）
       // round_no 由后端 _assign_real_rounds 从时间倒序 records 推断真实轮次，前端不再计算
-      const records=(dRes||[]).map(d=>({
+      const records=dRes.map(d=>({
         user_id:d.user_id,
         sung_at:d.finished_at||d.created_at||null,
       }));
