@@ -214,18 +214,23 @@ def _build_stats_from_cloud(members, queue, records, rounds_by_user, scheduled_i
 def _fair_sort_key(item):
     """FairSing 排序键（tuple 比较，从左到右依次优先）。
 
-    纯唱次数优先 —— 完全不看"本轮轮次"，累计唱得少的永远排在前面。
+    用户明确的三级优先级：已唱数量 → 等待时间 → 点歌顺序。
 
     优先级（升序，小 = 先排）：
-    1. is_candidate: 非候选人（正在唱/没歌/已离开）= 排到最后（全局排名展示用）
-    2. total_sings:    累计唱得少的人先 ★ 核心规则，也是唯一的硬排序
-    3. wait_seconds:   同 total_sings 内部，等待久的人先（秒级精度）
-    4. user_id:        稳定序兜底，避免同前面三项完全相同时抖动
+    1. is_candidate:       非候选人（正在唱/没歌/已离开）= 排到最后（全局排名展示用）
+    2. total_sings:        ★ 核心：累计唱得少的人先
+    3. wait_seconds:       同唱次量级里，等待久的人先（唱完清零重算锚点）
+    4. earliest_pending_at: 同等待时间里，**谁先点歌谁先**（点歌顺序，ISO 时间升序；None=没歌排最后）
+    5. user_id:            稳定序兜底，避免同前面全相同时抖动
     """
+    # earliest_pending_at 是 ISO 时间字符串，可直接比较大小（早入队 < 晚入队）
+    # None（没有待唱歌）→ 用 "~" 兜底（ASCII 码最大，排到最后）
+    pending = item.get("earliest_pending_at") or "~"
     return (
         0 if item.get("is_candidate") else 1,
         item["total_sings"],
         -item.get("wait_seconds", item.get("wait_minutes", 0) * 60),
+        pending,
         item["user_id"],
     )
 
@@ -238,11 +243,17 @@ def _explain(candidate, candidates):
     same_level = [c for c in candidates if c["total_sings"] == candidate["total_sings"]]
     max_wait = max(c["wait_seconds"] for c in same_level) if same_level else 0
     if candidate["wait_seconds"] == max_wait and len(same_level) > 1:
-        # 区分等待起点：有待唱歌时从入队时间算，没有待唱时回退到上次唱完/入房时间
         if candidate.get("earliest_pending_at"):
             parts.append(f"同次数里最早入队的歌等了 {candidate['wait_seconds']} 秒")
         else:
             parts.append(f"同次数里等待最久（{candidate['wait_seconds']} 秒）")
+    # 第三层 tiebreaker：点歌顺序
+    if len(parts) <= 1 and candidate.get("earliest_pending_at") and len(same_level) > 1:
+        same_wait = [c for c in same_level if c["wait_seconds"] == candidate["wait_seconds"]]
+        if len(same_wait) > 1:
+            pending_times = [c.get("earliest_pending_at") or "~" for c in same_wait]
+            if candidate.get("earliest_pending_at") == min(pending_times):
+                parts.append("同等待时间里点歌最早")
     if candidate.get("is_scheduled"):
         parts.append("正在唱或已被标记为下一位")
     return "，".join(parts) if parts else "按稳定顺序排到队首"
@@ -317,14 +328,34 @@ def _build_demo_steps(all_stats, candidates, skipped, top):
         })
         current = group2_pass
 
-    # 规则 3 已移除：不再区分"本轮是否已唱"，累计唱次数是唯一硬排序
+    # Step 5: 规则 3 — 点歌顺序优先（同等待时间里谁先点歌谁先）
+    if len(current) > 1:
+        # 有人没有待唱歌 →排到最后（用 "~" 兜底）
+        def _pending_key(c):
+            return c.get("earliest_pending_at") or "~"
+        min_pending = min(_pending_key(c) for c in current)
+        # "~" 表示没有待唱歌，不能作为"最早点歌"胜出
+        if min_pending != "~":
+            group3_pass = [c for c in current if _pending_key(c) == min_pending]
+            group3_elim = [c for c in current if _pending_key(c) != min_pending]
+            if group3_pass and group3_elim:
+                steps.append({
+                    "step": 5,
+                    "title": "规则 3 · 点歌顺序优先",
+                    "desc": f"最早点歌的时间 {min_pending[:19].replace('T',' ')} → 通过；{len(group3_elim)} 人点歌较晚淘汰",
+                    "type": "rule",
+                    "rule_text": "earliest_pending_at 升序（早入队先）",
+                    "pass": [c["name"] for c in group3_pass],
+                    "elim": [c["name"] for c in group3_elim],
+                })
+                current = group3_pass
 
-    # Step 5: 结论
+    # Step 6: 结论
     top_final = current[0] if current else top
     steps.append({
-        "step": 5,
+        "step": 6,
         "title": "✓ 下一位",
-        "desc": f"经过比较，{top_final['name']} 胜出，获得下一次演唱机会",
+        "desc": f"经过三级优先级比较（已唱次数 → 等待时间 → 点歌顺序），{top_final['name']} 胜出，获得下一次演唱机会",
         "type": "result",
         "winner": top_final["name"],
         "reason": top_final.get("reason", ""),
