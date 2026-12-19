@@ -474,23 +474,6 @@
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/a0/b8/eea0b831-79fe-7cae-6b82-930121496da3/6923672258729.jpg/100x100bb.jpg"
   },
   {
-    "id": 29,
-    "title": "素颜",
-    "artist": "许嵩",
-    "language": "中文",
-    "genre": "对唱",
-    "difficulty": 2,
-    "duration": 230,
-    "tags": [
-      "对唱",
-      "青春"
-    ],
-    "year": 2010,
-    "popularity": 84,
-    "preview_url": "/audio/suyan_xusong.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/9d/60/35/9d6035f7-2df6-6e8c-22e1-90009f7bb354/cover.jpg/100x100bb.jpg"
-  },
-  {
     "id": 30,
     "title": "泡沫",
     "artist": "邓紫棋",
