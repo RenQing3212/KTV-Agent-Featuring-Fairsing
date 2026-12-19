@@ -87,12 +87,25 @@ def chat():
         )
         result = svc.chat(text, cloud_toolset=tools)
         intents = drain_intents(tools)
+        # steps 里可能有 AgentToolExecutionError 等不可序列化对象，全部 str() 化
+        safe_steps = []
+        try:
+            for s in (result.steps or []):
+                safe_steps.append({
+                    "title": str(s.get("title", "") or "")[:120],
+                    "content": str(s.get("content", "") or "")[:200],
+                    "observation": str(s.get("observation", "") or "")[:300],
+                    "final": bool(s.get("final", False)),
+                    "error": str(s.get("error", "") or "")[:200],
+                })
+        except Exception:
+            safe_steps = []
         return jsonify({
             "ok": result.mode != "error",
-            "answer": result.answer,
-            "steps": result.steps,
+            "answer": str(result.answer or "")[:500],
+            "steps": safe_steps,
             "mode": result.mode,
-            "error": result.error,
+            "error": str(result.error or "")[:300],
             "sub_agents": svc.use_sub_agents,
             "data_source": "cloud",
             "intents": intents,
