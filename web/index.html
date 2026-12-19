@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!doctype html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a0e">
@@ -1511,11 +1511,15 @@ function renderPeople(members){
 function _cleanMsg(msg){return String(msg||'').replace(/\|t=[^|]*(\|pos=[\d.]+)?$/,'')}
 function renderEvents(events){
   const box=$('#room-activity');if(!box)return;
-  const visible=(events||[]);
+  // 动态列表也过滤掉 heartbeat，否则每 5 秒刷一条"在唱"记录刷屏
+  const visible=(events||[]).filter(e=>e.kind!=='heartbeat');
   const list=visible.slice().reverse();
   box.innerHTML=list.length?list.map(e=>`<div style="padding:4px 0">${esc(_cleanMsg(e.message))} <span style="color:#6f6874;font-size:9px">${new Date(e.created_at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''):'暂无动态';
-  const fresh=(events||[]).filter(e=>e.id>EVENT_LAST_ID);
-  if(fresh.length){fresh.forEach(e=>toast(_cleanMsg(e.message),e.kind==='play'||e.kind==='pause'?2000:1500));EVENT_LAST_ID=Math.max(EVENT_LAST_ID,...(events||[]).map(e=>e.id))}
+  // ★ heartbeat 事件只用于 syncRemotePlayControl 同步进度，绝不 toast——否则每 5 秒弹一次"XX 在唱「歌」"
+  const fresh=(events||[]).filter(e=>e.id>EVENT_LAST_ID&&e.kind!=='heartbeat');
+  fresh.forEach(e=>toast(_cleanMsg(e.message),e.kind==='play'||e.kind==='pause'?2000:1500));
+  // EVENT_LAST_ID 必须用全部事件（含 heartbeat）的最大 id 推进，否则卡在旧 id 上重复处理
+  if((events||[]).length)EVENT_LAST_ID=Math.max(EVENT_LAST_ID,...(events||[]).map(e=>e.id));
   // 跨设备播放/暂停/切歌同步 — 但只处理远程操作，不自动远程播放（浏览器限制）
   syncRemotePlayControl(events||[]);
 }
@@ -1765,7 +1769,7 @@ function startRoomPolling(){
         const t=new Date().toISOString();
         _db(cloud.database.from('ktv_room_events').insert({
           room_code:CURRENT_ROOM.code,user_id:CURRENT_UID,kind:'heartbeat',
-          message:nm+' 在「'+songTitle+'」|t='+t+'|pos='+pos
+          message:nm+' 在唱「'+songTitle+'」|t='+t+'|pos='+pos
         })).catch(()=>{}); // heartbeat 失败不影响主流程
       }
     },5000);
