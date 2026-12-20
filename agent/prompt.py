@@ -82,11 +82,11 @@ def _build_catalog_summary() -> str:
     if top_genres:
         lines.append(f"主要风格：{'、'.join(top_genres)}")
     lines.append("")
-    lines.append("重点歌手及其曲目（≥3 首）：")
-    # 按歌手排序：数量从多到少
-    for artist, cnt in artist_cnt.most_common(60):
+    lines.append("重点歌手及代表曲目：")
+    # 只列 Top 30，每人 5 首，控制 prompt 长度
+    for artist, cnt in artist_cnt.most_common(30):
         if cnt >= 2:
-            titles = [s["title"] for s in _songs if artist in str(s.get("artist", "") or "")][:8]
+            titles = [s["title"] for s in _songs if artist in str(s.get("artist", "") or "")][:5]
             lines.append(f"- {artist}({cnt}首): {'、'.join(titles)}")
 
     # 动态缺失提醒：检测常见 KTV 歌手哪些不在曲库里
