@@ -17,12 +17,8 @@ DB_PATH = ROOT / "data" / "ktv.db"
 WEB_PATH = ROOT / "web" / "songs_data.js"
 APP_PATH = ROOT / "app.py"
 
-# 3 首队列歌曲：补 iTunes 原唱试听（已验证 HTTP 200）
+# 队列歌曲：补 iTunes 原唱试听（已验证 HTTP 200）
 PATCH_PREVIEWS = {
-    "小幸运": {
-        "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/c4/06/87c40661-1f9e-83ce-261f-dadd787ec9b9/mzaf_14843794054582554985.plus.aac.p.m4a",
-        "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/8f/2c/8a/8f2c8a70-1f6b-4d8c-9c8f-2b3a5c8f0f1f/600x600.jpg",
-    },
     "告白气球": {
         "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/ec/91/17ec9102-75b9-aafb-c8b2-18b8938f8cf5/mzaf_10202833977558571235.plus.aac.p.m4a",
     },
