@@ -55,6 +55,11 @@ def health():
     })
 
 
+# 模块级 Agent 缓存：key = f"{room}:{user}"
+# 保持对话记忆（smolagents 的 agent.memory.steps 跨请求复用）
+_AGENT_CACHE: dict = {}
+
+
 @app.route("/chat", methods=["POST"])
 def chat():
     try:
@@ -75,16 +80,26 @@ def chat():
     from agent.cloud_tools import build_cloud_tools, drain_intents
     from agent.ktv_agent import KTVAgentService
     tools = build_cloud_tools(queue)
+
+    cache_key = f"{room}:{user}"
     try:
-        # 请求级实例：每次新建，无跨请求状态，彻底避免多用户/多请求串线
-        svc = KTVAgentService(
-            room_id=room,
-            current_user=user,
-            prefer_llm=True,
-            max_steps=8,
-            use_sub_agents=True,
-            cloud_mode=True,
-        )
+        # 从缓存拿 service，保持对话记忆；同一用户不同 room 各自独立
+        svc = _AGENT_CACHE.get(cache_key)
+        if svc is None:
+            svc = KTVAgentService(
+                room_id=room,
+                current_user=user,
+                prefer_llm=True,
+                max_steps=8,
+                use_sub_agents=True,
+                cloud_mode=True,
+            )
+            _AGENT_CACHE[cache_key] = svc
+            print(f"[chat] cache_miss {cache_key} agent_mode={svc.mode}", flush=True)
+        else:
+            svc.room_id = room
+            svc.current_user = user
+            print(f"[chat] cache_hit {cache_key} agent_mode={svc.mode}", flush=True)
         result = svc.chat(text, cloud_toolset=tools)
         intents = drain_intents(tools)
         # steps 里可能有 AgentToolExecutionError 等不可序列化对象，全部 str() 化
