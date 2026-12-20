@@ -302,37 +302,11 @@ class KTVAgentService:
     # ------------------------------------------------------------ 对外
 
     def chat(self, text: str, cloud_toolset: dict | None = None) -> ChatResult:
-        # 非云端路径：用 self._agent 实例（可跨请求保持记忆）
-        if not self.cloud_mode:
-            if self._agent is not None:
-                try:
-                    answer = self._agent.run(build_task_prompt(text))
-                    return ChatResult(
-                        answer=str(answer),
-                        steps=extract_steps(self._agent),
-                        mode="llm",
-                    )
-                except Exception as exc:
-                    result = self._offline.run(text) if self._offline else {"answer": f"AI 不可用：{exc}", "steps": []}
-                    return ChatResult(
-                        answer=result.get("answer", ""),
-                        steps=result.get("steps", []),
-                        mode="offline",
-                        error=str(exc)[:200],
-                    )
-            result = self._offline.run(text) if self._offline else {"answer": "AI 不可用", "steps": []}
-            return ChatResult(
-                answer=result.get("answer", ""),
-                steps=result.get("steps", []),
-                mode="offline",
-                error=self.init_error,
-            )
-
-        # 云端路径：优先复用已缓存的 agent 实例（保持对话记忆）
-        if self._agent is None:
-            # 第一次：build_agent 并缓存
+        if self.cloud_mode and cloud_toolset:
+            # 每次新建 agent，避免跨请求复用导致 jinja/版本兼容问题
+            # 对话记忆由外层（wsgi.py）通过 prompt 注入
             try:
-                self._agent = build_agent(
+                agent = build_agent(
                     self.room_id,
                     self.current_user,
                     self.max_steps,
@@ -340,39 +314,34 @@ class KTVAgentService:
                     cloud_mode=True,
                     cloud_toolset=cloud_toolset,
                 )
-                self.mode = "llm"
+                answer = agent.run(build_task_prompt(text))
+                return ChatResult(answer=str(answer), steps=extract_steps(agent), mode="llm")
             except Exception as exc:
                 return ChatResult(
                     answer=f"AI 暂时无法处理：{exc}",
                     mode="error",
-                    error=f"LLM 初始化失败：{exc}",
+                    error=f"LLM 调用失败：{exc}",
                 )
-        else:
-            # 缓存命中：更新 sub_agents 里的 tools（因为 queue 快照每次不同）
-            if self.use_sub_agents and cloud_toolset:
-                managed_list = build_specialist_agents(
-                    self._agent.model,
-                    self.room_id,
-                    cloud_mode=True,
-                    cloud_toolset=cloud_toolset,
-                )
-                # smolagents 期望 dict: {agent_name: agent_instance}
-                self._agent.managed_agents = {a.name: a for a in managed_list}
 
-        try:
-            # 用已缓存的 agent（memory.steps 跨请求积累）
-            answer = self._agent.run(build_task_prompt(text))
-            return ChatResult(
-                answer=str(answer),
-                steps=extract_steps(self._agent),
-                mode="llm",
-            )
-        except Exception as exc:
-            return ChatResult(
-                answer=f"AI 暂时无法处理：{exc}",
-                mode="error",
-                error=f"LLM 调用失败：{exc}",
-            )
+        if self._agent is not None:
+            try:
+                answer = self._agent.run(build_task_prompt(text))
+                return ChatResult(answer=str(answer), steps=extract_steps(self._agent), mode="llm")
+            except Exception as exc:
+                result = self._offline.run(text) if self._offline else {"answer": f"AI 不可用：{exc}", "steps": []}
+                return ChatResult(
+                    answer=result.get("answer", ""),
+                    steps=result.get("steps", []),
+                    mode="offline",
+                    error=str(exc)[:200],
+                )
+        result = self._offline.run(text) if self._offline else {"answer": "AI 不可用", "steps": []}
+        return ChatResult(
+            answer=result.get("answer", ""),
+            steps=result.get("steps", []),
+            mode="offline",
+            error=self.init_error,
+        )
 
     def reset(self) -> None:
         """清空对话记忆，但保留数据库里的业务状态。"""

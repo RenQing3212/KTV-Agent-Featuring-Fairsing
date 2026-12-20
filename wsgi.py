@@ -55,9 +55,30 @@ def health():
     })
 
 
-# 模块级 Agent 缓存：key = f"{room}:{user}"
-# 保持对话记忆（smolagents 的 agent.memory.steps 跨请求复用）
-_AGENT_CACHE: dict = {}
+# 对话历史缓存：key = f"{room}:{user}"，value = list[{"q": ..., "a": ...}]
+# 不靠 smolagents 的 agent.memory（太脆弱，版本一变属性就炸），
+# 改用 prompt 注入历史文本，稳定跨版本。
+_CHAT_HISTORY: dict[str, list[dict]] = {}
+_MAX_HISTORY_TURNS = 6  # 最多保留 6 轮对话（12 条）
+
+
+def _make_history_prompt(cache_key: str) -> str:
+    """把历史对话拼成文本注入 prompt，让 LLM 有短期记忆。"""
+    hist = _CHAT_HISTORY.get(cache_key, [])
+    if not hist:
+        return ""
+    lines = ["以下是用户之前的对话历史，请参考："]
+    for i, turn in enumerate(hist):
+        lines.append(f"  [{i+1}] 用户: {turn.get('q', '')[:120]}")
+        lines.append(f"      AI:   {turn.get('a', '')[:200]}")
+    lines.append("（请基于上述历史，结合当前用户最新的问题来回答）")
+    return "\n".join(lines)
+
+
+def _trim_history(cache_key: str):
+    hist = _CHAT_HISTORY.get(cache_key, [])
+    if len(hist) > _MAX_HISTORY_TURNS:
+        _CHAT_HISTORY[cache_key] = hist[-_MAX_HISTORY_TURNS:]
 
 
 @app.route("/chat", methods=["POST"])
@@ -75,34 +96,35 @@ def chat():
     user = str(data.get("user") or _DEFAULT_USER).strip()
     queue = data.get("queue") if isinstance(data.get("queue"), list) else []
 
-    print(f"[chat] room={room} user={user} queue={len(queue)} text={text[:60]}", flush=True)
+    cache_key = f"{room}:{user}"
+    print(f"[chat] room={room} user={user} queue={len(queue)} text={text[:60]} hist={len(_CHAT_HISTORY.get(cache_key, []))}", flush=True)
 
     from agent.cloud_tools import build_cloud_tools, drain_intents
     from agent.ktv_agent import KTVAgentService
     tools = build_cloud_tools(queue)
 
-    cache_key = f"{room}:{user}"
+    # 把历史拼进 prompt，让本次 chat 有上下文记忆
+    history_prompt = _make_history_prompt(cache_key)
+    actual_text = (f"{history_prompt}\n\n当前用户说：{text}") if history_prompt else text
+
     try:
-        # 从缓存拿 service，保持对话记忆；同一用户不同 room 各自独立
-        svc = _AGENT_CACHE.get(cache_key)
-        if svc is None:
-            svc = KTVAgentService(
-                room_id=room,
-                current_user=user,
-                prefer_llm=True,
-                max_steps=8,
-                use_sub_agents=True,
-                cloud_mode=True,
-            )
-            _AGENT_CACHE[cache_key] = svc
-            print(f"[chat] cache_miss {cache_key} agent_mode={svc.mode}", flush=True)
-        else:
-            svc.room_id = room
-            svc.current_user = user
-            print(f"[chat] cache_hit {cache_key} agent_mode={svc.mode}", flush=True)
-        result = svc.chat(text, cloud_toolset=tools)
+        svc = KTVAgentService(
+            room_id=room,
+            current_user=user,
+            prefer_llm=True,
+            max_steps=8,
+            use_sub_agents=True,
+            cloud_mode=True,
+        )
+        result = svc.chat(actual_text, cloud_toolset=tools)
         intents = drain_intents(tools)
-        # steps 里可能有 AgentToolExecutionError 等不可序列化对象，全部 str() 化
+
+        # 记录本轮对话到历史缓存
+        if result.mode != "error":
+            _CHAT_HISTORY.setdefault(cache_key, []).append({"q": text, "a": str(result.answer or "")})
+            _trim_history(cache_key)
+
+        # steps 里可能有不可序列化对象，全部 str() 化
         safe_steps = []
         try:
             for s in (result.steps or []):
@@ -126,6 +148,8 @@ def chat():
             "intents": intents,
         })
     except Exception as exc:
+        import traceback
+        traceback.print_exc()
         return jsonify({"ok": False, "error": str(exc), "intents": []}), 500
     finally:
         drain_intents(tools)
