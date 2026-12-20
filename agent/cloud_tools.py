@@ -155,7 +155,9 @@ class RecommendSongsTool(_CtxTool):
 class AddSongsTool(_CtxTool):
     name = "cloud_add_songs"
     description = (
-        "把一到多首歌加入当前房间的云端点歌队列。用户说点歌/加进队列/推荐并点歌时调用。"
+        "把一到多首歌加入当前房间的云端点歌队列。"
+        "⚠️ 调用前必须先调用 cloud_search_songs 或 cloud_recommend_songs 确认这些歌确实在曲库里！"
+        "绝不能凭空编造歌名——本地曲库查不到的歌加不进去。"
         "歌名之间用顿号或逗号分隔。"
     )
     inputs = {
@@ -167,7 +169,39 @@ class AddSongsTool(_CtxTool):
         titles = _split_titles(song_titles)
         if not titles:
             return _dumps({"ok": False, "message": "没有识别到歌名。"})
-        return self._emit("add", titles=titles, singer=str(singer or "").strip())
+        # 曲库存在性校验：确保每首都在本地曲库里（防止 LLM 幻觉）
+        import json as _json
+        from pathlib import Path as _Path
+        try:
+            _songs_path = _Path(__file__).resolve().parent.parent / "data" / "songs.json"
+            with open(_songs_path, "r", encoding="utf-8") as _f:
+                all_songs = _json.load(_f)
+            title_set = {s.get("title") for s in all_songs}
+        except Exception as _exc:
+            return _dumps({"ok": False, "message": f"曲库文件读取失败：{_exc}"})
+        missing = []
+        existing = []
+        for t in titles:
+            if t in title_set:
+                existing.append(t)
+            else:
+                # 再试模糊匹配（子串包含）
+                found = False
+                for s in all_songs:
+                    st = str(s.get("title", ""))
+                    if st and (t in st or st in t):
+                        existing.append(st)
+                        found = True
+                        break
+                if not found:
+                    missing.append(t)
+        if missing:
+            return _dumps({
+                "ok": False,
+                "message": f"以下歌曲在曲库中不存在：{missing}。请先调用 cloud_search_songs 查曲库后再点，不能凭空点歌。",
+                "existing_ok": existing,
+            })
+        return self._emit("add", titles=existing, singer=str(singer or "").strip())
 
 
 class RemoveSongTool(_CtxTool):
