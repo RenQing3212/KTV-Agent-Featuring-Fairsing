@@ -14,7 +14,12 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 86,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/d5/04/55d50488-e60c-4297-2da6-cd9ebd924b91/mzaf_13948765356972938566.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ac/26/c6/ac26c690-047f-4058-bdb7-4383431b1693/dj.hlocweys.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ac/26/c6/ac26c690-047f-4058-bdb7-4383431b1693/dj.hlocweys.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "id": 2,
@@ -31,7 +36,11 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 90,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d3/7c/c4/d37cc4d4-2bc0-b205-c453-e3290a682d93/mzaf_3541493926237256260.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7e/e8/ac/7ee8ac29-c347-71cb-0a8a-6d841ee385b3/6976364784969.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7e/e8/ac/7ee8ac29-c347-71cb-0a8a-6d841ee385b3/6976364784969.jpg/600x600.jpg",
+    "playlists": [
+      "folk",
+      "chill"
+    ]
   },
   {
     "id": 3,
@@ -48,7 +57,11 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 87,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/27/bd/2c27bdb9-cfed-0c51-33c7-c92b1bfd4f87/mzaf_14472512472316297311.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/86/80/48/86804834-eb90-62a1-2170-cd96f9963cac/4711099729722.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/86/80/48/86804834-eb90-62a1-2170-cd96f9963cac/4711099729722.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "id": 4,
@@ -65,7 +78,11 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 91,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/6a/0d/cd6a0d51-bc88-01dc-f3ab-acc7e315f84b/mzaf_12382882328959368849.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e8/d1/46/e8d146b6-de00-8135-9eca-e9123635a4a9/mzm.vcrwixfk.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e8/d1/46/e8d146b6-de00-8135-9eca-e9123635a4a9/mzm.vcrwixfk.jpg/600x600.jpg",
+    "playlists": [
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "id": 5,
@@ -81,7 +98,10 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 87,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/b0/aa/dab0aa94-232a-f117-05f3-6caf47fb8bd8/mzaf_2727837089015674077.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/75/9b/8f/759b8ff0-6b6c-95fc-7242-46d50b5321ea/8718857320623.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/75/9b/8f/759b8ff0-6b6c-95fc-7242-46d50b5321ea/8718857320623.jpg/100x100bb.jpg",
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "id": 6,
@@ -99,7 +119,11 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/d8/da/afd8daa7-b2aa-fb44-b4e0-258ad25187f5/mzaf_18323630198043973445.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/1b/63/9e/1b639e5b-f8ca-a6e1-8612-6396bc9ff0eb/4711448407424.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/1b/63/9e/1b639e5b-f8ca-a6e1-8612-6396bc9ff0eb/4711448407424.jpg/100x100bb.jpg",
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "id": 7,
@@ -116,7 +140,12 @@ window.SONGS_DATA = [
     "year": 2000,
     "popularity": 89,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/c1/f9/58c1f9e5-bf0e-135b-2c98-971de9b0ab35/mzaf_215617786302938193.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/55/d7/93/55d793f9-1cbd-51d2-780a-b14b085111d0/4710149701770_cover.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/55/d7/93/55d793f9-1cbd-51d2-780a-b14b085111d0/4710149701770_cover.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "id": 8,
@@ -132,7 +161,10 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 80,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/26/85/98/2685987a-9ac4-cad3-2133-b1588bff438a/mzaf_10958542751147374391.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/32/f9/ef/32f9ef49-d207-05a7-c755-2eecf8c006ef/cover.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/32/f9/ef/32f9ef49-d207-05a7-c755-2eecf8c006ef/cover.jpg/600x600.jpg",
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "id": 9,
@@ -149,7 +181,10 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 92,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e1/d4/b7/e1d4b718-d0ae-6f0c-e9f7-94dea41e8369/mzaf_4864308834015285864.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/52/d4/c9/52d4c9a9-dc3c-0579-9acb-1ff19da979b9/4894859022513.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/52/d4/c9/52d4c9a9-dc3c-0579-9acb-1ff19da979b9/4894859022513.jpg/100x100bb.jpg",
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "id": 10,
@@ -166,7 +201,11 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 87,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/32/71/ef/3271efcb-f1f6-60de-7375-9e772b04c4ba/mzaf_18092005098263654291.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/07/77/8f/07778f0f-21ac-42e4-da36-d0838b8bcd33/cover.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/07/77/8f/07778f0f-21ac-42e4-da36-d0838b8bcd33/cover.jpg/100x100bb.jpg",
+    "playlists": [
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "id": 11,
@@ -183,7 +222,11 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 91,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/a3/c3/58a3c34b-22fa-2a0a-f242-7337ddbf3a18/mzaf_18262480501306858777.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dc/85/ab/dc85ab94-26c9-5f50-3c89-d9a95b22ca1c/2910029.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dc/85/ab/dc85ab94-26c9-5f50-3c89-d9a95b22ca1c/2910029.jpg/600x600.jpg",
+    "playlists": [
+      "rock",
+      "chill"
+    ]
   },
   {
     "id": 12,
@@ -200,7 +243,11 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 88,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f5/e8/e5/f5e8e53a-5a00-13b5-e747-2acb14725e35/mzaf_9072085135293404757.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/63/fe/7563feeb-695f-371f-c203-1a1f79bf27d9/4894972712285.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/63/fe/7563feeb-695f-371f-c203-1a1f79bf27d9/4894972712285.jpg/100x100bb.jpg",
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "id": 13,
@@ -218,7 +265,13 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/e0/18/2be01806-30b4-7c8b-dd5b-d93f485aafef/mzaf_149015777681225583.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/9f/6d/62/9f6d62cd-c6fd-1037-fe9b-df8d6d752a3c/dj.isfwsfsf.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/9f/6d/62/9f6d62cd-c6fd-1037-fe9b-df8d6d752a3c/dj.isfwsfsf.jpg/600x600.jpg",
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "id": 14,
@@ -234,7 +287,10 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 88,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/ad/69/f1/ad69f1f5-c2e0-610e-eefb-11fd85ed4f3e/mzaf_5318122932803639713.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4d/a4/09/4da40952-9a16-0ba5-d3ff-6622821de224/4894859301410.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4d/a4/09/4da40952-9a16-0ba5-d3ff-6622821de224/4894859301410.jpg/100x100bb.jpg",
+    "playlists": [
+      "heartbreak"
+    ]
   },
   {
     "id": 15,
@@ -251,7 +307,13 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 89,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/51/72/6a5172d3-991f-9544-1a71-184ff41949e4/mzaf_15802155456759483299.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ad/a5/84/ada5846a-1c4a-1dea-e155-44800eb702a1/BD0007-_-.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ad/a5/84/ada5846a-1c4a-1dea-e155-44800eb702a1/BD0007-_-.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "id": 16,
@@ -268,7 +330,11 @@ window.SONGS_DATA = [
     "year": 2014,
     "popularity": 92,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/19/3f/c5193f32-615a-db89-29ae-28b67035ecf5/mzaf_14264476800131433849.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/63/f8/5f/63f85f7c-62f3-9501-2744-9cca6697ee18/cover.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/63/f8/5f/63f85f7c-62f3-9501-2744-9cca6697ee18/cover.jpg/600x600.jpg",
+    "playlists": [
+      "folk",
+      "chill"
+    ]
   },
   {
     "id": 17,
@@ -284,7 +350,10 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 82,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/93/30/04933084-2678-1cc0-8ccd-5657db7335a0/mzaf_16105607191223810445.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/62/d1/b5/62d1b511-a0f3-268a-2686-907f78af28c7/6976364784945.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/62/d1/b5/62d1b511-a0f3-268a-2686-907f78af28c7/6976364784945.jpg/600x600.jpg",
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "id": 18,
@@ -301,7 +370,10 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 85,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/57/eb/2c57eb2f-06a5-bd8d-fe2b-0d381e791554/mzaf_2577685219624582476.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/eb/94/31/eb9431a3-8e83-765b-79c2-b1c8b30422eb/dj.iygachdx.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/eb/94/31/eb9431a3-8e83-765b-79c2-b1c8b30422eb/dj.iygachdx.jpg/100x100bb.jpg",
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "id": 19,
@@ -317,7 +389,11 @@ window.SONGS_DATA = [
     "year": 1999,
     "popularity": 86,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/35/f6/9d35f6e1-cd9a-8fe0-ecf7-3431eb812b43/mzaf_14002068372832305000.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/28/94/e0/2894e08b-05bc-d63c-23ee-4b7e834fb5f2/fengmian.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/28/94/e0/2894e08b-05bc-d63c-23ee-4b7e834fb5f2/fengmian.jpg/600x600.jpg",
+    "playlists": [
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "id": 20,
@@ -333,7 +409,11 @@ window.SONGS_DATA = [
     "year": 2001,
     "popularity": 82,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/4c/4c/f24c4c6d-0fa0-ee41-bb99-24444f3aef43/mzaf_17786016249081459504.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/ac/14/57/ac1457a0-cf3f-b98b-0b44-5d709337c8fd/dj.ggesgrit.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/ac/14/57/ac1457a0-cf3f-b98b-0b44-5d709337c8fd/dj.ggesgrit.jpg/600x600.jpg",
+    "playlists": [
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "id": 21,
@@ -351,7 +431,11 @@ window.SONGS_DATA = [
     "year": 2003,
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/d0/e7/20d0e7db-9c12-795a-d738-2fc3dde4ac9a/mzaf_10317517925583301645.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/45/8a/e4/458ae484-dc8b-5683-ce04-8d2948346462/JAY.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/45/8a/e4/458ae484-dc8b-5683-ce04-8d2948346462/JAY.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "id": 22,
@@ -369,7 +453,8 @@ window.SONGS_DATA = [
     "year": 2009,
     "popularity": 88,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/7d/59/14/7d591468-f0de-03d6-2564-269525159cef/mzaf_17083650620749240203.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/28/1f/65/281f65a0-6675-fbd0-96f3-a2b18d0728af/192508123937.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/28/1f/65/281f65a0-6675-fbd0-96f3-a2b18d0728af/192508123937.jpg/600x600.jpg",
+    "playlists": []
   },
   {
     "id": 23,
@@ -386,7 +471,12 @@ window.SONGS_DATA = [
     "year": 1988,
     "popularity": 92,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/07/7a/8e/077a8ebf-0a2a-2714-ec83-355e008c3baa/mzaf_160570629981052943.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/95/73/fe957371-e8c8-acd2-f711-e7dd26274e77/08UMGIM02297.rgb.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/95/73/fe957371-e8c8-acd2-f711-e7dd26274e77/08UMGIM02297.rgb.jpg/600x600.jpg",
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "id": 24,
@@ -402,7 +492,12 @@ window.SONGS_DATA = [
     "year": 1995,
     "popularity": 84,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/66/27/cf662794-1b13-ad0d-7d15-57e54a4ec995/mzaf_17387055934156065220.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/4c/63/dc4c637b-804c-7b37-e8a1-c2a1fd6e053d/06UMGIM62118.rgb.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/4c/63/dc4c637b-804c-7b37-e8a1-c2a1fd6e053d/06UMGIM62118.rgb.jpg/600x600.jpg",
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "id": 25,
@@ -420,7 +515,8 @@ window.SONGS_DATA = [
     "year": 2014,
     "popularity": 83,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/c4/be/08c4be90-30af-94cd-d0d3-5caf4f0fbc47/mzaf_1020545420151198104.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/44/c4/91/44c49127-18f1-cd2e-fdeb-9f7aef2a8a10/4711228314782.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/44/c4/91/44c49127-18f1-cd2e-fdeb-9f7aef2a8a10/4711228314782.jpg/100x100bb.jpg",
+    "playlists": []
   },
   {
     "id": 26,
@@ -437,7 +533,11 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 85,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/85/68/c88568a0-bbd3-40f3-c1ee-84ca0bc9e451/mzaf_3983147718028282654.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/95/7a/a1/957aa172-9511-69d4-9d2f-b6179cb761f9/6942219354632.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/95/7a/a1/957aa172-9511-69d4-9d2f-b6179cb761f9/6942219354632.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "id": 27,
@@ -455,7 +555,12 @@ window.SONGS_DATA = [
     "year": 2003,
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/d1/7f/31d17fc7-c481-1e6a-0c62-89f144485e51/mzaf_5253302025997676411.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/56/e6/66/56e6661d-e570-782f-fbc8-e7b12e38f1a7/EEG3035V1-_-.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/56/e6/66/56e6661d-e570-782f-fbc8-e7b12e38f1a7/EEG3035V1-_-.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "id": 28,
@@ -472,7 +577,8 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 75,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/76/3f/91763f34-6429-5905-9de5-f7f09d2f3715/mzaf_13508753913429420510.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/a0/b8/eea0b831-79fe-7cae-6b82-930121496da3/6923672258729.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/a0/b8/eea0b831-79fe-7cae-6b82-930121496da3/6923672258729.jpg/100x100bb.jpg",
+    "playlists": []
   },
   {
     "id": 29,
@@ -489,7 +595,11 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 89,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2e/a2/6f/2ea26f2e-b3ab-dfda-d594-b288bcc66ea4/mzaf_13800734421504250775.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/81/e6/0881e6e7-a51c-1a5b-bdae-c379f67dce79/887158129650.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/81/e6/0881e6e7-a51c-1a5b-bdae-c379f67dce79/887158129650.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "id": 30,
@@ -506,7 +616,11 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 86,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/94/b8/5294b8b4-08c8-f55c-6423-efd3599c7f6d/mzaf_695899670208623707.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/e9/50/45e950db-4645-afd5-028a-08b31af60a72/8445281417789.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/e9/50/45e950db-4645-afd5-028a-08b31af60a72/8445281417789.jpg/100x100bb.jpg",
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "id": 31,
@@ -523,7 +637,12 @@ window.SONGS_DATA = [
     "year": 2001,
     "popularity": 88,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/c2/35/99c23519-691d-28bd-3263-54ee44ea4b1a/mzaf_16660115524814344678.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a4/f2/f0/a4f2f0d4-cc80-d1a0-7f20-a0cc842a523c/JAY.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a4/f2/f0/a4f2f0d4-cc80-d1a0-7f20-a0cc842a523c/JAY.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "id": 32,
@@ -539,7 +658,10 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 84,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/60/03/526003fa-7c45-175d-7d6c-596edec10b88/mzaf_10341838568266663391.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b3/83/9e/b3839eca-dfc5-9ed5-107d-50f09ea3d597/1400x1400.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b3/83/9e/b3839eca-dfc5-9ed5-107d-50f09ea3d597/1400x1400.jpg/100x100bb.jpg",
+    "playlists": [
+      "heartbreak"
+    ]
   },
   {
     "id": 33,
@@ -556,7 +678,12 @@ window.SONGS_DATA = [
     "year": 2002,
     "popularity": 84,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/20/29/b0202972-f972-816b-fcd0-a00a5ecc356d/mzaf_6532015252834454213.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/83/c1/66/83c1665d-af9a-ae17-769a-8995018e143f/dj.nbokcidv.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/83/c1/66/83c1665d-af9a-ae17-769a-8995018e143f/dj.nbokcidv.jpg/600x600.jpg",
+    "playlists": [
+      "folk",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "id": 34,
@@ -572,7 +699,11 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 85,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/74/a3/fc74a3fd-4428-c7e8-8be4-f57ca071865a/mzaf_16297279503139094632.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/be/f6/69/bef66904-e409-b41f-18d7-02508f586565/cover.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/be/f6/69/bef66904-e409-b41f-18d7-02508f586565/cover.jpg/100x100bb.jpg",
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "id": 35,
@@ -589,7 +720,11 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 85,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/f8/58/10f85860-fbe9-b372-338a-48844d65e969/mzaf_8275780661696818690.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/100x100bb.jpg",
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "id": 36,
@@ -606,7 +741,10 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 78,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/1a/6f/8a1a6f63-2a91-a45d-f3fc-b3d2b470f51a/mzaf_2366262674038736991.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/78/04/4a/78044ab8-5a5b-2d20-7047-7a4b7fe633ca/vewdvs.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/78/04/4a/78044ab8-5a5b-2d20-7047-7a4b7fe633ca/vewdvs.jpg/100x100bb.jpg",
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "id": 37,
@@ -624,7 +762,11 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 92,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/a8/70/09a87081-f79a-beb8-4b6e-7b1da794bb67/mzaf_8921261725966721540.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/94/f6/66/94f6660d-0102-ffbf-40a4-b061e39a3e88/RDSM1292_Cover3000.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/94/f6/66/94f6660d-0102-ffbf-40a4-b061e39a3e88/RDSM1292_Cover3000.jpg/100x100bb.jpg",
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "id": 38,
@@ -640,7 +782,10 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 90,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/e7/ec/c2e7eca3-105e-7520-7260-0597ea1a0c19/mzaf_10344009503917196810.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/25/1b/fb/251bfbc0-4960-ed6e-3ab9-fa92031eafb4/4896004160156.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/25/1b/fb/251bfbc0-4960-ed6e-3ab9-fa92031eafb4/4896004160156.jpg/100x100bb.jpg",
+    "playlists": [
+      "love"
+    ]
   },
   {
     "id": 39,
@@ -656,7 +801,11 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 90,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/2d/72/662d7254-49b7-a34f-dcf8-5a06bd0156eb/mzaf_7144034984817217622.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/44/d3/57/44d35752-0906-6a22-ebc4-32d9553fa0fb/00602517176997.rgb.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/44/d3/57/44d35752-0906-6a22-ebc4-32d9553fa0fb/00602517176997.rgb.jpg/100x100bb.jpg",
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "id": 40,
@@ -673,7 +822,12 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 88,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/ba/2d/4bba2d71-e326-b2d7-ff8b-ab62a183fad7/mzaf_10668710428294815005.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/07/f2/90/mzi.xhevnauo.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/07/f2/90/mzi.xhevnauo.jpg/600x600.jpg",
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "id": 41,
@@ -690,7 +844,10 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 85,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/ec/7e/94ec7e8c-eabe-aa5f-4713-5fa2fbd6e787/mzaf_3927036476130656029.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/83/f5/fe83f556-b1ff-772b-a3c0-578c647c321e/cover.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/83/f5/fe83f556-b1ff-772b-a3c0-578c647c321e/cover.jpg/100x100bb.jpg",
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "id": 42,
@@ -707,7 +864,10 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 82,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/58/05/46580509-be15-b5fc-7e9a-ef4785aedfcd/mzaf_3867125350639186072.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/54/82/56548294-3a27-e236-16c5-c833da8fec97/4896016218364.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/54/82/56548294-3a27-e236-16c5-c833da8fec97/4896016218364.jpg/100x100bb.jpg",
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "id": 43,
@@ -723,7 +883,11 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 90,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/1d/bc/5c1dbc23-bde6-7276-a97b-78f5c325fa59/mzaf_1879729394428684960.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b0/09/04/b009043f-f576-54ce-5b1f-d7896d6933c0/9555150772273.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b0/09/04/b009043f-f576-54ce-5b1f-d7896d6933c0/9555150772273.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "id": 44,
@@ -740,7 +904,12 @@ window.SONGS_DATA = [
     "year": 1989,
     "popularity": 93,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/0b/4c/820b4cb2-b0ef-c8c1-6bb0-12bbb5b04572/mzaf_6554824336477311549.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7c/8f/5f/7c8f5f10-2640-2f0d-589b-89eb7ec19149/00602517391499.rgb.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7c/8f/5f/7c8f5f10-2640-2f0d-589b-89eb7ec19149/00602517391499.rgb.jpg/600x600.jpg",
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "id": 45,
@@ -757,7 +926,13 @@ window.SONGS_DATA = [
     "year": 1990,
     "popularity": 94,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c4/e8/83/c4e8839c-1e21-4c17-496c-8ce4000d1013/mzaf_12918250833159619953.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/68/88/e8/6888e881-8be2-afef-e227-1c12676940bc/00602488995191.rgb.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/68/88/e8/6888e881-8be2-afef-e227-1c12676940bc/00602488995191.rgb.jpg/600x600.jpg",
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "id": 46,
@@ -774,7 +949,10 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 84,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/08/6c/d0/086cd070-486b-a9f8-227d-06e77a9a9520/mzaf_3429118192134308165.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b0/c4/f9/b0c4f9b5-3356-1e1e-1261-bfb14a55d33e/4894859303193.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b0/c4/f9/b0c4f9b5-3356-1e1e-1261-bfb14a55d33e/4894859303193.jpg/100x100bb.jpg",
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "id": 47,
@@ -791,7 +969,11 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 92,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/4e/e2/994ee285-7c0d-73ab-85b7-8d3899a17242/mzaf_12441330510018253101.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/c1/2d/29c12de6-54b4-f549-9d9f-07d8a04221ea/JAY.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/c1/2d/29c12de6-54b4-f549-9d9f-07d8a04221ea/JAY.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "id": 48,
@@ -808,7 +990,11 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 90,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/0a/1f/0d0a1f64-1faa-01a3-6b82-3f71c7f1ad53/mzaf_6171234305789252058.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/9b/98/eb/9b98ebae-69b1-8009-678c-65e94124e0a8/dj.cqtiyqmo.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/9b/98/eb/9b98ebae-69b1-8009-678c-65e94124e0a8/dj.cqtiyqmo.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "id": 49,
@@ -826,7 +1012,11 @@ window.SONGS_DATA = [
     "year": 2000,
     "popularity": 94,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/a6/32/08a632ee-2ca8-bca1-cc55-0b3b5d999f46/mzaf_4593998963674963488.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/35/fd/2e/35fd2ef0-83c1-58dc-924b-553f04fb0104/dj.cozpisse.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/35/fd/2e/35fd2ef0-83c1-58dc-924b-553f04fb0104/dj.cozpisse.jpg/600x600.jpg",
+    "playlists": [
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "id": 50,
@@ -843,7 +1033,11 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 88,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f8/00/4f/f8004f56-28bc-0a75-0b44-24a8784a505c/mzaf_4910132852670479373.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cc/ab/93/ccab9318-c156-d8c2-0261-c02c0c4eea6a/8721056924493.png/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cc/ab/93/ccab9318-c156-d8c2-0261-c02c0c4eea6a/8721056924493.png/100x100bb.jpg",
+    "playlists": [
+      "folk",
+      "heartbreak"
+    ]
   },
   {
     "id": 51,
@@ -859,7 +1053,11 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 86,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1f/ed/09/1fed097b-48e1-7ea3-d85f-219dea272917/mzaf_9755874440014944954.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/27/cb/d6/27cbd6b4-c991-cd95-49e3-b6019462ff97/00602517338845.rgb.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/27/cb/d6/27cbd6b4-c991-cd95-49e3-b6019462ff97/00602517338845.rgb.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "id": 52,
@@ -875,7 +1073,10 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 83,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/21/8e/8d/218e8d1b-3931-7d0a-3700-ecf642bd33be/mzaf_17027698660220435203.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/2c/54/402c5424-5c68-a0b7-d56f-90b5d810c1f9/9787798504262.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/2c/54/402c5424-5c68-a0b7-d56f-90b5d810c1f9/9787798504262.jpg/600x600.jpg",
+    "playlists": [
+      "love"
+    ]
   },
   {
     "id": 53,
@@ -891,7 +1092,8 @@ window.SONGS_DATA = [
     "year": 2010,
     "popularity": 82,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/81/15/5c811591-a13a-49c5-2a49-d8aef294e247/mzaf_5510618011388698692.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ef/58/fa/ef58faad-6d08-c23d-57e1-568127afec9a/192508123968.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ef/58/fa/ef58faad-6d08-c23d-57e1-568127afec9a/192508123968.jpg/600x600.jpg",
+    "playlists": []
   },
   {
     "id": 54,
@@ -908,7 +1110,12 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 90,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/49/d9/63/49d96370-e197-5629-b8bb-bdd954c1b576/mzaf_217123187122990137.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9e/35/ad/9e35ad1e-749e-75b6-0539-1e80cea1817b/JAY11.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9e/35/ad/9e35ad1e-749e-75b6-0539-1e80cea1817b/JAY11.jpg/100x100bb.jpg",
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "id": 55,
@@ -924,7 +1131,11 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 88,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/f7/ab/6cf7abbe-2b94-1bac-dd90-8fdbd8a51c3a/mzaf_5544757279086363739.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/27/cb/d6/27cbd6b4-c991-cd95-49e3-b6019462ff97/00602517338845.rgb.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/27/cb/d6/27cbd6b4-c991-cd95-49e3-b6019462ff97/00602517338845.rgb.jpg/600x600.jpg",
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "id": 56,
@@ -941,7 +1152,10 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/15/ff/3a15ff0b-ee24-a863-db04-8a489be66397/mzaf_1259240667288251806.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/600x600.jpg",
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "id": 57,
@@ -958,7 +1172,11 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 93,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/ec/91/17ec9102-75b9-aafb-c8b2-18b8938f8cf5/mzaf_10202833977558571235.plus.aac.p.m4a",
-    "artwork_url": ""
+    "artwork_url": "",
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "id": 58,
@@ -974,7 +1192,11 @@ window.SONGS_DATA = [
     "year": 2000,
     "popularity": 86,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/9a/d9/2a9ad927-23fb-22cb-6b4c-3b3b71b1a88c/mzaf_13780998646913755556.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/af/c2/33/afc233f6-d570-8f22-0a91-14a3e289a30d/dj.uhlsejtl.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/af/c2/33/afc233f6-d570-8f22-0a91-14a3e289a30d/dj.uhlsejtl.jpg/600x600.jpg",
+    "playlists": [
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "id": 59,
@@ -991,7 +1213,11 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 90,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/aa/a2/80aaa2ca-171a-b74b-72de-81fcc8cdec0f/mzaf_2062386005950218021.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/fd/ba/9e/fdba9e89-6336-d3e4-ee00-94184f9a5c2c/BD0016-_-.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/fd/ba/9e/fdba9e89-6336-d3e4-ee00-94184f9a5c2c/BD0016-_-.jpg/600x600.jpg",
+    "playlists": [
+      "rock",
+      "heartbreak"
+    ]
   },
   {
     "id": 60,
@@ -1008,7 +1234,12 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 88,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/21/92/b821925f-59dc-4b4c-33e5-968b8be78dec/mzaf_6750336354706644756.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c3/03/72/c30372e2-43f3-caaa-b2d3-929dc645a7be/10UMGIM30121.rgb.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c3/03/72/c30372e2-43f3-caaa-b2d3-929dc645a7be/10UMGIM30121.rgb.jpg/100x100bb.jpg",
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "id": 61,
@@ -1025,7 +1256,10 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 85,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/c5/fc/eac5fc80-1351-3542-c910-178f674893e4/mzaf_5029410353041206536.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8a/77/96/8a7796c1-9ad8-5ca5-be91-590ec8aed9d7/4896010031150.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8a/77/96/8a7796c1-9ad8-5ca5-be91-590ec8aed9d7/4896010031150.jpg/100x100bb.jpg",
+    "playlists": [
+      "love"
+    ]
   },
   {
     "id": 62,
@@ -1042,7 +1276,12 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 91,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/db/ce/12dbce07-47bc-dc49-05d7-eab7e057af57/mzaf_3837636671161943771.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/bf/c1/93/bfc19337-d44e-9bbc-2878-dec47d1c645d/00731451920820.rgb.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/bf/c1/93/bfc19337-d44e-9bbc-2878-dec47d1c645d/00731451920820.rgb.jpg/600x600.jpg",
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "id": 63,
@@ -1058,7 +1297,12 @@ window.SONGS_DATA = [
     "year": 1998,
     "popularity": 80,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/8a/e6/638ae64f-00dd-ae03-4d26-289fb483fa24/mzaf_2701203967454829923.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5f/f1/cb/5ff1cb8f-3f1e-c92e-504a-0add5399a713/Gun_Shi_Ma_Lai_Xi_Ya_Shi_Zhou_Nian_Yan_Chang_Hui_Xian_Chang_Shi_Lu_3CD_Ji_Nian_Ban.jpg/100x100bb.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5f/f1/cb/5ff1cb8f-3f1e-c92e-504a-0add5399a713/Gun_Shi_Ma_Lai_Xi_Ya_Shi_Zhou_Nian_Yan_Chang_Hui_Xian_Chang_Shi_Lu_3CD_Ji_Nian_Ban.jpg/100x100bb.jpg",
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "...wei",
@@ -1075,7 +1319,8 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b9/74/78/b97478da-f57a-25eb-8279-50faf801e140/mzaf_11464218996937212232.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f2/7d/7b/f27d7b82-0d9d-bc8c-0d6f-ee151472d067/196875016984.jpg/600x600.jpg",
-    "id": 64
+    "id": 64,
+    "playlists": []
   },
   {
     "title": "Always Remember Us This Way",
@@ -1089,7 +1334,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/b8/f3/e4b8f37d-91b4-ca6f-d903-604bb3ada165/mzaf_17531851350070402784.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b1/9f/ef/b19fef51-79de-a940-e8ab-9e4e07b04d96/18UMGIM53752.rgb.jpg/600x600.jpg",
-    "id": 65
+    "id": 65,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Baby (feat. Ludacris)",
@@ -1106,7 +1354,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/66/d3/8966d3cb-68eb-5f2c-fef8-4ac420721387/mzaf_3044382270474258872.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b9/0a/b4/b90ab45a-07b1-0bcc-331c-c496a21d07e4/10UMGIM01134.rgb.jpg/600x600.jpg",
-    "id": 66
+    "id": 66,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Baby, I'm Jealous (feat. Doja Cat)",
@@ -1123,7 +1375,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/be/58/10be58fc-510d-7c2a-aa0e-323749ba6469/mzaf_6675481930243318409.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a4/ca/a5/a4caa5f0-56a2-a1ae-99c3-5db0d72bb030/054391933218.jpg/600x600.jpg",
-    "id": 67
+    "id": 67,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Call Out My Name",
@@ -1139,7 +1394,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/2f/3d/d12f3d43-a2e2-eba4-8db5-91f3f3c13f5a/mzaf_8470584399239689698.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2a/aa/b4/2aaab42a-a4cb-a600-4a25-d78961495960/18UMGIM17204.rgb.jpg/600x600.jpg",
-    "id": 68
+    "id": 68,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Circles",
@@ -1155,7 +1414,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f9/b1/aa/f9b1aaed-3e24-227f-153d-99969f8b8464/mzaf_6272498007975402144.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7b/1b/1b/7b1b1b0b-7ce2-b223-f9e0-8e36abe51877/19UMGIM78325.rgb.jpg/600x600.jpg",
-    "id": 69
+    "id": 69,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Dance For You",
@@ -1172,7 +1435,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/db/b7/addbb7a7-198d-8b72-dfe3-3570c13d665f/mzaf_6660447499617120187.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c9/6b/3f/c96b3ff3-9cf6-4ce6-05aa-9f11474bd569/886443938373.jpg/600x600.jpg",
-    "id": 70
+    "id": 70,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Don't Stop The Music",
@@ -1188,7 +1455,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/5b/0d/f65b0d9e-ad88-c617-94a8-de4cf6579dff/mzaf_4611312496171288825.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2b/c0/81/2bc081c8-25f0-ba43-d451-587a54613778/16UMGIM59202.rgb.jpg/600x600.jpg",
-    "id": 71
+    "id": 71,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Go Easy",
@@ -1205,7 +1476,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b2/e6/65/b2e6650d-f69b-4516-b001-971260f588a1/mzaf_5174736518170331568.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/d3/1c/5dd31c9c-1e1c-0bbc-104f-4a42e2bb4c59/075679556424.jpg/600x600.jpg",
-    "id": 72
+    "id": 72,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Hotline Bling",
@@ -1221,7 +1496,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/5f/ae/d25fae64-d2de-c08c-0871-aa0e8058488e/mzaf_5642600211656366929.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/f5/87/95f587f7-21c3-d5f9-d81a-4350f9caa020/16UMGIM27643.rgb.jpg/600x600.jpg",
-    "id": 73
+    "id": 73,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "I Ain't Worried",
@@ -1238,7 +1516,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/a1/3d/1ea13da1-8ac6-e603-ec6f-3f6d5b89f8f3/mzaf_8445589109258687921.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/e6/14/14/e6141444-6597-4c3a-7ad1-86304528acf4/22UMGIM45569.rgb.jpg/600x600.jpg",
-    "id": 74
+    "id": 74,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Love You Like A Love Song",
@@ -1255,7 +1537,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/bc/d7/b7bcd70f-3e44-f26e-21bb-4f2bf116a188/mzaf_3809983420380822936.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/70/31/00/7031001b-f918-6009-76c2-9db98d3ef811/11DMGIM02401.rgb.jpg/600x600.jpg",
-    "id": 75
+    "id": 75,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "NUEVAYoL",
@@ -1272,7 +1558,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/97/55/2e97555a-1ed3-9e07-de57-07e1213186c9/mzaf_7594924455925081680.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/5e/7e/905e7ed5-a8fa-a8f3-cd06-0028fdf3afaa/199066342442.jpg/600x600.jpg",
-    "id": 76
+    "id": 76,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Patient Zero",
@@ -1289,7 +1578,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/e7/50/dbe750f6-2ca3-d653-06cc-d610343c8ccf/mzaf_2287096821380446766.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a0/dd/fd/a0ddfd72-ee9e-f046-6466-a5dbefc696fa/26UM1IM21436.rgb.jpg/600x600.jpg",
-    "id": 77
+    "id": 77,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Perfect",
@@ -1306,7 +1598,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/ba/bc/c7babc66-f598-aaa6-bcf6-307281795817/mzaf_16337361235117168274.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/15/e6/e8/15e6e8a4-4190-6a8b-86c3-ab4a51b88288/190295851286.jpg/600x600.jpg",
-    "id": 78
+    "id": 78,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Risk It All",
@@ -1323,7 +1618,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/fc/d7/61fcd7e8-ea20-2f90-3672-09516cd050e6/mzaf_12696195794831485731.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ed/46/bf/ed46bf4e-7cb9-965a-54f3-03059977fe6c/075679589293.jpg/600x600.jpg",
-    "id": 79
+    "id": 79,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Santa Tell Me",
@@ -1340,7 +1639,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/d2/1d/6bd21d64-998e-592a-2b7e-f1a42674ce80/mzaf_1649361025127586646.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/60/c8/2b/60c82b22-cd58-cdcd-5b51-6fad7a8b7055/14UMGIM55455.rgb.jpg/600x600.jpg",
-    "id": 80
+    "id": 80,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Saturn",
@@ -1356,7 +1658,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7c/28/b3/7c28b3ed-9aa9-6454-92c6-e46d20849bed/mzaf_518591709818271733.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/0f/90/a8/0f90a856-0447-d846-fa7b-b9c937e72310/196871881180.jpg/600x600.jpg",
-    "id": 81
+    "id": 81,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "She Will Be Loved",
@@ -1373,7 +1679,13 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/25/68/10256857-d091-2376-8535-3745e624cdfb/mzaf_4355177103005991043.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d0/3e/25/d03e255d-e205-0e66-20f6-01e251896c25/14UMGIM27076.rgb.jpg/600x600.jpg",
-    "id": 82
+    "id": 82,
+    "playlists": [
+      "love",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Sign of the Times",
@@ -1390,7 +1702,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/58/37/bd5837c2-3b3b-5f32-c292-fc0af38f6ea6/mzaf_10433939766410649853.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3d/5e/aa/3d5eaaa3-9a86-c264-5cd5-7fac83f99a59/886446451978.jpg/600x600.jpg",
-    "id": 83
+    "id": 83,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Snowman",
@@ -1407,7 +1722,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2e/4c/43/2e4c43fb-efc6-4ea4-ffd2-141511e9a69e/mzaf_11409859438872626218.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/85/c3/21/85c32113-1c4c-571c-7602-88f568d8081c/075679861016.jpg/600x600.jpg",
-    "id": 84
+    "id": 84,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Someone Like You",
@@ -1424,7 +1742,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/22/2e/08222e25-43f5-20e6-a442-b8127ac83368/mzaf_1689070223363740216.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/ca/25/ebca2596-cd1e-b295-91a3-771c868d0a79/191404113868.png/600x600.jpg",
-    "id": 85
+    "id": 85,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Stitches",
@@ -1441,7 +1762,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/7c/7d/e87c7ddf-d844-6485-085b-95f15f9ee423/mzaf_12884712290949429165.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e3/d4/de/e3d4def5-886e-da47-e1cf-568566510b53/15UMGIM62454.rgb.jpg/600x600.jpg",
-    "id": 86
+    "id": 86,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "The One That Got Away",
@@ -1458,7 +1782,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/c7/2f/5dc72faa-7d5d-c365-6086-ba4ba852e600/mzaf_9603281121023548617.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c8/d3/42/c8d342af-26d9-3ec2-c511-e1eaf860e299/13UABIM57787.rgb.jpg/600x600.jpg",
-    "id": 87
+    "id": 87,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Thunder",
@@ -1474,7 +1801,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/7d/8b/787d8b89-7b57-d3bc-1f9d-6378fad1b4f5/mzaf_5131352572683029126.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/11/7a/b8/117ab805-6811-8929-18b9-0fad7baf0c25/17UMGIM98210.rgb.jpg/600x600.jpg",
-    "id": 88
+    "id": 88,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Too Good at Goodbyes",
@@ -1491,7 +1822,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0c/9e/89/0c9e8972-be70-178a-049b-ec89fa7dc9bc/mzaf_12767949070659192881.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c7/ee/26/c7ee26a6-8b1e-c224-4872-bb5df0614e64/17UM1IM18858.rgb.jpg/600x600.jpg",
-    "id": 89
+    "id": 89,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "USE THIS GOSPEL (feat. Kanye West & Eminem) [REMIX]",
@@ -1507,7 +1841,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/0d/17/160d17b2-573a-40e7-65d2-8f285f181052/mzaf_14109764505207692429.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/7b/6c/7d/7b6c7d04-86f6-a62a-26d1-66d293125982/196589286376.jpg/600x600.jpg",
-    "id": 90
+    "id": 90,
+    "playlists": [
+      "cover",
+      "english"
+    ]
   },
   {
     "title": "WILDFLOWER",
@@ -1523,7 +1861,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/c3/e8/dec3e884-7237-9622-718a-12c5f48c5ca2/mzaf_3134455671785145822.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600.jpg",
-    "id": 91
+    "id": 91,
+    "playlists": [
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "We Don’t Talk Anymore (feat. Selena Gomez)",
@@ -1540,7 +1882,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/05/42/a905420d-535d-e9f7-7885-b8e9c9831b70/mzaf_930790171806791983.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/7e/05/fd/7e05fd3e-597b-db52-5d87-3ed146d2e2bb/mzm.omtrmqdi.jpg/600x600.jpg",
-    "id": 92
+    "id": 92,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Yellow",
@@ -1556,7 +1901,12 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/f3/1a/66f31a76-a6ed-cb4c-f353-23310a7ae9a8/mzaf_10593596652344378873.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/93/8c/f5938c49-964c-31d1-4b33-78b634f71fb7/190295978075.jpg/600x600.jpg",
-    "id": 93
+    "id": 93,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "stupid song",
@@ -1573,7 +1923,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/d6/78/abd678a1-bf4e-7ee9-d0b2-ba8afee10914/mzaf_3280183609788906841.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/600x600.jpg",
-    "id": 94
+    "id": 94,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "一半",
@@ -1590,7 +1943,8 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/33/18/62331895-aaed-5e22-34eb-e928ce8964c3/mzaf_5219462497806115143.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/d2/77/90/d27790d3-1afd-1550-5921-c11ec8be0f6c/BD0038-_-.jpg/600x600.jpg",
-    "id": 95
+    "id": 95,
+    "playlists": []
   },
   {
     "title": "不为谁而作的歌",
@@ -1607,7 +1961,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/49/b8/5f49b821-247b-af57-2bae-58c4886567b3/mzaf_12579894677612203670.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3d/d8/71/3dd8711e-41ec-29ee-72b6-0a2a480031d0/4711720281483.jpg/600x600.jpg",
-    "id": 96
+    "id": 96,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "九万字 (Live)",
@@ -1624,7 +1981,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/ba/41/8fba4163-03c2-e848-ff53-a089e0cf4147/mzaf_10924282437867067345.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5c/ad/88/5cad884d-f2a6-28ec-8356-e045a4b3022f/4896004004771.jpg/600x600.jpg",
-    "id": 97
+    "id": 97,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "但",
@@ -1641,7 +2001,8 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/92/50/bf925060-c312-68d4-9eed-50975308dfbf/mzaf_18045033365478587916.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b0/f9/38/b0f9387d-f9cb-a50f-e17b-7b2f594f49ae/197188439798.jpg/600x600.jpg",
-    "id": 98
+    "id": 98,
+    "playlists": []
   },
   {
     "title": "你就不要想起我",
@@ -1658,7 +2019,8 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/48/64/ac4864fc-b570-33aa-210a-794a8c4a73a8/mzaf_15728411756868266467.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/12/31/75/123175fd-d416-da11-ea2f-39a5b113c3f8/dj.zyncqluo.jpg/600x600.jpg",
-    "id": 99
+    "id": 99,
+    "playlists": []
   },
   {
     "title": "倒带",
@@ -1675,7 +2037,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/97/db/2b97db0a-0788-9a4c-9497-04562a6f02ec/mzaf_17970691770831062201.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d9/e6/fb/d9e6fb64-51bb-f91e-f7e7-0d4969f898a5/884977313550.jpg/600x600.jpg",
-    "id": 100
+    "id": 100,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "其实都没有",
@@ -1692,7 +2057,8 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/6e/fb/406efbc8-767c-280c-9be8-326e24e261bf/mzaf_17790009441121230540.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d8/63/10/d8631060-5557-feb5-3bcf-a0eae8c0c99a/0602537284665.jpg/600x600.jpg",
-    "id": 101
+    "id": 101,
+    "playlists": []
   },
   {
     "title": "刚好遇见你 (DJ小鱼儿 Remix)",
@@ -1709,7 +2075,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/d5/a1/efd5a100-5480-5f09-d755-218f3eb669fd/mzaf_2286537429871646273.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0f/f1/7b/0ff17b46-aa78-eb11-a12f-04721872c78b/0192508125450.png/600x600.jpg",
-    "id": 102
+    "id": 102,
+    "playlists": [
+      "cover",
+      "guofeng"
+    ]
   },
   {
     "title": "后来的我们",
@@ -1726,7 +2096,12 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/1e/b2/5e1eb2ed-5761-783a-d5c1-6f9eef95edb3/mzaf_2179126581485006748.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/64/a0/f1/64a0f1b8-a36b-ff10-509a-9a8f5fef53ff/dj.zfoqlnar.jpg/600x600.jpg",
-    "id": 103
+    "id": 103,
+    "playlists": [
+      "love",
+      "rock",
+      "heartbreak"
+    ]
   },
   {
     "title": "咖啡",
@@ -1744,7 +2119,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/aa/23/5faa23a5-b63b-2289-889f-6ab36e0be74f/mzaf_18089135331131453346.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/80/6d/24/806d24c9-355c-3a2a-4bc0-5303e78d4cb2/00044006678221.rgb.jpg/600x600.jpg",
-    "id": 104
+    "id": 104,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "唯一",
@@ -1761,7 +2140,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/c2/89/80c289dd-9bf6-3694-04f5-f68471a01cad/mzaf_3663263374343293987.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/81/62/cb/8162cbd8-5089-39ee-430b-b7e354a0e957/196871644518.jpg/600x600.jpg",
-    "id": 105
+    "id": 105,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "大梦归",
@@ -1778,7 +2160,8 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b7/f7/e1/b7f7e159-d3d8-a29d-14ec-e9021f940e8d/mzaf_11125683084369367959.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/81/4d/aa814d81-46a6-b04e-cc64-81005ff79a0b/4711711798006.jpg/600x600.jpg",
-    "id": 106
+    "id": 106,
+    "playlists": []
   },
   {
     "title": "好不容易 (《华灯初上》片尾曲)",
@@ -1795,7 +2178,8 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/f1/26/5ef12610-238f-2f41-f120-eb46926494d3/mzaf_195636756135182114.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/1f/ee/cb/1feecb69-544d-d246-89cd-cff3120414f5/1..jpg/600x600.jpg",
-    "id": 107
+    "id": 107,
+    "playlists": []
   },
   {
     "title": "好想爱这个世界啊",
@@ -1812,7 +2196,8 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/e6/9d/3ae69d2d-1693-180b-5693-0e01f1c6ef48/mzaf_15507773825708054998.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/c8/e2/78/c8e2785b-bd55-0a8b-912f-6d13bc3b266e/4894894575135.jpg/600x600.jpg",
-    "id": 108
+    "id": 108,
+    "playlists": []
   },
   {
     "title": "如果雨之后",
@@ -1829,7 +2214,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/4a/03/194a037b-8a52-2156-1023-77fac0301976/mzaf_433659481683412775.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e9/7f/5c/e97f5cd3-b170-62d8-5695-57054dcafe54/886446853208.jpg/600x600.jpg",
-    "id": 109
+    "id": 109,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "年少有为",
@@ -1846,7 +2234,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/2e/20/0e2e2050-97a2-9391-942d-86f81aa158bc/mzaf_11304451896251949891.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/43/00/33/4300338e-c6bb-0a7c-6a63-41e9b0630701/190295575922.jpg/600x600.jpg",
-    "id": 110
+    "id": 110,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "幸福在歌唱 (电影《阳光女子合唱团》幸福版主题曲)",
@@ -1863,7 +2254,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/ff/12/77ff12c7-d407-18ad-c551-21118e3e257c/mzaf_11999080774225514114.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/8c/9b/718c9ba2-9e3f-267d-4f31-c779ca95f0ad/196873949567.jpg/600x600.jpg",
-    "id": 111
+    "id": 111,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "当爱在靠近",
@@ -1880,7 +2274,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e7/aa/f6/e7aaf6a4-37da-8228-e399-06d729e0fb7d/mzaf_14847149438319937722.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5e/15/d8/5e15d855-0bba-6c1a-219b-e27d8177071e/dj.srxqhxom.jpg/600x600.jpg",
-    "id": 112
+    "id": 112,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "心太软",
@@ -1897,7 +2294,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/df/60/6adf6023-05f1-ca40-c4cd-8157875b3ac8/mzaf_12904911035351989278.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/d1/64/d3/d164d302-4e4b-b0cc-c9fc-1757c579af46/4710149613332_cover.jpg/600x600.jpg",
-    "id": 113
+    "id": 113,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "忠孝东路走九遍",
@@ -1914,7 +2315,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/c0/1a/6ac01aa2-f037-6d86-a75a-5ece1558fa05/mzaf_2614056282378437009.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/65/16/64/65166400-5881-f4ce-130c-f20342f6b7b8/asset.jpg/600x600.jpg",
-    "id": 114
+    "id": 114,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "慢冷",
@@ -1931,7 +2335,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/88/1d/4f881dff-3c09-3cc9-a547-5612cc2cdf9d/mzaf_9945908460251030382.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5a/0d/15/5a0d150d-124a-ed96-abaa-98f57e733938/19UMGIM39997.rgb.jpg/600x600.jpg",
-    "id": 115
+    "id": 115,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "我不难过",
@@ -1948,7 +2355,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/b0/40/6db040c5-34fb-0873-a766-be6a4647a36e/mzaf_2285663894330283624.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/24/fc/1d/24fc1d3e-b37f-968f-3d21-880edc8f8d79/mzi.ybwydvjn.jpg/600x600.jpg",
-    "id": 116
+    "id": 116,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "我以为",
@@ -1965,7 +2375,8 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/09/fb/e509fbf2-486a-c84e-1426-db192aafbf35/mzaf_3368647750717023899.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e4/dc/be/e4dcbed6-3dce-32a9-cc78-1e355f6a5f8a/RD1778-_-_Hopelessly_Romantic.jpg/600x600.jpg",
-    "id": 117
+    "id": 117,
+    "playlists": []
   },
   {
     "title": "我记得",
@@ -1982,7 +2393,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/95/0a/b6950a72-059c-ad0b-4ad2-19454d958c93/mzaf_6246882010523452323.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3e/fc/be/3efcbe87-236a-ad35-98c0-b075cd95a1b4/6976364784976.jpg/600x600.jpg",
-    "id": 118
+    "id": 118,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "挪威的森林",
@@ -1999,7 +2413,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/ea/8e/20ea8e61-e3cb-4a32-1305-1bf314d8b53a/mzaf_15129192660820939860.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f6/7f/e2/f67fe262-8303-d556-2284-541ee5e1e703/dj.fwydjubj.jpg/600x600.jpg",
-    "id": 119
+    "id": 119,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "搁浅",
@@ -2016,7 +2434,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/e6/e6/f7e6e6e4-4dfa-7e7f-b905-a67738621992/mzaf_5977864392377716485.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/c1/2d/29c12de6-54b4-f549-9d9f-07d8a04221ea/JAY.jpg/600x600.jpg",
-    "id": 120
+    "id": 120,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "旧地 (Live MY LIVE 2025 香港演唱会 / Live)",
@@ -2034,7 +2456,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/34/f7/e034f7cd-bfaa-a803-268a-44d75401091f/mzaf_11488165406262103955.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/8c/8d/458c8d4f-4e4a-28fc-3b0a-99d92e8be01d/754213537203.jpg/600x600.jpg",
-    "id": 121
+    "id": 121,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "梦一场",
@@ -2051,7 +2476,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/3c/21/9a3c21b2-f53f-9dc7-a8b0-42308c399f6f/mzaf_17388791012110479543.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/e0/c5/f7/e0c5f797-6363-b85c-3f2a-8a4a0592cfab/825646069019.jpg/600x600.jpg",
-    "id": 122
+    "id": 122,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "消愁",
@@ -2068,7 +2496,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/ba/9a/12ba9a1d-00e4-d295-baac-a0120563d32d/mzaf_14360511390289545312.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/09/71/70/09717058-6e6d-b1a2-5bd0-dc8932d76f2a/4894944725954.jpg/600x600.jpg",
-    "id": 123
+    "id": 123,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "燃 (Live)",
@@ -2086,7 +2517,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/a6/b4/faa6b430-46f7-9d22-305b-4ef0317626a7/mzaf_2064582496776884304.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/37/a1/3e37a15b-4044-856e-d361-de183267d601/4896016926542.jpg/600x600.jpg",
-    "id": 124
+    "id": 124,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "爱情转移",
@@ -2104,7 +2538,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/3c/2e/9c3c2eed-8702-02b4-5762-2f0f3de96e4a/mzaf_2964000792473274118.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/27/cb/d6/27cbd6b4-c991-cd95-49e3-b6019462ff97/00602517338845.rgb.jpg/600x600.jpg",
-    "id": 125
+    "id": 125,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "爱我还是他",
@@ -2121,7 +2558,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/27/9d/91279d8c-7117-7ce7-c77b-4406b2712442/mzaf_18429253256854806937.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/ad/e7/feade7c8-826b-0379-fbf4-e59606db8e4c/825646245406.jpg/600x600.jpg",
-    "id": 126
+    "id": 126,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "爱错",
@@ -2138,7 +2579,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/56/e0/ce56e06c-498b-b424-a7b6-079ebd0154c6/mzaf_9100749884298557907.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/be/4a/77/be4a7730-c144-a39e-c7b6-9d26ea0ebff3/1400X1400.jpg/600x600.jpg",
-    "id": 127
+    "id": 127,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "红豆",
@@ -2156,7 +2601,12 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/cb/26/4dcb2622-1524-f937-05de-6baad0412d15/mzaf_8182413927380279026.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/58/0e/51/580e517e-69a0-decc-96a4-b39fee54945c/Untitled.jpg/600x600.jpg",
-    "id": 128
+    "id": 128,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "练习",
@@ -2174,7 +2624,11 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/f5/67/d7f56774-e691-5fea-2d37-a8d2efb52faa/mzaf_6774856189633480059.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/94/ce/f5/94cef5b5-1e57-ccb5-93f0-d5dbeedc65c0/825646270521.jpg/600x600.jpg",
-    "id": 129
+    "id": 129,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "行歌",
@@ -2191,7 +2645,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/15/ad/75/15ad751c-10c0-2560-8308-e0914e467351/mzaf_16250037152738072258.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7e/c9/b0/7ec9b0b0-75ec-3a01-8c8e-eef4fe528765/cover.jpg/600x600.jpg",
-    "id": 130
+    "id": 130,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "让我为你唱情歌",
@@ -2208,7 +2665,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/55/2a/56552a02-7d80-6148-c6e6-51bc6866fd95/mzaf_5760213246043124865.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5c/12/63/5c126329-7918-4e23-ab48-dcbd139b315d/190295620226.jpg/600x600.jpg",
-    "id": 131
+    "id": 131,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "说谎",
@@ -2225,7 +2685,10 @@ window.SONGS_DATA = [
     "popularity": 99,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/96/62/0b9662e0-438d-974e-d3ea-48b4f91ada3b/mzaf_4684616202414338495.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/57/e5/9b/57e59bd6-3564-e4c4-1add-e3dbbf4d8ab1/asset.jpg/600x600.jpg",
-    "id": 132
+    "id": 132,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "Attention",
@@ -2242,7 +2705,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/76/e1/0b76e164-35b8-7fbb-a773-9832f3155532/mzaf_12020704327610118862.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a8/e2/1b/a8e21b3b-9c8d-2974-2318-6bcd4c9d2370/075679884336.jpg/600x600.jpg",
-    "id": 133
+    "id": 133,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Beauty and a Beat (feat. Nicki Minaj)",
@@ -2259,7 +2725,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/b4/da/eab4da01-c422-c640-1ac3-97d746c5871c/mzaf_12363686639555987211.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/73/08/1a/73081a96-0f7c-b5f8-2757-5c17fb714323/12UMGIM31899.rgb.jpg/600x600.jpg",
-    "id": 134
+    "id": 134,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Believer",
@@ -2275,7 +2745,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/3f/36/c03f367a-b66b-fd0a-a54c-30f8250c4410/mzaf_12768434238801682952.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/11/7a/b8/117ab805-6811-8929-18b9-0fad7baf0c25/17UMGIM98210.rgb.jpg/600x600.jpg",
-    "id": 135
+    "id": 135,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Coming Up Roses",
@@ -2292,7 +2766,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/f1/8a/44f18a73-1e7b-90c1-8f0d-55e9f257463e/mzaf_12931732484760057017.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/41/6a/07416a78-38b9-2d47-7ce8-8a52a44c510f/196874010112.jpg/600x600.jpg",
-    "id": 136
+    "id": 136,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Die For You",
@@ -2308,7 +2785,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/50/1a/50501a86-bd74-e90d-8a56-68c9b5e6e7d6/mzaf_4588197682084244913.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e2/61/f8/e261f8c1-73db-9a7a-c89e-1068f19970e0/16UMGIM67863.rgb.jpg/600x600.jpg",
-    "id": 137
+    "id": 137,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Die With A Smile",
@@ -2325,7 +2806,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/6a/99/076a99ed-b946-431b-6f1f-54fa187ca5bd/mzaf_8102882277995122875.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/ae/f2/11aef294-f57c-bab9-c9fc-529162984e62/24UMGIM85348.rgb.jpg/600x600.jpg",
-    "id": 138
+    "id": 138,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Elastic Heart",
@@ -2342,7 +2827,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/a7/0b/79a70b16-804d-4daa-8a07-d1d7e7f20bab/mzaf_9341180390354869770.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/00/bf/72/00bf72a2-3e50-e5e7-ae78-dc35bbf9bcda/886444578219.jpg/600x600.jpg",
-    "id": 139
+    "id": 139,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Finesse",
@@ -2358,7 +2846,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/53/68/4453680c-94f1-5f97-bcb9-8147f2cb56b0/mzaf_4259939450411566361.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1f/37/43/1f374304-2e04-2be3-53ea-41dd6f0b6fb8/00602567892410.rgb.jpg/600x600.jpg",
-    "id": 140
+    "id": 140,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "I Knew It, I Knew You (From \"Toy Story 5\")",
@@ -2372,7 +2863,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/76/42/737642e6-c478-bed7-f11f-efee96072450/mzaf_5163950318414409594.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/34/35/6c/34356cb4-bd0b-3bac-b118-1a6d7264dc64/26UMGIM69942.rgb.jpg/600x600.jpg",
-    "id": 141
+    "id": 141,
+    "playlists": [
+      "folk",
+      "english"
+    ]
   },
   {
     "title": "I Lived",
@@ -2389,7 +2884,12 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/a0/0f/67a00fb8-c0b8-3a75-74bd-eb268f0fd528/mzaf_778093382380916810.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/25/46/a7/2546a71a-b2bb-b4c9-4c52-a4daa3ae23ca/13UMGIM15076.rgb.jpg/600x600.jpg",
-    "id": 142
+    "id": 142,
+    "playlists": [
+      "cover",
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Kill Bill",
@@ -2405,7 +2905,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/45/2b/ea/452bead6-c7f5-82d4-f5f7-ec876014b4cc/mzaf_2905911853279084717.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bd/3b/a9/bd3ba9fb-9609-144f-bcfe-ead67b5f6ab3/196589564931.jpg/600x600.jpg",
-    "id": 143
+    "id": 143,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Kiss Me More (Instrumental)",
@@ -2422,7 +2926,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/1a/6e/59/1a6e59fb-bf10-1f43-f3ea-5e18929fca74/mzaf_17272612514182876056.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/af/92/c2/af92c2b8-1d3d-28ba-8c7b-95b2789e7ec2/5063010649008_cover.jpg/600x600.jpg",
-    "id": 144
+    "id": 144,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "LA CANCIÓN",
@@ -2439,7 +2947,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/5f/ef/cf5fef49-8ab0-0d0b-f17a-d820cdca1d88/mzaf_3693019759359818051.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/32/74/7732746d-25e5-baae-b921-bad4a07d87b1/19UMGIM55524.rgb.jpg/600x600.jpg",
-    "id": 145
+    "id": 145,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Last Friday Night (T.G.I.F.)",
@@ -2456,7 +2967,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/70/81/2c/70812ca0-0fab-f545-53ab-3dac6953431f/mzaf_16382616307619959787.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c8/d3/42/c8d342af-26d9-3ec2-c511-e1eaf860e299/13UABIM57787.rgb.jpg/600x600.jpg",
-    "id": 146
+    "id": 146,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Latch",
@@ -2473,7 +2987,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/44/94/4f4494e5-8a5e-c9ef-548e-760cabd4fd80/mzaf_644961378672752727.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/93/e0/5793e0d6-4877-e015-ef54-3fd4eff87344/14UMGIM12348.rgb.jpg/600x600.jpg",
-    "id": 147
+    "id": 147,
+    "playlists": [
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "Levitating",
@@ -2490,7 +3008,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/dc/4d/59dc4dda-93ff-8f1c-c536-f005f6ea6af5/mzaf_3066686759813252385.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6c/11/d6/6c11d681-aa3a-d59e-4c2e-f77e181026ab/190295092665.jpg/600x600.jpg",
-    "id": 148
+    "id": 148,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Lucky You (feat. Joyner Lucas)",
@@ -2506,7 +3028,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/57/ac/f057ac69-84d3-bf82-080f-08a92c83e919/mzaf_10006561182856190772.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/03/c2/54/03c2540d-b9f3-9807-b429-da23cbb854a2/00602577046421.rgb.jpg/600x600.jpg",
-    "id": 149
+    "id": 149,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "MORNING DEW (DONK)",
@@ -2523,7 +3048,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/cd/1e/bacd1e41-e6d1-b6d0-6b55-744ec7967674/mzaf_2867499713745151161.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/65/3d/3f653d87-197c-084c-dca2-0c6e0ca742c9/196874580721.jpg/600x600.jpg",
-    "id": 150
+    "id": 150,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Mercy",
@@ -2540,7 +3069,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/0a/bb/900abb38-9f72-7d8c-b44a-dfce0bc600fa/mzaf_5031039298393551347.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5c/57/e4/5c57e46a-0950-7ebd-8010-28453c1c0055/16UMGIM51723.rgb.jpg/600x600.jpg",
-    "id": 151
+    "id": 151,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Same Old Love",
@@ -2557,7 +3089,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/25/8c/c0258c27-02c4-8fae-ddbb-7ae0566d3b12/mzaf_5577753096214803181.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0f/17/eb/0f17eba1-bae8-9a6d-f21e-b727926f5af1/15UMGIM48241.rgb.jpg/600x600.jpg",
-    "id": 152
+    "id": 152,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Set Fire to the Rain",
@@ -2574,7 +3110,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/96/8b/3f/968b3f92-f082-c8c2-47ba-ab7add22dfdc/mzaf_7388168289354543091.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/ca/25/ebca2596-cd1e-b295-91a3-771c868d0a79/191404113868.png/600x600.jpg",
-    "id": 153
+    "id": 153,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Shallow",
@@ -2588,7 +3127,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/cc/ed/0ccced59-6e6f-f0a0-0c9a-d20bfd475052/mzaf_26600833784075363.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b1/9f/ef/b19fef51-79de-a940-e8ab-9e4e07b04d96/18UMGIM53752.rgb.jpg/600x600.jpg",
-    "id": 154
+    "id": 154,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Sunflower (Spider-Man: Into the Spider-Verse)",
@@ -2604,7 +3146,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/f0/d6/98f0d67e-f8bf-762d-cac7-1c6b3b6b35dd/mzaf_4543283896248560946.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4b/30/2c/4b302cb6-7a14-5464-4e97-0577e9d0be49/18UMGIM82277.rgb.jpg/600x600.jpg",
-    "id": 155
+    "id": 155,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Thinking Out Loud",
@@ -2621,7 +3167,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/a5/f2/78a5f25e-ad1b-718d-82ad-b82e676c1855/mzaf_6133970271589343093.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2d/36/f9/2d36f9a7-2c3e-ce0f-7fb6-036feecb221f/825646974450.jpg/600x600.jpg",
-    "id": 156
+    "id": 156,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "This Love",
@@ -2638,7 +3187,13 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0c/e3/2a/0ce32a1c-0dfb-e52d-b911-0b9bb686fefd/mzaf_5158935944278741266.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d0/3e/25/d03e255d-e205-0e66-20f6-01e251896c25/14UMGIM27076.rgb.jpg/600x600.jpg",
-    "id": 157
+    "id": 157,
+    "playlists": [
+      "love",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Umbrella (feat. JAŸ-Z)",
@@ -2655,7 +3210,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/45/22/7b452241-882c-409b-3a9b-23306b14286a/mzaf_8588243939716013218.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2b/c0/81/2bc081c8-25f0-ba43-d451-587a54613778/16UMGIM59202.rgb.jpg/600x600.jpg",
-    "id": 158
+    "id": 158,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Viva La Vida",
@@ -2671,7 +3230,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/30/8e/a3308eed-d8b7-e0b3-f09d-5e1b0f4d660a/mzaf_8517946447501075134.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/52/aa/85/52aa851f-15b7-6322-f91f-df84b15b7b19/190295978044.jpg/600x600.jpg",
-    "id": 159
+    "id": 159,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "hate that i made you love me",
@@ -2688,7 +3251,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/fb/65/cdfb65fe-7d80-abde-0153-d698d1e7bde1/mzaf_14991009929085569283.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/f4/96/56f49612-02dd-83f4-44fe-d2118cc70707/26UMGIM51129.rgb.jpg/600x600.jpg",
-    "id": 160
+    "id": 160,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "ocean eyes",
@@ -2704,7 +3271,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/59/2b/d6592b0b-1e7e-4743-b2e4-f2af038fd783/mzaf_7697277787797935735.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/02/1d/30/021d3036-5503-3ed3-df00-882f2833a6ae/17UM1IM17026.rgb.jpg/600x600.jpg",
-    "id": 161
+    "id": 161,
+    "playlists": [
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "traitor",
@@ -2721,7 +3292,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/ae/6c/4fae6c93-6bb3-d320-00bf-f32310705b3f/mzaf_16796881619991035581.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/33/fd/32/33fd32b1-0e43-9b4a-8ed6-19643f23544e/21UMGIM26092.rgb.jpg/600x600.jpg",
-    "id": 162
+    "id": 162,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "一万次悲伤",
@@ -2738,7 +3312,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/76/9f/50769f60-f388-be0a-0eec-bee2be230cce/mzaf_5851176393701286634.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dc/85/ab/dc85ab94-26c9-5f50-3c89-d9a95b22ca1c/2910029.jpg/600x600.jpg",
-    "id": 163
+    "id": 163,
+    "playlists": []
   },
   {
     "title": "不将就 (电影《何以笙箫默》片尾曲)",
@@ -2755,7 +3330,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/52/f3/8252f3fe-6222-5365-7c65-86288008caef/mzaf_8081036165209750574.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4c/17/4a/4c174aec-80a7-c039-54cd-4be73cb090d3/dj.fagjndon.jpg/600x600.jpg",
-    "id": 164
+    "id": 164,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "任逍遥",
@@ -2772,7 +3350,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/ff/f0/71fff06e-d222-a1f9-65a9-4a78a374bd40/mzaf_11419212955154990150.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/c3/4e/0ac34eb6-7344-c9bb-5192-728b6e976c98/4710149725042_cover.jpg/600x600.jpg",
-    "id": 165
+    "id": 165,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "你不知道的事",
@@ -2789,7 +3371,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/1e/e0/f71ee069-2e18-8d31-8d44-5223cdd9287e/mzaf_7611968034053736579.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3e/94/01/3e94013b-17f0-09e9-69ce-4ab94e1507da/18_Material_arts.png/600x600.jpg",
-    "id": 166
+    "id": 166,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "像我这样的人",
@@ -2806,7 +3391,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/aa/6f/abaa6f37-b059-5a90-6080-e446f8213be9/mzaf_3421896006612901929.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/09/71/70/09717058-6e6d-b1a2-5bd0-dc8932d76f2a/4894944725954.jpg/600x600.jpg",
-    "id": 167
+    "id": 167,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "光年之外 (电影《Passengers》中国区主题曲)",
@@ -2823,7 +3411,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/4f/e7/974fe739-8319-f45d-a4fa-34d77b1bec25/mzaf_2902864200094899486.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/23/65/4a/23654a78-6769-a2ec-bfd7-e032ea71c65a/191018640989.jpg/600x600.jpg",
-    "id": 168
+    "id": 168,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "兜圈",
@@ -2840,7 +3431,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/48/2b/10482ba9-2842-5f9a-16b1-c64dc776ebab/mzaf_13677073855329872756.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/60/1b/11/601b1184-b8cb-8ba7-eb50-7a3af54e1fbf/1400x1400_cover-01.jpg/600x600.jpg",
-    "id": 169
+    "id": 169,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "全是爱",
@@ -2857,7 +3451,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/dc/2d/6fdc2de0-c48a-204a-b799-f19166c0a668/mzaf_4004113373814079236.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5c/12/63/5c126329-7918-4e23-ab48-dcbd139b315d/190295620226.jpg/600x600.jpg",
-    "id": 170
+    "id": 170,
+    "playlists": []
   },
   {
     "title": "刚好遇见你",
@@ -2874,7 +3469,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/d2/4d/5ad24d78-3001-0d71-9e62-fc462d2e2ac7/mzaf_4872424892081215159.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/72/3a/eb723a37-fe3e-ce84-e4ed-1ed195cead5c/0192508075144.png/600x600.jpg",
-    "id": 171
+    "id": 171,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "可惜没如果",
@@ -2891,7 +3489,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/3c/cb/e13ccb07-e70d-3ca3-bdf1-04845064c053/mzaf_7303736522312605913.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/5a/1b/575a1bc9-ca86-7549-e873-b55663ba6276/4711508105925.jpg/600x600.jpg",
-    "id": 172
+    "id": 172,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "大鱼",
@@ -2908,7 +3510,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/27/03/8c/27038c8a-1c58-b6a2-ddec-94c88a43aa44/mzaf_6044919222865325627.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d0/f6/f2/d0f6f22d-1a6d-945f-0d0c-47dc5111a483/cover.jpg/600x600.jpg",
-    "id": 173
+    "id": 173,
+    "playlists": []
   },
   {
     "title": "失恋一万次",
@@ -2925,7 +3528,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/5b/7e/cd5b7e92-23fd-36eb-ed3a-7f773a82fc53/mzaf_13422776225705635690.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f2/7d/7b/f27d7b82-0d9d-bc8c-0d6f-ee151472d067/196875016984.jpg/600x600.jpg",
-    "id": 174
+    "id": 174,
+    "playlists": [
+      "heartbreak"
+    ]
   },
   {
     "title": "如愿",
@@ -2943,7 +3549,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/34/ba/9534baca-b6f1-3cea-0bd2-b78ddf9515d4/mzaf_2215711000115773621.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/8c/35/68/8c3568bd-1521-6622-3076-c4af48aeb8a1/704537425953.jpg/600x600.jpg",
-    "id": 175
+    "id": 175,
+    "playlists": [
+      "classic",
+      "love"
+    ]
   },
   {
     "title": "寂寞寂寞就好",
@@ -2960,7 +3570,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/3f/5c/bf/3f5cbf80-cf7d-47bd-ca4f-f733dbe7eb6e/mzaf_11186607586721731408.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/47/eb/87/47eb8792-8fd0-8d82-4240-c6ccab124e0d/To_Hebe.jpg/600x600.jpg",
-    "id": 176
+    "id": 176,
+    "playlists": []
   },
   {
     "title": "开始懂了",
@@ -2977,7 +3588,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/7f/b3/9f7fb3f8-602b-5b34-d5fa-0690b731b044/mzaf_11696553960136214494.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/0f/99/a7/mzi.zsimusvk.jpg/600x600.jpg",
-    "id": 177
+    "id": 177,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "征服 (Remastered)",
@@ -2994,7 +3608,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/90/4f/62904f92-650e-9966-6e42-f91cc495b4f5/mzaf_5843510267679926123.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/bf/d8/72/bfd872a8-75c2-b0c5-2f2f-0a9b518123dd/825646086214.jpg/600x600.jpg",
-    "id": 178
+    "id": 178,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "心淡",
@@ -3012,7 +3630,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/ba/06/6bba0612-ed74-ecb7-d444-a0804e78de9b/mzaf_3955621169402774593.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c2/cd/10/c2cd1076-4a3d-5c89-11ce-be41401fcad0/JY_HOPELESS_COVER_OP-revisedSize1-cover-1440.jpg/600x600.jpg",
-    "id": 179
+    "id": 179,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "忘情水",
@@ -3030,7 +3651,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/29/31/f72931cb-aaa8-8805-e962-8e8c994c579c/mzaf_14174887784583782246.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/16/1f/9b/161f9bfb-fe4e-7a6d-3261-426e9459caf4/dj.bzhwaekm.jpg/600x600.jpg",
-    "id": 180
+    "id": 180,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "怎么了",
@@ -3047,7 +3672,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/24/76/c724760d-d967-37ee-09d8-ea35f6030233/mzaf_14908267644769078368.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1c/9f/07/1c9f07cb-1021-34eb-4031-30cc9849ac52/886447503461.jpg/600x600.jpg",
-    "id": 181
+    "id": 181,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "情歌",
@@ -3064,7 +3692,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/72/be/1c/72be1ca1-8236-1167-acf0-a2f7e0eb2f59/mzaf_14824218466385830524.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bf/f0/11/bff01142-f4f0-f9c4-f497-007f43e42783/BD0018-_-_Fall_In_Love_Songs.jpg/600x600.jpg",
-    "id": 182
+    "id": 182,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "我不愿让你一个人",
@@ -3081,7 +3712,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/a8/d0/79a8d08a-575c-91ee-cf62-252cac6b1547/mzaf_9043883294509347227.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7d/43/10/7d4310fc-3583-7628-d28c-e336b664d35b/BD0055-_-.jpg/600x600.jpg",
-    "id": 183
+    "id": 183,
+    "playlists": [
+      "love",
+      "rock"
+    ]
   },
   {
     "title": "我爱他",
@@ -3098,7 +3733,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/fd/90/69fd90ad-b82e-f8a0-99f3-2f0da3cff437/mzaf_6334286431294970563.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/6e/71/c5/6e71c51c-2696-4ddc-33cb-e4d62bd7a3b7/BD0020-_-.jpg/600x600.jpg",
-    "id": 184
+    "id": 184,
+    "playlists": []
   },
   {
     "title": "挚友",
@@ -3115,7 +3751,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/c1/7a/63c17ac0-8f84-73df-79f4-b1d0e1263293/mzaf_4141458608611622386.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/9d/0c/0e/9d0c0eb2-eb20-d04b-674c-760511409eea/196589007995.jpg/600x600.jpg",
-    "id": 185
+    "id": 185,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "日不落",
@@ -3132,7 +3771,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/38/62/283862bd-bf93-1865-2aec-172c1ac0ac4b/mzaf_3144956199985617812.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/df/b9/9b/dfb99ba5-eca3-4355-d3a9-c306cf07df8d/825646143108.jpg/600x600.jpg",
-    "id": 186
+    "id": 186,
+    "playlists": []
   },
   {
     "title": "普通朋友",
@@ -3149,7 +3789,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/02/8e/4c028e61-72a8-2711-f0e2-9ebe4ae72f62/mzaf_13507378831979637287.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d0/77/fc/d077fcf8-6a17-e7ea-6c91-6cf40ad39d81/825646245383.jpg/600x600.jpg",
-    "id": 187
+    "id": 187,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "最想念的季节",
@@ -3166,7 +3810,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/28/99/ef/2899efed-7e02-aebf-4c19-27d64fd21bb5/mzaf_323913855827869472.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/eb/47/ad/eb47ad6a-75da-0b8b-9080-8e793b095c53/dj.wiosspbr.jpg/600x600.jpg",
-    "id": 188
+    "id": 188,
+    "playlists": [
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "泪桥",
@@ -3183,7 +3831,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/80/e6/cf/80e6cf87-d3d3-2c9c-e559-4403760e3cd3/mzaf_717621541580308500.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/50/bc/47/50bc4768-ebd1-7324-0faf-79897a18a22b/iTunes.jpg/600x600.jpg",
-    "id": 189
+    "id": 189,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "洋葱",
@@ -3200,7 +3851,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/b2/54/a0b2542c-34cc-2106-d73b-cd41dd7f8dc2/mzaf_430172878874019549.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/42/91/b6/4291b6b4-dfe5-43c8-c3bc-26006eabc5d3/cover.jpg/600x600.jpg",
-    "id": 190
+    "id": 190,
+    "playlists": []
   },
   {
     "title": "烟火里的尘埃",
@@ -3217,7 +3869,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/09/12/c30912f5-7b54-8dc7-fd9e-a934f11f0034/mzaf_9708275107751458848.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/dc/74/1c/dc741c3c-6592-ea72-c79a-1a58a2a70fc4/4894894575142.jpg/600x600.jpg",
-    "id": 191
+    "id": 191,
+    "playlists": []
   },
   {
     "title": "爱人错过",
@@ -3234,7 +3887,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/48/6a/2f486aea-49ce-4bd8-0392-1b46b5b99c40/mzaf_9473331430726024879.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/10/ba/77/10ba77f4-47ae-8cb6-2913-cf49b78452b5/1..jpg/600x600.jpg",
-    "id": 192
+    "id": 192,
+    "playlists": []
   },
   {
     "title": "犴达罕",
@@ -3251,7 +3905,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/25/34/30/253430b9-eea5-9fcc-484d-42d59aac7f29/mzaf_689957354274154962.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f8/42/00/f8420067-3292-ee39-3e2c-6bea887d915e/cover.jpg/600x600.jpg",
-    "id": 193
+    "id": 193,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "生如夏花",
@@ -3268,7 +3925,11 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/75/e6/f3/75e6f392-7b96-109a-dde2-90caab1c0649/mzaf_18369198455707672235.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/28/3c/02/mzi.ldallbzu.jpg/600x600.jpg",
-    "id": 194
+    "id": 194,
+    "playlists": [
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "title": "笑中有泪 (Live MY LIVE 2025 香港演唱会 / Live)",
@@ -3286,7 +3947,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/0f/bf/bc0fbfac-0dfb-a04b-e852-92d97ed9118b/mzaf_6572576235316759981.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/8c/8d/458c8d4f-4e4a-28fc-3b0a-99d92e8be01d/754213537203.jpg/600x600.jpg",
-    "id": 195
+    "id": 195,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "第一次",
@@ -3303,7 +3967,10 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/5b/47/3f5b476b-f1e7-4018-a2cc-bfde0afe196f/mzaf_8727504433341747887.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/1f/93/ec/1f93ec43-7be5-57a8-477c-31da45ac0610/dj.alcjqcdu.jpg/600x600.jpg",
-    "id": 196
+    "id": 196,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "背叛情歌",
@@ -3320,7 +3987,12 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/44/b5/7e44b569-4022-6ece-a4af-0c40c42d485e/mzaf_4938949545978552111.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/79/ea/20/79ea20fa-2352-6427-de09-e1a5741e6e74/asset.jpg/600x600.jpg",
-    "id": 197
+    "id": 197,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "自由飞翔",
@@ -3337,7 +4009,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/ed/72/c3ed723e-01ba-0b09-5981-61a274c909e2/mzaf_3798938213576678419.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/62/4b/4b/624b4b02-9039-93a3-a186-e93a538e7419/192508123951.jpg/600x600.jpg",
-    "id": 198
+    "id": 198,
+    "playlists": []
   },
   {
     "title": "连名带姓",
@@ -3354,7 +4027,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/6f/4b/8d6f4b16-ce51-36a4-8dac-7ab8509263c7/mzaf_4423753190257538087.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4a/ea/32/4aea3283-2bcf-c075-ad2d-c48bf6e19dcd/cover.jpg/600x600.jpg",
-    "id": 199
+    "id": 199,
+    "playlists": []
   },
   {
     "title": "野心家(《灼灼韶华风禾起》主题曲)",
@@ -3371,7 +4045,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/5a/a4/c25aa489-bc52-7ea3-b723-746771b5aeee/mzaf_4840776291855916278.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/20/bf/6820bf43-eb36-642c-6b07-3dfe3af2a355/4711475944183.jpg/600x600.jpg",
-    "id": 200
+    "id": 200,
+    "playlists": []
   },
   {
     "title": "鬼",
@@ -3388,7 +4063,8 @@ window.SONGS_DATA = [
     "popularity": 98,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/56/b6/ba/56b6bab9-eeb4-25f1-15ac-da63e86ab8f6/mzaf_3699773690062769654.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9a/24/eb/9a24ebaf-836f-af51-baa9-23536fca8319/197188392437.jpg/600x600.jpg",
-    "id": 201
+    "id": 201,
+    "playlists": []
   },
   {
     "title": "A Sky Full of Stars",
@@ -3404,7 +4080,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/24/d0/f124d058-5d43-73ca-79e4-36f5eb42b172/mzaf_12358370529108063354.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/60/90/ad/6090adc3-8863-861d-afcc-23c55c6fe5da/dj.vmtulfyu.jpg/600x600.jpg",
-    "id": 202
+    "id": 202,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "As It Was",
@@ -3421,7 +4101,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/10/16/67101606-3869-ca44-6c03-e13d6322cb51/mzaf_1135399237022217274.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2a/19/fb/2a19fb85-2f70-9e44-f2a9-82abe679b88e/886449990061.jpg/600x600.jpg",
-    "id": 203
+    "id": 203,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "BIRDS OF A FEATHER",
@@ -3437,7 +4120,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/31/d3/3431d34e-847f-5d66-df83-0bce688d997e/mzaf_18106743962423782018.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600.jpg",
-    "id": 204
+    "id": 204,
+    "playlists": [
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "Best Thing I Never Had",
@@ -3454,7 +4141,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/8f/a7/b88fa7a6-9f9f-146a-2ac2-769bccbb88f6/mzaf_15169228536259231032.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c9/6b/3f/c96b3ff3-9cf6-4ce6-05aa-9f11474bd569/886443938373.jpg/600x600.jpg",
-    "id": 205
+    "id": 205,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Chandelier",
@@ -3471,7 +4162,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/0c/db/5c0cdbf6-be9c-bb77-fe07-45e06f0a43f2/mzaf_7382454857229752678.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ea/43/4c/ea434c88-8479-304c-6f89-8cd93a5b9b61/886445231311.jpg/600x600.jpg",
-    "id": 206
+    "id": 206,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Come & Get It",
@@ -3488,7 +4182,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/e3/34/10e33404-d013-f7fc-23bd-dfb2bf9504ba/mzaf_15875602299713181779.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/02/27/1e/02271e27-21e2-d044-1678-2644184681c9/13DMGIM03981.rgb.jpg/600x600.jpg",
-    "id": 207
+    "id": 207,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Counting Stars",
@@ -3505,7 +4202,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/01/8d/ca/018dca8b-03b2-3da3-bae6-cfbc4a8be962/mzaf_15753982913284546794.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/93/c1/37/93c137c8-90d8-687a-4f8a-f117ca99c0a1/14UMGIM12027.rgb.jpg/600x600.jpg",
-    "id": 208
+    "id": 208,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Dark Horse (feat. Juicy J)",
@@ -3522,7 +4223,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/80/b7/c780b757-f2e8-9e40-c5b9-dd28b5fe1296/mzaf_9911645771464051186.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/21/81/36218129-51b4-df22-cafb-8e9503b53147/13UAAIM70445.rgb.jpg/600x600.jpg",
-    "id": 209
+    "id": 209,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "I Ain't Comin' Back",
@@ -3536,7 +4240,12 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/0f/99/5c0f99b9-7a29-e118-9f07-0c0b33b74edc/mzaf_2457402693465187868.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/ef/26/1eef2600-29f4-5423-3052-26874afd2947/25UMGIM46050.rgb.jpg/600x600.jpg",
-    "id": 210
+    "id": 210,
+    "playlists": [
+      "rnb",
+      "folk",
+      "english"
+    ]
   },
   {
     "title": "In Your Eyes (Remix) [feat. Doja Cat]",
@@ -3552,7 +4261,12 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/66/00/7a66007f-65c2-54c7-ae5e-034047be6ca1/mzaf_765974628141963938.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/26/29/7e/26297e27-73d6-a22a-4f7f-41b67a829d57/20UMGIM41901.rgb.jpg/600x600.jpg",
-    "id": 211
+    "id": 211,
+    "playlists": [
+      "cover",
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Just the Way You Are",
@@ -3569,7 +4283,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/36/d3/5c36d391-5880-e0c5-a56e-68ac7d77229b/mzaf_9299593821852203765.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/98/ae/c2/98aec2e1-3be4-0311-1b44-69348fc87abb/075679956484.jpg/600x600.jpg",
-    "id": 212
+    "id": 212,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Lay Me Down",
@@ -3586,7 +4304,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/7a/fc/d97afcf3-3c82-c608-5612-28e211efe27e/mzaf_10256520151154336911.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/80/74/b6/8074b6bc-387f-6cc9-5ede-92b76396ad5f/13UAEIM58958.rgb.jpg/600x600.jpg",
-    "id": 213
+    "id": 213,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Lose Yourself",
@@ -3600,7 +4321,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/5a/61/135a6154-8ca2-0523-1fa2-f4ac0ea9e1e7/mzaf_13242749689945681184.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/08/23/fc/0823fcd9-cb44-695b-32bf-b3bf51d9f800/00606949351229.rgb.jpg/600x600.jpg",
-    "id": 214
+    "id": 214,
+    "playlists": [
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "New Rules",
@@ -3617,7 +4342,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/19/d9/6e19d9ca-1321-1eea-e797-51d7ab5b56c2/mzaf_5898999508314966855.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/c1/54/2d/c1542d45-c6c2-12ca-7308-6eacd762c562/190295807870.jpg/600x600.jpg",
-    "id": 215
+    "id": 215,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Odio (feat. Drake)",
@@ -3634,7 +4363,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/4d/8f/0a4d8f1c-6ad5-7d67-6937-8a248633ea86/mzaf_13659809313593484046.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/fc/6e/8ffc6efb-353f-46ac-eeb6-8247c01cfc87/886444383691.jpg/600x600.jpg",
-    "id": 216
+    "id": 216,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Ojitos Lindos",
@@ -3651,7 +4383,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/72/ae/81/72ae81c2-4ef3-b998-40b6-563c0609509f/mzaf_12868850384306577273.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3e/04/eb/3e04ebf6-370f-f59d-ec84-2c2643db92f1/196626945068.jpg/600x600.jpg",
-    "id": 217
+    "id": 217,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "One Of The Girls",
@@ -3665,7 +4400,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/2f/1f/9e2f1f11-20a8-767a-0e33-9029028a7024/mzaf_1603981766065362477.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/db/28/e7/db28e7c3-f53a-76c8-eaa4-d92a22e4f160/23UMGIM72115.rgb.jpg/600x600.jpg",
-    "id": 218
+    "id": 218,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Only Girl (In The World)",
@@ -3682,7 +4421,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/bd/6f/58bd6f05-45d7-76d7-bae3-6d453e00b5cc/mzaf_1937910784700207272.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c6/b1/6c/c6b16cd1-5580-a214-8745-c4f6faa490d6/16UMGIM59220.rgb.jpg/600x600.jpg",
-    "id": 219
+    "id": 219,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Open Arms (feat. Travis Scott)",
@@ -3698,7 +4441,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/e1/5c/bee15c13-45e4-a4de-a48d-407cc06a0cb6/mzaf_12967475487789835787.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bd/3b/a9/bd3ba9fb-9609-144f-bcfe-ead67b5f6ab3/196589564931.jpg/600x600.jpg",
-    "id": 220
+    "id": 220,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Radioactive",
@@ -3714,7 +4461,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/70/88/777088e9-60a1-c459-bfa5-6e66f2fd2695/mzaf_7685408661765681881.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/1f/fa/09/1ffa092f-f52f-4a66-7d10-4cc5982dc747/12UMGIM46901.rgb.jpg/600x600.jpg",
-    "id": 221
+    "id": 221,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Rolling in the Deep",
@@ -3731,7 +4482,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/4f/03/4c4f032a-3d2b-853d-da81-996602355b42/mzaf_11625850023134180491.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/ca/25/ebca2596-cd1e-b295-91a3-771c868d0a79/191404113868.png/600x600.jpg",
-    "id": 222
+    "id": 222,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "See You Again (feat. Charlie Puth)",
@@ -3747,7 +4501,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/54/3d/ef543d55-58cb-320e-8dc7-084336d961d0/mzaf_15679467696516524072.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e6/8a/68/e68a688e-129e-cb9d-938f-bc3ee37059ae/075679930910.jpg/600x600.jpg",
-    "id": 223
+    "id": 223,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Shake It Off",
@@ -3764,7 +4521,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/04/86/32/048632f7-a5c5-0f5d-6213-a9e89c3a99b3/mzaf_8458239339293825693.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/4a/4a/894a4ab9-b0b0-9ea5-ca41-8da0b9b79453/14UMDIM03405.rgb.jpg/600x600.jpg",
-    "id": 224
+    "id": 224,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Shape of You",
@@ -3781,7 +4541,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/c7/4f/44c74f0d-72dc-6143-d4d0-ba14d661ca0d/mzaf_9566898362556366703.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/15/e6/e8/15e6e8a4-4190-6a8b-86c3-ab4a51b88288/190295851286.jpg/600x600.jpg",
-    "id": 225
+    "id": 225,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Sunday Morning",
@@ -3798,7 +4561,12 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/c3/84/92c384a2-735f-8db8-7a73-4872c9536eae/mzaf_14826141538439117694.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d0/3e/25/d03e255d-e205-0e66-20f6-01e251896c25/14UMGIM27076.rgb.jpg/600x600.jpg",
-    "id": 226
+    "id": 226,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Tell Me",
@@ -3815,7 +4583,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/95/f3/9e95f3a0-b104-5997-6d3c-aedaa4041eba/mzaf_10801290892865773909.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f2/7d/7b/f27d7b82-0d9d-bc8c-0d6f-ee151472d067/196875016984.jpg/600x600.jpg",
-    "id": 227
+    "id": 227,
+    "playlists": []
   },
   {
     "title": "Treat You Better",
@@ -3832,7 +4601,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/6a/6c/716a6cc3-670a-2a24-4a81-06d72436b9e4/mzaf_4346205413649804582.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/dd/91/bbdd9170-6506-7879-ccb4-8d6a106edc03/26UM1IM18325.rgb.jpg/600x600.jpg",
-    "id": 228
+    "id": 228,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "YUKON",
@@ -3849,7 +4621,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/db/ad/c8dbadf9-75f3-bb0d-c3c8-d28bf09b72c4/mzaf_10680180036194273500.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f9/09/36/f9093663-c05f-7f95-0a60-4e95d52fbb22/25UMGIM93915.rgb.jpg/600x600.jpg",
-    "id": 229
+    "id": 229,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "drivers license",
@@ -3866,7 +4642,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/62/61/366261be-0996-d73d-de6f-03417867c800/mzaf_8201528327761821135.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/02/ed/8c/02ed8cab-c089-2fdd-7ce6-ab334a9a4e19/21UMGIM26093.rgb.jpg/600x600.jpg",
-    "id": 230
+    "id": 230,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "一叶舟 (Live MY LIVE 2025 香港演唱会 / Live)",
@@ -3884,7 +4663,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7e/d9/cb/7ed9cbf0-2ea4-41b1-0334-f39adbe726d3/mzaf_11508972378269624191.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/8c/8d/458c8d4f-4e4a-28fc-3b0a-99d92e8be01d/754213537203.jpg/600x600.jpg",
-    "id": 231
+    "id": 231,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "不是你的错",
@@ -3901,7 +4683,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/62/63/dc62630a-d287-98dc-01f0-9809598beafc/mzaf_11169860654653204227.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/40/ee/fe/40eefe66-994f-d652-0f47-19ec3cbdb7a2/BD0047-_-.jpg/600x600.jpg",
-    "id": 232
+    "id": 232,
+    "playlists": []
   },
   {
     "title": "不染 (电视剧《香蜜沉沉烬如霜》主题曲)",
@@ -3918,7 +4701,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/27/45/d22745e8-a972-0ae6-2520-0d57da32b44a/mzaf_12212944291277753300.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/96/e2/0c/96e20cf6-cce9-0e6f-450b-be707c5867e9/4713108188421.jpg/600x600.jpg",
-    "id": 233
+    "id": 233,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "世界赠予我的",
@@ -3936,7 +4722,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/10/5e/b5105e3c-e0fd-9bf5-92e4-5391a898fdd5/mzaf_5025090080937870853.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/74/0b/75740b1c-8ecb-cae5-2f29-1d192376044e/704537426011.jpg/600x600.jpg",
-    "id": 234
+    "id": 234,
+    "playlists": [
+      "classic",
+      "love"
+    ]
   },
   {
     "title": "为爱痴狂",
@@ -3953,7 +4743,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/38/09/b3/3809b3d1-0c18-109c-ed27-dc531b15f60f/mzaf_772752374816597426.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/b7/07/30/b7073035-9f68-b7d7-8823-5ac8226c302b/RD-1596.jpg/600x600.jpg",
-    "id": 235
+    "id": 235,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "习惯失恋",
@@ -3971,7 +4765,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/3b/37/ed3b3719-1bb2-a8d4-9998-f2845940b54e/mzaf_6136107026808748775.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c2/cd/10/c2cd1076-4a3d-5c89-11ce-be41401fcad0/JY_HOPELESS_COVER_OP-revisedSize1-cover-1440.jpg/600x600.jpg",
-    "id": 236
+    "id": 236,
+    "playlists": [
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "他不懂 (Live)",
@@ -3988,7 +4786,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/04/d9/fb/04d9fb88-dffe-cec3-cb16-5535722d26c8/mzaf_1191871328483849695.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/55/d1/e1/55d1e1fd-9f61-d5ac-8f77-744022211109/4894965129090.jpg/600x600.jpg",
-    "id": 237
+    "id": 237,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "兰花指(feat.李玉刚)",
@@ -4005,7 +4806,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/33/38/513338b3-6d80-5c73-d7d6-39f5fd5669e0/mzaf_17623980377862502732.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e7/63/eb/e763eb3c-e0cc-ad39-c217-c556d77f068a/00602488993319.rgb.jpg/600x600.jpg",
-    "id": 238
+    "id": 238,
+    "playlists": []
   },
   {
     "title": "关键词",
@@ -4022,7 +4824,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/72/1c/31721c68-e3a9-fcc9-c505-1fc8f27b93f2/mzaf_9514040810163311209.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3d/d8/71/3dd8711e-41ec-29ee-72b6-0a2a480031d0/4711720281483.jpg/600x600.jpg",
-    "id": 239
+    "id": 239,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "唯一",
@@ -4039,7 +4844,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/22/a4/ad/22a4ada5-28c2-b268-68e6-37749c342824/mzaf_9945423435927691624.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/48/fd/2f/48fd2fe5-31b2-d979-53a4-9aebf5175bdb/mzi.biqraozb.jpg/600x600.jpg",
-    "id": 240
+    "id": 240,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "喜剧之王",
@@ -4056,7 +4865,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3d/e4/44/3de444b0-aa40-7899-bcfc-fe77482f758e/mzaf_6271297722562463320.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/94/a5/64/94a56421-f42e-b4a0-1a7c-96497a7861c0/dj.puittmiw.jpg/600x600.jpg",
-    "id": 241
+    "id": 241,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "如果这就是爱情",
@@ -4073,7 +4885,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/16/b4/5f16b4b5-4679-a83d-fe01-c0df3897d5d5/mzaf_9083506502186584904.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fc/27/b8/fc27b836-06df-f3d5-1568-d22b3fd0c132/0192508005073.jpg/600x600.jpg",
-    "id": 242
+    "id": 242,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "对折",
@@ -4090,7 +4905,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/64/7d/48647da6-8a68-104a-97af-48253c062eeb/mzaf_11857507521220447074.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music2/v4/52/78/56/5278566b-bd3f-aafc-5d6c-fff84e51d2a3/825646272532.jpg/600x600.jpg",
-    "id": 243
+    "id": 243,
+    "playlists": []
   },
   {
     "title": "忘记你我做不到",
@@ -4108,7 +4924,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/f0/a3/44f0a3d4-307d-aa8b-03a4-f0fc02f92f97/mzaf_10793568776747805508.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/95/9e/2d959ebd-1d4b-c0f4-bd27-bbbd86a590ea/06UMGIM30503.rgb.jpg/600x600.jpg",
-    "id": 244
+    "id": 244,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "情歌",
@@ -4125,7 +4945,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/c0/61/c0c061d1-7ca4-6205-dab7-12cea7f93bd5/mzaf_13370243921373764997.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9a/24/eb/9a24ebaf-836f-af51-baa9-23536fca8319/197188392437.jpg/600x600.jpg",
-    "id": 245
+    "id": 245,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "想自由",
@@ -4142,7 +4965,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/69/ff/e469ffcd-68fa-edf0-5f8f-1b331d5b7845/mzaf_17908138063168705550.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3e/f9/49/3ef94944-d61a-b3dd-6a4a-d4d23e41ccbd/asset.jpg/600x600.jpg",
-    "id": 246
+    "id": 246,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "我们的时光",
@@ -4159,7 +4985,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1d/cc/c5/1dccc5a6-8144-dd00-7501-5450b166aa8c/mzaf_2615077371009388784.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f7/16/2f/f7162fa9-47f0-817c-f66e-bfdf5c3dd855/6976364784952.jpg/600x600.jpg",
-    "id": 247
+    "id": 247,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "我怀念的",
@@ -4176,7 +5005,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/12/cd/3112cdad-110b-9da9-88e4-0242f7efb715/mzaf_8081013030607847076.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/39/8e/7d/398e7d64-1877-03ab-17cb-460943429bc0/825646246939.jpg/600x600.jpg",
-    "id": 248
+    "id": 248,
+    "playlists": []
   },
   {
     "title": "我想要占据你",
@@ -4193,7 +5023,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/e2/6f/efe26fe5-a9c3-9627-0b6d-f2e3b1769aa3/mzaf_17829710383056760243.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e7/fa/9b/e7fa9b9a-8e48-ca3c-d975-2ce91e25c43d/4710616566147.jpg/600x600.jpg",
-    "id": 249
+    "id": 249,
+    "playlists": []
   },
   {
     "title": "挚友",
@@ -4210,7 +5041,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/10/6b/ef106bc5-a50f-ea56-924b-98b370e44b99/mzaf_12572758099875271542.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/cd/fd/91/cdfd9186-7873-4575-c953-f8186af24a24/5054197684074.jpg/600x600.jpg",
-    "id": 250
+    "id": 250,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "掉了",
@@ -4227,7 +5061,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/4b/f8/004bf816-8d0a-3875-cd6e-84eab48a98cb/mzaf_17213549363257952507.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f3/7c/27/f37c270b-aeb2-e2ad-a2ff-2c8e19d301f8/cover.jpg/600x600.jpg",
-    "id": 251
+    "id": 251,
+    "playlists": []
   },
   {
     "title": "易燃易爆炸 (Live)",
@@ -4244,7 +5079,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/03/59/7d/03597dc8-12d7-fcd8-afc2-0ce47341301f/mzaf_3456035880107297055.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e0/03/2a/e0032af0-362b-f0a0-d255-07a4e254a850/cover.jpg/600x600.jpg",
-    "id": 252
+    "id": 252,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "月亮之上",
@@ -4261,7 +5099,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/e9/b8/2b/e9b82b4d-959c-14d9-6d89-c7bbd9c2cd76/mzaf_15717794041213579437.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c7/60/5f/c7605f97-503c-7e6a-379e-36e72018c4e6/192508123944.jpg/600x600.jpg",
-    "id": 253
+    "id": 253,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "杭州的雪",
@@ -4278,7 +5119,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/1f/d3/e11fd35b-11f0-0efb-8118-1a9efb120e94/mzaf_16896370731525897.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/89/f6/9489f6ef-1ff6-04da-839f-8ee4c1494418/cover.jpg/600x600.jpg",
-    "id": 254
+    "id": 254,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "海鸥",
@@ -4295,7 +5139,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3b/ab/62/3bab62f7-487d-f7d9-b9d0-f40c2fae272b/mzaf_12856834487800395372.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/1e/e3/711ee344-d30c-f81f-878e-926bda84efb0/6937427324270.jpg/600x600.jpg",
-    "id": 255
+    "id": 255,
+    "playlists": []
   },
   {
     "title": "爱 请问怎么走",
@@ -4312,7 +5157,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/1a/93/6e1a93c1-ff39-b6ef-7a90-b668d7c239ae/mzaf_3327826545681634621.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5e/3e/ec/5e3eec9d-df38-ddb8-a721-f01c6fe06b74/asset.jpg/600x600.jpg",
-    "id": 256
+    "id": 256,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "爸爸",
@@ -4330,7 +5178,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/b1/a4/cfb1a44a-bcc8-7e92-4b93-0499ae1d2c47/mzaf_14215703094423655514.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/44/43/0f/44430f1f-20c5-8d03-e69d-506f6541d79a/646492897874.jpg/600x600.jpg",
-    "id": 257
+    "id": 257,
+    "playlists": [
+      "classic"
+    ]
   },
   {
     "title": "玫瑰少年",
@@ -4347,7 +5198,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/b3/1a/69b31ae4-d501-7a4e-fcbe-176b401f527b/mzaf_1773036438364483271.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b6/60/9c/b6609c02-1c81-4a8d-05c0-a86deed086c4/886447475621.jpg/600x600.jpg",
-    "id": 258
+    "id": 258,
+    "playlists": []
   },
   {
     "title": "疼你的责任",
@@ -4364,7 +5216,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/18/e9/4c18e950-2965-7629-5d95-ab173181034e/mzaf_17991218721858125173.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/75/ce/a6/75cea6ff-6e71-21a7-1da1-de5885e6b792/dj.iscadcfo.jpg/600x600.jpg",
-    "id": 259
+    "id": 259,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "白天不懂夜的黑",
@@ -4381,7 +5236,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/5b/dd/a25bddab-ce20-d4f3-a88d-268d53a5e08a/mzaf_3723554541045086117.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/40/43/d2/4043d2d9-4874-85c1-346a-a5e95ee2e4ec/70052_cover.jpg/600x600.jpg",
-    "id": 260
+    "id": 260,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "约定",
@@ -4398,7 +5257,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/56/25/6a5625d7-c295-c779-268d-ba702199654d/mzaf_18271557928728258849.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f2/40/ef/f240ef8c-1c00-499e-8e02-0dbc306fd869/4719760020161.jpg/600x600.jpg",
-    "id": 261
+    "id": 261,
+    "playlists": []
   },
   {
     "title": "自由的你",
@@ -4415,7 +5275,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/04/e1/4a04e14a-1ecb-6b80-f7a5-33fd683e0f33/mzaf_5549387357503906984.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/f2/f5/f2f2f569-b29f-eccd-3860-49368ae76525/196874803912.jpg/600x600.jpg",
-    "id": 262
+    "id": 262,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "萨哈星球",
@@ -4432,7 +5295,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/7c/66/ca/7c66ca26-c103-9acf-1d1d-f4dc9be036dd/mzaf_12010011115472100417.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d1/1f/ba/d11fbaf1-0463-ae30-fc17-ee159a88398f/190295056421.jpg/600x600.jpg",
-    "id": 263
+    "id": 263,
+    "playlists": []
   },
   {
     "title": "被动",
@@ -4449,7 +5313,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1d/19/0a/1d190abf-a3b0-2736-c566-bfd2bcc9a92e/mzaf_784282064592847656.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/52/71/db/5271db92-47ec-5bec-119b-231adbfa3cdb/dj.xxevusra.jpg/600x600.jpg",
-    "id": 264
+    "id": 264,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "要去什么地方",
@@ -4466,7 +5334,8 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/33/f5/0b33f59c-031f-5f97-0b73-63ef853109ae/mzaf_14722458498873761060.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/600x600.jpg",
-    "id": 265
+    "id": 265,
+    "playlists": []
   },
   {
     "title": "除了爱你还能爱谁",
@@ -4483,7 +5352,11 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/e8/9d/73e89d13-f7c3-26ef-684c-ff6ed75f6906/mzaf_8247677685569612366.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a7/11/f4/a711f489-a3cf-716b-499a-d8bda9b5d5dc/asset.jpg/600x600.jpg",
-    "id": 266
+    "id": 266,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "雪落下的声音 (Live)",
@@ -4500,7 +5373,10 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/1a/8f/bc/1a8fbc82-2be1-f4d5-3347-6b35e5d6373e/mzaf_9700523398012118336.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/2e/92/20/2e92202e-9f6a-947e-0cf7-09b7b2cccec1/4894859148244.jpg/600x600.jpg",
-    "id": 267
+    "id": 267,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "飞机场的10:30",
@@ -4517,7 +5393,12 @@ window.SONGS_DATA = [
     "popularity": 97,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/c6/1d/54c61d61-5435-fd28-f14d-0b34bc69a007/mzaf_3131231682859367750.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/dd/bb/bd/ddbbbda1-9408-72b2-4c0b-943e648be6c1/190295574086.jpg/600x600.jpg",
-    "id": 268
+    "id": 268,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "24K Magic",
@@ -4534,7 +5415,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/c4/cb/45c4cb28-670f-f1fe-9678-7fa1601bbb5a/mzaf_2006385778979520718.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e3/47/a0/e347a0cc-87ce-5d05-d560-176c7d48f66e/075679904119.jpg/600x600.jpg",
-    "id": 269
+    "id": 269,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "American Girls",
@@ -4551,7 +5436,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/41/ca/2541ca67-332b-8491-2110-a8d1f6645640/mzaf_3738225504365022653.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/41/6a/07416a78-38b9-2d47-7ce8-8a52a44c510f/196874010112.jpg/600x600.jpg",
-    "id": 270
+    "id": 270,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Animals",
@@ -4568,7 +5456,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a5/bd/29/a5bd294d-9a5d-d980-3932-cffcdfc77cfa/mzaf_8965462303165755526.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b7/25/76/b72576f1-072e-3da2-60d5-2724a9bccf4a/14UMGIM31673.rgb.jpg/600x600.jpg",
-    "id": 271
+    "id": 271,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Blank Space",
@@ -4585,7 +5477,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/b4/f6/97b4f65f-f334-771c-a4f5-5e7b9b42634f/mzaf_17056874752218225925.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/4a/4a/894a4ab9-b0b0-9ea5-ca41-8da0b9b79453/14UMDIM03405.rgb.jpg/600x600.jpg",
-    "id": 272
+    "id": 272,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "DAISIES",
@@ -4602,7 +5497,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/99/19/3a99192d-6846-4326-36e8-8587d8f4c396/mzaf_6123658807273518464.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f9/09/36/f9093663-c05f-7f95-0a60-4e95d52fbb22/25UMGIM93915.rgb.jpg/600x600.jpg",
-    "id": 273
+    "id": 273,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Dance The Night",
@@ -4619,7 +5518,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/9f/56/9d9f566f-abf6-5f10-bcdb-09e14dcace42/mzaf_10277018989080903908.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c0/54/97/c05497aa-c19f-bf4f-de29-71edf30fbefb/075679688767.jpg/600x600.jpg",
-    "id": 274
+    "id": 274,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Demons",
@@ -4635,7 +5538,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/d4/e8/fcd4e814-39f4-19e8-f421-c2d269698025/mzaf_1039703479531920971.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/1f/fa/09/1ffa092f-f52f-4a66-7d10-4cc5982dc747/12UMGIM46901.rgb.jpg/600x600.jpg",
-    "id": 275
+    "id": 275,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Disturbia",
@@ -4651,7 +5558,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a5/10/48/a510486f-6ae2-63be-86cb-25e1be8125b2/mzaf_16451062589614299862.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2b/c0/81/2bc081c8-25f0-ba43-d451-587a54613778/16UMGIM59202.rgb.jpg/600x600.jpg",
-    "id": 276
+    "id": 276,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Easy On Me",
@@ -4668,7 +5579,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/08/30/4c08305e-0556-30a1-d1ba-2f916b56d62c/mzaf_10419822985277809788.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/73/6d/7c/736d7cfb-c79d-c9a9-4170-5e71d008dea1/886449666430.jpg/600x600.jpg",
-    "id": 277
+    "id": 277,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Eminem",
@@ -4684,7 +5598,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/9f/c7/a0/9fc7a044-b52d-4047-7289-8a641ba26929/mzaf_8971685788116095375.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/11/60/29/11602913-9773-8ccd-30ac-1f6af60a0126/cover_735910926903.jpg/600x600.jpg",
-    "id": 278
+    "id": 278,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "I Feel It Coming (feat. Daft Punk)",
@@ -4700,7 +5617,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/af/e0/71afe07f-aae7-c4f0-db02-c05be07591d2/mzaf_5960554915698764959.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e2/61/f8/e261f8c1-73db-9a7a-c89e-1068f19970e0/16UMGIM67863.rgb.jpg/600x600.jpg",
-    "id": 279
+    "id": 279,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "In the Morning (feat. Drake)",
@@ -4716,7 +5637,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7b/e2/58/7be258bc-f300-a11a-6f7c-9764c9ce165c/mzaf_2245065703062159417.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3c/4e/6c/3c4e6c35-c1cf-49f9-8cbb-524b1db743f5/18UMGIM69899.rgb.jpg/600x600.jpg",
-    "id": 280
+    "id": 280,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Lose My Mind (feat. Doja Cat)",
@@ -4733,7 +5657,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/8a/52/dc8a52e0-2c48-6ee0-c8f0-7b7188924f83/mzaf_10698934003919409505.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a6/91/da/a691dac7-4cb7-82f5-0eda-e37b96f63f55/075679610720.jpg/600x600.jpg",
-    "id": 281
+    "id": 281,
+    "playlists": [
+      "cover",
+      "english"
+    ]
   },
   {
     "title": "Love On Top",
@@ -4750,7 +5678,12 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/0d/43/fe0d4311-3027-745d-759b-aec3354a54e7/mzaf_10947966188805060685.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c9/6b/3f/c96b3ff3-9cf6-4ce6-05aa-9f11474bd569/886443938373.jpg/600x600.jpg",
-    "id": 282
+    "id": 282,
+    "playlists": [
+      "love",
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "No Me Conoce (Remix)",
@@ -4767,7 +5700,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/40/1c/89401ce1-1a07-3bdf-08af-1723621ecf67/mzaf_14833041632663356895.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/4f/64/d2/4f64d264-ce5b-64a7-3d11-5d7550613db1/22UM1IM25832.rgb.jpg/600x600.jpg",
-    "id": 283
+    "id": 283,
+    "playlists": [
+      "cover",
+      "english"
+    ]
   },
   {
     "title": "One Call Away",
@@ -4784,7 +5721,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/a1/ed/0aa1ed3e-b8be-2d68-f7af-3b406af8bdf3/mzaf_10569100302993733747.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/7e/05/fd/7e05fd3e-597b-db52-5d87-3ed146d2e2bb/mzm.omtrmqdi.jpg/600x600.jpg",
-    "id": 284
+    "id": 284,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Pour Me A Drink (feat. Blake Shelton)",
@@ -4798,7 +5738,12 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/36/5b/75365b00-85bb-f2bd-9eb8-7fef861efb06/mzaf_10285050304793701921.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/ad/c8/95adc8ca-e583-1800-9b56-4665f186e899/24UMGIM60824.rgb.jpg/600x600.jpg",
-    "id": 285
+    "id": 285,
+    "playlists": [
+      "rnb",
+      "folk",
+      "english"
+    ]
   },
   {
     "title": "Repeat It",
@@ -4815,7 +5760,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/d2/85/59d285f6-f222-e095-9dad-cf6fd7efe3c8/mzaf_15697992086604634711.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b6/ff/06/b6ff0680-de02-58f6-361a-7fcd0c21ab28/823375636151_Cover.jpg/600x600.jpg",
-    "id": 286
+    "id": 286,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Roar",
@@ -4832,7 +5780,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/21/a8/76/21a87607-1fe3-2bd2-753c-0b4b73c22b90/mzaf_9666996724668759977.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/21/81/36218129-51b4-df22-cafb-8e9503b53147/13UAAIM70445.rgb.jpg/600x600.jpg",
-    "id": 287
+    "id": 287,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Secrets (2026 Remastered)",
@@ -4849,7 +5800,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/d6/24/b2d624c0-ace3-c053-3b4d-4d260b6cb1a5/mzaf_11594944483116831378.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f9/f6/11/f9f611bc-9eb3-0e2f-5fe7-fa1e5133e8d2/16UMGIM63217.rgb.jpg/600x600.jpg",
-    "id": 288
+    "id": 288,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Telephone (feat. Beyoncé)",
@@ -4866,7 +5821,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/1b/cc/f01bccb8-947e-f156-5545-e37a2688b26d/mzaf_17143113665317901063.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1b/98/88/1b9888da-6a1f-bff0-ec03-518f445019f6/19UMGIM73435.rgb.jpg/600x600.jpg",
-    "id": 289
+    "id": 289,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "The Heart Wants What It Wants",
@@ -4883,7 +5841,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/91/fe/4291fe04-efee-9bde-13c3-8f04dafe9de0/mzaf_11850616979107122049.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/87/10/df/8710df62-5898-f41d-b11f-47dc614531e3/14DMGIM05704.rgb.jpg/600x600.jpg",
-    "id": 290
+    "id": 290,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "The Scientist",
@@ -4899,7 +5860,12 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/a6/27/aea62715-e6ae-9562-ba81-1f969a2ee2fa/mzaf_9054259057357054559.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b9/b4/2a/b9b42ad1-1e25-5096-da43-497a247e69a3/190295978051.jpg/600x600.jpg",
-    "id": 291
+    "id": 291,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "There's Nothing Holdin' Me Back",
@@ -4916,7 +5882,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/a4/b6/b3a4b6a6-3c0d-e7a6-155a-1b0e7c68ed12/mzaf_12460693804886317821.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/dd/91/bbdd9170-6506-7879-ccb4-8d6a106edc03/26UM1IM18325.rgb.jpg/600x600.jpg",
-    "id": 292
+    "id": 292,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Unholy",
@@ -4933,7 +5902,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/b3/03/44b30336-3a22-74b7-ae9c-c04c1b6a4a54/mzaf_4295127268197707699.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a4/0c/bd/a40cbd9d-bb38-8164-cd30-e107c8c7bb0e/22UMGIM83430.rgb.jpg/600x600.jpg",
-    "id": 293
+    "id": 293,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Unstoppable",
@@ -4950,7 +5922,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/50/71/765071ce-6117-58cf-4b3b-6e8402bce525/mzaf_5622620777033376648.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e0/14/90/e0149074-4b1e-10a6-a69d-b4ae23e5cf73/196874030974.jpg/600x600.jpg",
-    "id": 294
+    "id": 294,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "drop dead",
@@ -4967,7 +5942,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/57/ad/8957adf6-1862-4e4e-bcb5-810d6cf79cc4/mzaf_7752581374620577831.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/600x600.jpg",
-    "id": 295
+    "id": 295,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "lovely",
@@ -4984,7 +5962,12 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/d8/8d/1ed88d91-fb06-b3f2-5391-afd732cc2ff9/mzaf_18444937225262929488.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/27/94/d4/2794d4fc-c3e2-2373-3e6c-dd82fd5aefe6/18UMGIM18200.rgb.jpg/600x600.jpg",
-    "id": 296
+    "id": 296,
+    "playlists": [
+      "love",
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "we can't be friends (wait for your love)",
@@ -5001,7 +5984,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ca/c3/94/cac39418-a873-d7d2-fb21-8820e9862594/mzaf_16443570300164696374.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/34/fe/a1/34fea184-6d20-3f50-b4ce-5e1501c1c5ab/24UMGIM00198.rgb.jpg/600x600.jpg",
-    "id": 297
+    "id": 297,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "以后别做朋友",
@@ -5018,7 +6005,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/48/c5/3748c557-538b-ee4d-648d-55efaedb00a8/mzaf_9801725987694101437.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/60/da/63/60da63df-f2f0-6788-500d-86b5cd4def54/886444748353.jpg/600x600.jpg",
-    "id": 298
+    "id": 298,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "你的爱情",
@@ -5035,7 +6025,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/96/b9/2d/96b92de1-bfc9-4d05-1660-2783ebc8f2c3/mzaf_3349177574779688840.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/1e/e3/711ee344-d30c-f81f-878e-926bda84efb0/6937427324270.jpg/600x600.jpg",
-    "id": 299
+    "id": 299,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "全是爱",
@@ -5052,7 +6045,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/f6/cb/72/f6cb72d1-a27c-1f8a-d1ce-7a3055a4d8b5/mzaf_16395383212173941206.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/28/1f/65/281f65a0-6675-fbd0-96f3-a2b18d0728af/192508123937.jpg/600x600.jpg",
-    "id": 300
+    "id": 300,
+    "playlists": []
   },
   {
     "title": "出卖",
@@ -5069,7 +6063,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a6/31/0f/a6310ffd-bb2a-d4bc-6523-1a249db16e53/mzaf_7520974039426129879.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/89/1d/07/891d0794-d439-dd11-e35c-9fef47725fc8/825646069132.jpg/600x600.jpg",
-    "id": 301
+    "id": 301,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "匆匆那年",
@@ -5087,7 +6084,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/8a/bf/6a8abfc8-0323-e95a-b73c-8d30f6a02d1c/mzaf_7075802013161148701.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4c/76/88/4c76888b-c58a-b01c-2107-1db8932257aa/Untitled.jpg/600x600.jpg",
-    "id": 302
+    "id": 302,
+    "playlists": [
+      "classic",
+      "love"
+    ]
   },
   {
     "title": "唯一 (三立/台视戏剧《恋爱是科学》插曲)",
@@ -5104,7 +6105,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/1b/ef/b81befd7-6c68-fc05-0b9f-1a3cfcf54a1f/mzaf_8354800852437830824.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0c/2a/82/0c2a8255-9a53-e700-dd23-878a1825a6e2/1._1500.jpg/600x600.jpg",
-    "id": 303
+    "id": 303,
+    "playlists": []
   },
   {
     "title": "大城小爱",
@@ -5121,7 +6123,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/76/2a/d2762a44-5372-2765-e4e4-2b4d62b8ed3d/mzaf_14732069843267269757.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f9/82/88/f98288eb-ea32-6c8c-7919-357c31a4b437/1400X1400.jpg/600x600.jpg",
-    "id": 304
+    "id": 304,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "天涯",
@@ -5138,7 +6144,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/4f/2a/9e4f2a5a-d5b6-1d15-3888-bb0423ec4a52/mzaf_1035698302628893319.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music20/v4/8b/7d/c8/8b7dc8e2-553a-4d41-33d3-6b9563bacf77/dj.vcahoxoi.jpg/600x600.jpg",
-    "id": 305
+    "id": 305,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "天真有邪",
@@ -5155,7 +6164,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/5d/7b/6f5d7ba1-e5d6-cd06-05d4-d257fb778fca/mzaf_9473656042821836640.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music60/v4/12/1a/9a/121a9a3f-301c-ec4f-d384-bcb0ce8d6380/1400X1400.jpg/600x600.jpg",
-    "id": 306
+    "id": 306,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "她说",
@@ -5172,7 +6184,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/d9/b5/5ad9b59a-d760-afb6-71d4-6e9614dbd18b/mzaf_2961581987529700790.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4f/55/6d/4f556da8-f58c-982d-6dd9-3515d33b354f/mzm.awewpcjt.jpg/600x600.jpg",
-    "id": 307
+    "id": 307,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "小小",
@@ -5190,7 +6205,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/f4/3a/1cf43af8-ade6-ffa6-23c4-cacd9e92beae/mzaf_10760735086782788202.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/8d/8f/01/8d8f0114-886f-a43b-1792-012f1e7f9af3/EEGT3031V1-_-.jpg/600x600.jpg",
-    "id": 308
+    "id": 308,
+    "playlists": []
   },
   {
     "title": "少年",
@@ -5207,7 +6223,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/63/84/de63844d-238a-88d1-5120-a7693145dbd3/mzaf_14137671274019765459.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/31/5d/b8/315db8af-1533-49ac-0a98-e140f65b36b4/RD-1770.jpg/600x600.jpg",
-    "id": 309
+    "id": 309,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "平凡之路 (Live)",
@@ -5224,7 +6243,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/9d/06/199d06d8-d079-4292-67b2-e91ae1e0b963/mzaf_11037318391308140020.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/5c/83/78/5c837827-1f83-22d7-a895-39fbfac98043/cover.jpg/600x600.jpg",
-    "id": 310
+    "id": 310,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "开普勒",
@@ -5241,7 +6263,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d3/90/ed/d390ed74-de75-742c-5952-207a43a36521/mzaf_1914051124016254712.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/81/dc/36/81dc3656-ae44-4641-7aa4-485e48fae68b/14UMGIM00262.rgb.jpg/600x600.jpg",
-    "id": 311
+    "id": 311,
+    "playlists": []
   },
   {
     "title": "当",
@@ -5258,7 +6281,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/65/1a/73651ac2-2971-66b1-3089-86a7a25add51/mzaf_18197701108546735176.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/6a/5e/3f/6a5e3f2f-4262-d601-9659-a984047ba7b1/asset.jpg/600x600.jpg",
-    "id": 312
+    "id": 312,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "忘了我",
@@ -5275,7 +6301,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/cb/fa/f8cbfa8a-d88d-91b5-591f-6d9c43a529f4/mzaf_15451750319389693040.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d8/63/10/d8631060-5557-feb5-3bcf-a0eae8c0c99a/0602537284665.jpg/600x600.jpg",
-    "id": 313
+    "id": 313,
+    "playlists": []
   },
   {
     "title": "情书",
@@ -5293,7 +6320,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/b8/6e/b0b86e55-dbb7-dc80-c394-4b184c5f869b/mzaf_15818432260458225864.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/95/9e/2d959ebd-1d4b-c0f4-bd27-bbbd86a590ea/06UMGIM30503.rgb.jpg/600x600.jpg",
-    "id": 314
+    "id": 314,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "我们",
@@ -5310,7 +6341,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/0b/23/da0b2396-fa9e-962e-67af-d5accb1c76c5/mzaf_3296204472252899743.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9a/24/eb/9a24ebaf-836f-af51-baa9-23536fca8319/197188392437.jpg/600x600.jpg",
-    "id": 315
+    "id": 315,
+    "playlists": []
   },
   {
     "title": "敢爱敢当",
@@ -5327,7 +6359,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/6e/29/7e6e29ee-a1a2-d463-2981-c3bc9e1c7dfd/mzaf_10004844362484397516.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/af/f2/65/aff26513-ddfb-574b-68c0-a1b9fb113d66/iTune_-01-1400x1400.jpg/600x600.jpg",
-    "id": 316
+    "id": 316,
+    "playlists": []
   },
   {
     "title": "新贵妃醉酒",
@@ -5344,7 +6377,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/36/53/ff/3653ff0c-649a-d4fe-21aa-bf928ed010c3/mzaf_13888365465807314624.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0f/2c/2b/0f2c2b99-951c-ac50-27b5-ba9dff5c5fef/4894859232707.jpg/600x600.jpg",
-    "id": 317
+    "id": 317,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "无人知晓",
@@ -5361,7 +6397,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/5a/d9/f95ad97f-5cf5-1e2e-8a2c-4e3869bffac5/mzaf_7066015529007804880.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f9/7e/d0/f97ed0c8-bcaf-031e-a282-b4b2bc6cfcce/cover.jpg/600x600.jpg",
-    "id": 318
+    "id": 318,
+    "playlists": []
   },
   {
     "title": "无名的人(电影《雄狮少年》主题曲)",
@@ -5378,7 +6415,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/39/36/24393672-4230-2a81-8506-5edfe45cb3d5/mzaf_10645758003087743545.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/52/ef/79/52ef7902-72ca-565d-addc-2963d4a14b37/6941636716009_1.jpg/600x600.jpg",
-    "id": 319
+    "id": 319,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "枫",
@@ -5395,7 +6435,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/73/ea/8e73ea9a-9fa6-bd5e-26a5-965e4a1ce51d/mzaf_4647971212508521464.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9e/35/ad/9e35ad1e-749e-75b6-0539-1e80cea1817b/JAY11.jpg/600x600.jpg",
-    "id": 320
+    "id": 320,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "梦醒时分",
@@ -5412,7 +6456,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/c3/e7/11c3e7a8-4599-1a68-4dc2-11e3b28b6bb9/mzaf_17572874983611055707.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/16/b7/68/16b768e2-c1a8-6ff8-4137-29b9178bbcf9/00602527770116.rgb.jpg/600x600.jpg",
-    "id": 321
+    "id": 321,
+    "playlists": []
   },
   {
     "title": "毫无代价唱我自己的歌",
@@ -5429,7 +6474,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/c8/7f/bec87f54-39d5-52d5-02c1-3f6dd259cde7/mzaf_18440442115772079387.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f2/7d/7b/f27d7b82-0d9d-bc8c-0d6f-ee151472d067/196875016984.jpg/600x600.jpg",
-    "id": 322
+    "id": 322,
+    "playlists": []
   },
   {
     "title": "派对动物",
@@ -5446,7 +6492,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/c3/8f/34c38f00-ce4d-2c53-9b33-37805a623faf/mzaf_16070079516222580775.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/64/a0/f1/64a0f1b8-a36b-ff10-509a-9a8f5fef53ff/dj.zfoqlnar.jpg/600x600.jpg",
-    "id": 323
+    "id": 323,
+    "playlists": [
+      "love",
+      "rock"
+    ]
   },
   {
     "title": "清白之年",
@@ -5463,7 +6513,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/ab/69/c7ab69fd-d03a-e242-e423-598fb6acc689/mzaf_15671477289155750769.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/63/f8/5f/63f85f7c-62f3-9501-2744-9cca6697ee18/cover.jpg/600x600.jpg",
-    "id": 324
+    "id": 324,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "爱, 很简单",
@@ -5480,7 +6533,12 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/71/fc/4171fc82-29c0-628c-1210-5aa772c24dd4/mzaf_15001781148470870809.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/dd/bb/bd/ddbbbda1-9408-72b2-4c0b-943e648be6c1/190295574086.jpg/600x600.jpg",
-    "id": 325
+    "id": 325,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "独自等待",
@@ -5497,7 +6555,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/7a/49/697a4971-3bba-36bf-c26d-323a6e6ff88e/mzaf_7137190871603321564.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/89/f6/9489f6ef-1ff6-04da-839f-8ee4c1494418/cover.jpg/600x600.jpg",
-    "id": 326
+    "id": 326,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "男人哭吧不是罪",
@@ -5515,7 +6576,11 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/3c/15/363c15af-9445-ee26-c876-93e60f51dd93/mzaf_13345743263605536637.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/05/cd/e1/05cde129-a235-e137-e4e2-eb7a5b3d7739/825646272242.jpg/600x600.jpg",
-    "id": 327
+    "id": 327,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "白天鹅 (Live MY LIVE 2025 香港演唱会 / Live)",
@@ -5533,7 +6598,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/67/22/5767223c-8e82-b2ca-ab69-dd24fe7f3c5b/mzaf_10816908007639789409.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/8c/8d/458c8d4f-4e4a-28fc-3b0a-99d92e8be01d/754213537203.jpg/600x600.jpg",
-    "id": 328
+    "id": 328,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "皮囊",
@@ -5550,7 +6618,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/67/44/5e674487-93eb-ca6f-436e-a7f94e66f5d2/mzaf_321060332975977532.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5c/12/63/5c126329-7918-4e23-ab48-dcbd139b315d/190295620226.jpg/600x600.jpg",
-    "id": 329
+    "id": 329,
+    "playlists": []
   },
   {
     "title": "给我一个理由忘记",
@@ -5567,7 +6636,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/9a/f2/169af2ea-cf6f-bc88-8df1-601eb5edcf78/mzaf_6589893145339355888.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/06/fe/60/06fe60ff-f278-69d6-2742-cea964298648/cover.jpg/600x600.jpg",
-    "id": 330
+    "id": 330,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "耳朵",
@@ -5584,7 +6656,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/80/5f/43/805f4311-734f-668e-39b3-f3994af94ddd/mzaf_17411734959463806663.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2c/3f/48/2c3f48f3-763c-b543-be86-8a52475fd71a/190295528768.jpg/600x600.jpg",
-    "id": 331
+    "id": 331,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "让我留在你身边",
@@ -5602,7 +6677,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/98/e0/4198e00a-ed95-774b-b281-02117266528f/mzaf_782174252590997714.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/75/1a/ac/751aac48-1486-3001-3630-ece382309adc/00602488602952.rgb.jpg/600x600.jpg",
-    "id": 332
+    "id": 332,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "记得",
@@ -5619,7 +6697,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/b8/05/53b80589-fdcf-11f2-31f5-8c11c210f4c3/mzaf_17112143380612258318.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/ab/f6/79/mzi.rqbflvol.jpg/600x600.jpg",
-    "id": 333
+    "id": 333,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "说爱你",
@@ -5636,7 +6717,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/d7/b1/76d7b103-a466-31a3-d3f7-43e5c3bb5f4f/mzaf_8499867377798423984.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a2/f6/d2/a2f6d2ce-7a44-3c87-8774-556d6f30c565/dj.uxjggljv.jpg/600x600.jpg",
-    "id": 334
+    "id": 334,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "谁 (Live)",
@@ -5653,7 +6737,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/ba/ef/29baefc6-522c-f0a3-2517-2ee8ca242717/mzaf_17376658546074254889.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/db/9c/dc/db9cdc45-2820-eff6-fcc2-f35fd7e902fa/4894965397598.jpg/600x600.jpg",
-    "id": 335
+    "id": 335,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "起风了",
@@ -5670,7 +6757,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/4b/fd/5e4bfd09-f07c-7a48-1749-823a23664d13/mzaf_4556715534531226383.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/35/60/5d356056-ba77-7518-7c06-091bdb92e32f/3616843761069.jpg/600x600.jpg",
-    "id": 336
+    "id": 336,
+    "playlists": []
   },
   {
     "title": "那些女孩教我的事",
@@ -5687,7 +6775,8 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/e4/91/69e491ba-fa9b-80d3-fe2a-3732c72d4f99/mzaf_2091093747291832324.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/0e/b7/f4/0eb7f48e-db57-2ee0-d778-6719e056a5f6/BD0011-_-_Thanks_for_Loving_Me.jpg/600x600.jpg",
-    "id": 337
+    "id": 337,
+    "playlists": []
   },
   {
     "title": "鼓楼",
@@ -5704,7 +6793,10 @@ window.SONGS_DATA = [
     "popularity": 96,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/84/80/3f848077-0220-dfd0-8b29-a9ba3da586db/mzaf_9295654288425621680.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7e/e8/ac/7ee8ac29-c347-71cb-0a8a-6d841ee385b3/6976364784969.jpg/600x600.jpg",
-    "id": 338
+    "id": 338,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "All For You (《蜘蛛人:重生日》电影片尾曲)",
@@ -5721,7 +6813,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/d9/97/f2d997ba-cfa5-5ec8-b6ab-1050c62a89f9/mzaf_6358307969701430528.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/b6/94/54b6942d-57f0-bb73-e24c-905c2b554080/196874582442.jpg/600x600.jpg",
-    "id": 339
+    "id": 339,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "Cheap Thrills",
@@ -5738,7 +6833,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/73/fb/8973fb2c-5417-e56b-30f1-bf5035bb46a2/mzaf_5922398524297774212.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bc/13/27/bc13275c-8b26-802d-771b-d15ae00fb530/mzm.hvpwjsvi.jpg/600x600.jpg",
-    "id": 340
+    "id": 340,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Clocks",
@@ -5754,7 +6852,12 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/9b/17/d29b173f-546a-606b-378f-8f3c333e81f1/mzaf_3952108508633208951.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b9/b4/2a/b9b42ad1-1e25-5096-da43-497a247e69a3/190295978051.jpg/600x600.jpg",
-    "id": 341
+    "id": 341,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Coming Down",
@@ -5770,7 +6873,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d3/19/4a/d3194ac4-730a-b12b-b04f-e95bab0416a4/mzaf_4133956479160019549.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/66/d5/13/66d513dd-3cb0-b86b-4d11-1fbab2e6a639/12UMGIM54989.rgb.jpg/600x600.jpg",
-    "id": 342
+    "id": 342,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Cruel Summer",
@@ -5787,7 +6894,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/af/81/44af8168-9609-1b85-5048-ada08dceacf3/mzaf_1341699644335558812.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/49/3d/ab/493dab54-f920-9043-6181-80993b8116c9/19UMGIM53909.rgb.jpg/600x600.jpg",
-    "id": 343
+    "id": 343,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Dancing With A Stranger",
@@ -5804,7 +6914,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/30/69/c33069cc-5980-a257-d19d-3b7aff8ff6a6/mzaf_7297139468848368484.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/30/75/5b/30755bfd-3225-8a60-ac85-0cf74876f84e/18UMGIM84859.rgb.jpg/600x600.jpg",
-    "id": 344
+    "id": 344,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Doja Cat",
@@ -5820,7 +6933,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/15/99/46/159946d1-081b-4c0d-2315-c283a980f66a/mzaf_9950849023935122727.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ee/65/c9/ee65c947-1a0a-7b0b-9022-77963d2beab9/artwork.jpg/600x600.jpg",
-    "id": 345
+    "id": 345,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Girls Like You (feat. Cardi B)",
@@ -5837,7 +6953,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/85/c7/4285c7f6-02a9-afc8-42f1-21d9536e29ed/mzaf_13157378581042915357.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1a/7e/42/1a7e428a-4449-b613-46c3-5fa75d83047a/00602567702023.rgb.jpg/600x600.jpg",
-    "id": 346
+    "id": 346,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Hands To Myself",
@@ -5854,7 +6974,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/ab/68/5eab6888-aec7-a73f-2cdf-d2dd6b62c2b9/mzaf_10827919152868106610.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0f/17/eb/0f17eba1-bae8-9a6d-f21e-b727926f5af1/15UMGIM48241.rgb.jpg/600x600.jpg",
-    "id": 347
+    "id": 347,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Hold On, We're Going Home (feat. Majid Jordan)",
@@ -5870,7 +6993,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/29/77/6a29774b-1cde-2a24-c9a7-7b69c5dff602/mzaf_13454693018547391187.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/51/61/f3/5161f3c4-2292-f035-eb68-6f95bbc9edd6/00602537542338.rgb.jpg/600x600.jpg",
-    "id": 348
+    "id": 348,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "How Long",
@@ -5887,7 +7013,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/69/3e/8f693e25-8042-7e76-d0bb-bf181c5256f2/mzaf_3053047544468175536.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a8/e2/1b/a8e21b3b-9c8d-2974-2318-6bcd4c9d2370/075679884336.jpg/600x600.jpg",
-    "id": 349
+    "id": 349,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "I Know What You Did Last Summer",
@@ -5904,7 +7033,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dd/89/88/dd8988b6-5eb1-eb4a-72ca-d91912e66b78/mzaf_14906937719391678592.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ef/06/de/ef06deeb-3890-e06f-905c-5686e23c2b88/15UMGIM06404.rgb.jpg/600x600.jpg",
-    "id": 350
+    "id": 350,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Irreplaceable",
@@ -5920,7 +7052,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/56/df/8256df83-a325-9e57-4517-bcc7fb2ce771/mzaf_12235201194677083861.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c6/72/0a/c6720ae2-e9a9-8d60-981b-20857419b50f/mzi.dohxwfay.jpg/600x600.jpg",
-    "id": 351
+    "id": 351,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Just Dance (feat. Colby O'Donis)",
@@ -5937,7 +7073,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/76/53/397653c4-c269-bc9b-5844-177ed04037ee/mzaf_5639582845135387910.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a6/68/28/a66828c0-3fe3-5419-374d-ad98739f3166/08UMGIM13954.rgb.jpg/600x600.jpg",
-    "id": 352
+    "id": 352,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Last Dance",
@@ -5954,7 +7093,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/78/eb/ca78eb58-bdf3-9f7a-d126-1dab34b3f758/mzaf_7386062404929800244.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/1d/21/74/1d2174c0-082b-f5ca-b10f-70eb2f2e2d6b/dj.elmpxlwy.jpg/600x600.jpg",
-    "id": 353
+    "id": 353,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "Love in the Dark",
@@ -5971,7 +7114,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3b/9b/81/3b9b81f4-102f-277a-6bac-3dfd7a66d09c/mzaf_9349188022356596274.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/08/8c/24/088c2405-2e33-801b-5c38-e967f2c01e69/191404113974.png/600x600.jpg",
-    "id": 354
+    "id": 354,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Mistletoe",
@@ -5988,7 +7135,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/38/8f/80388fe0-4216-8c97-7418-6f7bc3f99dff/mzaf_169641992222543390.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/71/b9/49/71b9493c-57d3-c2dc-0ef0-d38417d7e937/11UMGIM34123.rgb.jpg/600x600.jpg",
-    "id": 355
+    "id": 355,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Need Your Love",
@@ -6005,7 +7156,12 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/64/36/38/64363870-4839-d282-f102-43c8d262eca9/mzaf_12176440330555562569.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/48/95/ce489586-c2cf-7fab-d30f-1bb8d3e67289/4099964214680.jpg/600x600.jpg",
-    "id": 356
+    "id": 356,
+    "playlists": [
+      "love",
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Shivers",
@@ -6022,7 +7178,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/9f/a5/a89fa5e9-8a3b-77bb-e081-866067d3f213/mzaf_13889707114574366771.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c5/d8/c6/c5d8c675-63e3-6632-33db-2401eabe574d/190296491412.jpg/600x600.jpg",
-    "id": 357
+    "id": 357,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Take What You Want (feat. Ozzy Osbourne & Travis Scott)",
@@ -6038,7 +7197,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/bc/f4/f0bcf490-3c10-a4a7-f47d-77ff43cb5f7f/mzaf_593599495913580444.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7b/1b/1b/7b1b1b0b-7ce2-b223-f9e0-8e36abe51877/19UMGIM78325.rgb.jpg/600x600.jpg",
-    "id": 358
+    "id": 358,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Take a Bow",
@@ -6055,7 +7218,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/bf/83/b5bf8325-b040-7f45-5cdc-2e7e4ac0cd87/mzaf_218598789686031577.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2b/c0/81/2bc081c8-25f0-ba43-d451-587a54613778/16UMGIM59202.rgb.jpg/600x600.jpg",
-    "id": 359
+    "id": 359,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Teenage Dream",
@@ -6072,7 +7239,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/1a/ef/5d1aefa2-4683-4c6d-5d69-c8c8fb5dcc81/mzaf_3081418224702484801.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c8/d3/42/c8d342af-26d9-3ec2-c511-e1eaf860e299/13UABIM57787.rgb.jpg/600x600.jpg",
-    "id": 360
+    "id": 360,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "The Other Side",
@@ -6086,7 +7256,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/5e/04/2a5e0481-0d7e-f627-e059-42426521f109/mzaf_6626392284837546468.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c2/51/84/c2518439-d810-7f1f-c9ff-396c9fa7d266/886448132882.jpg/600x600.jpg",
-    "id": 361
+    "id": 361,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "The Way (feat. Mac Miller)",
@@ -6103,7 +7277,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/18/b8/8b/18b88b56-a599-4008-48b0-d23208039bb2/mzaf_69140473977489374.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0a/19/23/0a19235d-8bcc-76d4-58ca-61a65d928587/13UAAIM68293.rgb.jpg/600x600.jpg",
-    "id": 362
+    "id": 362,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Training Season",
@@ -6120,7 +7297,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/63/1f/d6631f86-e398-802f-470f-c3a1027759e4/mzaf_10400648329472023183.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/1d/86/2d1d8629-34d0-f8f6-ffe8-2eca20741d33/1200214922771.jpg/600x600.jpg",
-    "id": 363
+    "id": 363,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Watermelon Sugar",
@@ -6137,7 +7318,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/2b/cf/8d2bcff6-d284-7c4e-d6e3-9d70d019236a/mzaf_13222308322329291378.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2b/c4/c9/2bc4c9d4-3bc6-ab13-3f71-df0b89b173de/886448022213.jpg/600x600.jpg",
-    "id": 364
+    "id": 364,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "What Was I Made For? (From The Motion Picture \"Barbie\")",
@@ -6153,7 +7337,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/89/79/4e8979d0-31cc-d2c7-751d-9c5368f53885/mzaf_8166853517153482173.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7d/64/76/7d64761e-a9b3-6754-8ae1-b457338beead/23UMGIM77779.rgb.jpg/600x600.jpg",
-    "id": 365
+    "id": 365,
+    "playlists": [
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "Whatever It Takes",
@@ -6169,7 +7357,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/9f/69/cd9f6979-271e-60d7-8b64-2e1039ad3093/mzaf_11482633419661299974.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/11/7a/b8/117ab805-6811-8929-18b9-0fad7baf0c25/17UMGIM98210.rgb.jpg/600x600.jpg",
-    "id": 366
+    "id": 366,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "When I Was Your Man",
@@ -6186,7 +7378,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/86/81/6b868187-1d8c-a6c1-51ca-f1f0fbd4a7ac/mzaf_4398730586437868651.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e0/a4/7c/e0a47c6f-005a-9f9f-ce29-8e858e2bcfcb/075679957283.jpg/600x600.jpg",
-    "id": 367
+    "id": 367,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Without Me",
@@ -6202,7 +7398,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/60/7d/60/607d6038-10dd-1d8d-83c7-c7029e709da3/mzaf_13336706630570276296.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/dd/5c/e6/dd5ce621-f7d2-f767-7a08-e7a7eaa7870b/00602537526994.rgb.jpg/600x600.jpg",
-    "id": 368
+    "id": 368,
+    "playlists": [
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "good 4 u",
@@ -6219,7 +7419,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/eb/3a/a4eb3aeb-eb1f-c382-0aec-ff4eafc34e9e/mzaf_238907262667616343.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/02/ed/8c/02ed8cab-c089-2fdd-7ce6-ab334a9a4e19/21UMGIM26093.rgb.jpg/600x600.jpg",
-    "id": 369
+    "id": 369,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "un x100to",
@@ -6236,7 +7439,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/44/ac/af44ac2f-9dbe-a956-f529-8311b618074e/mzaf_892284930014907127.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b6/74/4d/b6744dbd-77ed-413a-3777-5ac6a2e780eb/197188732554.jpg/600x600.jpg",
-    "id": 370
+    "id": 370,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "一路上有你",
@@ -6254,7 +7460,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/a5/65/90a565b8-d561-5910-37f0-ab6d88a5aa83/mzaf_17034575753034922831.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/bf/c1/93/bfc19337-d44e-9bbc-2878-dec47d1c645d/00731451920820.rgb.jpg/600x600.jpg",
-    "id": 371
+    "id": 371,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "东京人寿",
@@ -6272,7 +7482,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/64/cc/5064cc24-80e9-4c5b-4980-9f58d3832051/mzaf_18016958674635145879.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/40/50/fa/4050faa4-2bb0-99c6-a349-ba8523d0e7b1/4895087637340.jpg/600x600.jpg",
-    "id": 372
+    "id": 372,
+    "playlists": []
   },
   {
     "title": "乌梅子酱",
@@ -6289,7 +7500,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/60/f9/5e/60f95e0a-1508-e0c6-f2a6-e61968d6dd7c/mzaf_785119938142350568.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a4/58/75/a4587565-4551-7778-227b-d8d001dc7efd/5054197465970.jpg/600x600.jpg",
-    "id": 373
+    "id": 373,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "会呼吸的痛",
@@ -6306,7 +7520,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/06/2b/f8/062bf83a-54b5-b76f-400b-19143515f923/mzaf_4206019265784693168.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c4/6c/9f/c46c9ffa-dffd-37d9-8bd7-129b24f880ba/BD0009-_-_J_ADORE.jpg/600x600.jpg",
-    "id": 374
+    "id": 374,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "伤心太平洋",
@@ -6323,7 +7540,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/d4/bc/fad4bc19-c9d0-4725-4723-80bde3b47d23/mzaf_1529166002223328030.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/c3/4e/0ac34eb6-7344-c9bb-5192-728b6e976c98/4710149725042_cover.jpg/600x600.jpg",
-    "id": 375
+    "id": 375,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "凡人歌 (feat. 萧敬腾)",
@@ -6340,7 +7561,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/9d/24/269d2498-9e3a-138a-51b9-6f6e1cf4129e/mzaf_6405940018748832500.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2c/2c/db/2c2cdb01-2dd9-821f-b541-42a0a3fe022f/1500x1500_1500.jpg/600x600.jpg",
-    "id": 376
+    "id": 376,
+    "playlists": [
+      "love",
+      "rock"
+    ]
   },
   {
     "title": "别在伤口洒盐",
@@ -6357,7 +7582,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/af/cd/16afcdb6-4ecc-50d3-7960-e17a1060c192/mzaf_7685256758826872702.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/3f/19/603f19b6-2fd4-6505-c523-a60b5c542018/4715202200634.jpg/600x600.jpg",
-    "id": 377
+    "id": 377,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "半句再见",
@@ -6374,7 +7602,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/87/47/bc874770-2f51-e59e-aaaa-241b26885d72/mzaf_7665340821694021516.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/95/e7/86/95e78666-a9d7-c3cc-87cf-0a46d6d8c6aa/00602567574132.rgb.jpg/600x600.jpg",
-    "id": 378
+    "id": 378,
+    "playlists": []
   },
   {
     "title": "哪里是你的拥抱",
@@ -6391,7 +7620,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b9/4f/2c/b94f2c01-ab38-2af2-2851-f78b53ae9dff/mzaf_272973440447802946.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dc/85/ab/dc85ab94-26c9-5f50-3c89-d9a95b22ca1c/2910029.jpg/600x600.jpg",
-    "id": 379
+    "id": 379,
+    "playlists": []
   },
   {
     "title": "善念起(动画《百妖谱》主题曲)",
@@ -6408,7 +7638,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f9/34/ec/f934ecf8-9675-faf6-d0c4-c9abcef068e8/mzaf_11350253959092761936.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/60/f0/6a/60f06a94-8955-f6aa-62df-d6e00170d13d/3616841379136.jpg/600x600.jpg",
-    "id": 380
+    "id": 380,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "因为爱情",
@@ -6426,7 +7659,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/1d/07/111d07d7-3e1c-62b0-288a-df3a111890ac/mzaf_17563851161635682563.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f3/c8/cb/f3c8cb79-da10-eed6-4c9e-03bb8e5f40fc/00602488996495.rgb.jpg/600x600.jpg",
-    "id": 381
+    "id": 381,
+    "playlists": [
+      "classic",
+      "love"
+    ]
   },
   {
     "title": "在这座城市遗失了你 (戏剧《他们创业的那些鸟事》插曲)",
@@ -6443,7 +7680,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/69/70/0169709b-b7c4-2b3b-c497-26ed0527e520/mzaf_12422750865636199283.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0c/2a/82/0c2a8255-9a53-e700-dd23-878a1825a6e2/1._1500.jpg/600x600.jpg",
-    "id": 382
+    "id": 382,
+    "playlists": []
   },
   {
     "title": "塞纳河",
@@ -6460,7 +7698,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/ea/f3/faeaf36e-407e-0b19-41b8-1d8728bc7f9d/mzaf_7307843425731094257.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/21/75/83/217583ac-e193-caef-8e66-c53136b06b29/711641421610.jpg/600x600.jpg",
-    "id": 383
+    "id": 383,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "天堂",
@@ -6477,7 +7718,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/fb/69/63fb69c2-5e8a-7204-7726-28c0f55797a6/mzaf_7721239997876983507.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e8/d1/46/e8d146b6-de00-8135-9eca-e9123635a4a9/mzm.vcrwixfk.jpg/600x600.jpg",
-    "id": 384
+    "id": 384,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "天天",
@@ -6494,7 +7738,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d7/9e/dd/d79eddef-d4a6-33ae-e731-2701000fffc6/mzaf_2080107737912672656.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d0/77/fc/d077fcf8-6a17-e7ea-6c91-6cf40ad39d81/825646245383.jpg/600x600.jpg",
-    "id": 385
+    "id": 385,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "奢香夫人(Live)",
@@ -6511,7 +7759,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/07/c1/50/07c150e9-2664-47b2-b42e-9940bc480658/mzaf_5855691513874487017.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/f0/8f/22f08fd7-7ae3-e20c-3ced-1514334e3a0a/3616559803121.jpg/600x600.jpg",
-    "id": 386
+    "id": 386,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "如果可以 (电影\"月老\"主题曲)",
@@ -6528,7 +7779,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/07/65/ed07651a-f348-3b7c-4aba-d666b3606946/mzaf_5806429344424646657.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5b/63/0c/5b630c9d-3b66-d1fa-9c2e-c7ceeac165fb/886449697779.jpg/600x600.jpg",
-    "id": 387
+    "id": 387,
+    "playlists": []
   },
   {
     "title": "如果天有情",
@@ -6546,7 +7798,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/28/7f/d0287f73-a4f1-7262-03c3-3bfe4a897fed/mzaf_4179246033028585567.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/df/e3/6c/dfe36c80-ccad-3f66-68de-5458cf698d46/190295277826.jpg/600x600.jpg",
-    "id": 388
+    "id": 388,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "孤勇者 (《英雄联盟:双城之战》动画剧集中文主题曲)",
@@ -6564,7 +7820,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/21/95/fc/2195fc03-7b97-ecf2-d94c-565953fbeaf6/mzaf_13364580786128200519.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2f/fd/80/2ffd80da-797f-2a9f-f7c1-9c7f34c802f0/21UM1IM38495.rgb.jpg/600x600.jpg",
-    "id": 389
+    "id": 389,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "布拉格广场",
@@ -6581,7 +7840,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/41/98/0f419873-6823-9abf-103f-f3a85f713325/mzaf_17608574902624931862.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a2/f6/d2/a2f6d2ce-7a44-3c87-8774-556d6f30c565/dj.uxjggljv.jpg/600x600.jpg",
-    "id": 390
+    "id": 390,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "平凡的一天",
@@ -6598,7 +7860,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/98/07/55980762-e787-c754-a549-6009c1f6ee1a/mzaf_4306071377509953601.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/09/71/70/09717058-6e6d-b1a2-5bd0-dc8932d76f2a/4894944725954.jpg/600x600.jpg",
-    "id": 391
+    "id": 391,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "幸福就是",
@@ -6615,7 +7880,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/ce/91/00ce91dc-4e2e-9957-693e-6a337061eab0/mzaf_18249255828596974695.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/80/f7/f2/80f7f266-28cc-239d-daf1-7ab08141d345/Rene_Liu-cover.jpg/600x600.jpg",
-    "id": 392
+    "id": 392,
+    "playlists": []
   },
   {
     "title": "幸福的可能",
@@ -6632,7 +7898,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/e7/cd/0ce7cdb6-0e68-bf75-2609-f3574af85700/mzaf_10621220422420126243.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/af/f2/65/aff26513-ddfb-574b-68c0-a1b9fb113d66/iTune_-01-1400x1400.jpg/600x600.jpg",
-    "id": 393
+    "id": 393,
+    "playlists": []
   },
   {
     "title": "异类",
@@ -6649,7 +7916,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/4c/a7/234ca7a4-5c48-0a5a-1d73-0cb949c752b2/mzaf_17982530486339538380.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cf/21/44/cf2144a7-0f93-3410-0c3a-b6fb9c9057b9/4894894575111.jpg/600x600.jpg",
-    "id": 394
+    "id": 394,
+    "playlists": []
   },
   {
     "title": "我在桥上看风景 (Live MY LIVE 2025 香港演唱会 / Live)",
@@ -6667,7 +7935,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/64/c6/5064c65a-58bb-6472-db4f-f83a68758f16/mzaf_100170174913912035.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/8c/8d/458c8d4f-4e4a-28fc-3b0a-99d92e8be01d/754213537203.jpg/600x600.jpg",
-    "id": 395
+    "id": 395,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "我很好骗",
@@ -6684,7 +7955,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/aa/3f/43/aa3f430c-79cf-086a-001b-b3a8e5fb248b/mzaf_410416254967515786.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bd/f7/2b/bdf72b97-69d6-145e-2e98-2e90830a13a1/4713213197783.jpg/600x600.jpg",
-    "id": 396
+    "id": 396,
+    "playlists": []
   },
   {
     "title": "明明很爱你",
@@ -6701,7 +7973,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/ca/5d/78ca5ddd-bc8d-04d5-6b4f-7123dc78b4a6/mzaf_4713999517101448350.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features6/v4/12/77/c2/1277c2a3-cf31-6067-81f4-6b92d3a60592/dj.slwtatzp.jpg/600x600.jpg",
-    "id": 397
+    "id": 397,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "有一种悲伤 (电影《比悲伤更悲伤的故事》主题曲)",
@@ -6718,7 +7994,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/21/f6/1c21f6dd-f1ea-dfdc-8101-7ca17b9bd296/mzaf_2441576679989042092.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/5f/73/4d5f7322-e657-0eda-7107-cefec377a985/886447347416.jpg/600x600.jpg",
-    "id": 398
+    "id": 398,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "浓烟下",
@@ -6735,7 +8014,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/14/0e/db140ef3-cdce-4251-d130-f92ae4ed41f8/mzaf_4089159851263614928.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/32/f9/ef/32f9ef49-d207-05a7-c755-2eecf8c006ef/cover.jpg/600x600.jpg",
-    "id": 399
+    "id": 399,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "浪费",
@@ -6752,7 +8034,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/2a/71/b42a71aa-0c98-655f-f357-83c3c0141fc4/mzaf_13188202888695856060.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/51/65/295165c2-a54d-127d-94b4-3ed68c60bb91/cover_logotype.jpg/600x600.jpg",
-    "id": 400
+    "id": 400,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "爱上你等于爱上寂寞",
@@ -6769,7 +8054,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fd/e4/09/fde4095f-5332-7ab7-0930-4075d6865656/mzaf_5657733697382289809.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/95/34/9b/mzi.vpkdypbq.jpg/600x600.jpg",
-    "id": 401
+    "id": 401,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "爱着爱着就永远",
@@ -6786,7 +8074,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ff/90/fe/ff90fead-76fb-5838-5bf0-fb5926dd5421/mzaf_16646063331734401114.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/12/31/75/123175fd-d416-da11-ea2f-39a5b113c3f8/dj.zyncqluo.jpg/600x600.jpg",
-    "id": 402
+    "id": 402,
+    "playlists": []
   },
   {
     "title": "画心Ⅱ",
@@ -6803,7 +8092,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/50/1d/03501da0-6f1f-c325-35cd-faa0bdd274a0/mzaf_4990816387392845939.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c4/bc/37/c4bc373b-2752-c2a5-72bc-7ae2e3479166/6941636777895.jpg/600x600.jpg",
-    "id": 403
+    "id": 403,
+    "playlists": []
   },
   {
     "title": "程艾影",
@@ -6820,7 +8110,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/97/00/c1970011-e686-1c7d-e944-328314210591/mzaf_7552829518702371875.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3e/fc/be/3efcbe87-236a-ad35-98c0-b075cd95a1b4/6976364784976.jpg/600x600.jpg",
-    "id": 404
+    "id": 404,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "等",
@@ -6837,7 +8130,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/55/fe/8855fe7e-f74a-fc8b-7b08-47d00dac0107/mzaf_11766552863298907251.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9a/24/eb/9a24ebaf-836f-af51-baa9-23536fca8319/197188392437.jpg/600x600.jpg",
-    "id": 405
+    "id": 405,
+    "playlists": []
   },
   {
     "title": "缓慢",
@@ -6855,7 +8149,12 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7b/0d/40/7b0d405b-dc7b-e8a0-2a4f-893c6bc745a7/mzaf_5163107684083604763.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cc/64/98/cc64985e-bfed-0a1f-e046-feecedb4b6f1/4710149720313_cover.jpg/600x600.jpg",
-    "id": 406
+    "id": 406,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "title": "背对背拥抱",
@@ -6872,7 +8171,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/86/8f/34/868f34f6-1fb9-f7ea-88e7-1624f0eea2b7/mzaf_8788846395295509022.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4a/84/a2/4a84a274-3678-533c-c1e1-5fd9216b7f1d/dj.kxuxixwe.jpg/600x600.jpg",
-    "id": 407
+    "id": 407,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "落叶归根",
@@ -6889,7 +8191,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/dd/69/5bdd69af-856d-04ee-fdaf-6903f4b1765d/mzaf_1738023553735527523.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d6/d1/bb/d6d1bb74-e2d3-743e-f514-5668390c4d67/gaibianziji_fengmian.jpg/600x600.jpg",
-    "id": 408
+    "id": 408,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "达拉崩吧 (Live)",
@@ -6906,7 +8211,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/b7/b6/0eb7b6af-bbec-9d8f-103b-a64f032b878f/mzaf_9875030088681529772.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/3c/ec/4b/3cec4bd9-c8e0-cb0f-5f31-274783328c50/cover.jpg/600x600.jpg",
-    "id": 409
+    "id": 409,
+    "playlists": [
+      "cover"
+    ]
   },
   {
     "title": "送别 (Live)",
@@ -6923,7 +8231,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/d8/9b/13d89bb7-f14b-b3bb-6d67-a06c24b49b38/mzaf_7456388437007832142.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6a/a0/5b/6aa05b3d-466e-9afa-729e-920cd10e4de4/193017040241.jpg/600x600.jpg",
-    "id": 410
+    "id": 410,
+    "playlists": [
+      "cover",
+      "folk"
+    ]
   },
   {
     "title": "那个男人",
@@ -6940,7 +8252,8 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/e8/ba/29e8baf9-7156-170d-dd0b-6afe2b48979b/mzaf_9853607868066882953.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9c/1e/15/9c1e155d-5d7a-8852-99f4-202ec385c119/190295007164.jpg/600x600.jpg",
-    "id": 411
+    "id": 411,
+    "playlists": []
   },
   {
     "title": "1+1",
@@ -6957,7 +8270,11 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/6c/b8/ed6cb822-e7eb-adf5-2454-87a5c2c7b4a3/mzaf_8125705985865655518.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c9/6b/3f/c96b3ff3-9cf6-4ce6-05aa-9f11474bd569/886443938373.jpg/600x600.jpg",
-    "id": 412
+    "id": 412,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Adore You",
@@ -6974,7 +8291,10 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fe/16/73/fe1673d4-ebd7-91b8-f770-b5e7dae1808c/mzaf_907220311258391060.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2b/c4/c9/2bc4c9d4-3bc6-ab13-3f71-df0b89b173de/886448022213.jpg/600x600.jpg",
-    "id": 413
+    "id": 413,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Alejandro",
@@ -6991,7 +8311,10 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e6/57/a5/e657a55f-f098-bc2a-e44b-cc2957d882f6/mzaf_7908821600095310510.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1b/98/88/1b9888da-6a1f-bff0-ec03-518f445019f6/19UMGIM73435.rgb.jpg/600x600.jpg",
-    "id": 414
+    "id": 414,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Beyond",
@@ -7009,7 +8332,8 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/15/4e/6d154e1f-cdc3-348f-cb9b-2ed60c0a66b9/mzaf_2528310298580990052.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/6e/5f/056e5f91-eac6-18cc-3fdc-045ab1074712/5059449486529.png/600x600.jpg",
-    "id": 415
+    "id": 415,
+    "playlists": []
   },
   {
     "title": "Bones",
@@ -7025,7 +8349,11 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/8a/05/ec8a05a5-7fa2-5299-10dc-5b7396007a84/mzaf_9314254840119296778.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/33/87/c8/3387c827-adaa-681d-bd10-ce7d8e888b9c/22UMGIM21054.rgb.jpg/600x600.jpg",
-    "id": 416
+    "id": 416,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Calm Down",
@@ -7042,7 +8370,10 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/c7/54/c3c754cd-6680-4818-9182-e08a719d59ba/mzaf_1190051474475595816.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ee/f1/dc/eef1dc82-f516-fd0f-581c-3f952a0e2243/22UMGIM92113.rgb.jpg/600x600.jpg",
-    "id": 417
+    "id": 417,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Diamonds",
@@ -7059,7 +8390,11 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/26/97/fb/2697fb36-8ef2-9d18-0a2e-6545947b4445/mzaf_9032202105098805603.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a0/1a/10/a01a1080-7b1d-e475-a03c-394e5cbba66c/12UMGIM53876.rgb.jpg/600x600.jpg",
-    "id": 418
+    "id": 418,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "id": 419,
@@ -7077,7 +8412,10 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 88,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/36/73/463673c8-c125-5a01-06c7-62113b471e9c/mzaf_1888147478808936319.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/80/62/98/806298ca-b4c7-8061-f21e-998f1641ce0d/asset.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/80/62/98/806298ca-b4c7-8061-f21e-998f1641ce0d/asset.jpg/600x600.jpg",
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "id": 420,
@@ -7095,7 +8433,12 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 82,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7d/03/d0/7d03d033-6695-f88e-c1ac-07570b266838/mzaf_17862565613249948966.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/27/e8/2927e862-c4cd-98d2-df33-49e44b2598ab/21UMGIM79976.rgb.jpg/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/27/e8/2927e862-c4cd-98d2-df33-49e44b2598ab/21UMGIM79976.rgb.jpg/600x600.jpg",
+    "playlists": [
+      "rnb",
+      "chill",
+      "english"
+    ]
   },
   {
     "id": 421,
@@ -7113,7 +8456,12 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 92,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/27/eb/cd27eb41-0043-c379-d462-186e5b8e992b/mzaf_12783097636889109667.plus.aac.p.m4a",
-    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/2b/3c/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d/600x600.jpg"
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/2b/3c/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d/600x600.jpg",
+    "playlists": [
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "绅士",
@@ -7130,7 +8478,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 422
+    "id": 422,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "刚刚好",
@@ -7147,7 +8499,10 @@ window.SONGS_DATA = [
     "popularity": 87,
     "preview_url": "",
     "artwork_url": "",
-    "id": 423
+    "id": 423,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "你还要我怎样",
@@ -7164,7 +8519,11 @@ window.SONGS_DATA = [
     "popularity": 89,
     "preview_url": "",
     "artwork_url": "",
-    "id": 424
+    "id": 424,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "方圆几里",
@@ -7181,7 +8540,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 425
+    "id": 425,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "意外",
@@ -7198,7 +8561,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 426
+    "id": 426,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "摩天大楼",
@@ -7215,7 +8581,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 427
+    "id": 427,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "暧昧",
@@ -7232,7 +8602,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 428
+    "id": 428,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "这，就是爱",
@@ -7249,7 +8622,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 429
+    "id": 429,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "逆战",
@@ -7266,7 +8642,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 430
+    "id": 430,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "明天过后",
@@ -7283,7 +8662,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 431
+    "id": 431,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "何必在一起",
@@ -7300,7 +8682,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 432
+    "id": 432,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "勿忘心安",
@@ -7317,7 +8703,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 433
+    "id": 433,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "天下",
@@ -7334,7 +8723,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 434
+    "id": 434,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "看月亮爬上来",
@@ -7351,7 +8743,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 435
+    "id": 435,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "穿越人海",
@@ -7368,7 +8764,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 436
+    "id": 436,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "第一夫人",
@@ -7385,7 +8784,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 437
+    "id": 437,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "我想",
@@ -7402,7 +8804,8 @@ window.SONGS_DATA = [
     "popularity": 81,
     "preview_url": "",
     "artwork_url": "",
-    "id": 438
+    "id": 438,
+    "playlists": []
   },
   {
     "title": "过火",
@@ -7419,7 +8822,13 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 439
+    "id": 439,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "爱如潮水",
@@ -7436,7 +8845,12 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 440
+    "id": 440,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "别怕我伤心",
@@ -7453,7 +8867,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 441
+    "id": 441,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "有一点动心",
@@ -7470,7 +8890,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 442
+    "id": 442,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "信仰",
@@ -7487,7 +8913,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 443
+    "id": 443,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "白月光",
@@ -7504,7 +8935,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 444
+    "id": 444,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "爱就一个字",
@@ -7521,7 +8957,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 445
+    "id": 445,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "从开始到现在",
@@ -7538,7 +8979,13 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 446
+    "id": 446,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "太想爱你",
@@ -7555,7 +9002,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 447
+    "id": 447,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "宽容",
@@ -7572,7 +9024,12 @@ window.SONGS_DATA = [
     "popularity": 81,
     "preview_url": "",
     "artwork_url": "",
-    "id": 448
+    "id": 448,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "隐形的翅膀",
@@ -7589,7 +9046,10 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 449
+    "id": 449,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "欧若拉",
@@ -7606,7 +9066,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 450
+    "id": 450,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "淋雨一直走",
@@ -7623,7 +9086,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 451
+    "id": 451,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "手心的太阳",
@@ -7640,7 +9106,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 452
+    "id": 452,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "遗失的美好",
@@ -7657,7 +9128,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 453
+    "id": 453,
+    "playlists": [
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "呐喊",
@@ -7674,7 +9149,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 454
+    "id": 454,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "梦里花",
@@ -7691,7 +9169,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 455
+    "id": 455,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "我恋爱了",
@@ -7708,7 +9189,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 456
+    "id": 456,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "有形的翅膀",
@@ -7725,7 +9210,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 457
+    "id": 457,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "亲爱的，那不是爱情",
@@ -7742,7 +9230,10 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 458
+    "id": 458,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "小情歌",
@@ -7759,7 +9250,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 459
+    "id": 459,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "迟到千年",
@@ -7776,7 +9270,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 460
+    "id": 460,
+    "playlists": [
+      "folk",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "无与伦比的美丽",
@@ -7793,7 +9292,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 461
+    "id": 461,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "他举起右手点名",
@@ -7810,7 +9312,8 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 462
+    "id": 462,
+    "playlists": []
   },
   {
     "title": "我好想你",
@@ -7827,7 +9330,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 463
+    "id": 463,
+    "playlists": [
+      "heartbreak"
+    ]
   },
   {
     "title": "故事",
@@ -7844,7 +9350,8 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 464
+    "id": 464,
+    "playlists": []
   },
   {
     "title": "起风了",
@@ -7861,7 +9368,10 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 465
+    "id": 465,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "蜂鸟",
@@ -7878,7 +9388,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 466
+    "id": 466,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "月亮代表我的心",
@@ -7895,7 +9408,12 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "",
     "artwork_url": "",
-    "id": 467
+    "id": 467,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "甜蜜蜜",
@@ -7912,7 +9430,13 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "",
     "artwork_url": "",
-    "id": 468
+    "id": 468,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "夜来香",
@@ -7929,7 +9453,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 469
+    "id": 469,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "我只在乎你",
@@ -7946,7 +9474,12 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 470
+    "id": 470,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "漫步人生路",
@@ -7963,7 +9496,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 471
+    "id": 471,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "何日君再来",
@@ -7980,7 +9518,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 472
+    "id": 472,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "小城故事",
@@ -7997,7 +9539,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 473
+    "id": 473,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "再见我的爱人",
@@ -8014,7 +9560,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 474
+    "id": 474,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "给自己的歌",
@@ -8031,7 +9582,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 475
+    "id": 475,
+    "playlists": [
+      "classic",
+      "folk"
+    ]
   },
   {
     "title": "凡人歌",
@@ -8048,7 +9603,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 476
+    "id": 476,
+    "playlists": [
+      "classic",
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "title": "爱的代价",
@@ -8065,7 +9625,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 477
+    "id": 477,
+    "playlists": [
+      "classic",
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "title": "漂洋过海来看你",
@@ -8082,7 +9647,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 478
+    "id": 478,
+    "playlists": [
+      "classic",
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "title": "当爱已成往事",
@@ -8099,7 +9669,13 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 479
+    "id": 479,
+    "playlists": [
+      "classic",
+      "folk",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "山丘",
@@ -8116,7 +9692,11 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 480
+    "id": 480,
+    "playlists": [
+      "classic",
+      "folk"
+    ]
   },
   {
     "title": "因为爱情",
@@ -8133,7 +9713,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 481
+    "id": 481,
+    "playlists": [
+      "classic",
+      "love"
+    ]
   },
   {
     "title": "传奇",
@@ -8150,7 +9734,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 482
+    "id": 482,
+    "playlists": [
+      "classic",
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "我愿意",
@@ -8167,7 +9756,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 483
+    "id": 483,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "笑忘书",
@@ -8184,7 +9778,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 484
+    "id": 484,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "闷",
@@ -8201,7 +9800,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 485
+    "id": 485,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "人间",
@@ -8218,7 +9822,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 486
+    "id": 486,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "Super Star",
@@ -8235,7 +9844,11 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 487
+    "id": 487,
+    "playlists": [
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "不想长大",
@@ -8252,7 +9865,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 488
+    "id": 488,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "恋人未满",
@@ -8269,7 +9885,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 489
+    "id": 489,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "一眼万年",
@@ -8286,7 +9905,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 490
+    "id": 490,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "天亮了",
@@ -8303,7 +9925,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 491
+    "id": 491,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "他还是不懂",
@@ -8320,7 +9945,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 492
+    "id": 492,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "美丽新世界",
@@ -8337,7 +9966,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 493
+    "id": 493,
+    "playlists": [
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "中国话",
@@ -8354,7 +9987,10 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 494
+    "id": 494,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "LYDIA",
@@ -8371,7 +10007,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 495
+    "id": 495,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "我们的爱",
@@ -8388,7 +10028,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 496
+    "id": 496,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "千年之恋",
@@ -8405,7 +10050,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 497
+    "id": 497,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "你的微笑",
@@ -8422,7 +10072,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 498
+    "id": 498,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "月牙湾",
@@ -8439,7 +10094,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 499
+    "id": 499,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "亚特兰蒂斯",
@@ -8456,7 +10114,8 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 500
+    "id": 500,
+    "playlists": []
   },
   {
     "title": "死了都要爱",
@@ -8473,7 +10132,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "",
     "artwork_url": "",
-    "id": 501
+    "id": 501,
+    "playlists": [
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "title": "离歌",
@@ -8490,7 +10153,12 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 502
+    "id": 502,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "假如",
@@ -8507,7 +10175,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 503
+    "id": 503,
+    "playlists": [
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "title": "海阔天空",
@@ -8524,7 +10196,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 504
+    "id": 504,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "天高地厚",
@@ -8541,7 +10218,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 505
+    "id": 505,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "One Night In 北京",
@@ -8558,7 +10240,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 506
+    "id": 506,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "Billie Jean",
@@ -8575,7 +10262,12 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "",
     "artwork_url": "",
-    "id": 507
+    "id": 507,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Thriller",
@@ -8592,7 +10284,12 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "",
     "artwork_url": "",
-    "id": 508
+    "id": 508,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Beat It",
@@ -8609,7 +10306,13 @@ window.SONGS_DATA = [
     "popularity": 93,
     "preview_url": "",
     "artwork_url": "",
-    "id": 509
+    "id": 509,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Smooth Criminal",
@@ -8626,7 +10329,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 510
+    "id": 510,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Black or White",
@@ -8643,7 +10351,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 511
+    "id": 511,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Man in the Mirror",
@@ -8660,7 +10374,13 @@ window.SONGS_DATA = [
     "popularity": 89,
     "preview_url": "",
     "artwork_url": "",
-    "id": 512
+    "id": 512,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "The Way You Make Me Feel",
@@ -8677,7 +10397,13 @@ window.SONGS_DATA = [
     "popularity": 87,
     "preview_url": "",
     "artwork_url": "",
-    "id": 513
+    "id": 513,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "We Are the World",
@@ -8694,7 +10420,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 514
+    "id": 514,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "DDU-DU DDU-DU",
@@ -8711,7 +10442,10 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 515
+    "id": 515,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Kill This Love",
@@ -8728,7 +10462,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 516
+    "id": 516,
+    "playlists": [
+      "love",
+      "korean"
+    ]
   },
   {
     "title": "How You Like That",
@@ -8745,7 +10483,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 517
+    "id": 517,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Boombayah",
@@ -8762,7 +10503,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 518
+    "id": 518,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "As If It's Your Last",
@@ -8779,7 +10523,11 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 519
+    "id": 519,
+    "playlists": [
+      "love",
+      "korean"
+    ]
   },
   {
     "title": "Pink Venom",
@@ -8796,7 +10544,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 520
+    "id": 520,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Dynamite",
@@ -8813,7 +10564,10 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 521
+    "id": 521,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Butter",
@@ -8830,7 +10584,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 522
+    "id": 522,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Permission to Dance",
@@ -8847,7 +10604,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 523
+    "id": 523,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Blood Sweat & Tears",
@@ -8864,7 +10625,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 524
+    "id": 524,
+    "playlists": [
+      "love",
+      "korean"
+    ]
   },
   {
     "title": "Boy With Luv",
@@ -8881,7 +10646,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 525
+    "id": 525,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Fake Love",
@@ -8898,7 +10667,11 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 526
+    "id": 526,
+    "playlists": [
+      "love",
+      "korean"
+    ]
   },
   {
     "title": "Good Day",
@@ -8915,7 +10688,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 527
+    "id": 527,
+    "playlists": [
+      "love",
+      "chill",
+      "korean"
+    ]
   },
   {
     "title": "You & I",
@@ -8932,7 +10710,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 528
+    "id": 528,
+    "playlists": [
+      "love",
+      "korean"
+    ]
   },
   {
     "title": "Palette",
@@ -8949,7 +10731,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 529
+    "id": 529,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Through the Night",
@@ -8966,7 +10751,10 @@ window.SONGS_DATA = [
     "popularity": 87,
     "preview_url": "",
     "artwork_url": "",
-    "id": 530
+    "id": 530,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Blueming",
@@ -8983,7 +10771,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 531
+    "id": 531,
+    "playlists": [
+      "love",
+      "korean"
+    ]
   },
   {
     "title": "eight",
@@ -9000,7 +10792,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 532
+    "id": 532,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "花心",
@@ -9017,7 +10812,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 533
+    "id": 533,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "江湖笑",
@@ -9034,7 +10834,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 534
+    "id": 534,
+    "playlists": [
+      "classic"
+    ]
   },
   {
     "title": "其实不想走",
@@ -9051,7 +10854,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 535
+    "id": 535,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "风雨无阻",
@@ -9068,7 +10875,13 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 536
+    "id": 536,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "孤枕难眠",
@@ -9085,7 +10898,13 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 537
+    "id": 537,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "童年",
@@ -9102,7 +10921,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 538
+    "id": 538,
+    "playlists": [
+      "classic",
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "title": "明天会更好",
@@ -9119,7 +10943,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 539
+    "id": 539,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "东方之珠",
@@ -9136,7 +10965,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 540
+    "id": 540,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "光阴的故事",
@@ -9153,7 +10986,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 541
+    "id": 541,
+    "playlists": [
+      "classic",
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "title": "恋曲1990",
@@ -9170,7 +11008,12 @@ window.SONGS_DATA = [
     "popularity": 87,
     "preview_url": "",
     "artwork_url": "",
-    "id": 542
+    "id": 542,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "一剪梅",
@@ -9187,7 +11030,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 543
+    "id": 543,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "千里之外",
@@ -9204,7 +11052,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 544
+    "id": 544,
+    "playlists": [
+      "classic",
+      "guofeng"
+    ]
   },
   {
     "title": "南屏晚钟",
@@ -9221,7 +11073,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 545
+    "id": 545,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "夜来香",
@@ -9238,7 +11095,11 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 546
+    "id": 546,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "青藏高原",
@@ -9255,7 +11116,10 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "",
     "artwork_url": "",
-    "id": 547
+    "id": 547,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "天路",
@@ -9272,7 +11136,11 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 548
+    "id": 548,
+    "playlists": [
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "那片海",
@@ -9289,7 +11157,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 549
+    "id": 549,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "美丽的神话",
@@ -9306,7 +11179,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 550
+    "id": 550,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "拯救",
@@ -9323,7 +11200,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 551
+    "id": 551,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "你快回来",
@@ -9340,7 +11221,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 552
+    "id": 552,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "不见不散",
@@ -9357,7 +11243,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 553
+    "id": 553,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "风往北吹",
@@ -9374,7 +11265,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 554
+    "id": 554,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "缘分天空",
@@ -9391,7 +11287,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 555
+    "id": 555,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "爱",
@@ -9408,7 +11308,11 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 556
+    "id": 556,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "蝴蝶飞呀",
@@ -9425,7 +11329,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 557
+    "id": 557,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "青苹果乐园",
@@ -9442,7 +11351,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 558
+    "id": 558,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "再见",
@@ -9459,7 +11372,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 559
+    "id": 559,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "Your Song",
@@ -9476,7 +11393,13 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 560
+    "id": 560,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Rocket Man",
@@ -9493,7 +11416,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 561
+    "id": 561,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Tiny Dancer",
@@ -9510,7 +11438,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 562
+    "id": 562,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Candle in the Wind",
@@ -9527,7 +11461,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 563
+    "id": 563,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Piano Man",
@@ -9544,7 +11483,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 564
+    "id": 564,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Uptown Girl",
@@ -9561,7 +11505,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 565
+    "id": 565,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "We Didn't Start the Fire",
@@ -9578,7 +11528,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 566
+    "id": 566,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Like a Virgin",
@@ -9595,7 +11550,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 567
+    "id": 567,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Material Girl",
@@ -9612,7 +11572,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 568
+    "id": 568,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Like a Prayer",
@@ -9629,7 +11594,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 569
+    "id": 569,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Vogue",
@@ -9646,7 +11616,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 570
+    "id": 570,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Holiday",
@@ -9663,7 +11638,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 571
+    "id": 571,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "TT",
@@ -9680,7 +11660,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 572
+    "id": 572,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Likey",
@@ -9697,7 +11680,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 573
+    "id": 573,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "What is Love?",
@@ -9714,7 +11700,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 574
+    "id": 574,
+    "playlists": [
+      "love",
+      "korean"
+    ]
   },
   {
     "title": "Dance the Night Away",
@@ -9731,7 +11721,10 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 575
+    "id": 575,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Fancy",
@@ -9748,7 +11741,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 576
+    "id": 576,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Alcohol-Free",
@@ -9765,7 +11761,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 577
+    "id": 577,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "千千阙歌",
@@ -9782,7 +11781,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "",
     "artwork_url": "",
-    "id": 578
+    "id": 578,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "风继续吹",
@@ -9799,7 +11802,12 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 579
+    "id": 579,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "当年情",
@@ -9816,7 +11824,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 580
+    "id": 580,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "沉默是金",
@@ -9833,7 +11845,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 581
+    "id": 581,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "我",
@@ -9850,7 +11866,12 @@ window.SONGS_DATA = [
     "popularity": 91,
     "preview_url": "",
     "artwork_url": "",
-    "id": 582
+    "id": 582,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "Monica",
@@ -9867,7 +11888,11 @@ window.SONGS_DATA = [
     "popularity": 89,
     "preview_url": "",
     "artwork_url": "",
-    "id": 583
+    "id": 583,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "无心睡眠",
@@ -9884,7 +11909,11 @@ window.SONGS_DATA = [
     "popularity": 87,
     "preview_url": "",
     "artwork_url": "",
-    "id": 584
+    "id": 584,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "追",
@@ -9901,7 +11930,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 585
+    "id": 585,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "夜半小夜曲",
@@ -9918,7 +11952,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 586
+    "id": 586,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "最冷一天",
@@ -9935,7 +11973,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 587
+    "id": 587,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "朋友",
@@ -9952,7 +11995,11 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 588
+    "id": 588,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "爱在深秋",
@@ -9969,7 +12016,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 589
+    "id": 589,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "讲不出再见",
@@ -9986,7 +12038,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 590
+    "id": 590,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "水中花",
@@ -10003,7 +12059,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 591
+    "id": 591,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "爱情陷阱",
@@ -10020,7 +12082,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 592
+    "id": 592,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "暴风女神",
@@ -10037,7 +12104,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 593
+    "id": 593,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "理想与和平",
@@ -10054,7 +12126,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 594
+    "id": 594,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "迟来的春天",
@@ -10071,7 +12148,13 @@ window.SONGS_DATA = [
     "popularity": 81,
     "preview_url": "",
     "artwork_url": "",
-    "id": 595
+    "id": 595,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "红日",
@@ -10088,7 +12171,12 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 596
+    "id": 596,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "月半小夜曲",
@@ -10105,7 +12193,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 597
+    "id": 597,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "一生不变",
@@ -10122,7 +12214,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 598
+    "id": 598,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "护花使者",
@@ -10139,7 +12236,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 599
+    "id": 599,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "旧欢如梦",
@@ -10156,7 +12258,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 600
+    "id": 600,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "合久必婚",
@@ -10173,7 +12280,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 601
+    "id": 601,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "女人花",
@@ -10190,7 +12301,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 602
+    "id": 602,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "似水流年",
@@ -10207,7 +12322,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 603
+    "id": 603,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "坏女孩",
@@ -10224,7 +12343,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 604
+    "id": 604,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "夕阳之歌",
@@ -10241,7 +12364,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 605
+    "id": 605,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "烈焰红唇",
@@ -10258,7 +12385,11 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 606
+    "id": 606,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "一生爱你千百回",
@@ -10275,7 +12406,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 607
+    "id": 607,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "玫瑰花的葬礼",
@@ -10292,7 +12428,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 608
+    "id": 608,
+    "playlists": [
+      "love",
+      "heartbreak",
+      "guofeng"
+    ]
   },
   {
     "title": "清明雨上",
@@ -10309,7 +12450,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 609
+    "id": 609,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "断桥残雪",
@@ -10326,7 +12470,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 610
+    "id": 610,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "城府",
@@ -10343,7 +12490,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 611
+    "id": 611,
+    "playlists": [
+      "love",
+      "heartbreak",
+      "guofeng"
+    ]
   },
   {
     "title": "灰色头像",
@@ -10360,7 +12512,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 612
+    "id": 612,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "半城烟沙",
@@ -10377,7 +12533,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 613
+    "id": 613,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "想象之中",
@@ -10394,7 +12553,12 @@ window.SONGS_DATA = [
     "popularity": 81,
     "preview_url": "",
     "artwork_url": "",
-    "id": 614
+    "id": 614,
+    "playlists": [
+      "love",
+      "heartbreak",
+      "guofeng"
+    ]
   },
   {
     "title": "千百度",
@@ -10411,7 +12575,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 615
+    "id": 615,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "黄昏",
@@ -10428,7 +12596,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 616
+    "id": 616,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "寂寞沙洲冷",
@@ -10445,7 +12618,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 617
+    "id": 617,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "我的心太乱",
@@ -10462,7 +12640,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 618
+    "id": 618,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "暖风",
@@ -10479,7 +12661,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 619
+    "id": 619,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "记事本",
@@ -10496,7 +12683,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 620
+    "id": 620,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "出卖",
@@ -10513,7 +12704,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 621
+    "id": 621,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "Bohemian Rhapsody",
@@ -10530,7 +12726,13 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "",
     "artwork_url": "",
-    "id": 622
+    "id": 622,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "We Will Rock You",
@@ -10547,7 +12749,14 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "",
     "artwork_url": "",
-    "id": 623
+    "id": 623,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Somebody to Love",
@@ -10564,7 +12773,13 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 624
+    "id": 624,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Don't Stop Me Now",
@@ -10581,7 +12796,14 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 625
+    "id": 625,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Love of My Life",
@@ -10598,7 +12820,13 @@ window.SONGS_DATA = [
     "popularity": 89,
     "preview_url": "",
     "artwork_url": "",
-    "id": 626
+    "id": 626,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Under Pressure",
@@ -10615,7 +12843,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 627
+    "id": 627,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Hey Jude",
@@ -10632,7 +12866,14 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 628
+    "id": 628,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Let It Be",
@@ -10649,7 +12890,14 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 629
+    "id": 629,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Yesterday",
@@ -10666,7 +12914,14 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "",
     "artwork_url": "",
-    "id": 630
+    "id": 630,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "Come Together",
@@ -10683,7 +12938,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 631
+    "id": 631,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "All You Need Is Love",
@@ -10700,7 +12961,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 632
+    "id": 632,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "In My Life",
@@ -10717,7 +12984,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 633
+    "id": 633,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Dreams",
@@ -10734,7 +13007,13 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 634
+    "id": 634,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Don't Stop",
@@ -10751,7 +13030,14 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 635
+    "id": 635,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Go Your Own Way",
@@ -10768,7 +13054,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 636
+    "id": 636,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Rumours",
@@ -10785,7 +13077,13 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 637
+    "id": 637,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Stairway to Heaven",
@@ -10802,7 +13100,13 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 638
+    "id": 638,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Kashmir",
@@ -10819,7 +13123,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 639
+    "id": 639,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Hotel California",
@@ -10836,7 +13146,13 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "",
     "artwork_url": "",
-    "id": 640
+    "id": 640,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Desperado",
@@ -10853,7 +13169,14 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 641
+    "id": 641,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "Imagine",
@@ -10870,7 +13193,14 @@ window.SONGS_DATA = [
     "popularity": 94,
     "preview_url": "",
     "artwork_url": "",
-    "id": 642
+    "id": 642,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "The Show Must Go On",
@@ -10887,7 +13217,14 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 643
+    "id": 643,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Take On Me",
@@ -10904,7 +13241,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 644
+    "id": 644,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Sweet Child O' Mine",
@@ -10921,7 +13263,13 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 645
+    "id": 645,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Smells Like Teen Spirit",
@@ -10938,7 +13286,13 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 646
+    "id": 646,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Losing My Religion",
@@ -10955,7 +13309,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 647
+    "id": 647,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Wonderwall",
@@ -10972,7 +13332,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 648
+    "id": 648,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Champagne Supernova",
@@ -10989,7 +13355,13 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 649
+    "id": 649,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Bittersweet Symphony",
@@ -11006,7 +13378,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 650
+    "id": 650,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Bitter Sweet Symphony",
@@ -11023,7 +13401,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 651
+    "id": 651,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Fix You",
@@ -11040,7 +13424,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 652
+    "id": 652,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Paradise",
@@ -11057,7 +13447,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 653
+    "id": 653,
+    "playlists": [
+      "rock",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Hurt",
@@ -11074,7 +13469,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 654
+    "id": 654,
+    "playlists": [
+      "folk",
+      "nostalgia",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "Tears in Heaven",
@@ -11091,7 +13492,14 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 655
+    "id": 655,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "Good 4 U",
@@ -11108,7 +13516,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 656
+    "id": 656,
+    "playlists": [
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "vampire",
@@ -11125,7 +13537,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 657
+    "id": 657,
+    "playlists": [
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "All Too Well (10 Minute Version)",
@@ -11142,7 +13558,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 658
+    "id": 658,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Anti-Hero",
@@ -11159,7 +13579,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 659
+    "id": 659,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Lavender Haze",
@@ -11176,7 +13599,11 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 660
+    "id": 660,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Flowers",
@@ -11193,7 +13620,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 661
+    "id": 661,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Creepin'",
@@ -11210,7 +13641,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 662
+    "id": 662,
+    "playlists": [
+      "love",
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Die For You (Remix)",
@@ -11227,7 +13663,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 663
+    "id": 663,
+    "playlists": [
+      "love",
+      "cover",
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Calm Down",
@@ -11244,7 +13686,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 664
+    "id": 664,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Unholy",
@@ -11261,7 +13707,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 665
+    "id": 665,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "蓝莲花",
@@ -11278,7 +13727,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 666
+    "id": 666,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "曾经的你",
@@ -11295,7 +13749,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 667
+    "id": 667,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "执着",
@@ -11312,7 +13771,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 668
+    "id": 668,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "故乡",
@@ -11329,7 +13794,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 669
+    "id": 669,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "像风一样自由",
@@ -11346,7 +13816,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 670
+    "id": 670,
+    "playlists": [
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "空谷幽兰",
@@ -11363,7 +13837,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 671
+    "id": 671,
+    "playlists": [
+      "rock",
+      "chill",
+      "guofeng"
+    ]
   },
   {
     "title": "当你老了",
@@ -11380,7 +13859,10 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 672
+    "id": 672,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "一匹白马",
@@ -11397,7 +13879,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 673
+    "id": 673,
+    "playlists": [
+      "folk",
+      "guofeng"
+    ]
   },
   {
     "title": "多想在平庸的生活拥抱你",
@@ -11414,7 +13900,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 674
+    "id": 674,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "我曾",
@@ -11431,7 +13920,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 675
+    "id": 675,
+    "playlists": [
+      "folk",
+      "chill"
+    ]
   },
   {
     "title": "四块五",
@@ -11448,7 +13941,10 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 676
+    "id": 676,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "下一站，茶山刘",
@@ -11465,7 +13961,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 677
+    "id": 677,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "美好事物",
@@ -11482,7 +13981,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 678
+    "id": 678,
+    "playlists": [
+      "folk",
+      "chill"
+    ]
   },
   {
     "title": "是想你的声音啊",
@@ -11499,7 +14002,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 679
+    "id": 679,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "奇妙能力歌",
@@ -11516,7 +14022,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 680
+    "id": 680,
+    "playlists": [
+      "folk",
+      "guofeng"
+    ]
   },
   {
     "title": "小半",
@@ -11533,7 +14043,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 681
+    "id": 681,
+    "playlists": [
+      "folk",
+      "heartbreak"
+    ]
   },
   {
     "title": "历历万乡",
@@ -11550,7 +14064,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 682
+    "id": 682,
+    "playlists": [
+      "folk",
+      "chill"
+    ]
   },
   {
     "title": "光",
@@ -11567,7 +14085,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 683
+    "id": 683,
+    "playlists": [
+      "folk",
+      "chill"
+    ]
   },
   {
     "title": "如也",
@@ -11584,7 +14106,10 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 684
+    "id": 684,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "火锅底料",
@@ -11601,7 +14126,8 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 685
+    "id": 685,
+    "playlists": []
   },
   {
     "title": "苦行僧",
@@ -11618,7 +14144,8 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 686
+    "id": 686,
+    "playlists": []
   },
   {
     "title": "天干物燥",
@@ -11635,7 +14162,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 687
+    "id": 687,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "兰花草",
@@ -11652,7 +14182,8 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 688
+    "id": 688,
+    "playlists": []
   },
   {
     "title": "不将就",
@@ -11669,7 +14200,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 689
+    "id": 689,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "老街",
@@ -11686,7 +14220,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 690
+    "id": 690,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "模特",
@@ -11703,7 +14240,10 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 691
+    "id": 691,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "太坦白",
@@ -11720,7 +14260,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 692
+    "id": 692,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "有理想",
@@ -11737,7 +14280,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 693
+    "id": 693,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "明明很爱你",
@@ -11754,7 +14301,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 694
+    "id": 694,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "被风吹过的夏天",
@@ -11771,7 +14322,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 695
+    "id": 695,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "小酒窝",
@@ -11788,7 +14343,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 696
+    "id": 696,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "知心爱人",
@@ -11805,7 +14364,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 697
+    "id": 697,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "广岛之恋",
@@ -11822,7 +14386,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 698
+    "id": 698,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "北极雪",
@@ -11839,7 +14408,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 699
+    "id": 699,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "爱情真伟大",
@@ -11856,7 +14430,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 700
+    "id": 700,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "盛夏的果实",
@@ -11873,7 +14451,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 701
+    "id": 701,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "忽然之间",
@@ -11890,7 +14473,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 702
+    "id": 702,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "阴天",
@@ -11907,7 +14494,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 703
+    "id": 703,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "他不爱我",
@@ -11924,7 +14515,13 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 704
+    "id": 704,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "电台情歌",
@@ -11941,7 +14538,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 705
+    "id": 705,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "记事本",
@@ -11958,7 +14560,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 706
+    "id": 706,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "不如跳舞",
@@ -11975,7 +14582,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 707
+    "id": 707,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "对你太在乎",
@@ -11992,7 +14603,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 708
+    "id": 708,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "爱我不爱",
@@ -12009,7 +14625,12 @@ window.SONGS_DATA = [
     "popularity": 81,
     "preview_url": "",
     "artwork_url": "",
-    "id": 709
+    "id": 709,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "痴心换情深",
@@ -12026,7 +14647,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 710
+    "id": 710,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "最爱",
@@ -12043,7 +14669,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 711
+    "id": 711,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "领悟",
@@ -12060,7 +14691,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 712
+    "id": 712,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "味道",
@@ -12077,7 +14714,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 713
+    "id": 713,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "独角戏",
@@ -12094,7 +14736,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 714
+    "id": 714,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "如果云知道",
@@ -12111,7 +14759,13 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 715
+    "id": 715,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "一个忧伤者的求救",
@@ -12128,7 +14782,8 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 716
+    "id": 716,
+    "playlists": []
   },
   {
     "title": "Opera 2",
@@ -12145,7 +14800,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 717
+    "id": 717,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "没离开过",
@@ -12162,7 +14820,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 718
+    "id": 718,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "单身情歌",
@@ -12179,7 +14840,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 719
+    "id": 719,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "蒙娜丽莎的眼泪",
@@ -12196,7 +14861,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 720
+    "id": 720,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "星空",
@@ -12213,7 +14883,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 721
+    "id": 721,
+    "playlists": [
+      "love",
+      "rock"
+    ]
   },
   {
     "title": "OAOA",
@@ -12230,7 +14904,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 722
+    "id": 722,
+    "playlists": [
+      "love",
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "仓颉",
@@ -12247,7 +14926,11 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 723
+    "id": 723,
+    "playlists": [
+      "love",
+      "rock"
+    ]
   },
   {
     "title": "顽固",
@@ -12264,7 +14947,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 724
+    "id": 724,
+    "playlists": [
+      "love",
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "少年他的奇幻漂流",
@@ -12281,7 +14969,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 725
+    "id": 725,
+    "playlists": [
+      "love",
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "五月天",
@@ -12298,7 +14991,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 726
+    "id": 726,
+    "playlists": [
+      "love",
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "title": "温柔还你自由版",
@@ -12315,7 +15013,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 727
+    "id": 727,
+    "playlists": [
+      "love",
+      "rock"
+    ]
   },
   {
     "title": "蒲公英的约定",
@@ -12332,7 +15034,10 @@ window.SONGS_DATA = [
     "popularity": 87,
     "preview_url": "",
     "artwork_url": "",
-    "id": 728
+    "id": 728,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "不能说的秘密",
@@ -12349,7 +15054,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 729
+    "id": 729,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "牛仔很忙",
@@ -12366,7 +15074,10 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 730
+    "id": 730,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "甜甜的",
@@ -12383,7 +15094,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 731
+    "id": 731,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "孤独患者",
@@ -12400,7 +15115,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 732
+    "id": 732,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "不要说话",
@@ -12417,7 +15136,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 733
+    "id": 733,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "爱是怀疑",
@@ -12434,7 +15156,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 734
+    "id": 734,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "白玫瑰",
@@ -12451,7 +15177,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 735
+    "id": 735,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "葡萄成熟时",
@@ -12468,7 +15198,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 736
+    "id": 736,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "落花流水",
@@ -12485,7 +15219,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 737
+    "id": 737,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "爱笑的眼睛",
@@ -12502,7 +15240,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 738
+    "id": 738,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "第几个一百天",
@@ -12519,7 +15261,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 739
+    "id": 739,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "我还想她",
@@ -12536,7 +15282,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 740
+    "id": 740,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "黑武士",
@@ -12553,7 +15303,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 741
+    "id": 741,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "点一把火炬",
@@ -12570,7 +15324,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 742
+    "id": 742,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "真材实料的我",
@@ -12587,7 +15345,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 743
+    "id": 743,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "First Love",
@@ -12604,7 +15366,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 744
+    "id": 744,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "Let It Go",
@@ -12621,7 +15387,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 745
+    "id": 745,
+    "playlists": [
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "Can You Celebrate?",
@@ -12638,7 +15408,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 746
+    "id": 746,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "LOVE PSYCHEDELICO",
@@ -12655,7 +15430,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 747
+    "id": 747,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "Gee",
@@ -12672,7 +15451,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 748
+    "id": 748,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Genie",
@@ -12689,7 +15471,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 749
+    "id": 749,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Nobody",
@@ -12706,7 +15491,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 750
+    "id": 750,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Hot Issue",
@@ -12723,7 +15511,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 751
+    "id": 751,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Abracadabra",
@@ -12740,7 +15531,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 752
+    "id": 752,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "Tell Me",
@@ -12757,7 +15551,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 753
+    "id": 753,
+    "playlists": [
+      "korean"
+    ]
   },
   {
     "title": "体面",
@@ -12774,7 +15571,10 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 754
+    "id": 754,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "南山南",
@@ -12791,7 +15591,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 755
+    "id": 755,
+    "playlists": [
+      "folk",
+      "guofeng"
+    ]
   },
   {
     "title": "董小姐",
@@ -12808,7 +15612,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 756
+    "id": 756,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "安和桥",
@@ -12825,7 +15632,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 757
+    "id": 757,
+    "playlists": [
+      "folk",
+      "heartbreak"
+    ]
   },
   {
     "title": "斑马斑马",
@@ -12842,7 +15653,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 758
+    "id": 758,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "孤勇者",
@@ -12859,7 +15673,11 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "",
     "artwork_url": "",
-    "id": 759
+    "id": 759,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "这世界那么多人",
@@ -12876,7 +15694,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 760
+    "id": 760,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "晚风心里吹",
@@ -12893,7 +15714,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 761
+    "id": 761,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "星辰大海",
@@ -12910,7 +15734,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 762
+    "id": 762,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "不再犹豫",
@@ -12927,7 +15754,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 763
+    "id": 763,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "灰色轨迹",
@@ -12944,7 +15777,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 764
+    "id": 764,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "岁月无声",
@@ -12961,7 +15800,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 765
+    "id": 765,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "人生海海",
@@ -12978,7 +15823,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 766
+    "id": 766,
+    "playlists": [
+      "love",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "天使",
@@ -12995,7 +15846,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 767
+    "id": 767,
+    "playlists": [
+      "love",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "志明与春娇",
@@ -13012,7 +15869,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 768
+    "id": 768,
+    "playlists": [
+      "love",
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "title": "拥抱",
@@ -13029,7 +15891,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 769
+    "id": 769,
+    "playlists": [
+      "love",
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "title": "红色高跟鞋",
@@ -13046,7 +15913,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 770
+    "id": 770,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "来自天堂的魔鬼",
@@ -13063,7 +15933,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 771
+    "id": 771,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "多远都要在一起",
@@ -13080,7 +15953,10 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 772
+    "id": 772,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "桃花诺",
@@ -13097,7 +15973,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 773
+    "id": 773,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "冰河时代",
@@ -13114,7 +15994,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 774
+    "id": 774,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "我看着你的时候",
@@ -13131,7 +16014,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 775
+    "id": 775,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "有一种悲伤",
@@ -13148,7 +16035,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 776
+    "id": 776,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "失恋无罪",
@@ -13165,7 +16055,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 777
+    "id": 777,
+    "playlists": [
+      "love",
+      "heartbreak",
+      "chill"
+    ]
   },
   {
     "title": "斗牛",
@@ -13182,7 +16077,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 778
+    "id": 778,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "寻",
@@ -13199,7 +16097,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 779
+    "id": 779,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "山海",
@@ -13216,7 +16117,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 780
+    "id": 780,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "达拉崩吧",
@@ -13233,7 +16137,8 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 781
+    "id": 781,
+    "playlists": []
   },
   {
     "title": "雪落下的声音",
@@ -13250,7 +16155,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 782
+    "id": 782,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "天堂岛之歌",
@@ -13267,7 +16176,8 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 783
+    "id": 783,
+    "playlists": []
   },
   {
     "title": "不染",
@@ -13284,7 +16194,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 784
+    "id": 784,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "无名的人",
@@ -13301,7 +16215,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 785
+    "id": 785,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "小王",
@@ -13318,7 +16236,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 786
+    "id": 786,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "唯一",
@@ -13335,7 +16256,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 787
+    "id": 787,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "在这座城市遗失了你",
@@ -13352,7 +16277,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 788
+    "id": 788,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "好不容易",
@@ -13369,7 +16298,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 789
+    "id": 789,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "酒醉的探戈",
@@ -13386,7 +16318,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 790
+    "id": 790,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "对面的女孩看过来",
@@ -13403,7 +16340,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 791
+    "id": 791,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "其实你不懂我的心",
@@ -13420,7 +16362,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 792
+    "id": 792,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "明天你是否依然爱我",
@@ -13437,7 +16384,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 793
+    "id": 793,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "让生命等候",
@@ -13454,7 +16406,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 794
+    "id": 794,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "九百九十九朵玫瑰",
@@ -13471,7 +16428,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 795
+    "id": 795,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "找一个字代替",
@@ -13488,7 +16450,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 796
+    "id": 796,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "想你想得好孤寂",
@@ -13505,7 +16472,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 797
+    "id": 797,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "迟来的爱",
@@ -13522,7 +16493,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 798
+    "id": 798,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "无言的结局",
@@ -13539,7 +16515,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 799
+    "id": 799,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "舞女泪",
@@ -13556,7 +16537,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 800
+    "id": 800,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "粉红色的回忆",
@@ -13573,7 +16559,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 801
+    "id": 801,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "学猫叫",
@@ -13590,7 +16580,8 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 802
+    "id": 802,
+    "playlists": []
   },
   {
     "title": "我们不一样",
@@ -13607,7 +16598,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 803
+    "id": 803,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "广东十年爱情故事",
@@ -13624,7 +16618,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 804
+    "id": 804,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "成都",
@@ -13641,7 +16638,8 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 805
+    "id": 805,
+    "playlists": []
   },
   {
     "title": "9420",
@@ -13658,7 +16656,10 @@ window.SONGS_DATA = [
     "popularity": 76,
     "preview_url": "",
     "artwork_url": "",
-    "id": 806
+    "id": 806,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "最美情侣",
@@ -13675,7 +16676,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 807
+    "id": 807,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "往后余生",
@@ -13692,7 +16697,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 808
+    "id": 808,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "怀念青春",
@@ -13709,7 +16717,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 809
+    "id": 809,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "广东爱情故事",
@@ -13726,7 +16737,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 810
+    "id": 810,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "Heat Waves",
@@ -13743,7 +16757,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 811
+    "id": 811,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "abcdefu",
@@ -13760,7 +16777,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 812
+    "id": 812,
+    "playlists": [
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "stay",
@@ -13777,7 +16798,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 813
+    "id": 813,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Break My Heart",
@@ -13794,7 +16819,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 814
+    "id": 814,
+    "playlists": [
+      "love",
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Electricity",
@@ -13811,7 +16841,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 815
+    "id": 815,
+    "playlists": [
+      "love",
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Houdini",
@@ -13828,7 +16863,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 816
+    "id": 816,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Blinding Lights",
@@ -13845,7 +16884,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 817
+    "id": 817,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Save Your Tears",
@@ -13862,7 +16905,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 818
+    "id": 818,
+    "playlists": [
+      "love",
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Starboy",
@@ -13879,7 +16927,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 819
+    "id": 819,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "The Hills",
@@ -13896,7 +16948,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 820
+    "id": 820,
+    "playlists": [
+      "love",
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Say So",
@@ -13913,7 +16970,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 821
+    "id": 821,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Kiss Me More",
@@ -13930,7 +16991,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 822
+    "id": 822,
+    "playlists": [
+      "love",
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Paint the Town Red",
@@ -13947,7 +17013,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 823
+    "id": 823,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Truth Hurts",
@@ -13964,7 +17034,11 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 824
+    "id": 824,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Good As Hell",
@@ -13981,7 +17055,11 @@ window.SONGS_DATA = [
     "popularity": 81,
     "preview_url": "",
     "artwork_url": "",
-    "id": 825
+    "id": 825,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Without Me",
@@ -13998,7 +17076,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 826
+    "id": 826,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Closer",
@@ -14015,7 +17097,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 827
+    "id": 827,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "New Americana",
@@ -14032,7 +17118,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 828
+    "id": 828,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Video Games",
@@ -14049,7 +17139,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 829
+    "id": 829,
+    "playlists": [
+      "love",
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "Summertime Sadness",
@@ -14066,7 +17161,13 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 830
+    "id": 830,
+    "playlists": [
+      "love",
+      "heartbreak",
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "Born to Die",
@@ -14083,7 +17184,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 831
+    "id": 831,
+    "playlists": [
+      "love",
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "Stay With Me",
@@ -14100,7 +17206,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 832
+    "id": 832,
+    "playlists": [
+      "love",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "I'm Not The Only One",
@@ -14117,7 +17228,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 833
+    "id": 833,
+    "playlists": [
+      "love",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "Hello",
@@ -14134,7 +17250,11 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 834
+    "id": 834,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Rumor Has It",
@@ -14151,7 +17271,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 835
+    "id": 835,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Skyfall",
@@ -14168,7 +17292,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 836
+    "id": 836,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Girls Like You",
@@ -14185,7 +17312,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 837
+    "id": 837,
+    "playlists": [
+      "love",
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Sugar",
@@ -14202,7 +17334,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 838
+    "id": 838,
+    "playlists": [
+      "love",
+      "rock",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Maps",
@@ -14219,7 +17357,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 839
+    "id": 839,
+    "playlists": [
+      "love",
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Payphone",
@@ -14236,7 +17379,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 840
+    "id": 840,
+    "playlists": [
+      "love",
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "Enemy",
@@ -14253,7 +17401,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 841
+    "id": 841,
+    "playlists": [
+      "rock",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Apologize",
@@ -14270,7 +17423,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 842
+    "id": 842,
+    "playlists": [
+      "rock",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "Stop and Stare",
@@ -14287,7 +17445,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 843
+    "id": 843,
+    "playlists": [
+      "rock",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Secrets",
@@ -14304,7 +17467,11 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 844
+    "id": 844,
+    "playlists": [
+      "rock",
+      "english"
+    ]
   },
   {
     "title": "We Don't Talk Anymore",
@@ -14321,7 +17488,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 845
+    "id": 845,
+    "playlists": [
+      "love",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "See You Again",
@@ -14338,7 +17510,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 846
+    "id": 846,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Fight Song",
@@ -14355,7 +17530,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 847
+    "id": 847,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "We Are Young",
@@ -14372,7 +17551,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 848
+    "id": 848,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Some Nights",
@@ -14389,7 +17572,11 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 849
+    "id": 849,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Hey, Soul Sister",
@@ -14406,7 +17593,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 850
+    "id": 850,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Drops of Jupiter",
@@ -14423,7 +17614,13 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 851
+    "id": 851,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "guofeng",
+      "english"
+    ]
   },
   {
     "title": "Drive By",
@@ -14440,7 +17637,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 852
+    "id": 852,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "I Gotta Feeling",
@@ -14457,7 +17658,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 853
+    "id": 853,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Boom Boom Pow",
@@ -14474,7 +17678,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 854
+    "id": 854,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Where Is the Love?",
@@ -14491,7 +17698,13 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 855
+    "id": 855,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Pump It",
@@ -14508,7 +17721,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 856
+    "id": 856,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Cruise",
@@ -14525,7 +17741,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 857
+    "id": 857,
+    "playlists": [
+      "folk",
+      "english"
+    ]
   },
   {
     "title": "Blurred Lines",
@@ -14542,7 +17762,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 858
+    "id": 858,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Happy",
@@ -14559,7 +17782,11 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 859
+    "id": 859,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Get Lucky",
@@ -14576,7 +17803,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 860
+    "id": 860,
+    "playlists": [
+      "electronic",
+      "english"
+    ]
   },
   {
     "title": "Stan",
@@ -14593,7 +17824,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 861
+    "id": 861,
+    "playlists": [
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "God's Plan",
@@ -14610,7 +17845,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 862
+    "id": 862,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "In My Feelings",
@@ -14627,7 +17866,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 863
+    "id": 863,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Sicko Mode",
@@ -14644,7 +17886,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 864
+    "id": 864,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Rockstar",
@@ -14661,7 +17906,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 865
+    "id": 865,
+    "playlists": [
+      "rnb",
+      "english"
+    ]
   },
   {
     "title": "Congratulations",
@@ -14678,7 +17927,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 866
+    "id": 866,
+    "playlists": [
+      "rnb",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "差不多先生",
@@ -14695,7 +17949,8 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 867
+    "id": 867,
+    "playlists": []
   },
   {
     "title": "我爱台妹",
@@ -14712,7 +17967,8 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 868
+    "id": 868,
+    "playlists": []
   },
   {
     "title": "贫民百万歌星",
@@ -14729,7 +17985,10 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 869
+    "id": 869,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "Life's a Struggle",
@@ -14746,7 +18005,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 870
+    "id": 870,
+    "playlists": [
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "爽",
@@ -14763,7 +18026,8 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 871
+    "id": 871,
+    "playlists": []
   },
   {
     "title": "哪吒",
@@ -14780,7 +18044,8 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 872
+    "id": 872,
+    "playlists": []
   },
   {
     "title": "九妹",
@@ -14797,7 +18062,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 873
+    "id": 873,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "山路十八弯",
@@ -14814,7 +18083,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 874
+    "id": 874,
+    "playlists": [
+      "nostalgia"
+    ]
   },
   {
     "title": "吉祥",
@@ -14831,7 +18103,10 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 875
+    "id": 875,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "天籁之爱",
@@ -14848,7 +18123,8 @@ window.SONGS_DATA = [
     "popularity": 76,
     "preview_url": "",
     "artwork_url": "",
-    "id": 876
+    "id": 876,
+    "playlists": []
   },
   {
     "title": "Let It Go",
@@ -14865,7 +18141,11 @@ window.SONGS_DATA = [
     "popularity": 92,
     "preview_url": "",
     "artwork_url": "",
-    "id": 877
+    "id": 877,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "I See the Light",
@@ -14882,7 +18162,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 878
+    "id": 878,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Can You Feel the Love Tonight",
@@ -14899,7 +18183,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 879
+    "id": 879,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Hakuna Matata",
@@ -14916,7 +18206,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 880
+    "id": 880,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Memory",
@@ -14933,7 +18229,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 881
+    "id": 881,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Defying Gravity",
@@ -14950,7 +18251,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 882
+    "id": 882,
+    "playlists": [
+      "nostalgia",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "大鱼海棠",
@@ -14967,7 +18273,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 883
+    "id": 883,
+    "playlists": [
+      "guofeng"
+    ]
   },
   {
     "title": "前前前世",
@@ -14984,7 +18293,10 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 884
+    "id": 884,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "One Last Kiss",
@@ -15001,7 +18313,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 885
+    "id": 885,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "红莲华",
@@ -15018,7 +18333,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 886
+    "id": 886,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "炎",
@@ -15035,7 +18353,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 887
+    "id": 887,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "Gurenge",
@@ -15052,7 +18373,10 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 888
+    "id": 888,
+    "playlists": [
+      "chill"
+    ]
   },
   {
     "title": "白月光与朱砂痣",
@@ -15069,7 +18393,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 889
+    "id": 889,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "四季予你",
@@ -15086,7 +18414,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 890
+    "id": 890,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "错位时空",
@@ -15103,7 +18435,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 891
+    "id": 891,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "银河与星斗",
@@ -15120,7 +18456,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 892
+    "id": 892,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "热爱105°C的你",
@@ -15137,7 +18476,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 893
+    "id": 893,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "热爱 105°C 的你",
@@ -15154,7 +18496,10 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 894
+    "id": 894,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "在未来",
@@ -15171,7 +18516,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 895
+    "id": 895,
+    "playlists": [
+      "folk",
+      "chill"
+    ]
   },
   {
     "title": "春风十里",
@@ -15188,7 +18537,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 896
+    "id": 896,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "北方的女王",
@@ -15205,7 +18557,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 897
+    "id": 897,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "再也不会去丽江",
@@ -15222,7 +18577,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 898
+    "id": 898,
+    "playlists": [
+      "folk"
+    ]
   },
   {
     "title": "北京北京",
@@ -15239,7 +18597,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 899
+    "id": 899,
+    "playlists": [
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "怒放的生命",
@@ -15256,7 +18618,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 900
+    "id": 900,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "飞得更高",
@@ -15273,7 +18640,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 901
+    "id": 901,
+    "playlists": [
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "勇敢的心",
@@ -15290,7 +18662,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 902
+    "id": 902,
+    "playlists": [
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "存在",
@@ -15307,7 +18683,11 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 903
+    "id": 903,
+    "playlists": [
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "春天里",
@@ -15324,7 +18704,11 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 904
+    "id": 904,
+    "playlists": [
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "像梦一样自由",
@@ -15341,7 +18725,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 905
+    "id": 905,
+    "playlists": [
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "私奔",
@@ -15358,7 +18746,10 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 906
+    "id": 906,
+    "playlists": [
+      "rock"
+    ]
   },
   {
     "title": "灰姑娘",
@@ -15375,7 +18766,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 907
+    "id": 907,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "title": "回到拉萨",
@@ -15392,7 +18788,13 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 908
+    "id": 908,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "赤裸裸",
@@ -15409,7 +18811,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 909
+    "id": 909,
+    "playlists": [
+      "classic",
+      "rock",
+      "nostalgia"
+    ]
   },
   {
     "title": "睡在我上铺的兄弟",
@@ -15426,7 +18833,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 910
+    "id": 910,
+    "playlists": [
+      "classic",
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "title": "同桌的你",
@@ -15443,7 +18855,12 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 911
+    "id": 911,
+    "playlists": [
+      "classic",
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "title": "恋恋风尘",
@@ -15460,7 +18877,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 912
+    "id": 912,
+    "playlists": [
+      "classic",
+      "folk",
+      "nostalgia"
+    ]
   },
   {
     "title": "那些年",
@@ -15477,7 +18899,8 @@ window.SONGS_DATA = [
     "popularity": 90,
     "preview_url": "",
     "artwork_url": "",
-    "id": 913
+    "id": 913,
+    "playlists": []
   },
   {
     "title": "月亮惹的祸",
@@ -15494,7 +18917,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 914
+    "id": 914,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "雨一直下",
@@ -15511,7 +18939,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 915
+    "id": 915,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "都是月亮惹的祸",
@@ -15528,7 +18961,12 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 916
+    "id": 916,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "给你们",
@@ -15545,7 +18983,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 917
+    "id": 917,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "大女人",
@@ -15562,7 +19004,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 918
+    "id": 918,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "走了这么久",
@@ -15579,7 +19026,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 919
+    "id": 919,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "真的好想你",
@@ -15596,7 +19048,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 920
+    "id": 920,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "中华民谣",
@@ -15613,7 +19069,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 921
+    "id": 921,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "涛声依旧",
@@ -15630,7 +19091,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 922
+    "id": 922,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "guofeng"
+    ]
   },
   {
     "title": "心雨",
@@ -15647,7 +19113,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 923
+    "id": 923,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "他说",
@@ -15664,7 +19135,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 924
+    "id": 924,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "裂缝中的阳光",
@@ -15681,7 +19156,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 925
+    "id": 925,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "以后要做的事",
@@ -15698,7 +19177,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 926
+    "id": 926,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "你我的呼吸都想你",
@@ -15715,7 +19198,10 @@ window.SONGS_DATA = [
     "popularity": 76,
     "preview_url": "",
     "artwork_url": "",
-    "id": 927
+    "id": 927,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "黑键",
@@ -15732,7 +19218,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 928
+    "id": 928,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "手心的蔷薇",
@@ -15749,7 +19239,10 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 929
+    "id": 929,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "超越无限",
@@ -15766,7 +19259,11 @@ window.SONGS_DATA = [
     "popularity": 75,
     "preview_url": "",
     "artwork_url": "",
-    "id": 930
+    "id": 930,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "Until The End Of Time",
@@ -15783,7 +19280,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 931
+    "id": 931,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "小瓶子",
@@ -15800,7 +19300,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 932
+    "id": 932,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "认了吧",
@@ -15817,7 +19321,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 933
+    "id": 933,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "月球上的人",
@@ -15834,7 +19342,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 934
+    "id": 934,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "四季",
@@ -15851,7 +19363,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 935
+    "id": 935,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "不如这样",
@@ -15868,7 +19385,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 936
+    "id": 936,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "反而",
@@ -15885,7 +19406,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 937
+    "id": 937,
+    "playlists": [
+      "love",
+      "rock"
+    ]
   },
   {
     "title": "最好的结局",
@@ -15902,7 +19427,13 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 938
+    "id": 938,
+    "playlists": [
+      "love",
+      "rock",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "闯",
@@ -15919,7 +19450,12 @@ window.SONGS_DATA = [
     "popularity": 75,
     "preview_url": "",
     "artwork_url": "",
-    "id": 939
+    "id": 939,
+    "playlists": [
+      "love",
+      "rock",
+      "chill"
+    ]
   },
   {
     "title": "夜访吸血鬼",
@@ -15936,7 +19472,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 940
+    "id": 940,
+    "playlists": [
+      "love",
+      "rock"
+    ]
   },
   {
     "title": "花火",
@@ -15953,7 +19493,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 941
+    "id": 941,
+    "playlists": [
+      "love",
+      "rock"
+    ]
   },
   {
     "title": "说好了不动情",
@@ -15970,7 +19514,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 942
+    "id": 942,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "一半",
@@ -15987,7 +19535,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 943
+    "id": 943,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "其实",
@@ -16004,7 +19556,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 944
+    "id": 944,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "像风一样",
@@ -16021,7 +19577,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 945
+    "id": 945,
+    "playlists": [
+      "love",
+      "guofeng"
+    ]
   },
   {
     "title": "别",
@@ -16038,7 +19598,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 946
+    "id": 946,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "下一站天后",
@@ -16055,7 +19619,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 947
+    "id": 947,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "恋爱大过天",
@@ -16072,7 +19640,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 948
+    "id": 948,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "风筝与风",
@@ -16089,7 +19661,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 949
+    "id": 949,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "莫斯科没有眼泪",
@@ -16106,7 +19683,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 950
+    "id": 950,
+    "playlists": [
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "见习爱神",
@@ -16123,7 +19705,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 951
+    "id": 951,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "大哥",
@@ -16140,7 +19726,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 952
+    "id": 952,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "心乱如麻",
@@ -16157,7 +19747,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 953
+    "id": 953,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "My Love My Fate",
@@ -16174,7 +19767,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 954
+    "id": 954,
+    "playlists": [
+      "love",
+      "heartbreak"
+    ]
   },
   {
     "title": "离家出走",
@@ -16191,7 +19788,10 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 955
+    "id": 955,
+    "playlists": [
+      "love"
+    ]
   },
   {
     "title": "就算世界无童话",
@@ -16208,7 +19808,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 956
+    "id": 956,
+    "playlists": [
+      "love",
+      "chill"
+    ]
   },
   {
     "title": "其实我介意",
@@ -16225,7 +19829,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 957
+    "id": 957,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "明爱暗恋补习社",
@@ -16242,7 +19850,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 958
+    "id": 958,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "士多啤梨苹果橙",
@@ -16259,7 +19871,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 959
+    "id": 959,
+    "playlists": [
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "中国人",
@@ -16276,7 +19892,12 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 960
+    "id": 960,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "恭喜发财",
@@ -16293,7 +19914,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 961
+    "id": 961,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "笨小孩",
@@ -16310,7 +19935,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 962
+    "id": 962,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "一起走过的日子",
@@ -16327,7 +19957,11 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 963
+    "id": 963,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "真情难收",
@@ -16344,7 +19978,13 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 964
+    "id": 964,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "我和我追逐的梦",
@@ -16361,7 +20001,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 965
+    "id": 965,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "天意",
@@ -16378,7 +20023,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 966
+    "id": 966,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "一生一次",
@@ -16395,7 +20045,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 967
+    "id": 967,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "今天",
@@ -16412,7 +20067,12 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 968
+    "id": 968,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "谢谢你的爱",
@@ -16429,7 +20089,12 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 969
+    "id": 969,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "如果你是我的传说",
@@ -16446,7 +20111,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 970
+    "id": 970,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "饿狼传说",
@@ -16463,7 +20133,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 971
+    "id": 971,
+    "playlists": [
+      "classic",
+      "nostalgia"
+    ]
   },
   {
     "title": "等你等到我心痛",
@@ -16480,7 +20154,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 972
+    "id": 972,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "heartbreak"
+    ]
   },
   {
     "title": "还是觉得你最好",
@@ -16497,7 +20177,12 @@ window.SONGS_DATA = [
     "popularity": 84,
     "preview_url": "",
     "artwork_url": "",
-    "id": 973
+    "id": 973,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "旧情绵绵",
@@ -16514,7 +20199,12 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 974
+    "id": 974,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia"
+    ]
   },
   {
     "title": "太阳星辰",
@@ -16531,7 +20221,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 975
+    "id": 975,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "chill"
+    ]
   },
   {
     "title": "LINES & WRITES",
@@ -16547,7 +20242,10 @@ window.SONGS_DATA = [
     "popularity": 75,
     "preview_url": "",
     "artwork_url": "",
-    "id": 976
+    "id": 976,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "What I Wanted",
@@ -16564,7 +20262,12 @@ window.SONGS_DATA = [
     "popularity": 76,
     "preview_url": "",
     "artwork_url": "",
-    "id": 977
+    "id": 977,
+    "playlists": [
+      "rock",
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "My Heart Will Go On",
@@ -16581,7 +20284,13 @@ window.SONGS_DATA = [
     "popularity": 95,
     "preview_url": "",
     "artwork_url": "",
-    "id": 978
+    "id": 978,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Because You Loved Me",
@@ -16598,7 +20307,13 @@ window.SONGS_DATA = [
     "popularity": 88,
     "preview_url": "",
     "artwork_url": "",
-    "id": 979
+    "id": 979,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "The Power of Love",
@@ -16615,7 +20330,13 @@ window.SONGS_DATA = [
     "popularity": 86,
     "preview_url": "",
     "artwork_url": "",
-    "id": 980
+    "id": 980,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "All by Myself",
@@ -16632,7 +20353,13 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 981
+    "id": 981,
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "It's All Coming Back to Me Now",
@@ -16649,7 +20376,13 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 982
+    "id": 982,
+    "playlists": [
+      "classic",
+      "love",
+      "nostalgia",
+      "english"
+    ]
   },
   {
     "title": "Dark Horse",
@@ -16666,7 +20399,11 @@ window.SONGS_DATA = [
     "popularity": 85,
     "preview_url": "",
     "artwork_url": "",
-    "id": 983
+    "id": 983,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "E.T.",
@@ -16683,7 +20420,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 984
+    "id": 984,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Part of Me",
@@ -16700,7 +20441,11 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 985
+    "id": 985,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Wide Awake",
@@ -16717,7 +20462,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 986
+    "id": 986,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Hot N Cold",
@@ -16734,7 +20483,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 987
+    "id": 987,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "California Gurls",
@@ -16751,7 +20504,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 988
+    "id": 988,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Daisies",
@@ -16768,7 +20524,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 989
+    "id": 989,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Resilient",
@@ -16785,7 +20545,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 990
+    "id": 990,
+    "playlists": [
+      "chill",
+      "english"
+    ]
   },
   {
     "title": "Act My Age",
@@ -16802,7 +20566,10 @@ window.SONGS_DATA = [
     "popularity": 76,
     "preview_url": "",
     "artwork_url": "",
-    "id": 991
+    "id": 991,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Chained to the Rhythm",
@@ -16819,7 +20586,10 @@ window.SONGS_DATA = [
     "popularity": 83,
     "preview_url": "",
     "artwork_url": "",
-    "id": 992
+    "id": 992,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Bon Appétit",
@@ -16836,7 +20606,10 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 993
+    "id": 993,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Swish Swish",
@@ -16853,7 +20626,10 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 994
+    "id": 994,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Save as Draft",
@@ -16870,7 +20646,12 @@ window.SONGS_DATA = [
     "popularity": 80,
     "preview_url": "",
     "artwork_url": "",
-    "id": 995
+    "id": 995,
+    "playlists": [
+      "love",
+      "heartbreak",
+      "english"
+    ]
   },
   {
     "title": "Hey Hey Hey",
@@ -16887,7 +20668,10 @@ window.SONGS_DATA = [
     "popularity": 76,
     "preview_url": "",
     "artwork_url": "",
-    "id": 996
+    "id": 996,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Tucked",
@@ -16903,7 +20687,10 @@ window.SONGS_DATA = [
     "popularity": 75,
     "preview_url": "",
     "artwork_url": "",
-    "id": 997
+    "id": 997,
+    "playlists": [
+      "english"
+    ]
   },
   {
     "title": "Never Really Over",
@@ -16920,7 +20707,11 @@ window.SONGS_DATA = [
     "popularity": 82,
     "preview_url": "",
     "artwork_url": "",
-    "id": 998
+    "id": 998,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "title": "Small Talk",
@@ -16937,7 +20728,11 @@ window.SONGS_DATA = [
     "popularity": 78,
     "preview_url": "",
     "artwork_url": "",
-    "id": 999
+    "id": 999,
+    "playlists": [
+      "love",
+      "english"
+    ]
   },
   {
     "id": 1000,
@@ -16954,6 +20749,11 @@ window.SONGS_DATA = [
     "year": 1893,
     "popularity": 95,
     "preview_url": "",
-    "artwork_url": ""
+    "artwork_url": "",
+    "playlists": [
+      "classic",
+      "nostalgia",
+      "english"
+    ]
   }
 ];
