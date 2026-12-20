@@ -112,7 +112,7 @@ def chat():
             room_id=room,
             current_user=user,
             prefer_llm=True,
-            max_steps=8,
+            max_steps=4,  # 从 8 降到 4：够 2-3 步完成，避免超时
             use_sub_agents=True,
             cloud_mode=True,
         )
