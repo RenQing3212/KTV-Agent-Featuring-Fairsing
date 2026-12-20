@@ -47,7 +47,7 @@ def health():
     return jsonify({
         "ok": True,
         "service": "ktv-chat-api",
-        "version": "4.0-flask-render",
+        "version": "4.1-timeout180",
         "llm_configured": has_key,
         "api_base": base,
         "server_mode": "flask_render_single_port",
