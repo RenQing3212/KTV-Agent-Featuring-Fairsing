@@ -680,8 +680,8 @@ def serve_static(path):
     full = os.path.join(WEB_DIR, path)
     if os.path.isfile(full):
         resp = send_from_directory(WEB_DIR, path, conditional=True)
-        # Bust cache for HTML
-        if ext == ".html":
+        # Bust cache for HTML + songs_data JS（曲库变更频繁）
+        if ext == ".html" or "songs_data" in path:
             resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
         return resp
     return _serve_file("index.html")  # SPA fallback

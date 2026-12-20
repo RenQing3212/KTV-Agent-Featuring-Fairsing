@@ -1,4 +1,5 @@
-[
+// Auto-generated from data/songs.json — do not edit by hand
+window.SONGS_DATA = [
   {
     "id": 1,
     "title": "可惜不是你",
@@ -17,7 +18,6 @@
     "playlists": [
       "love",
       "nostalgia",
-      "heartbreak",
       "heartbreak"
     ]
   },
@@ -100,7 +100,6 @@
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/b0/aa/dab0aa94-232a-f117-05f3-6caf47fb8bd8/mzaf_2727837089015674077.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/75/9b/8f/759b8ff0-6b6c-95fc-7242-46d50b5321ea/8718857320623.jpg/100x100bb.jpg",
     "playlists": [
-      "chill",
       "chill"
     ]
   },
@@ -290,7 +289,6 @@
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/ad/69/f1/ad69f1f5-c2e0-610e-eefb-11fd85ed4f3e/mzaf_5318122932803639713.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4d/a4/09/4da40952-9a16-0ba5-d3ff-6622821de224/4894859301410.jpg/100x100bb.jpg",
     "playlists": [
-      "heartbreak",
       "heartbreak"
     ]
   },
@@ -374,7 +372,6 @@
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/57/eb/2c57eb2f-06a5-bd8d-fe2b-0d381e791554/mzaf_2577685219624582476.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/eb/94/31/eb9431a3-8e83-765b-79c2-b1c8b30422eb/dj.iygachdx.jpg/100x100bb.jpg",
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -746,7 +743,6 @@
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/1a/6f/8a1a6f63-2a91-a45d-f3fc-b3d2b470f51a/mzaf_2366262674038736991.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/78/04/4a/78044ab8-5a5b-2d20-7047-7a4b7fe633ca/vewdvs.jpg/100x100bb.jpg",
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -850,7 +846,6 @@
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/ec/7e/94ec7e8c-eabe-aa5f-4713-5fa2fbd6e787/mzaf_3927036476130656029.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fe/83/f5/fe83f556-b1ff-772b-a3c0-578c647c321e/cover.jpg/100x100bb.jpg",
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -871,8 +866,6 @@
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/58/05/46580509-be15-b5fc-7e9a-ef4785aedfcd/mzaf_3867125350639186072.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/54/82/56548294-3a27-e236-16c5-c833da8fec97/4896016218364.jpg/100x100bb.jpg",
     "playlists": [
-      "guofeng",
-      "guofeng",
       "guofeng"
     ]
   },
@@ -958,7 +951,6 @@
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/08/6c/d0/086cd070-486b-a9f8-227d-06e77a9a9520/mzaf_3429118192134308165.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b0/c4/f9/b0c4f9b5-3356-1e1e-1261-bfb14a55d33e/4894859303193.jpg/100x100bb.jpg",
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -1023,7 +1015,6 @@
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/35/fd/2e/35fd2ef0-83c1-58dc-924b-553f04fb0104/dj.cozpisse.jpg/600x600.jpg",
     "playlists": [
       "nostalgia",
-      "heartbreak",
       "heartbreak"
     ]
   },
@@ -1163,7 +1154,6 @@
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/15/ff/3a15ff0b-ee24-a863-db04-8a489be66397/mzaf_1259240667288251806.plus.aac.p.m4a",
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/600x600.jpg",
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -6389,7 +6379,6 @@
     "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0f/2c/2b/0f2c2b99-951c-ac50-27b5-ba9dff5c5fef/4894859232707.jpg/600x600.jpg",
     "id": 317,
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -8736,7 +8725,6 @@
     "artwork_url": "",
     "id": 434,
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -8798,7 +8786,6 @@
     "artwork_url": "",
     "id": 437,
     "playlists": [
-      "love",
       "love"
     ]
   },
@@ -8906,7 +8893,6 @@
     "id": 442,
     "playlists": [
       "classic",
-      "love",
       "love",
       "nostalgia",
       "chill"
@@ -9730,7 +9716,6 @@
     "id": 481,
     "playlists": [
       "classic",
-      "love",
       "love"
     ]
   },
@@ -11197,7 +11182,6 @@
     "id": 550,
     "playlists": [
       "love",
-      "love",
       "nostalgia"
     ]
   },
@@ -12468,7 +12452,6 @@
     "artwork_url": "",
     "id": 609,
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -12489,7 +12472,6 @@
     "artwork_url": "",
     "id": 610,
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -12553,7 +12535,6 @@
     "artwork_url": "",
     "id": 613,
     "playlists": [
-      "guofeng",
       "guofeng"
     ]
   },
@@ -12597,7 +12578,6 @@
     "id": 615,
     "playlists": [
       "love",
-      "guofeng",
       "guofeng"
     ]
   },
@@ -14324,7 +14304,6 @@
     "id": 694,
     "playlists": [
       "love",
-      "love",
       "nostalgia"
     ]
   },
@@ -14346,7 +14325,6 @@
     "id": 695,
     "playlists": [
       "love",
-      "love",
       "nostalgia"
     ]
   },
@@ -14367,7 +14345,6 @@
     "artwork_url": "",
     "id": 696,
     "playlists": [
-      "love",
       "love",
       "chill"
     ]
@@ -14391,7 +14368,6 @@
     "playlists": [
       "classic",
       "love",
-      "love",
       "nostalgia"
     ]
   },
@@ -14413,7 +14389,6 @@
     "id": 698,
     "playlists": [
       "classic",
-      "love",
       "love",
       "nostalgia"
     ]
@@ -14437,7 +14412,6 @@
     "playlists": [
       "classic",
       "love",
-      "love",
       "nostalgia"
     ]
   },
@@ -14458,7 +14432,6 @@
     "artwork_url": "",
     "id": 700,
     "playlists": [
-      "love",
       "love",
       "nostalgia"
     ]
@@ -15145,7 +15118,6 @@
     "id": 732,
     "playlists": [
       "love",
-      "heartbreak",
       "heartbreak"
     ]
   },
@@ -16547,7 +16519,6 @@
     "playlists": [
       "classic",
       "love",
-      "love",
       "nostalgia"
     ]
   },
@@ -17834,7 +17805,6 @@
     "artwork_url": "",
     "id": 860,
     "playlists": [
-      "electronic",
       "electronic",
       "english"
     ]
@@ -19147,7 +19117,6 @@
     "playlists": [
       "classic",
       "love",
-      "love",
       "nostalgia"
     ]
   },
@@ -19272,7 +19241,6 @@
     "artwork_url": "",
     "id": 929,
     "playlists": [
-      "love",
       "love"
     ]
   },
@@ -19863,7 +19831,6 @@
     "artwork_url": "",
     "id": 957,
     "playlists": [
-      "love",
       "love",
       "nostalgia"
     ]
@@ -20789,4 +20756,4 @@
       "english"
     ]
   }
-]
+];
