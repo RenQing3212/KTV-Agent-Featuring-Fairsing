@@ -65,7 +65,7 @@ def get_service(room: str, user: str, use_sub_agents: bool = True):
             room_id=room,
             current_user=user,
             prefer_llm=True,
-            max_steps=10,
+            max_steps=8,
             use_sub_agents=use_sub_agents,
             cloud_mode=True,
         )
@@ -393,12 +393,25 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
             svc = get_service(room, user)
             result = svc.chat(text, cloud_toolset=tools)
             intents = drain_intents(tools)
+            # steps 里可能有 AgentToolExecutionError 等不可序列化对象，全部 str() 化
+            safe_steps = []
+            try:
+                for s in (result.steps or []):
+                    safe_steps.append({
+                        "title": str(s.get("title", "") or "")[:120],
+                        "content": str(s.get("content", "") or "")[:200],
+                        "observation": str(s.get("observation", "") or "")[:300],
+                        "final": bool(s.get("final", False)),
+                        "error": str(s.get("error", "") or "")[:200],
+                    })
+            except Exception:
+                safe_steps = []
             self._json({
                 "ok": result.mode != "error",
-                "answer": result.answer,
-                "steps": result.steps,
+                "answer": str(result.answer or "")[:500],
+                "steps": safe_steps,
                 "mode": result.mode,
-                "error": result.error,
+                "error": str(result.error or "")[:300],
                 "sub_agents": svc.use_sub_agents,
                 "data_source": "cloud",
                 "intents": intents,
@@ -477,6 +490,15 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
                 if not prev or str(created) < str(prev):
                     earliest_pending[uid] = str(created)
 
+        # 用 _assign_real_rounds 推断轮次，再计算每位用户 sung_in_current_round
+        _, round_no = self._assign_real_rounds(records)
+        rounds_by_user = {}
+        for r in records:
+            uid = str(r.get("user_id") or "")
+            rn = r.get("round_no")
+            if uid and rn is not None and uid not in rounds_by_user:
+                rounds_by_user[uid] = rn
+
         stats = []
         for m in members:
             uid = str(m.get("id") or m.get("user_id") or "")
@@ -500,7 +522,8 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
             if anchor_dt:
                 wait_minutes = max(0, int((now - anchor_dt).total_seconds() // 60))
             pending = pending_counts.get(uid, 0)
-            sung_this_round = bool(records and str(records[0].get("user_id") or "") == uid)
+            # 当前轮 = round_no=1（最新），该用户最新演唱轮次也在当前轮则 True
+            sung_this_round = (rounds_by_user.get(uid) == 1) if rounds_by_user else False
             stats.append({
                 "user_id": uid, "name": name, "status": status,
                 "total_sings": total, "wait_minutes": wait_minutes,
@@ -517,7 +540,7 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
             1 if item["is_scheduled"] else 0,
             item["total_sings"],
             -item["wait_minutes"],
-            1 if item["sung_in_current_round"] else 0,
+            item.get("earliest_pending_at") or "~",
             item["user_id"],
         )
 
@@ -530,8 +553,6 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
         max_wait = max((c["wait_minutes"] for c in same_level), default=0)
         if candidate["wait_minutes"] == max_wait and len(same_level) > 1:
             parts.append(f"同次数里等待最久（{candidate['wait_minutes']} 分钟）")
-        if not candidate["sung_in_current_round"]:
-            parts.append("本轮还没有演唱")
         return "，".join(parts) if parts else "按稳定顺序排到队首"
 
     def _build_demo_steps(self, all_stats, candidates, skipped, top):
@@ -542,7 +563,6 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
                 "name": s["name"], "status": s["status"],
                 "total_sings": s["total_sings"], "wait_minutes": s["wait_minutes"],
                 "pending_songs": s["pending_songs"],
-                "sung_in_current_round": s["sung_in_current_round"],
             })
         steps.append({"step": 1, "title": "收集数据",
                       "desc": f"房间共 {len(all_stats)} 位成员，每位的演唱次数、等待时间、待唱歌曲数如下",
@@ -572,15 +592,6 @@ class CombinedHandler(http.server.SimpleHTTPRequestHandler):
                           "type": "rule", "rule_text": "wait_minutes 降序",
                           "pass": [c["name"] for c in g_pass], "elim": [c["name"] for c in g_elim]})
             current = g_pass; step_no += 1
-        if len(current) > 1:
-            g_pass = [c for c in current if not c["sung_in_current_round"]]
-            g_elim = [c for c in current if c["sung_in_current_round"]]
-            if g_pass and g_elim:
-                steps.append({"step": step_no, "title": "规则 3 · 本轮未唱优先",
-                              "desc": f"{len(g_pass)} 人本轮还没唱 → 通过；{len(g_elim)} 人本轮已唱淘汰",
-                              "type": "rule", "rule_text": "sung_in_current_round = False 优先",
-                              "pass": [c["name"] for c in g_pass], "elim": [c["name"] for c in g_elim]})
-                current = g_pass; step_no += 1
         top_final = current[0] if current else top
         steps.append({"step": step_no, "title": "✓ 下一位",
                       "desc": f"经过 FairSing 规则比较，{top_final['name']} 胜出",
