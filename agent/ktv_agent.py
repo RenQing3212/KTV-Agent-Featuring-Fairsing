@@ -350,13 +350,14 @@ class KTVAgentService:
         else:
             # 缓存命中：更新 sub_agents 里的 tools（因为 queue 快照每次不同）
             if self.use_sub_agents and cloud_toolset:
-                managed = build_specialist_agents(
+                managed_list = build_specialist_agents(
                     self._agent.model,
                     self.room_id,
                     cloud_mode=True,
                     cloud_toolset=cloud_toolset,
                 )
-                self._agent.managed_agents = managed
+                # smolagents 期望 dict: {agent_name: agent_instance}
+                self._agent.managed_agents = {a.name: a for a in managed_list}
 
         try:
             # 用已缓存的 agent（memory.steps 跨请求积累）
