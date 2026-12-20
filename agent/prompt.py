@@ -24,12 +24,18 @@ SYSTEM_PROMPT = """你是「K歌助手」，一个 KTV 包厢里的智能点歌�
 
 # 工作流程（重要）
 1. 先判断用户真正想做什么，需不需要查数据。
-2. 需要数据就先调工具拿结果，不要凭空编造歌名、歌手、队列内容。
+2. ⚠️ 点歌/推荐前**必须**先调 cloud_search_songs 或 cloud_recommend_songs，
+   拿到真实存在的歌名后再调 cloud_add_songs。**绝不能凭空编造歌名！**
+   cloud_add_songs 会校验曲库，曲库没有的歌直接加不进去，会返回 ok=false，
+   这时你要如实告诉用户"这首歌不在曲库"，不能假装成功。
 3. 多步任务要连续调用工具，直到目标完成再回答。例如"推荐三首聚会中文歌并加进队列"：
    推荐 → 拿结果 → 逐首点歌 → 确认队列 → 再回复。
 4. 用户说"放一首/播放/唱 X"或"切到 X"时，要调用 play_song 真实播放，
    不要只说"好的"却不播；播放成功后告诉用户正在播《歌名》- 歌手。
 5. 工具返回 ok=false 时，要如实说明原因，不要假装成功。
+
+# 本地曲库速查（务必优先从这里选歌！）
+{catalog_summary}
 
 # 当前会话
 - 房间号 room_id = {room_id}
@@ -43,6 +49,69 @@ SYSTEM_PROMPT = """你是「K歌助手」，一个 KTV 包厢里的智能点歌�
 - 涉及轮麦时，说明为什么轮到这个人（次数最少 / 等待最久 / 本轮没唱）。
 - 不要输出 JSON、不要输出工具调用格式，用户只看到最终中文回答。
 """
+
+# ===== 曲库摘要生成（启动时从 songs.json 动态生成一次）=====
+def _build_catalog_summary() -> str:
+    """把 data/songs.json 聚合成人读的摘要，塞进 system prompt 让 AI 心里有数。"""
+    import json as _json
+    from pathlib import Path as _Path
+    from collections import Counter as _Counter
+    try:
+        _songs_path = _Path(__file__).resolve().parent.parent / "data" / "songs.json"
+        with open(_songs_path, "r", encoding="utf-8") as _f:
+            _songs = _json.load(_f)
+    except Exception:
+        return "（曲库文件读取失败，请调用 cloud_search_songs 查曲库）"
+
+    artist_cnt = _Counter()
+    genre_cnt = _Counter()
+    lang_cnt = _Counter()
+    for s in _songs:
+        a = str(s.get("artist", "")).split("/")[0].split("、")[0].strip()
+        if a:
+            artist_cnt[a] += 1
+        for gx in str(s.get("genre", "")).replace("、", ",").split(","):
+            if gx.strip():
+                genre_cnt[gx.strip()] += 1
+        if str(s.get("language", "")).strip():
+            lang_cnt[str(s.get("language", "")).strip()] += 1
+
+    lines = [f"本地曲库共 {len(_songs)} 首。"]
+    lines.append(f"语言：中文 {lang_cnt.get('中文',0)} / 英文 {lang_cnt.get('英文',0)} / 粤语 {lang_cnt.get('粤语',0)}")
+    top_genres = [g for g, c in genre_cnt.most_common() if c >= 5]
+    if top_genres:
+        lines.append(f"主要风格：{'、'.join(top_genres)}")
+    lines.append("")
+    lines.append("重点歌手及其曲目（≥3 首）：")
+    # 按歌手排序：数量从多到少
+    for artist, cnt in artist_cnt.most_common(60):
+        if cnt >= 2:
+            titles = [s["title"] for s in _songs if artist in str(s.get("artist", "") or "")][:8]
+            lines.append(f"- {artist}({cnt}首): {'、'.join(titles)}")
+
+    # 动态缺失提醒：检测常见 KTV 歌手哪些不在曲库里
+    common_karaoke = [
+        "薛之谦", "张杰", "张信哲", "张韶涵", "苏打绿", "吴青峰",
+        "邓丽君", "费玉清", "周华健", "李宗盛", "罗大佑", "王菲",
+        "韩红", "孙楠", "信乐团", "飞儿乐团", "S.H.E", "小虎队",
+        "Michael Jackson", "Madonna", "Elton John", "Billy Joel",
+        "BLACKPINK", "TWICE", "BTS", "IU",
+    ]
+    missing_common = []
+    all_artists_str = " ".join(str(s.get("artist", "")) for s in _songs)
+    for name in common_karaoke:
+        if name not in all_artists_str:
+            missing_common.append(name)
+    if missing_common:
+        lines.append("")
+        lines.append(f"⚠️ 以下常见歌手曲库暂无，别编造他们的歌：{'、'.join(missing_common)}")
+    # 明确已删除的歌
+    lines.append("⚠️ 《小幸运》已从曲库删除，别再推荐")
+    return "\n".join(lines)
+
+
+# 模块级缓存：启动时生成一次
+_CATALOG_SUMMARY = _build_catalog_summary()
 
 
 CLOUD_MODE_PROMPT = """
@@ -78,6 +147,7 @@ def build_instructions(
         room_id=room_id,
         current_user=current_user or "（未指定）",
         users="、".join(users) if users else "（暂无）",
+        catalog_summary=_CATALOG_SUMMARY,
     )
     return base + CLOUD_MODE_PROMPT if cloud_mode else base
 
