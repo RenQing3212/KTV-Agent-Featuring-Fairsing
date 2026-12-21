@@ -464,23 +464,6 @@ def _assign_real_rounds(records):
     return rounds_by_user, round_no
 
 
-@app.route("/schedule_debug", methods=["POST"])
-def schedule_debug():
-    """临时 debug endpoint — 检查 records 和 total_sings 链路。"""
-    data = request.get_json(force=True, silent=True) or {}
-    members = data.get("members") or []
-    queue = data.get("queue") or []
-    records = list(data.get("records") or [])
-    rounds_by_user, round_no = _assign_real_rounds(records)
-    stats = _build_stats_from_cloud(members, queue, records, rounds_by_user, None)
-    return jsonify({
-        "records_received": records,
-        "rounds_by_user": rounds_by_user,
-        "stats": [{"user_id": s["user_id"], "total_sings": s["total_sings"],
-                   "name": s["name"], "uid_match_count": sum(1 for r in records if str(r.get("user_id") or "") == s["user_id"])}
-                  for s in stats],
-    })
-
 @app.route("/schedule", methods=["POST"])
 def schedule():
     """Run FairSing on a cloud snapshot and return the true next singer.
@@ -576,14 +559,17 @@ def schedule():
             fallback_uid = str(queue[0].get("user_id") or queue[0].get("owner_id") or "")
             fallback_name = fallback_uid
         if fallback_uid:
+            # ★ 从 stats 取真实的 total_sings（不要硬编码 0！）
+            real_stats = next((s for s in stats if str(s["user_id"]) == str(fallback_uid)), {})
+            real_total = real_stats.get("total_sings", 0)
             # 构建一个最小 candidate，让前端 panel 有东西渲染
             fallback_singer = {
                 "user_id": fallback_uid,
                 "name": fallback_name or fallback_uid,
-                "total_sings": 0,
-                "pending_songs": 1,
-                "wait_minutes": 0,
-                "wait_seconds": 0,
+                "total_sings": real_total,
+                "pending_songs": real_stats.get("pending_songs", 1),
+                "wait_minutes": real_stats.get("wait_minutes", 0),
+                "wait_seconds": real_stats.get("wait_seconds", 0),
                 "score": 0,
                 "rank": 1,
                 "global_rank": 1,

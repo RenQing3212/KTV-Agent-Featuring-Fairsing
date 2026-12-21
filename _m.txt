@@ -1,7 +1,10 @@
-chore: kick 125 songs without preview_url, keep 875
+fix: FairSing fallback total_sings hardcoded 0 bug
 
-All remaining songs have working 30s audio preview (iTunes/Deezer).
-- 875 total songs
-- 750 with cover artwork
-- blues/metal 39 each preserved
-- all playlists regenerated
+When only 1 person in room + they're currently singing (excluded),
+candidates becomes empty and fallback branch creates fallback_singer
+with total_sings=0 HARDCODED. Real stats from records were thrown away.
+
+Fix: read total_sings/pending_songs/wait_minutes from the real stats
+entry for this user instead of hardcoding zeros.
+
+Also removed temporary /schedule_debug endpoint.
