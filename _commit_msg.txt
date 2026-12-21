@@ -1,0 +1,8 @@
+feat: batch add preview_url 421 -> 875/1000 songs
+
+Expanded catalog to 1000 but new 579 songs had no preview_url, causing
+"This song has no preview" in the queue view.
+
+Used iTunes Search API + Deezer Search API (fallback). Hit rate 78%.
+
+Also preserved: 782 covers, all playlists, blues/metal restored.
