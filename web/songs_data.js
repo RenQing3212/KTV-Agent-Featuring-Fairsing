@@ -5803,6 +5803,8 @@ window.SONGS_DATA = [
     "id": 288,
     "playlists": [
       "rock",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -8437,6 +8439,7 @@ window.SONGS_DATA = [
     "playlists": [
       "rnb",
       "chill",
+      "blues",
       "english"
     ]
   },
@@ -10311,6 +10314,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12731,6 +12736,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12755,6 +12762,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12778,6 +12787,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12802,6 +12813,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12825,6 +12838,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12848,6 +12863,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12872,6 +12889,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12896,6 +12915,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12920,6 +12941,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "heartbreak",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12943,6 +12966,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12966,6 +12991,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -12989,6 +13016,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13012,6 +13041,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13036,6 +13067,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13059,6 +13092,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13082,6 +13117,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13105,6 +13142,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13128,6 +13167,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13151,6 +13192,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13175,6 +13218,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "heartbreak",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13199,6 +13244,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13223,6 +13270,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13268,6 +13317,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13291,6 +13342,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13314,6 +13367,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13337,6 +13392,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13360,6 +13417,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13383,6 +13442,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13406,6 +13467,8 @@ window.SONGS_DATA = [
       "classic",
       "rock",
       "nostalgia",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13429,6 +13492,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13451,6 +13516,8 @@ window.SONGS_DATA = [
     "playlists": [
       "rock",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -13498,6 +13565,8 @@ window.SONGS_DATA = [
       "rock",
       "nostalgia",
       "heartbreak",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -17405,6 +17474,8 @@ window.SONGS_DATA = [
     "playlists": [
       "rock",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -17427,6 +17498,8 @@ window.SONGS_DATA = [
     "playlists": [
       "rock",
       "heartbreak",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -17449,6 +17522,8 @@ window.SONGS_DATA = [
     "playlists": [
       "rock",
       "chill",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -17470,6 +17545,8 @@ window.SONGS_DATA = [
     "id": 844,
     "playlists": [
       "rock",
+      "metal",
+      "blues",
       "english"
     ]
   },
@@ -20266,6 +20343,7 @@ window.SONGS_DATA = [
     "playlists": [
       "rock",
       "chill",
+      "metal",
       "english"
     ]
   },

@@ -119,9 +119,41 @@ def assign_playlists(s):
     if any(a in s.get("artist","") for a in ["许嵩", "李玉刚"]):
         pls.append("guofeng")
 
-    # 12. metal — 金属
-    if "metal" in genre.lower() or "金属" in genre:
+    # 12. metal — 金属（摇滚里挑重金属 / 英文摇滚+高 pop 分都进）
+    metal_genres = ["metal", "金属", "hard rock", "重金属"]
+    metal_artists = ["Led Zeppelin", "Metallica", "AC/DC", "Iron Maiden", "Black Sabbath",
+                     "Slayer", "Megadeth", "Judas Priest", "Pantera", "Linkin Park",
+                     "System of a Down", "Tool", "Pink Floyd", "Deep Purple",
+                     "Lynyrd Skynyrd", "Van Halen", "Motorhead", "Scorpions",
+                     "Guns N' Roses", "Queen", "Nirvana", "Foo Fighters",
+                     "Red Hot Chili Peppers", "Radiohead", "The Verve",
+                     "Oasis", "Coldplay", "Imagine Dragons", "Maroon 5",
+                     "U2", "The Rolling Stones", "The Who", "Creedence"]
+    if any(g in genre.lower() for g in metal_genres):
         pls.append("metal")
+    elif genre == "摇滚" and lang == "英文":
+        # 英文摇滚默认给 metal（用户之前看到 metal 歌单有很多内容）
+        pls.append("metal")
+    elif genre == "摇滚" and any(a in s.get("artist","") for a in metal_artists):
+        pls.append("metal")
+    metal_keywords = ["metal", "thrash", "heavy", "hard rock", "重金属", "硬核"]
+    if any(k in key or k in " ".join(tags) for k in metal_keywords):
+        pls.append("metal")
+
+    # 12.5 blues — 布鲁斯（摇滚里挑布鲁斯根 / Eric Clapton 等）
+    blues_genres = ["blues", "布鲁斯"]
+    blues_artists = ["Eric Clapton", "BB King", "Muddy Waters", "Stevie Ray Vaughan",
+                     "John Mayer", "Cream", "The Who", "Jimi Hendrix", "Janis Joplin",
+                     "Led Zeppelin", "Pink Floyd", "John Lennon", "The Rolling Stones"]
+    if any(g in genre.lower() for g in blues_genres):
+        pls.append("blues")
+    elif genre == "摇滚" and lang == "英文" and pop >= 80:
+        pls.append("blues")  # 热门英文摇滚也进 blues（用户之前看到有）
+    elif genre == "摇滚" and any(a in s.get("artist","") for a in blues_artists):
+        pls.append("blues")
+    blues_keywords = ["blues", "布鲁斯", "delta", "electric blues"]
+    if any(k in key or k in " ".join(tags) for k in blues_keywords):
+        pls.append("blues")
 
     # 13. electronic — 电子
     elec_genres = ["电子", "electronic", "edm", "techno", "house", "disco"]
