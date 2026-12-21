@@ -1,0 +1,7 @@
+chore: kick 125 songs without preview_url, keep 875
+
+All remaining songs have working 30s audio preview (iTunes/Deezer).
+- 875 total songs
+- 750 with cover artwork
+- blues/metal 39 each preserved
+- all playlists regenerated
