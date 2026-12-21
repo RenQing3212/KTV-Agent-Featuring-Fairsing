@@ -464,6 +464,23 @@ def _assign_real_rounds(records):
     return rounds_by_user, round_no
 
 
+@app.route("/schedule_debug", methods=["POST"])
+def schedule_debug():
+    """临时 debug endpoint — 检查 records 和 total_sings 链路。"""
+    data = request.get_json(force=True, silent=True) or {}
+    members = data.get("members") or []
+    queue = data.get("queue") or []
+    records = list(data.get("records") or [])
+    rounds_by_user, round_no = _assign_real_rounds(records)
+    stats = _build_stats_from_cloud(members, queue, records, rounds_by_user, None)
+    return jsonify({
+        "records_received": records,
+        "rounds_by_user": rounds_by_user,
+        "stats": [{"user_id": s["user_id"], "total_sings": s["total_sings"],
+                   "name": s["name"], "uid_match_count": sum(1 for r in records if str(r.get("user_id") or "") == s["user_id"])}
+                  for s in stats],
+    })
+
 @app.route("/schedule", methods=["POST"])
 def schedule():
     """Run FairSing on a cloud snapshot and return the true next singer.
