@@ -128,10 +128,29 @@ def chat():
         safe_steps = []
         try:
             for s in (result.steps or []):
+                # extract_steps() 返回 {tool_calls, observations, final, error}
+                # 前端期待 {title, content, observation, final, error}
+                tool_calls = s.get("tool_calls") or []
+                # title: 第一个 tool_call 的 name
+                first_tool = tool_calls[0].get("name", "") if tool_calls else ""
+                call_names = [tc.get("name", "") for tc in tool_calls]
+                title = first_tool or ("final_answer" if s.get("final") else "")
+                # content: 把所有 tool_call arguments 拼成可读文本
+                content_parts = []
+                for tc in tool_calls:
+                    args = tc.get("arguments") or {}
+                    if isinstance(args, dict):
+                        parts = [f"{k}={v}" for k, v in args.items()]
+                        content_parts.append(" ".join(parts))
+                    elif args:
+                        content_parts.append(str(args))
+                content = " | ".join(content_parts)
+                # observation → observation
+                obs = s.get("observations") or s.get("observation") or ""
                 safe_steps.append({
-                    "title": str(s.get("title", "") or "")[:120],
-                    "content": str(s.get("content", "") or "")[:200],
-                    "observation": str(s.get("observation", "") or "")[:300],
+                    "title": str(title)[:120],
+                    "content": str(content)[:300],
+                    "observation": str(obs)[:400],
                     "final": bool(s.get("final", False)),
                     "error": str(s.get("error", "") or "")[:200],
                 })
