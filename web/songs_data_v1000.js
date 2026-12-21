@@ -1172,7 +1172,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 93,
     "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/ec/91/17ec9102-75b9-aafb-c8b2-18b8938f8cf5/mzaf_10202833977558571235.plus.aac.p.m4a",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/68/3d/a3/683da3a6-1005-d44f-e1cd-f74e43e60c64/4710586655933.jpg/600x600bb.jpg",
     "playlists": [
       "love",
       "chill"
@@ -8477,7 +8477,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ba/1e/51/ba1e5106-db66-af4a-f704-cb0bfd2b3063/9787798506518.jpg/600x600bb.jpg",
     "id": 422,
     "playlists": [
       "love",
@@ -8498,7 +8498,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 87,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b0/09/04/b009043f-f576-54ce-5b1f-d7896d6933c0/9555150772273.jpg/600x600bb.jpg",
     "id": 423,
     "playlists": [
       "love"
@@ -8518,7 +8518,7 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 89,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/2c/54/402c5424-5c68-a0b7-d56f-90b5d810c1f9/9787798504262.jpg/600x600bb.jpg",
     "id": 424,
     "playlists": [
       "love",
@@ -8539,7 +8539,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/2c/54/402c5424-5c68-a0b7-d56f-90b5d810c1f9/9787798504262.jpg/600x600bb.jpg",
     "id": 425,
     "playlists": [
       "love",
@@ -8560,7 +8560,7 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/2c/54/402c5424-5c68-a0b7-d56f-90b5d810c1f9/9787798504262.jpg/600x600bb.jpg",
     "id": 426,
     "playlists": [
       "love"
@@ -8580,7 +8580,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/e3/b1/0de3b130-94dc-6df0-2601-14cdb3238d55/9555150726139.jpg/600x600bb.jpg",
     "id": 427,
     "playlists": [
       "love",
@@ -8601,7 +8601,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5a/9a/71/5a9a718c-5a62-5ad3-cede-ab37eeb8d419/9555150715829.jpg/600x600bb.jpg",
     "id": 428,
     "playlists": [
       "love"
@@ -8621,7 +8621,7 @@ window.SONGS_DATA = [
     "year": 2010,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ff/d6/14/ffd614eb-9c9b-8338-a0f4-f0a960c61dc5/4894894508348.jpg/600x600bb.jpg",
     "id": 429,
     "playlists": [
       "love"
@@ -8641,7 +8641,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ff/d6/14/ffd614eb-9c9b-8338-a0f4-f0a960c61dc5/4894894508348.jpg/600x600bb.jpg",
     "id": 430,
     "playlists": [
       "chill"
@@ -8661,7 +8661,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ff/d6/14/ffd614eb-9c9b-8338-a0f4-f0a960c61dc5/4894894508348.jpg/600x600bb.jpg",
     "id": 431,
     "playlists": [
       "love"
@@ -8681,7 +8681,7 @@ window.SONGS_DATA = [
     "year": 2009,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ff/d6/14/ffd614eb-9c9b-8338-a0f4-f0a960c61dc5/4894894508348.jpg/600x600bb.jpg",
     "id": 432,
     "playlists": [
       "love",
@@ -8702,7 +8702,7 @@ window.SONGS_DATA = [
     "year": 2009,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ff/d6/14/ffd614eb-9c9b-8338-a0f4-f0a960c61dc5/4894894508348.jpg/600x600bb.jpg",
     "id": 433,
     "playlists": [
       "chill"
@@ -8722,7 +8722,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ff/d6/14/ffd614eb-9c9b-8338-a0f4-f0a960c61dc5/4894894508348.jpg/600x600bb.jpg",
     "id": 434,
     "playlists": [
       "guofeng"
@@ -8742,7 +8742,7 @@ window.SONGS_DATA = [
     "year": 2009,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ff/d6/14/ffd614eb-9c9b-8338-a0f4-f0a960c61dc5/4894894508348.jpg/600x600bb.jpg",
     "id": 435,
     "playlists": [
       "love",
@@ -8763,7 +8763,7 @@ window.SONGS_DATA = [
     "year": 2009,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ff/d6/14/ffd614eb-9c9b-8338-a0f4-f0a960c61dc5/4894894508348.jpg/600x600bb.jpg",
     "id": 436,
     "playlists": [
       "love"
@@ -8783,7 +8783,7 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b2/91/eb/b291eb8a-ff99-a6f9-c5d8-77e6094478ca/4894894511225.jpg/600x600bb.jpg",
     "id": 437,
     "playlists": [
       "love"
@@ -8803,7 +8803,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 81,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music60/v4/71/fb/e2/71fbe23c-0773-d199-536f-1c61c0a3d3ed/Cove.jpg/600x600bb.jpg",
     "id": 438,
     "playlists": []
   },
@@ -8821,7 +8821,7 @@ window.SONGS_DATA = [
     "year": 1995,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6b/1c/d1/6b1cd1a8-1f58-2db0-cf4d-92abf550fe05/724383594023.jpg/600x600bb.jpg",
     "id": 439,
     "playlists": [
       "classic",
@@ -8844,7 +8844,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/98/fd/e8/98fde8f3-1ff6-d037-6053-b051461468ce/886444716215.jpg/600x600bb.jpg",
     "id": 440,
     "playlists": [
       "classic",
@@ -8866,7 +8866,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/98/fd/e8/98fde8f3-1ff6-d037-6053-b051461468ce/886444716215.jpg/600x600bb.jpg",
     "id": 441,
     "playlists": [
       "classic",
@@ -8889,7 +8889,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/98/fd/e8/98fde8f3-1ff6-d037-6053-b051461468ce/886444716215.jpg/600x600bb.jpg",
     "id": 442,
     "playlists": [
       "classic",
@@ -8912,7 +8912,7 @@ window.SONGS_DATA = [
     "year": 2000,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/a3/a1/64/a3a16452-cb6c-ac05-0fc6-ed627e5df7e3/4716331002526.jpg/600x600bb.jpg",
     "id": 443,
     "playlists": [
       "classic",
@@ -8934,7 +8934,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music42/v4/d0/13/91/d013916b-7ed1-11f3-01bf-e144a7611711/4716331043727.jpg/600x600bb.jpg",
     "id": 444,
     "playlists": [
       "classic",
@@ -8956,7 +8956,7 @@ window.SONGS_DATA = [
     "year": 1999,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/9b/84/7c/9b847cfa-fb3e-7ed0-fa67-2180a0c409ba/4716331013621.jpg/600x600bb.jpg",
     "id": 445,
     "playlists": [
       "classic",
@@ -8978,7 +8978,7 @@ window.SONGS_DATA = [
     "year": 2002,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/c9/8f/de/c98fde42-ad2d-2867-0493-cd11a591fc42/4716331022623.jpg/600x600bb.jpg",
     "id": 446,
     "playlists": [
       "classic",
@@ -9001,7 +9001,7 @@ window.SONGS_DATA = [
     "year": 1996,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/3d/b1/be/3db1bef9-0d3a-557c-2547-0a7d25008377/724385347122.jpg/600x600bb.jpg",
     "id": 447,
     "playlists": [
       "classic",
@@ -9023,7 +9023,7 @@ window.SONGS_DATA = [
     "year": 1995,
     "popularity": 81,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6b/1c/d1/6b1cd1a8-1f58-2db0-cf4d-92abf550fe05/724383594023.jpg/600x600bb.jpg",
     "id": 448,
     "playlists": [
       "classic",
@@ -9045,7 +9045,7 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c5/da/11/c5da111d-084e-cd46-d413-ab12685423de/4717398702138.jpg/600x600bb.jpg",
     "id": 449,
     "playlists": [
       "chill"
@@ -9065,7 +9065,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/82/e7/4f/82e74f9c-c3ab-0ac9-e03f-ada1190174d0/70199_cover.jpg/600x600bb.jpg",
     "id": 450,
     "playlists": [
       "nostalgia"
@@ -9085,7 +9085,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/db/75/a8/db75a84f-1f4f-f706-d777-a275fde21fec/196871874441.jpg/600x600bb.jpg",
     "id": 451,
     "playlists": [
       "chill"
@@ -9105,7 +9105,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/a3/37/a9/a337a90d-95a7-afa0-badd-6002fdb604a2/dj.ecizaztr.jpg/600x600bb.jpg",
     "id": 452,
     "playlists": [
       "love",
@@ -9127,7 +9127,7 @@ window.SONGS_DATA = [
     "year": 2003,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d0/82/d0/d082d010-818c-39e6-c5f9-eea8d2d872e3/70194_cover.jpg/600x600bb.jpg",
     "id": 453,
     "playlists": [
       "nostalgia",
@@ -9148,7 +9148,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d0/82/d0/d082d010-818c-39e6-c5f9-eea8d2d872e3/70194_cover.jpg/600x600bb.jpg",
     "id": 454,
     "playlists": [
       "nostalgia"
@@ -9168,7 +9168,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/b4/d8/8a/b4d88a79-9f8a-fa8e-3177-456b61538eac/dj.ctbgivgs.jpg/600x600bb.jpg",
     "id": 455,
     "playlists": [
       "guofeng"
@@ -9188,7 +9188,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/16/1b/0a/161b0af5-3d46-f7fb-0759-a134742aebc2/Pos03.jpg/600x600bb.jpg",
     "id": 456,
     "playlists": [
       "love",
@@ -9209,7 +9209,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/db/75/a8/db75a84f-1f4f-f706-d777-a275fde21fec/196871874441.jpg/600x600bb.jpg",
     "id": 457,
     "playlists": [
       "chill"
@@ -9229,7 +9229,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/16/1b/0a/161b0af5-3d46-f7fb-0759-a134742aebc2/Pos03.jpg/600x600bb.jpg",
     "id": 458,
     "playlists": [
       "love"
@@ -9249,7 +9249,7 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/7f/bd/4a/7fbd4a4b-8f43-a16d-4c20-55d6df89e3a5/cover.jpg/600x600bb.jpg",
     "id": 459,
     "playlists": [
       "love"
@@ -9269,7 +9269,7 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/8e/87/8c/8e878c82-46e7-decf-0a1b-fb15b19871e1/cover.jpg/600x600bb.jpg",
     "id": 460,
     "playlists": [
       "folk",
@@ -9291,7 +9291,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/27/85/65/278565be-8f8d-950e-be66-8decc1a06efc/cover.jpg/600x600bb.jpg",
     "id": 461,
     "playlists": [
       "chill"
@@ -9311,7 +9311,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3c/41/73/3c417389-499e-b5ff-e816-1ff56451c501/196872866964.jpg/600x600bb.jpg",
     "id": 462,
     "playlists": []
   },
@@ -9329,7 +9329,7 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/d2/d6/74d2d636-0a5a-3e71-5d06-0a598e1da123/196872607048.jpg/600x600bb.jpg",
     "id": 463,
     "playlists": [
       "heartbreak"
@@ -9349,7 +9349,7 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/d2/d6/74d2d636-0a5a-3e71-5d06-0a598e1da123/196872607048.jpg/600x600bb.jpg",
     "id": 464,
     "playlists": []
   },
@@ -9367,7 +9367,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/35/60/5d356056-ba77-7518-7c06-091bdb92e32f/3616843761069.jpg/600x600bb.jpg",
     "id": 465,
     "playlists": [
       "chill"
@@ -9387,7 +9387,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b0/4d/54/b04d5467-8338-7b3e-f011-6496113dbc48/4710255650085.jpg/600x600bb.jpg",
     "id": 466,
     "playlists": [
       "chill"
@@ -9407,7 +9407,7 @@ window.SONGS_DATA = [
     "year": 1977,
     "popularity": 95,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bf/b2/fe/bfb2febf-d4c8-4a15-5c7a-9e3124c89167/10UMGIM27413.rgb.jpg/600x600bb.jpg",
     "id": 467,
     "playlists": [
       "classic",
@@ -9429,7 +9429,7 @@ window.SONGS_DATA = [
     "year": 1979,
     "popularity": 94,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bf/b2/fe/bfb2febf-d4c8-4a15-5c7a-9e3124c89167/10UMGIM27413.rgb.jpg/600x600bb.jpg",
     "id": 468,
     "playlists": [
       "classic",
@@ -9452,7 +9452,7 @@ window.SONGS_DATA = [
     "year": 1944,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bf/b2/fe/bfb2febf-d4c8-4a15-5c7a-9e3124c89167/10UMGIM27413.rgb.jpg/600x600bb.jpg",
     "id": 469,
     "playlists": [
       "classic",
@@ -9473,7 +9473,7 @@ window.SONGS_DATA = [
     "year": 1986,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/9f/83/719f83be-b4d3-157a-3dc5-cc9b3cc99adb/06UMGIM55127.rgb.jpg/600x600bb.jpg",
     "id": 470,
     "playlists": [
       "classic",
@@ -9495,7 +9495,7 @@ window.SONGS_DATA = [
     "year": 1983,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/6205061b4c8770e971e17820a0d30308/500x500-000000-80-0-0.jpg",
     "id": 471,
     "playlists": [
       "classic",
@@ -9517,7 +9517,7 @@ window.SONGS_DATA = [
     "year": 1981,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/cf/dc/43cfdc93-0073-2759-a29b-14c9dfe3b8e7/10UMGIM06243.rgb.jpg/600x600bb.jpg",
     "id": 472,
     "playlists": [
       "classic",
@@ -9538,7 +9538,7 @@ window.SONGS_DATA = [
     "year": 1979,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/1e/1f/571e1fd7-aece-c5ef-1ad3-2f44703e653b/4896004337503.jpg/600x600bb.jpg",
     "id": 473,
     "playlists": [
       "classic",
@@ -9559,7 +9559,7 @@ window.SONGS_DATA = [
     "year": 1975,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bf/b2/fe/bfb2febf-d4c8-4a15-5c7a-9e3124c89167/10UMGIM27413.rgb.jpg/600x600bb.jpg",
     "id": 474,
     "playlists": [
       "classic",
@@ -9581,7 +9581,7 @@ window.SONGS_DATA = [
     "year": 2010,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b5/ee/9e/b5ee9ef1-09b4-f998-db9f-ce124fab9b3d/CD_cover_1500x1500.jpg/600x600bb.jpg",
     "id": 475,
     "playlists": [
       "classic",
@@ -9624,7 +9624,7 @@ window.SONGS_DATA = [
     "year": 1992,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b5/ee/9e/b5ee9ef1-09b4-f998-db9f-ce124fab9b3d/CD_cover_1500x1500.jpg/600x600bb.jpg",
     "id": 477,
     "playlists": [
       "classic",
@@ -9646,7 +9646,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/49/8f/9b498f15-4775-581a-f6bd-0c121719939a/juxingfu.jpg/600x600bb.jpg",
     "id": 478,
     "playlists": [
       "classic",
@@ -9668,7 +9668,7 @@ window.SONGS_DATA = [
     "year": 1992,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/4c/d6/20/4cd620e2-f84d-5d6b-cd4d-28da2f21943b/dj.uvizvuby.jpg/600x600bb.jpg",
     "id": 479,
     "playlists": [
       "classic",
@@ -9712,7 +9712,7 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/a8/53/d5/a853d5d0-32c4-ee20-b4ca-50fbbc20849c/00602488984768.rgb.jpg/600x600bb.jpg",
     "id": 481,
     "playlists": [
       "classic",
@@ -9733,7 +9733,7 @@ window.SONGS_DATA = [
     "year": 2010,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/cb/f4/92cbf406-bef3-5cf6-24ca-c575b7bdd43e/Untitled.jpg/600x600bb.jpg",
     "id": 482,
     "playlists": [
       "classic",
@@ -9755,7 +9755,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/13fc9085239bf0ef8079af8a6809304a/500x500-000000-80-0-0.jpg",
     "id": 483,
     "playlists": [
       "classic",
@@ -9777,7 +9777,7 @@ window.SONGS_DATA = [
     "year": 2000,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/eb/1a/6c/eb1a6ce1-646b-b2a6-bc2e-be629e981b74/Untitled.png/600x600bb.jpg",
     "id": 484,
     "playlists": [
       "classic",
@@ -9799,7 +9799,7 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6f/75/54/6f75544f-1d55-b5d1-40e2-1c2fde6e0925/1997.jpg/600x600bb.jpg",
     "id": 485,
     "playlists": [
       "classic",
@@ -9821,7 +9821,7 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6f/75/54/6f75544f-1d55-b5d1-40e2-1c2fde6e0925/1997.jpg/600x600bb.jpg",
     "id": 486,
     "playlists": [
       "classic",
@@ -9843,7 +9843,7 @@ window.SONGS_DATA = [
     "year": 2003,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ddf24b00089ad3984bf4f1a7c61b2e11/500x500-000000-80-0-0.jpg",
     "id": 487,
     "playlists": [
       "nostalgia",
@@ -9864,7 +9864,7 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/5c27e152298c45026c6ab5f09538241e/500x500-000000-80-0-0.jpg",
     "id": 488,
     "playlists": [
       "nostalgia"
@@ -9884,7 +9884,7 @@ window.SONGS_DATA = [
     "year": 2001,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/37c6d668071be056e5d59c23c9011de6/500x500-000000-80-0-0.jpg",
     "id": 489,
     "playlists": [
       "nostalgia"
@@ -9904,7 +9904,7 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/68d279d9e671b279612f2c4dbcfe7a16/500x500-000000-80-0-0.jpg",
     "id": 490,
     "playlists": [
       "love"
@@ -9924,7 +9924,7 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1e5833184c61967a19457697220ee2d9/500x500-000000-80-0-0.jpg",
     "id": 491,
     "playlists": [
       "chill"
@@ -9944,7 +9944,7 @@ window.SONGS_DATA = [
     "year": 2003,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1861c657cdd241f5304e04e0240d240b/500x500-000000-80-0-0.jpg",
     "id": 492,
     "playlists": [
       "love",
@@ -9965,7 +9965,7 @@ window.SONGS_DATA = [
     "year": 2002,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/37c6d668071be056e5d59c23c9011de6/500x500-000000-80-0-0.jpg",
     "id": 493,
     "playlists": [
       "nostalgia",
@@ -9986,7 +9986,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/2e79934c2e075292cb5fe9dbf015783c/500x500-000000-80-0-0.jpg",
     "id": 494,
     "playlists": [
       "guofeng"
@@ -10006,7 +10006,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/793a9c413ef173c4f7c137b2b31429a9/500x500-000000-80-0-0.jpg",
     "id": 495,
     "playlists": [
       "love",
@@ -10027,7 +10027,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/d5d16ec1bb71351f5e744cfbb0f35016/500x500-000000-80-0-0.jpg",
     "id": 496,
     "playlists": [
       "love",
@@ -10071,7 +10071,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/793a9c413ef173c4f7c137b2b31429a9/500x500-000000-80-0-0.jpg",
     "id": 498,
     "playlists": [
       "love",
@@ -10261,7 +10261,7 @@ window.SONGS_DATA = [
     "year": 1982,
     "popularity": 95,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a0ad67d1beb761f2cb9f8b60e5bcf07a/500x500-000000-80-0-0.jpg",
     "id": 507,
     "playlists": [
       "classic",
@@ -10283,7 +10283,7 @@ window.SONGS_DATA = [
     "year": 1982,
     "popularity": 94,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/92a024220a9532489c75c9d994835697/500x500-000000-80-0-0.jpg",
     "id": 508,
     "playlists": [
       "classic",
@@ -10305,7 +10305,7 @@ window.SONGS_DATA = [
     "year": 1982,
     "popularity": 93,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a0ad67d1beb761f2cb9f8b60e5bcf07a/500x500-000000-80-0-0.jpg",
     "id": 509,
     "playlists": [
       "classic",
@@ -10328,7 +10328,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a0ad67d1beb761f2cb9f8b60e5bcf07a/500x500-000000-80-0-0.jpg",
     "id": 510,
     "playlists": [
       "classic",
@@ -10350,7 +10350,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/d61de6d2173124f6cc53328a4668a3de/500x500-000000-80-0-0.jpg",
     "id": 511,
     "playlists": [
       "classic",
@@ -10373,7 +10373,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 89,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fb0a49a91ab8137ec9d028c4dbb04021/500x500-000000-80-0-0.jpg",
     "id": 512,
     "playlists": [
       "classic",
@@ -10396,7 +10396,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 87,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fb0a49a91ab8137ec9d028c4dbb04021/500x500-000000-80-0-0.jpg",
     "id": 513,
     "playlists": [
       "classic",
@@ -10419,7 +10419,7 @@ window.SONGS_DATA = [
     "year": 1985,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/089229db83aee38d3f06a0debe407af5/500x500-000000-80-0-0.jpg",
     "id": 514,
     "playlists": [
       "classic",
@@ -10441,7 +10441,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/5ee196ca055678707b6ed90475c2162a/500x500-000000-80-0-0.jpg",
     "id": 515,
     "playlists": [
       "korean"
@@ -10461,7 +10461,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/05fd38d4fa7616858cc097acd7d648aa/500x500-000000-80-0-0.jpg",
     "id": 516,
     "playlists": [
       "love",
@@ -10482,7 +10482,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/c0901345f73aa977dff53f6cf34e4c17/500x500-000000-80-0-0.jpg",
     "id": 517,
     "playlists": [
       "korean"
@@ -10502,7 +10502,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/5ee196ca055678707b6ed90475c2162a/500x500-000000-80-0-0.jpg",
     "id": 518,
     "playlists": [
       "korean"
@@ -10522,7 +10522,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e713ff700432d53f9bee6b0c058dfa23/500x500-000000-80-0-0.jpg",
     "id": 519,
     "playlists": [
       "love",
@@ -10543,7 +10543,7 @@ window.SONGS_DATA = [
     "year": 2022,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/5041986273bf304c5dc3482338fb5545/500x500-000000-80-0-0.jpg",
     "id": 520,
     "playlists": [
       "korean"
@@ -10563,7 +10563,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/0463dd3ceaefed826292708b8bdffd4f/500x500-000000-80-0-0.jpg",
     "id": 521,
     "playlists": [
       "english"
@@ -10583,7 +10583,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/9b467215ab0807a1a0eb17a9ffa72009/500x500-000000-80-0-0.jpg",
     "id": 522,
     "playlists": [
       "english"
@@ -10603,7 +10603,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ad08d3ab77317f9e014340ce1967c4a9/500x500-000000-80-0-0.jpg",
     "id": 523,
     "playlists": [
       "chill",
@@ -10624,7 +10624,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/eab0e6acd1cc800485967e5379fde262/500x500-000000-80-0-0.jpg",
     "id": 524,
     "playlists": [
       "love",
@@ -10645,7 +10645,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/eff3a5bb0385f429afd1be86c7fed8c7/500x500-000000-80-0-0.jpg",
     "id": 525,
     "playlists": [
       "love",
@@ -10666,7 +10666,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/4d9bcbd2090e3457a9e87713243e761e/500x500-000000-80-0-0.jpg",
     "id": 526,
     "playlists": [
       "love",
@@ -10687,7 +10687,7 @@ window.SONGS_DATA = [
     "year": 2010,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/470a6d5e254bd0e4882acd2e1ca7adef/500x500-000000-80-0-0.jpg",
     "id": 527,
     "playlists": [
       "love",
@@ -10709,7 +10709,7 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/d21bd30636d54a998153645ae341f179/500x500-000000-80-0-0.jpg",
     "id": 528,
     "playlists": [
       "love",
@@ -10730,7 +10730,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f40521ff6715ab409833a1512539c691/500x500-000000-80-0-0.jpg",
     "id": 529,
     "playlists": [
       "korean"
@@ -10750,7 +10750,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 87,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f40521ff6715ab409833a1512539c691/500x500-000000-80-0-0.jpg",
     "id": 530,
     "playlists": [
       "korean"
@@ -10770,7 +10770,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ed1da7f1a9102a7ac4b162f56e7e6cc4/500x500-000000-80-0-0.jpg",
     "id": 531,
     "playlists": [
       "love",
@@ -10791,7 +10791,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a4d94ab6bc4c121c1197df91c7779024/500x500-000000-80-0-0.jpg",
     "id": 532,
     "playlists": [
       "korean"
@@ -10811,7 +10811,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/6e39da6aad5af0b7339e0afa0696ffc6/500x500-000000-80-0-0.jpg",
     "id": 533,
     "playlists": [
       "classic",
@@ -11328,7 +11328,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fa2e97a16d4f86cf32dd45c98e504bb5/500x500-000000-80-0-0.jpg",
     "id": 557,
     "playlists": [
       "classic",
@@ -11350,7 +11350,7 @@ window.SONGS_DATA = [
     "year": 1989,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fa2e97a16d4f86cf32dd45c98e504bb5/500x500-000000-80-0-0.jpg",
     "id": 558,
     "playlists": [
       "classic",
@@ -11371,7 +11371,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/92d0ae845283228c619131c15e91e68d/500x500-000000-80-0-0.jpg",
     "id": 559,
     "playlists": [
       "classic",
@@ -11392,7 +11392,7 @@ window.SONGS_DATA = [
     "year": 1970,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/dba55570a13a8be5d20e457a75091dd5/500x500-000000-80-0-0.jpg",
     "id": 560,
     "playlists": [
       "classic",
@@ -11415,7 +11415,7 @@ window.SONGS_DATA = [
     "year": 1972,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/56121010d25e75058e2cc817037ad19b/500x500-000000-80-0-0.jpg",
     "id": 561,
     "playlists": [
       "classic",
@@ -11437,7 +11437,7 @@ window.SONGS_DATA = [
     "year": 1971,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/c2495297d07ca9ce5514bd3444e65f9c/500x500-000000-80-0-0.jpg",
     "id": 562,
     "playlists": [
       "classic",
@@ -11460,7 +11460,7 @@ window.SONGS_DATA = [
     "year": 1973,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/75487ff41d0b649d6fc5742b30df9201/500x500-000000-80-0-0.jpg",
     "id": 563,
     "playlists": [
       "classic",
@@ -11482,7 +11482,7 @@ window.SONGS_DATA = [
     "year": 1973,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f61883eed26156899dc5086ce8e25885/500x500-000000-80-0-0.jpg",
     "id": 564,
     "playlists": [
       "classic",
@@ -11504,7 +11504,7 @@ window.SONGS_DATA = [
     "year": 1983,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fa5a6fc95f4adfb8784dcd719422c26e/500x500-000000-80-0-0.jpg",
     "id": 565,
     "playlists": [
       "classic",
@@ -11527,7 +11527,7 @@ window.SONGS_DATA = [
     "year": 1989,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/8a44cff0ab7a842716dc62235a211a30/500x500-000000-80-0-0.jpg",
     "id": 566,
     "playlists": [
       "classic",
@@ -11549,7 +11549,7 @@ window.SONGS_DATA = [
     "year": 1984,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3836708e2d450cdaa61341112b972228/500x500-000000-80-0-0.jpg",
     "id": 567,
     "playlists": [
       "classic",
@@ -11571,7 +11571,7 @@ window.SONGS_DATA = [
     "year": 1984,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/329c772be6103678d4c53c43d293cd51/500x500-000000-80-0-0.jpg",
     "id": 568,
     "playlists": [
       "classic",
@@ -11593,7 +11593,7 @@ window.SONGS_DATA = [
     "year": 1989,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/cb3560d83ededa230d78f7bf047c583a/500x500-000000-80-0-0.jpg",
     "id": 569,
     "playlists": [
       "classic",
@@ -11615,7 +11615,7 @@ window.SONGS_DATA = [
     "year": 1990,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/329c772be6103678d4c53c43d293cd51/500x500-000000-80-0-0.jpg",
     "id": 570,
     "playlists": [
       "classic",
@@ -11637,7 +11637,7 @@ window.SONGS_DATA = [
     "year": 1983,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/329c772be6103678d4c53c43d293cd51/500x500-000000-80-0-0.jpg",
     "id": 571,
     "playlists": [
       "classic",
@@ -11659,7 +11659,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/5a8666a8d3aa9e7f908c5dd41d434e40/500x500-000000-80-0-0.jpg",
     "id": 572,
     "playlists": [
       "korean"
@@ -11679,7 +11679,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/db016a24b23a3ddd3ed2b6dd6f5c3009/500x500-000000-80-0-0.jpg",
     "id": 573,
     "playlists": [
       "korean"
@@ -11699,7 +11699,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/db016a24b23a3ddd3ed2b6dd6f5c3009/500x500-000000-80-0-0.jpg",
     "id": 574,
     "playlists": [
       "love",
@@ -11720,7 +11720,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/9b7768df6416029b2621c978347be18b/500x500-000000-80-0-0.jpg",
     "id": 575,
     "playlists": [
       "korean"
@@ -11740,7 +11740,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a3812604210f1c1010acbc96703c372a/500x500-000000-80-0-0.jpg",
     "id": 576,
     "playlists": [
       "korean"
@@ -11760,7 +11760,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/9c2f3e7601d662b57adc58da94e2a3a9/500x500-000000-80-0-0.jpg",
     "id": 577,
     "playlists": [
       "korean"
@@ -11801,7 +11801,7 @@ window.SONGS_DATA = [
     "year": 1983,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ceee01b729567c2daeac1f05b80a5d99/500x500-000000-80-0-0.jpg",
     "id": 579,
     "playlists": [
       "classic",
@@ -11823,7 +11823,7 @@ window.SONGS_DATA = [
     "year": 1986,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ceee01b729567c2daeac1f05b80a5d99/500x500-000000-80-0-0.jpg",
     "id": 580,
     "playlists": [
       "classic",
@@ -11844,7 +11844,7 @@ window.SONGS_DATA = [
     "year": 1988,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/733c8bc7dbc1e7b3362194233972e411/500x500-000000-80-0-0.jpg",
     "id": 581,
     "playlists": [
       "classic",
@@ -11865,7 +11865,7 @@ window.SONGS_DATA = [
     "year": 2000,
     "popularity": 91,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/af29368ea4fc05093bdfdbeb518a544b/500x500-000000-80-0-0.jpg",
     "id": 582,
     "playlists": [
       "classic",
@@ -11887,7 +11887,7 @@ window.SONGS_DATA = [
     "year": 1984,
     "popularity": 89,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3df6675ef466b8e0861ce1388a99ce2e/500x500-000000-80-0-0.jpg",
     "id": 583,
     "playlists": [
       "classic",
@@ -11908,7 +11908,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 87,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/76b1ce1f20d001cf1a63d15ee9476bdc/500x500-000000-80-0-0.jpg",
     "id": 584,
     "playlists": [
       "classic",
@@ -11929,7 +11929,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/af29368ea4fc05093bdfdbeb518a544b/500x500-000000-80-0-0.jpg",
     "id": 585,
     "playlists": [
       "classic",
@@ -11994,7 +11994,7 @@ window.SONGS_DATA = [
     "year": 1985,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1bc88f4840fb8e074e72c21a40399bfe/500x500-000000-80-0-0.jpg",
     "id": 588,
     "playlists": [
       "classic",
@@ -12015,7 +12015,7 @@ window.SONGS_DATA = [
     "year": 1984,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/d6744953ad3668f1a481fe6fa609569d/500x500-000000-80-0-0.jpg",
     "id": 589,
     "playlists": [
       "classic",
@@ -12037,7 +12037,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/28cc8db87098d90942bc69a4913cfe6a/500x500-000000-80-0-0.jpg",
     "id": 590,
     "playlists": [
       "classic",
@@ -12058,7 +12058,7 @@ window.SONGS_DATA = [
     "year": 1988,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/5d017d1bfa83b862f4ee9b70083d11d6/500x500-000000-80-0-0.jpg",
     "id": 591,
     "playlists": [
       "classic",
@@ -12081,7 +12081,7 @@ window.SONGS_DATA = [
     "year": 1985,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/76b1ce1f20d001cf1a63d15ee9476bdc/500x500-000000-80-0-0.jpg",
     "id": 592,
     "playlists": [
       "classic",
@@ -12103,7 +12103,7 @@ window.SONGS_DATA = [
     "year": 1985,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/76b1ce1f20d001cf1a63d15ee9476bdc/500x500-000000-80-0-0.jpg",
     "id": 593,
     "playlists": [
       "classic",
@@ -12125,7 +12125,7 @@ window.SONGS_DATA = [
     "year": 1985,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/576dc0a779492eeadf026a752845675a/500x500-000000-80-0-0.jpg",
     "id": 594,
     "playlists": [
       "classic",
@@ -12147,7 +12147,7 @@ window.SONGS_DATA = [
     "year": 1983,
     "popularity": 81,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/576b30b33448415a8feba669f3599624/500x500-000000-80-0-0.jpg",
     "id": 595,
     "playlists": [
       "classic",
@@ -12170,7 +12170,7 @@ window.SONGS_DATA = [
     "year": 1992,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1e44eeea02afb65435bfd62c492f9e3a/500x500-000000-80-0-0.jpg",
     "id": 596,
     "playlists": [
       "classic",
@@ -12192,7 +12192,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/cf479df0e87356d6e74344e995c56e14/500x500-000000-80-0-0.jpg",
     "id": 597,
     "playlists": [
       "classic",
@@ -12213,7 +12213,7 @@ window.SONGS_DATA = [
     "year": 1989,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/15cff86a19e03a56951066ee2d9c68d3/500x500-000000-80-0-0.jpg",
     "id": 598,
     "playlists": [
       "classic",
@@ -12235,7 +12235,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/24a2f138457e3e4cc1e37a6e4c03e46a/500x500-000000-80-0-0.jpg",
     "id": 599,
     "playlists": [
       "classic",
@@ -12279,7 +12279,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1ca67a6726fd2401b7b91ff4dc07c476/500x500-000000-80-0-0.jpg",
     "id": 601,
     "playlists": [
       "love",
@@ -12300,7 +12300,7 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/556226dfae7e45e7f92987c25a6b3a62/500x500-000000-80-0-0.jpg",
     "id": 602,
     "playlists": [
       "classic",
@@ -12321,7 +12321,7 @@ window.SONGS_DATA = [
     "year": 1985,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f60c19086d660c383077347241abe924/500x500-000000-80-0-0.jpg",
     "id": 603,
     "playlists": [
       "classic",
@@ -12342,7 +12342,7 @@ window.SONGS_DATA = [
     "year": 1985,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/82f378086a545d7bacdcac7b56789621/500x500-000000-80-0-0.jpg",
     "id": 604,
     "playlists": [
       "classic",
@@ -12889,7 +12889,7 @@ window.SONGS_DATA = [
     "year": 1970,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fcf05300b7c17ec77a6d01028a4bef61/500x500-000000-80-0-0.jpg",
     "id": 629,
     "playlists": [
       "classic",
@@ -12913,7 +12913,7 @@ window.SONGS_DATA = [
     "year": 1965,
     "popularity": 94,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/c65b3bd84e81056e060be144381c06c8/500x500-000000-80-0-0.jpg",
     "id": 630,
     "playlists": [
       "classic",
@@ -12937,7 +12937,7 @@ window.SONGS_DATA = [
     "year": 1969,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/aa94ab293730bb7845d2aa8c672b2c29/500x500-000000-80-0-0.jpg",
     "id": 631,
     "playlists": [
       "classic",
@@ -12960,7 +12960,7 @@ window.SONGS_DATA = [
     "year": 1967,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/4eb13af46f92a16e907745448ff91c70/500x500-000000-80-0-0.jpg",
     "id": 632,
     "playlists": [
       "classic",
@@ -12983,7 +12983,7 @@ window.SONGS_DATA = [
     "year": 1965,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/da80520440d5d29876b9df3e375793b5/500x500-000000-80-0-0.jpg",
     "id": 633,
     "playlists": [
       "classic",
@@ -13006,7 +13006,7 @@ window.SONGS_DATA = [
     "year": 1977,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/9732751ce91d786dcf30069853697078/500x500-000000-80-0-0.jpg",
     "id": 634,
     "playlists": [
       "classic",
@@ -13029,7 +13029,7 @@ window.SONGS_DATA = [
     "year": 1977,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/9732751ce91d786dcf30069853697078/500x500-000000-80-0-0.jpg",
     "id": 635,
     "playlists": [
       "classic",
@@ -13053,7 +13053,7 @@ window.SONGS_DATA = [
     "year": 1977,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/9732751ce91d786dcf30069853697078/500x500-000000-80-0-0.jpg",
     "id": 636,
     "playlists": [
       "classic",
@@ -13076,7 +13076,7 @@ window.SONGS_DATA = [
     "year": 1977,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/9732751ce91d786dcf30069853697078/500x500-000000-80-0-0.jpg",
     "id": 637,
     "playlists": [
       "classic",
@@ -13099,7 +13099,7 @@ window.SONGS_DATA = [
     "year": 1971,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/460a0edd96f743be03b7405eac38c633/500x500-000000-80-0-0.jpg",
     "id": 638,
     "playlists": [
       "classic",
@@ -13122,7 +13122,7 @@ window.SONGS_DATA = [
     "year": 1975,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/b856ee1b505a82b9c8a762eaa2f8f064/500x500-000000-80-0-0.jpg",
     "id": 639,
     "playlists": [
       "classic",
@@ -13145,7 +13145,7 @@ window.SONGS_DATA = [
     "year": 1976,
     "popularity": 94,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/7a6c7b49cfdaf4ee233f66c3070d2f40/500x500-000000-80-0-0.jpg",
     "id": 640,
     "playlists": [
       "classic",
@@ -13168,7 +13168,7 @@ window.SONGS_DATA = [
     "year": 1973,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/29973440d9c2c2ee738d77bf924825d8/500x500-000000-80-0-0.jpg",
     "id": 641,
     "playlists": [
       "classic",
@@ -13192,7 +13192,7 @@ window.SONGS_DATA = [
     "year": 1971,
     "popularity": 94,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/2675a9277dfabb74c32b7a3b2c9b0170/500x500-000000-80-0-0.jpg",
     "id": 642,
     "playlists": [
       "classic",
@@ -13216,7 +13216,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/9a3d400b9397879df564df1d0a66c69a/500x500-000000-80-0-0.jpg",
     "id": 643,
     "playlists": [
       "classic",
@@ -13240,7 +13240,7 @@ window.SONGS_DATA = [
     "year": 1985,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e0ce8977ab98d73bcea00fc838ece034/500x500-000000-80-0-0.jpg",
     "id": 644,
     "playlists": [
       "classic",
@@ -13262,7 +13262,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/8bfe7b3b0985d9ff0751090fb2b6f73f/500x500-000000-80-0-0.jpg",
     "id": 645,
     "playlists": [
       "classic",
@@ -13285,7 +13285,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f0282817b697279e56df13909962a54a/500x500-000000-80-0-0.jpg",
     "id": 646,
     "playlists": [
       "classic",
@@ -13308,7 +13308,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a968ed3814acb2ef8f3929b1bebcb42d/500x500-000000-80-0-0.jpg",
     "id": 647,
     "playlists": [
       "classic",
@@ -13331,7 +13331,7 @@ window.SONGS_DATA = [
     "year": 1995,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/807022475dba6041ce009ac3d906f4e4/500x500-000000-80-0-0.jpg",
     "id": 648,
     "playlists": [
       "classic",
@@ -13354,7 +13354,7 @@ window.SONGS_DATA = [
     "year": 1995,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/197abb40d9830bbb86968ffdf246133f/500x500-000000-80-0-0.jpg",
     "id": 649,
     "playlists": [
       "classic",
@@ -13377,7 +13377,7 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1bd634cc1cc147dac27dfe3abfb1180c/500x500-000000-80-0-0.jpg",
     "id": 650,
     "playlists": [
       "classic",
@@ -13400,7 +13400,7 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1bd634cc1cc147dac27dfe3abfb1180c/500x500-000000-80-0-0.jpg",
     "id": 651,
     "playlists": [
       "classic",
@@ -13423,7 +13423,7 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/8a1a3e7c5e46b5f763328d95431ac19a/500x500-000000-80-0-0.jpg",
     "id": 652,
     "playlists": [
       "rock",
@@ -13446,7 +13446,7 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/154917d58385ea96f36f3217b18fcd1a/500x500-000000-80-0-0.jpg",
     "id": 653,
     "playlists": [
       "rock",
@@ -13468,7 +13468,7 @@ window.SONGS_DATA = [
     "year": 2002,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3ee70b0cf1729759dbe18934ea34c8c1/500x500-000000-80-0-0.jpg",
     "id": 654,
     "playlists": [
       "folk",
@@ -13491,7 +13491,7 @@ window.SONGS_DATA = [
     "year": 1992,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fd6aed0c25c5f38220561d4d6cd04d8a/500x500-000000-80-0-0.jpg",
     "id": 655,
     "playlists": [
       "classic",
@@ -13515,7 +13515,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e68da86fd7976135c2d2d1715afaef7c/500x500-000000-80-0-0.jpg",
     "id": 656,
     "playlists": [
       "heartbreak",
@@ -13536,7 +13536,7 @@ window.SONGS_DATA = [
     "year": 2023,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/4bb79214365c0049e031f5e2caae4752/500x500-000000-80-0-0.jpg",
     "id": 657,
     "playlists": [
       "heartbreak",
@@ -13557,7 +13557,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a98df7a584f8a3f50d4bb312bdbc44ff/500x500-000000-80-0-0.jpg",
     "id": 658,
     "playlists": [
       "love",
@@ -13578,7 +13578,7 @@ window.SONGS_DATA = [
     "year": 2022,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f571cb780b339ec087201b1cea53c3d9/500x500-000000-80-0-0.jpg",
     "id": 659,
     "playlists": [
       "english"
@@ -13598,7 +13598,7 @@ window.SONGS_DATA = [
     "year": 2022,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f571cb780b339ec087201b1cea53c3d9/500x500-000000-80-0-0.jpg",
     "id": 660,
     "playlists": [
       "love",
@@ -13619,7 +13619,7 @@ window.SONGS_DATA = [
     "year": 2023,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/98610629a40996b61b3d24bd5ab8c2e1/500x500-000000-80-0-0.jpg",
     "id": 661,
     "playlists": [
       "chill",
@@ -13640,7 +13640,7 @@ window.SONGS_DATA = [
     "year": 2022,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/862ab860ff69c30deeb5979db6e46b62/500x500-000000-80-0-0.jpg",
     "id": 662,
     "playlists": [
       "love",
@@ -13662,7 +13662,7 @@ window.SONGS_DATA = [
     "year": 2023,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/134778e4c4f19ea71c82408300925a9a/500x500-000000-80-0-0.jpg",
     "id": 663,
     "playlists": [
       "love",
@@ -13685,7 +13685,7 @@ window.SONGS_DATA = [
     "year": 2022,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/07d4291391724a969f243406cc92be66/500x500-000000-80-0-0.jpg",
     "id": 664,
     "playlists": [
       "love",
@@ -13706,7 +13706,7 @@ window.SONGS_DATA = [
     "year": 2022,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/bd454eaa5398663a32af7fca8633b245/500x500-000000-80-0-0.jpg",
     "id": 665,
     "playlists": [
       "english"
@@ -13726,7 +13726,7 @@ window.SONGS_DATA = [
     "year": 2002,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/7058579f001360be763b48599864da86/500x500-000000-80-0-0.jpg",
     "id": 666,
     "playlists": [
       "rock",
@@ -13748,7 +13748,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/0198bc922231fdc830b6bfdb8d1d9c29/500x500-000000-80-0-0.jpg",
     "id": 667,
     "playlists": [
       "rock",
@@ -13793,7 +13793,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/dd7bd7efa27a311b0fd55312a1c9d806/500x500-000000-80-0-0.jpg",
     "id": 669,
     "playlists": [
       "rock",
@@ -13815,7 +13815,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1e00fb00442ed474ec35a499ff5492ec/500x500-000000-80-0-0.jpg",
     "id": 670,
     "playlists": [
       "rock",
@@ -13836,7 +13836,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/b54bef0642ef6a1d0e84c3f25aa16997/500x500-000000-80-0-0.jpg",
     "id": 671,
     "playlists": [
       "rock",
@@ -13858,7 +13858,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1f5e1e280183e6a30d0ac1828e7764e0/500x500-000000-80-0-0.jpg",
     "id": 672,
     "playlists": [
       "folk"
@@ -13878,7 +13878,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f1a1f78c05a91ed662c889ddd7fea92b/500x500-000000-80-0-0.jpg",
     "id": 673,
     "playlists": [
       "folk",
@@ -13899,7 +13899,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3ec723157f817b79a862eb99c9bb54e8/500x500-000000-80-0-0.jpg",
     "id": 674,
     "playlists": [
       "folk"
@@ -13919,7 +13919,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3ec723157f817b79a862eb99c9bb54e8/500x500-000000-80-0-0.jpg",
     "id": 675,
     "playlists": [
       "folk",
@@ -13940,7 +13940,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3ec723157f817b79a862eb99c9bb54e8/500x500-000000-80-0-0.jpg",
     "id": 676,
     "playlists": [
       "folk"
@@ -13960,7 +13960,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e878979ed950f8a3ab05e0ddb7ffa57e/500x500-000000-80-0-0.jpg",
     "id": 677,
     "playlists": [
       "folk"
@@ -14042,7 +14042,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/4ce3f4ef0af81cc4291bd1764acd9f28/500x500-000000-80-0-0.jpg",
     "id": 681,
     "playlists": [
       "folk",
@@ -14450,7 +14450,7 @@ window.SONGS_DATA = [
     "year": 1999,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/2537b133139db4f9e6233414299202d1/500x500-000000-80-0-0.jpg",
     "id": 701,
     "playlists": [
       "love",
@@ -14472,7 +14472,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/45d0c4a71fb41a193467a5fc708a8fae/500x500-000000-80-0-0.jpg",
     "id": 702,
     "playlists": [
       "love",
@@ -14514,7 +14514,7 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a30314761fbd13b013e6829a27b8c8b1/500x500-000000-80-0-0.jpg",
     "id": 704,
     "playlists": [
       "classic",
@@ -14559,7 +14559,7 @@ window.SONGS_DATA = [
     "year": 1999,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f603b4c355c29656cdc546a53aa2cdba/500x500-000000-80-0-0.jpg",
     "id": 706,
     "playlists": [
       "classic",
@@ -14581,7 +14581,7 @@ window.SONGS_DATA = [
     "year": 2000,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ee0f7f39bf04b30d0c4fa6089d5bfd30/500x500-000000-80-0-0.jpg",
     "id": 707,
     "playlists": [
       "classic",
@@ -14602,7 +14602,7 @@ window.SONGS_DATA = [
     "year": 1999,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/90367344f27ef07bbd23b2b9ca39a160/500x500-000000-80-0-0.jpg",
     "id": 708,
     "playlists": [
       "classic",
@@ -14624,7 +14624,7 @@ window.SONGS_DATA = [
     "year": 1998,
     "popularity": 81,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e1c10277a0387b99041c369243a255c3/500x500-000000-80-0-0.jpg",
     "id": 709,
     "playlists": [
       "classic",
@@ -14646,7 +14646,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f6b14a95c7bdb8ec7415a8f2d6af3d40/500x500-000000-80-0-0.jpg",
     "id": 710,
     "playlists": [
       "classic",
@@ -14668,7 +14668,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3e8aaf6085864a083601a9a3d511f7ab/500x500-000000-80-0-0.jpg",
     "id": 711,
     "playlists": [
       "classic",
@@ -14690,7 +14690,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/6e39da6aad5af0b7339e0afa0696ffc6/500x500-000000-80-0-0.jpg",
     "id": 712,
     "playlists": [
       "classic",
@@ -14713,7 +14713,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ee671a2f8c58d6f9c4cc80fae2c9194a/500x500-000000-80-0-0.jpg",
     "id": 713,
     "playlists": [
       "classic",
@@ -14735,7 +14735,7 @@ window.SONGS_DATA = [
     "year": 1996,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/b3e9031de8ce3d91d1835a92f53450c8/500x500-000000-80-0-0.jpg",
     "id": 714,
     "playlists": [
       "classic",
@@ -14758,7 +14758,7 @@ window.SONGS_DATA = [
     "year": 1996,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/99cad1186b75c21776589857066b5bd4/500x500-000000-80-0-0.jpg",
     "id": 715,
     "playlists": [
       "classic",
@@ -14819,7 +14819,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/dd663f81cb1b8bbefa34ebfcf871f03b/500x500-000000-80-0-0.jpg",
     "id": 718,
     "playlists": [
       "love"
@@ -14860,7 +14860,7 @@ window.SONGS_DATA = [
     "year": 1998,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/43ab73e7d24cb39febdee61f34757e57/500x500-000000-80-0-0.jpg",
     "id": 720,
     "playlists": [
       "classic",
@@ -14990,7 +14990,7 @@ window.SONGS_DATA = [
     "year": 1999,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/4dbe75d50a3da40231bc91789d19e3ca/500x500-000000-80-0-0.jpg",
     "id": 726,
     "playlists": [
       "love",
@@ -15073,7 +15073,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e362f70dff48e7eea84e646c3745d03c/500x500-000000-80-0-0.jpg",
     "id": 730,
     "playlists": [
       "love"
@@ -15093,7 +15093,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e362f70dff48e7eea84e646c3745d03c/500x500-000000-80-0-0.jpg",
     "id": 731,
     "playlists": [
       "love",
@@ -15135,7 +15135,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/906bc6f3ff674f38c9a213ac27077b3d/500x500-000000-80-0-0.jpg",
     "id": 733,
     "playlists": [
       "love"
@@ -15176,7 +15176,7 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f3fd4ac8bedd463a422d9607b4dc910f/500x500-000000-80-0-0.jpg",
     "id": 735,
     "playlists": [
       "love",
@@ -15197,7 +15197,7 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/73c5287dfb7ce9f47d4ba1ffb5a28afa/500x500-000000-80-0-0.jpg",
     "id": 736,
     "playlists": [
       "love",
@@ -15218,7 +15218,7 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/73c5287dfb7ce9f47d4ba1ffb5a28afa/500x500-000000-80-0-0.jpg",
     "id": 737,
     "playlists": [
       "love",
@@ -15239,7 +15239,7 @@ window.SONGS_DATA = [
     "year": 2010,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/803f3c29d491655ce134088ed2642a62/500x500-000000-80-0-0.jpg",
     "id": 738,
     "playlists": [
       "love",
@@ -15281,7 +15281,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/13f8350d4c245bff7fe4c454fb57aca0/500x500-000000-80-0-0.jpg",
     "id": 740,
     "playlists": [
       "love",
@@ -15302,7 +15302,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/13f8350d4c245bff7fe4c454fb57aca0/500x500-000000-80-0-0.jpg",
     "id": 741,
     "playlists": [
       "love",
@@ -15323,7 +15323,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e44d7ef1609444ca0691f6d715bf0264/500x500-000000-80-0-0.jpg",
     "id": 742,
     "playlists": [
       "love",
@@ -15386,7 +15386,7 @@ window.SONGS_DATA = [
     "year": 2001,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/dc4d5af858286c66b92ed22b2330f704/500x500-000000-80-0-0.jpg",
     "id": 745,
     "playlists": [
       "nostalgia",
@@ -15407,7 +15407,7 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3654d52de162392fb184dd7fa99f0e73/500x500-000000-80-0-0.jpg",
     "id": 746,
     "playlists": [
       "classic",
@@ -15450,7 +15450,7 @@ window.SONGS_DATA = [
     "year": 2009,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/325d46a830c15ca9a03584523acd27cb/500x500-000000-80-0-0.jpg",
     "id": 748,
     "playlists": [
       "korean"
@@ -15470,7 +15470,7 @@ window.SONGS_DATA = [
     "year": 2009,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/445c6ecdc60ce60f9606897d43d8c2c5/500x500-000000-80-0-0.jpg",
     "id": 749,
     "playlists": [
       "korean"
@@ -16361,7 +16361,7 @@ window.SONGS_DATA = [
     "year": 1989,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/99fa6c60215371652af849e27c7a5486/500x500-000000-80-0-0.jpg",
     "id": 792,
     "playlists": [
       "classic",
@@ -16383,7 +16383,7 @@ window.SONGS_DATA = [
     "year": 1990,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1e6991d95e1425afe48ac0d9f21ebed7/500x500-000000-80-0-0.jpg",
     "id": 793,
     "playlists": [
       "classic",
@@ -16405,7 +16405,7 @@ window.SONGS_DATA = [
     "year": 1989,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a1b6bcb296a9dbd1904f051c718f4901/500x500-000000-80-0-0.jpg",
     "id": 794,
     "playlists": [
       "classic",
@@ -16427,7 +16427,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/752d3e2eb17f811c968447a78ae7b3d0/500x500-000000-80-0-0.jpg",
     "id": 795,
     "playlists": [
       "classic",
@@ -16449,7 +16449,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/26661968512e7ed56b691572fe623cc5/500x500-000000-80-0-0.jpg",
     "id": 796,
     "playlists": [
       "classic",
@@ -16492,7 +16492,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/716f7a05eaf421c1ea08cfdc4979e806/500x500-000000-80-0-0.jpg",
     "id": 798,
     "playlists": [
       "classic",
@@ -16514,7 +16514,7 @@ window.SONGS_DATA = [
     "year": 1988,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/758a8703aa31a894da88eb69882fd26c/500x500-000000-80-0-0.jpg",
     "id": 799,
     "playlists": [
       "classic",
@@ -16536,7 +16536,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/272f1535fc04bdd2987febe557580f9a/500x500-000000-80-0-0.jpg",
     "id": 800,
     "playlists": [
       "classic",
@@ -16558,7 +16558,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/272f1535fc04bdd2987febe557580f9a/500x500-000000-80-0-0.jpg",
     "id": 801,
     "playlists": [
       "classic",
@@ -16597,7 +16597,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/2394c245529ce4654134baf54c7dd037/500x500-000000-80-0-0.jpg",
     "id": 803,
     "playlists": [
       "chill"
@@ -16617,7 +16617,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/98e2ab2ac605c48fe6bbb1f0816ad1a4/500x500-000000-80-0-0.jpg",
     "id": 804,
     "playlists": [
       "love"
@@ -16655,7 +16655,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 76,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fd700faedf1b94f6461b7ef51f9acc70/500x500-000000-80-0-0.jpg",
     "id": 806,
     "playlists": [
       "love"
@@ -16675,7 +16675,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/7e79b052b9f9079b99b7d0d78d1589eb/500x500-000000-80-0-0.jpg",
     "id": 807,
     "playlists": [
       "love",
@@ -16696,7 +16696,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fc0cf04208cfd137f0a17f38a8e501ca/500x500-000000-80-0-0.jpg",
     "id": 808,
     "playlists": [
       "folk"
@@ -16736,7 +16736,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/182f7293b1f5266c750481d7a0c73d58/500x500-000000-80-0-0.jpg",
     "id": 810,
     "playlists": [
       "love"
@@ -16756,7 +16756,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/04ea51c6eb90a6208f2e47da861cf1a5/500x500-000000-80-0-0.jpg",
     "id": 811,
     "playlists": [
       "english"
@@ -16776,7 +16776,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/137883cc0d312240318d61a1b005846f/500x500-000000-80-0-0.jpg",
     "id": 812,
     "playlists": [
       "heartbreak",
@@ -16797,7 +16797,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/dd6fe7fa9267185c4b835bd4f155d1d2/500x500-000000-80-0-0.jpg",
     "id": 813,
     "playlists": [
       "love",
@@ -16818,7 +16818,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f8364f090ba04f1b19b381ec0390f3e4/500x500-000000-80-0-0.jpg",
     "id": 814,
     "playlists": [
       "love",
@@ -16840,7 +16840,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f948ee6c4844c0451ad64c75e19c028f/500x500-000000-80-0-0.jpg",
     "id": 815,
     "playlists": [
       "love",
@@ -16862,7 +16862,7 @@ window.SONGS_DATA = [
     "year": 2023,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/12c05200e9097af48e0ad4fc259cee25/500x500-000000-80-0-0.jpg",
     "id": 816,
     "playlists": [
       "rnb",
@@ -16883,7 +16883,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/fd00ebd6d30d7253f813dba3bb1c66a9/500x500-000000-80-0-0.jpg",
     "id": 817,
     "playlists": [
       "rnb",
@@ -16904,7 +16904,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/4acc3760e12996fe21a77115fc67760b/500x500-000000-80-0-0.jpg",
     "id": 818,
     "playlists": [
       "love",
@@ -16926,7 +16926,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/134778e4c4f19ea71c82408300925a9a/500x500-000000-80-0-0.jpg",
     "id": 819,
     "playlists": [
       "rnb",
@@ -16947,7 +16947,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/eea9f7fc913300e40307a0ff70dc73cf/500x500-000000-80-0-0.jpg",
     "id": 820,
     "playlists": [
       "love",
@@ -16969,7 +16969,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1e0d4359a328f8b0ea3563e8623a09aa/500x500-000000-80-0-0.jpg",
     "id": 821,
     "playlists": [
       "rnb",
@@ -16990,7 +16990,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1e012b5bba83edac911b09ca1ab29e1e/500x500-000000-80-0-0.jpg",
     "id": 822,
     "playlists": [
       "love",
@@ -17012,7 +17012,7 @@ window.SONGS_DATA = [
     "year": 2023,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ad4bfc2a374741218dd6498d04e323cc/500x500-000000-80-0-0.jpg",
     "id": 823,
     "playlists": [
       "rnb",
@@ -17033,7 +17033,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/6ca3ef91da07e9b9a2e9671a6583a01f/500x500-000000-80-0-0.jpg",
     "id": 824,
     "playlists": [
       "chill",
@@ -17054,7 +17054,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 81,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/419a4cfd05a8d4b9bcb088369b85e591/500x500-000000-80-0-0.jpg",
     "id": 825,
     "playlists": [
       "chill",
@@ -17075,7 +17075,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/aa16ed08357784d8b760541e79d4fee8/500x500-000000-80-0-0.jpg",
     "id": 826,
     "playlists": [
       "love",
@@ -17096,7 +17096,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/0a7b86a0e2f2bd3e41515adb83e3322b/500x500-000000-80-0-0.jpg",
     "id": 827,
     "playlists": [
       "love",
@@ -17117,7 +17117,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/47165475d4e74cd6fa98f8b83bd90b68/500x500-000000-80-0-0.jpg",
     "id": 828,
     "playlists": [
       "chill",
@@ -17138,7 +17138,7 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/5b00b6bf2a353dc0bfd6ff6846708d0e/500x500-000000-80-0-0.jpg",
     "id": 829,
     "playlists": [
       "love",
@@ -17160,7 +17160,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/4c2c6143c3e83a01ea73517c57d1d138/500x500-000000-80-0-0.jpg",
     "id": 830,
     "playlists": [
       "love",
@@ -17183,7 +17183,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/967ac8605268db88a1e597394115365d/500x500-000000-80-0-0.jpg",
     "id": 831,
     "playlists": [
       "love",
@@ -17205,7 +17205,7 @@ window.SONGS_DATA = [
     "year": 2014,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/231c66c0ed260c708163eff3bb8458da/500x500-000000-80-0-0.jpg",
     "id": 832,
     "playlists": [
       "love",
@@ -17227,7 +17227,7 @@ window.SONGS_DATA = [
     "year": 2014,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/231c66c0ed260c708163eff3bb8458da/500x500-000000-80-0-0.jpg",
     "id": 833,
     "playlists": [
       "love",
@@ -17249,7 +17249,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/eaeadce7932a97533fe495881d2fcd7a/500x500-000000-80-0-0.jpg",
     "id": 834,
     "playlists": [
       "love",
@@ -17270,7 +17270,7 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/dc1ce848d830ecc93521be5a78350364/500x500-000000-80-0-0.jpg",
     "id": 835,
     "playlists": [
       "love",
@@ -17291,7 +17291,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/81e6d7baa7f47b804704922412e7a014/500x500-000000-80-0-0.jpg",
     "id": 836,
     "playlists": [
       "english"
@@ -17311,7 +17311,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/6b4d59645e2d1cf7a692782983cee963/500x500-000000-80-0-0.jpg",
     "id": 837,
     "playlists": [
       "love",
@@ -17333,7 +17333,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/8201acbaeec7064ac2c23a3b4c740b9d/500x500-000000-80-0-0.jpg",
     "id": 838,
     "playlists": [
       "love",
@@ -18061,7 +18061,7 @@ window.SONGS_DATA = [
     "year": 1996,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/92f3954fa61e9caca335c0f0091e8302/500x500-000000-80-0-0.jpg",
     "id": 873,
     "playlists": [
       "classic",
@@ -18082,7 +18082,7 @@ window.SONGS_DATA = [
     "year": 1999,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a447b17ed7740575ee3b9ca07c55c5d8/500x500-000000-80-0-0.jpg",
     "id": 874,
     "playlists": [
       "nostalgia"
@@ -18140,7 +18140,7 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 92,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/f669aa7623ad8af5fbeb5a196346013a/500x500-000000-80-0-0.jpg",
     "id": 877,
     "playlists": [
       "chill",
@@ -18161,7 +18161,7 @@ window.SONGS_DATA = [
     "year": 2010,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/27846b712e4c2b5f00da3f8e2723a273/500x500-000000-80-0-0.jpg",
     "id": 878,
     "playlists": [
       "love",
@@ -18182,7 +18182,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/800bb546d0f86e60bccdb093b8664f6c/500x500-000000-80-0-0.jpg",
     "id": 879,
     "playlists": [
       "classic",
@@ -18205,7 +18205,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/bc1d8aee799295e81943ff4b7878296d/500x500-000000-80-0-0.jpg",
     "id": 880,
     "playlists": [
       "classic",
@@ -18228,7 +18228,7 @@ window.SONGS_DATA = [
     "year": 1981,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/6f98c3b42dcb60d6fbe68ce08c77e7aa/500x500-000000-80-0-0.jpg",
     "id": 881,
     "playlists": [
       "classic",
@@ -18250,7 +18250,7 @@ window.SONGS_DATA = [
     "year": 2003,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/9f21d015cf53d672b1ba774d15de3fd5/500x500-000000-80-0-0.jpg",
     "id": 882,
     "playlists": [
       "nostalgia",
@@ -18292,7 +18292,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/27c60983a10ef432fd3459ccee475571/500x500-000000-80-0-0.jpg",
     "id": 884,
     "playlists": [
       "love"
@@ -18352,7 +18352,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/cac21ed7442ee24c4f434ca873b855b6/500x500-000000-80-0-0.jpg",
     "id": 887,
     "playlists": [
       "love"
@@ -18372,7 +18372,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1f52bcd67ac5393123b3a272ceec5a5c/500x500-000000-80-0-0.jpg",
     "id": 888,
     "playlists": [
       "chill"
@@ -18392,7 +18392,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/2aad1f3560401ecb209a901453ac1e9d/500x500-000000-80-0-0.jpg",
     "id": 889,
     "playlists": [
       "love",
@@ -18413,7 +18413,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/11d3d006e89b53f7f10e6e74be151ef6/500x500-000000-80-0-0.jpg",
     "id": 890,
     "playlists": [
       "love",
@@ -18434,7 +18434,7 @@ window.SONGS_DATA = [
     "year": 2021,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/671ed43259f5d80c84b132b6e94cf586/500x500-000000-80-0-0.jpg",
     "id": 891,
     "playlists": [
       "love",
@@ -18475,7 +18475,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/02d20bade6fc8c3506b6d7512ac47a37/500x500-000000-80-0-0.jpg",
     "id": 893,
     "playlists": [
       "love"
@@ -18495,7 +18495,7 @@ window.SONGS_DATA = [
     "year": 2019,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/02d20bade6fc8c3506b6d7512ac47a37/500x500-000000-80-0-0.jpg",
     "id": 894,
     "playlists": [
       "love"
@@ -18536,7 +18536,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/8c28e90ff6ecd1497f39c782c5c5603b/500x500-000000-80-0-0.jpg",
     "id": 896,
     "playlists": [
       "folk"
@@ -18576,7 +18576,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/a7deb8858dd21d70a8002f1689299a08/500x500-000000-80-0-0.jpg",
     "id": 898,
     "playlists": [
       "folk"
@@ -18596,7 +18596,7 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/7bc578e8f76bffe5a43bd7fd77e404b5/500x500-000000-80-0-0.jpg",
     "id": 899,
     "playlists": [
       "rock",
@@ -18617,7 +18617,7 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e8f1ec4b7f098caeb31b6adfffd7e88d/500x500-000000-80-0-0.jpg",
     "id": 900,
     "playlists": [
       "rock",
@@ -18661,7 +18661,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e8f1ec4b7f098caeb31b6adfffd7e88d/500x500-000000-80-0-0.jpg",
     "id": 902,
     "playlists": [
       "rock",
@@ -18682,7 +18682,7 @@ window.SONGS_DATA = [
     "year": 2011,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1cc75621f92ea4f3999e6bf987f39465/500x500-000000-80-0-0.jpg",
     "id": 903,
     "playlists": [
       "rock",
@@ -18703,7 +18703,7 @@ window.SONGS_DATA = [
     "year": 2009,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e8f1ec4b7f098caeb31b6adfffd7e88d/500x500-000000-80-0-0.jpg",
     "id": 904,
     "playlists": [
       "rock",
@@ -18745,7 +18745,7 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/5f0ebfd07e843abc6717afc152b56647/500x500-000000-80-0-0.jpg",
     "id": 906,
     "playlists": [
       "rock"
@@ -18787,7 +18787,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 84,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/1acf754a8fbda87f2fe296c4e223775d/500x500-000000-80-0-0.jpg",
     "id": 908,
     "playlists": [
       "classic",
@@ -18810,7 +18810,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/e0eefebc41de29f05dc2a2350c68e250/500x500-000000-80-0-0.jpg",
     "id": 909,
     "playlists": [
       "classic",
@@ -18832,7 +18832,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3342d22c18d16f2302bb0984655f42fa/500x500-000000-80-0-0.jpg",
     "id": 910,
     "playlists": [
       "classic",
@@ -18854,7 +18854,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3342d22c18d16f2302bb0984655f42fa/500x500-000000-80-0-0.jpg",
     "id": 911,
     "playlists": [
       "classic",
@@ -18876,7 +18876,7 @@ window.SONGS_DATA = [
     "year": 1995,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/3342d22c18d16f2302bb0984655f42fa/500x500-000000-80-0-0.jpg",
     "id": 912,
     "playlists": [
       "classic",
@@ -18898,7 +18898,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 90,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/91d33b899165669214e489674ab7d555/500x500-000000-80-0-0.jpg",
     "id": 913,
     "playlists": []
   },
@@ -18916,7 +18916,7 @@ window.SONGS_DATA = [
     "year": 1998,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/c5e5c65ac3e8bd26d30856019b302a5b/500x500-000000-80-0-0.jpg",
     "id": 914,
     "playlists": [
       "classic",
@@ -18938,7 +18938,7 @@ window.SONGS_DATA = [
     "year": 1999,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ff00a96fd7fe7f82584b6a2ddc461e8e/500x500-000000-80-0-0.jpg",
     "id": 915,
     "playlists": [
       "love",
@@ -19003,7 +19003,7 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/ff00a96fd7fe7f82584b6a2ddc461e8e/500x500-000000-80-0-0.jpg",
     "id": 918,
     "playlists": [
       "classic",
@@ -19047,7 +19047,7 @@ window.SONGS_DATA = [
     "year": 1996,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/d30eabe94978dc66d3bd3c27bc7903fc/500x500-000000-80-0-0.jpg",
     "id": 920,
     "playlists": [
       "classic",
@@ -19068,7 +19068,7 @@ window.SONGS_DATA = [
     "year": 1995,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/4083d8257d5686eca9c7bfd7a1e33cd0/500x500-000000-80-0-0.jpg",
     "id": 921,
     "playlists": [
       "classic",
@@ -19090,7 +19090,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://cdn-images.dzcdn.net/images/cover/b4c4bbc2d678a14bcb09acb51b99d757/500x500-000000-80-0-0.jpg",
     "id": 922,
     "playlists": [
       "classic",
@@ -19134,7 +19134,7 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4f/55/6d/4f556da8-f58c-982d-6dd9-3515d33b354f/mzm.awewpcjt.jpg/600x600bb.jpg",
     "id": 924,
     "playlists": [
       "love",
@@ -19155,7 +19155,7 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/86/80/48/86804834-eb90-62a1-2170-cd96f9963cac/4711099729722.jpg/600x600bb.jpg",
     "id": 925,
     "playlists": [
       "love",
@@ -19176,7 +19176,7 @@ window.SONGS_DATA = [
     "year": 2013,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/86/80/48/86804834-eb90-62a1-2170-cd96f9963cac/4711099729722.jpg/600x600bb.jpg",
     "id": 926,
     "playlists": [
       "love",
@@ -19197,7 +19197,7 @@ window.SONGS_DATA = [
     "year": 2014,
     "popularity": 76,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/e7/93/2b/e7932ba8-b6c0-c197-96a9-5004b1361186/00602567340683.rgb.jpg/600x600bb.jpg",
     "id": 927,
     "playlists": [
       "love"
@@ -19217,7 +19217,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/5a/1b/575a1bc9-ca86-7549-e873-b55663ba6276/4711508105925.jpg/600x600bb.jpg",
     "id": 928,
     "playlists": [
       "love",
@@ -19238,7 +19238,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/5a/1b/575a1bc9-ca86-7549-e873-b55663ba6276/4711508105925.jpg/600x600bb.jpg",
     "id": 929,
     "playlists": [
       "love"
@@ -19279,7 +19279,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4c/44/30/4c4430dd-150b-d393-ec70-4894975f4b16/888880422095.jpg/600x600bb.jpg",
     "id": 931,
     "playlists": [
       "love"
@@ -19299,7 +19299,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Video62/v4/c2/2d/eb/c22debda-6206-3c2f-9f9b-b8720a5ca210/TWA541756210.sca1.jpg/600x600bb.jpg",
     "id": 932,
     "playlists": [
       "love",
@@ -19320,7 +19320,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/27/cb/d6/27cbd6b4-c991-cd95-49e3-b6019462ff97/00602517338845.rgb.jpg/600x600bb.jpg",
     "id": 933,
     "playlists": [
       "love",
@@ -19341,7 +19341,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/0e/6e/300e6ea4-ad10-6bb3-9dd3-72df15ded1dc/00602557998597.rgb.jpg/600x600bb.jpg",
     "id": 934,
     "playlists": [
       "love",
@@ -19362,7 +19362,7 @@ window.SONGS_DATA = [
     "year": 2000,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/a4/ee/f1/a4eef1d7-a350-8aa1-f394-d8d6813fb026/00602488602068.rgb.jpg/600x600bb.jpg",
     "id": 935,
     "playlists": [
       "love",
@@ -19384,7 +19384,7 @@ window.SONGS_DATA = [
     "year": 2001,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/56/e6/66/56e6661d-e570-782f-fbc8-e7b12e38f1a7/EEG3035V1-_-.jpg/600x600bb.jpg",
     "id": 936,
     "playlists": [
       "love",
@@ -19405,7 +19405,7 @@ window.SONGS_DATA = [
     "year": 2016,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/af/c2/33/afc233f6-d570-8f22-0a91-14a3e289a30d/dj.uhlsejtl.jpg/600x600bb.jpg",
     "id": 937,
     "playlists": [
       "love",
@@ -19426,7 +19426,7 @@ window.SONGS_DATA = [
     "year": 2003,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/64/a0/f1/64a0f1b8-a36b-ff10-509a-9a8f5fef53ff/dj.zfoqlnar.jpg/600x600bb.jpg",
     "id": 938,
     "playlists": [
       "love",
@@ -19449,7 +19449,7 @@ window.SONGS_DATA = [
     "year": 2009,
     "popularity": 75,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/bb/d7/f2/bbd7f270-f9b5-d9b9-382a-7b5b18963650/ROD-5306.jpg/600x600bb.jpg",
     "id": 939,
     "playlists": [
       "love",
@@ -19471,7 +19471,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0b/4d/f0/0b4df092-7531-2d96-0c3f-1f330fd9388e/the_best_of_1999-2013.jpg/600x600bb.jpg",
     "id": 940,
     "playlists": [
       "love",
@@ -19492,7 +19492,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/6e/71/c5/6e71c51c-2696-4ddc-33cb-e4d62bd7a3b7/BD0020-_-.jpg/600x600bb.jpg",
     "id": 941,
     "playlists": [
       "love",
@@ -19534,7 +19534,7 @@ window.SONGS_DATA = [
     "year": 2015,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/86/fa/cb86fa26-1cba-9344-3fed-b56efa32cd48/9555150711173.jpg/600x600bb.jpg",
     "id": 943,
     "playlists": [
       "love",
@@ -19555,7 +19555,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/2c/54/402c5424-5c68-a0b7-d56f-90b5d810c1f9/9787798504262.jpg/600x600bb.jpg",
     "id": 944,
     "playlists": [
       "love",
@@ -19576,7 +19576,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5a/9a/71/5a9a718c-5a62-5ad3-cede-ab37eeb8d419/9555150715829.jpg/600x600bb.jpg",
     "id": 945,
     "playlists": [
       "love",
@@ -19597,7 +19597,7 @@ window.SONGS_DATA = [
     "year": 2018,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5a/9a/71/5a9a718c-5a62-5ad3-cede-ab37eeb8d419/9555150715829.jpg/600x600bb.jpg",
     "id": 946,
     "playlists": [
       "love",
@@ -19618,7 +19618,7 @@ window.SONGS_DATA = [
     "year": 2003,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7a/47/e2/7a47e26e-c9dc-59d4-5789-862cf491be3e/EEG1257V1.jpg/600x600bb.jpg",
     "id": 947,
     "playlists": [
       "love",
@@ -19639,7 +19639,7 @@ window.SONGS_DATA = [
     "year": 2002,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7a/47/e2/7a47e26e-c9dc-59d4-5789-862cf491be3e/EEG1257V1.jpg/600x600bb.jpg",
     "id": 948,
     "playlists": [
       "love",
@@ -19660,7 +19660,7 @@ window.SONGS_DATA = [
     "year": 2003,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7a/47/e2/7a47e26e-c9dc-59d4-5789-862cf491be3e/EEG1257V1.jpg/600x600bb.jpg",
     "id": 949,
     "playlists": [
       "love",
@@ -19682,7 +19682,7 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/02/3a/b0/023ab025-7834-bf9c-a4f1-fc7f4fcb0120/EEGT3024V3-a_-TWINS.jpg/600x600bb.jpg",
     "id": 950,
     "playlists": [
       "love",
@@ -19704,7 +19704,7 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/02/3a/b0/023ab025-7834-bf9c-a4f1-fc7f4fcb0120/EEGT3024V3-a_-TWINS.jpg/600x600bb.jpg",
     "id": 951,
     "playlists": [
       "love",
@@ -19725,7 +19725,7 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/f6/3f/49/f63f497a-4eab-9189-7665-0cd3ec4055ff/Janice_cdcover.jpg/600x600bb.jpg",
     "id": 952,
     "playlists": [
       "love",
@@ -19746,7 +19746,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/f6/3f/49/f63f497a-4eab-9189-7665-0cd3ec4055ff/Janice_cdcover.jpg/600x600bb.jpg",
     "id": 953,
     "playlists": [
       "love"
@@ -19766,7 +19766,7 @@ window.SONGS_DATA = [
     "year": 2007,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/f6/3f/49/f63f497a-4eab-9189-7665-0cd3ec4055ff/Janice_cdcover.jpg/600x600bb.jpg",
     "id": 954,
     "playlists": [
       "love",
@@ -19787,7 +19787,7 @@ window.SONGS_DATA = [
     "year": 2006,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/19/83/8c/19838cf0-dad3-d88c-2a98-3e14a92b1f6e/janice_cover_layout_high.jpg/600x600bb.jpg",
     "id": 955,
     "playlists": [
       "love"
@@ -19807,7 +19807,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e1/69/5a/e1695a34-c9a9-5c63-c052-146b937362e1/outerbox_cover_hi.jpg/600x600bb.jpg",
     "id": 956,
     "playlists": [
       "love",
@@ -19828,7 +19828,7 @@ window.SONGS_DATA = [
     "year": 2000,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/18/76/e3/1876e3e7-19dc-be09-5a8e-2d9125ffaeca/EEG4002-.jpg/600x600bb.jpg",
     "id": 957,
     "playlists": [
       "love",
@@ -19849,7 +19849,7 @@ window.SONGS_DATA = [
     "year": 2002,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7a/47/e2/7a47e26e-c9dc-59d4-5789-862cf491be3e/EEG1257V1.jpg/600x600bb.jpg",
     "id": 958,
     "playlists": [
       "love",
@@ -19870,7 +19870,7 @@ window.SONGS_DATA = [
     "year": 2004,
     "popularity": 78,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f9/9a/42/f99a4252-83ed-45d1-5f44-f4b1a00914a9/4895087699300.jpg/600x600bb.jpg",
     "id": 959,
     "playlists": [
       "love",
@@ -19891,7 +19891,7 @@ window.SONGS_DATA = [
     "year": 1997,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f1/f4/7f/f1f47fc2-ee85-a8c8-234f-a95c082aa95d/00602488995801.rgb.jpg/600x600bb.jpg",
     "id": 960,
     "playlists": [
       "classic",
@@ -19913,7 +19913,7 @@ window.SONGS_DATA = [
     "year": 2005,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d2/72/c0/d272c037-15fc-e5f1-8a6c-5b5e2fa0f723/646492897355.jpg/600x600bb.jpg",
     "id": 961,
     "playlists": [
       "classic",
@@ -19934,7 +19934,7 @@ window.SONGS_DATA = [
     "year": 1998,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/14/db/ff/14dbfffb-c3eb-b19d-f397-114af6d10927/000gUDdf2ocbSg_ttuQoT0cOIQ1gjkk4T3w5v3.jpg/600x600bb.jpg",
     "id": 962,
     "playlists": [
       "classic",
@@ -19956,7 +19956,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 88,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9d/42/f5/9d42f579-ffa0-33b8-c1b8-6cbb0647bd8e/00602488995627.rgb.jpg/600x600bb.jpg",
     "id": 963,
     "playlists": [
       "classic",
@@ -19977,7 +19977,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/df/e3/6c/dfe36c80-ccad-3f66-68de-5458cf698d46/190295277826.jpg/600x600bb.jpg",
     "id": 964,
     "playlists": [
       "classic",
@@ -20000,7 +20000,7 @@ window.SONGS_DATA = [
     "year": 1991,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/65/df/e1/65dfe15b-4c9e-8c0c-271d-2168f65d2ced/00602488608060.rgb.jpg/600x600bb.jpg",
     "id": 965,
     "playlists": [
       "classic",
@@ -20022,7 +20022,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9d/42/f5/9d42f579-ffa0-33b8-c1b8-6cbb0647bd8e/00602488995627.rgb.jpg/600x600bb.jpg",
     "id": 966,
     "playlists": [
       "classic",
@@ -20044,7 +20044,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a8/d1/e9/a8d1e990-da03-ec19-d377-fd89de6e0282/4712070130063.jpg/600x600bb.jpg",
     "id": 967,
     "playlists": [
       "classic",
@@ -20066,7 +20066,7 @@ window.SONGS_DATA = [
     "year": 1995,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a4/76/c8/a476c827-13d8-aee5-52e4-b3865aab0b31/646492897881.jpg/600x600bb.jpg",
     "id": 968,
     "playlists": [
       "classic",
@@ -20088,7 +20088,7 @@ window.SONGS_DATA = [
     "year": 1992,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/bd/3f/1d/bd3f1d40-2dc7-ae30-faff-209e5db2a692/cover.jpg/600x600bb.jpg",
     "id": 969,
     "playlists": [
       "classic",
@@ -20110,7 +20110,7 @@ window.SONGS_DATA = [
     "year": 1990,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c5/72/fa/c572fa25-3f2b-8858-2f51-b5957e8f99a9/10UMGIM03534.rgb.jpg/600x600bb.jpg",
     "id": 970,
     "playlists": [
       "classic",
@@ -20132,7 +20132,7 @@ window.SONGS_DATA = [
     "year": 1994,
     "popularity": 85,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cf/27/62/cf276229-33bd-01d4-8bdb-ac593c303a63/00602488963978.rgb.jpg/600x600bb.jpg",
     "id": 971,
     "playlists": [
       "classic",
@@ -20153,7 +20153,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 86,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/58/50/d2/5850d2e7-a1c3-1ca6-01c7-6afe8c5cd641/00602498367070.rgb.jpg/600x600bb.jpg",
     "id": 972,
     "playlists": [
       "classic",
@@ -20198,7 +20198,7 @@ window.SONGS_DATA = [
     "year": 1993,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7d/3f/99/7d3f99b9-1d6e-ab6d-29a7-e0da076fde02/17UM1IM39895.rgb.jpg/600x600bb.jpg",
     "id": 974,
     "playlists": [
       "classic",
@@ -20220,7 +20220,7 @@ window.SONGS_DATA = [
     "year": 1987,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/8a/da/1d/8ada1de8-d13a-dd35-e4fa-1af63e84d5ae/00602488607933.rgb.jpg/600x600bb.jpg",
     "id": 975,
     "playlists": [
       "classic",
@@ -20241,7 +20241,7 @@ window.SONGS_DATA = [
     "year": 2023,
     "popularity": 75,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music/6f/84/44/mzi.mbgfxdmi.jpg/600x600bb.jpg",
     "id": 976,
     "playlists": [
       "english"
@@ -20440,7 +20440,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/31/57/b3/3157b3d9-6551-e44e-46c0-488686998a05/13UABIM58339.rgb.jpg/600x600bb.jpg",
     "id": 985,
     "playlists": [
       "chill",
@@ -20461,7 +20461,7 @@ window.SONGS_DATA = [
     "year": 2012,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/31/57/b3/3157b3d9-6551-e44e-46c0-488686998a05/13UABIM58339.rgb.jpg/600x600bb.jpg",
     "id": 986,
     "playlists": [
       "chill",
@@ -20482,7 +20482,7 @@ window.SONGS_DATA = [
     "year": 2008,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/dc/18/57dc1854-4483-52b2-fe7c-8a221edf9e88/13UABIM48773.rgb.jpg/600x600bb.jpg",
     "id": 987,
     "playlists": [
       "love",
@@ -20503,7 +20503,7 @@ window.SONGS_DATA = [
     "year": 2010,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/75/97/31/759731eb-b429-dfe3-c41f-34435998d102/13UABIM57845.rgb.jpg/600x600bb.jpg",
     "id": 988,
     "playlists": [
       "english"
@@ -20523,7 +20523,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 82,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/fb/b5/4e/fbb54eee-730f-22b9-5ac7-d347e465e502/20UMGIM31844.rgb.jpg/600x600bb.jpg",
     "id": 989,
     "playlists": [
       "chill",
@@ -20565,7 +20565,7 @@ window.SONGS_DATA = [
     "year": 2020,
     "popularity": 76,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e1/d7/ec/e1d7ec59-20d4-7bc6-b402-2fde39caf7e5/17UMGIM99425.rgb.jpg/600x600bb.jpg",
     "id": 991,
     "playlists": [
       "english"
@@ -20585,7 +20585,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 83,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cb/57/db/cb57db27-9b61-52a6-0009-e56ed5d98ef4/17UMGIM99424.rgb.jpg/600x600bb.jpg",
     "id": 992,
     "playlists": [
       "english"
@@ -20605,7 +20605,7 @@ window.SONGS_DATA = [
     "year": 2017,
     "popularity": 80,
     "preview_url": "",
-    "artwork_url": "",
+    "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cb/57/db/cb57db27-9b61-52a6-0009-e56ed5d98ef4/17UMGIM99424.rgb.jpg/600x600bb.jpg",
     "id": 993,
     "playlists": [
       "english"
