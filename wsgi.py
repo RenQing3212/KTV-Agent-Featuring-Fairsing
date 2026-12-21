@@ -128,13 +128,11 @@ def chat():
         safe_steps = []
         try:
             for s in (result.steps or []):
-                # extract_steps() 返回 {tool_calls, observations, final, error}
-                # 前端期待 {title, content, observation, final, error}
+                # extract_steps() 返回 {tool_calls, observations, step, final, error}
+                # 前端期待 {title, content, observation, final, error, tool_calls, step}
                 tool_calls = s.get("tool_calls") or []
-                # title: 第一个 tool_call 的 name
-                first_tool = tool_calls[0].get("name", "") if tool_calls else ""
-                call_names = [tc.get("name", "") for tc in tool_calls]
-                title = first_tool or ("final_answer" if s.get("final") else "")
+                title = tool_calls[0].get("name", "") if tool_calls else ""
+                title = title or ("final_answer" if s.get("final") else "")
                 # content: 把所有 tool_call arguments 拼成可读文本
                 content_parts = []
                 for tc in tool_calls:
@@ -145,14 +143,22 @@ def chat():
                     elif args:
                         content_parts.append(str(args))
                 content = " | ".join(content_parts)
-                # observation → observation
                 obs = s.get("observations") or s.get("observation") or ""
+                # tool_calls 里 arguments 可能不可序列化，单独清洗
+                safe_calls = []
+                for tc in tool_calls:
+                    safe_calls.append({
+                        "name": str(tc.get("name", "") or "")[:80],
+                        "arguments": str(tc.get("arguments", "") or "")[:300],
+                    })
                 safe_steps.append({
+                    "step": s.get("step", len(safe_steps) + 1),
                     "title": str(title)[:120],
                     "content": str(content)[:300],
                     "observation": str(obs)[:400],
                     "final": bool(s.get("final", False)),
                     "error": str(s.get("error", "") or "")[:200],
+                    "tool_calls": safe_calls,  # 前端读 s.tool_calls[].name
                 })
         except Exception:
             safe_steps = []
