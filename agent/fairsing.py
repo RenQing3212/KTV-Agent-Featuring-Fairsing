@@ -193,10 +193,22 @@ def run_fairsing(members, queue, records, scheduled_user_id=None, current_singer
             fallback_uid = str(queue[0].get("user_id") or queue[0].get("owner_id") or "")
             fallback_name = fallback_uid
         if fallback_uid:
+            # 2026-12-25 移植远端 5bb0e56 修复:
+            # fallback_singer 不能硬编码 total_sings=0, 必须从 stats 读真实统计。
+            # 单人房间+正在唱时, 真实 records 里其实有 total_sings。
+            real_stat = next(
+                (s for s in stats if str(s.get("user_id")) == str(fallback_uid)),
+                None,
+            )
             fallback_singer = {
-                "user_id": fallback_uid, "name": fallback_name or fallback_uid,
-                "total_sings": 0, "pending_songs": 1, "wait_minutes": 0, "wait_seconds": 0,
-                "rank": 1, "is_candidate": True, "reason": "队列里只剩这位成员有歌 (FIFO 兜底)",
+                "user_id": fallback_uid,
+                "name": fallback_name or fallback_uid,
+                "total_sings": real_stat["total_sings"] if real_stat else 0,
+                "pending_songs": real_stat["pending_songs"] if real_stat else 1,
+                "wait_minutes": real_stat["wait_minutes"] if real_stat else 0,
+                "wait_seconds": real_stat["wait_seconds"] if real_stat else 0,
+                "rank": 1, "is_candidate": True,
+                "reason": "队列里只剩这位成员有歌 (FIFO 兜底)",
                 "status": "active",
             }
             return {

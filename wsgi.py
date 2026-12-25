@@ -83,10 +83,50 @@ def chat():
             cloud_mode=True,       # 云端模式: 工具直接操作 ktv_local_store 真实 DB
         )
         result = svc.chat(text)
+
+        # 2026-12-25 移植远端 972ad14 修复:
+        # 前端读 s.tool_calls[].name 和 s.step, 但 extract_steps 返回的字段名不一致。
+        # 加一层 safe_steps 清洗, 把 tool_calls 数组和 step 编号加回去。
+        safe_steps = []
+        try:
+            for s in (result.steps or []):
+                # extract_steps() 返回 {tool_calls, observations, step, final, error}
+                # 前端期待 {title, content, observation, final, error, tool_calls, step}
+                tool_calls = s.get("tool_calls") or []
+                title = tool_calls[0].get("name", "") if tool_calls else ""
+                title = title or ("final_answer" if s.get("final") else "")
+                # content: 把所有 tool_call arguments 拼成可读文本
+                content_parts = []
+                for tc in tool_calls:
+                    name = tc.get("name", "")
+                    args = tc.get("arguments") or tc.get("args") or {}
+                    if args:
+                        content_parts.append(str(args))
+                content = " | ".join(content_parts)
+                obs = s.get("observations") or s.get("observation") or ""
+                # tool_calls 里 arguments 可能不可序列化，单独清洗
+                safe_calls = []
+                for tc in tool_calls:
+                    safe_calls.append({
+                        "name": str(tc.get("name", "") or "")[:80],
+                        "arguments": str(tc.get("arguments", "") or "")[:300],
+                    })
+                safe_steps.append({
+                    "step": s.get("step", len(safe_steps) + 1),
+                    "title": str(title)[:120],
+                    "content": str(content)[:300],
+                    "observation": str(obs)[:400],
+                    "final": bool(s.get("final", False)),
+                    "error": str(s.get("error", "") or "")[:200],
+                    "tool_calls": safe_calls,  # 前端读 s.tool_calls[].name
+                })
+        except Exception:
+            safe_steps = []
+
         return jsonify({
             "ok": result.mode != "error",
             "answer": result.answer,
-            "steps": result.steps,
+            "steps": safe_steps,
             "mode": result.mode,
             "error": result.error,
             "data_source": "ktv_local_store (真实 DB, Agent 直接执行)",
