@@ -6,7 +6,7 @@ services:
     env: python
     region: singapore  # 亚洲最近
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT
+    startCommand: python wsgi.py
     healthCheckPath: /health
     autoDeploy: true
     # Free tier: 512MB RAM, $5 credit expires 2026-01-26
