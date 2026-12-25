@@ -45,3 +45,7 @@ deploy_vercel.py
 final_check.py
 serveo_via_proxy.py
 proxy_tunnel.py
+
+# Test temp files
+wsgi_test.*
+*.tmp

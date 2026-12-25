@@ -68,39 +68,32 @@ def chat():
 
     room = str(data.get("room") or _DEFAULT_ROOM).strip()
     user = str(data.get("user") or _DEFAULT_USER).strip()
-    queue = data.get("queue") if isinstance(data.get("queue"), list) else []
 
-    print(f"[chat] room={room} user={user} queue={len(queue)} text={text[:60]}", flush=True)
+    print(f"[chat] room={room} user={user} text={text[:80]}", flush=True)
 
-    from agent.cloud_tools import build_cloud_tools, drain_intents
     from agent.ktv_agent import KTVAgentService
-    tools = build_cloud_tools(queue)
     try:
-        # 请求级实例：每次新建，无跨请求状态，彻底避免多用户/多请求串线
+        # 请求级实例 + 每次 chat() 内部新建 Agent, 完全隔离
         svc = KTVAgentService(
             room_id=room,
             current_user=user,
             prefer_llm=True,
             max_steps=10,
-            use_sub_agents=True,
-            cloud_mode=True,
+            use_sub_agents=False,  # 单 Agent 架构, 默认关闭子 Agent
+            cloud_mode=True,       # 云端模式: 工具直接操作 ktv_local_store 真实 DB
         )
-        result = svc.chat(text, cloud_toolset=tools)
-        intents = drain_intents(tools)
+        result = svc.chat(text)
         return jsonify({
             "ok": result.mode != "error",
             "answer": result.answer,
             "steps": result.steps,
             "mode": result.mode,
             "error": result.error,
-            "sub_agents": svc.use_sub_agents,
-            "data_source": "cloud",
-            "intents": intents,
+            "data_source": "ktv_local_store (真实 DB, Agent 直接执行)",
         })
     except Exception as exc:
-        return jsonify({"ok": False, "error": str(exc), "intents": []}), 500
-    finally:
-        drain_intents(tools)
+        import traceback; traceback.print_exc()
+        return jsonify({"ok": False, "error": str(exc)}), 500
 
 
 @app.route("/queue")
@@ -108,289 +101,10 @@ def queue_notice():
     return jsonify({"ok": False, "error": "queue lives in cloud ktv_room_queue"}), 410
 
 
-# ---------- FairSing Scheduler (runs on cloud snapshot from frontend) ----------
-# Frontend POSTs the current room snapshot (members, queue, records, state)
-# and gets back the true fair-sort result, not just QUEUE[1].
-
-def _parse_ts(value):
-    if not value:
-        return None
-    try:
-        return datetime.fromisoformat(str(value).replace("Z", "+00:00").split("+")[0])
-    except Exception:
-        return None
-
-
-def _build_stats_from_cloud(members, queue, records, round_no, scheduled_id, now=None):
-    """Build singer stats from cloud JSON (no SQLite dependency).
-
-    等待锚点优先级：用户最早待唱歌曲的入队时间 → 上次唱歌完成时间 → 入房时间
-    这样避免"早进房但迟迟不点歌的人被不公平插队"。
-    """
-    now = now or datetime.now()
-
-    # 预计算：每个用户最早待唱歌曲的 created_at（入队时间）
-    # queue 已经是 waiting/pending 状态的快照，直接用
-    earliest_pending: dict[str, str] = {}
-    pending_counts: dict[str, int] = {}
-    for q in queue:
-        uid = str(q.get("user_id") or q.get("owner_id") or "")
-        if not uid:
-            continue
-        if str(q.get("status", "pending")) not in ("pending", "waiting"):
-            continue
-        pending_counts[uid] = pending_counts.get(uid, 0) + 1
-        created = q.get("created_at")
-        if created:
-            prev = earliest_pending.get(uid)
-            if not prev or str(created) < str(prev):
-                earliest_pending[uid] = str(created)
-
-    stats = []
-    for m in members:
-        uid = str(m.get("id") or m.get("user_id") or "")
-        if not uid:
-            continue
-        name = m.get("name") or m.get("display_name") or uid
-        status = m.get("status", "active")
-        joined_at = m.get("joined_at") or m.get("created_at")
-
-        # Records for this user
-        user_records = [r for r in records if str(r.get("user_id") or "") == uid]
-        total = len(user_records)
-        last_sung_at = None
-        if user_records:
-            last_sung_at = user_records[0].get("sung_at") or user_records[0].get("created_at")
-
-        # 等待锚点：**唱完后清零，从唱完时刻重新开始计时**
-        # 语义：max(该用户最早待唱歌入队时刻, 该用户最后一次唱完时刻)
-        #   - 唱完后即使 queue 里还有歌，等待时间也从唱完时刻重新算（清零效果）
-        #   - 有待唱歌但从没唱过 → 锚点 = 待唱歌 created_at
-        #   - 没有待唱歌 → wait_minutes = 0
-        earliest_pending_created = earliest_pending.get(uid)
-        anchor = earliest_pending_created  # 没有待唱歌就为 None
-        if anchor and last_sung_at:
-            # ★ 关键：唱完时刻 >= 待唱歌入队时刻 → 锚点 = last_sung_at（清零！）
-            pending_dt = _parse_ts(anchor)
-            last_dt = _parse_ts(last_sung_at)
-            if pending_dt and last_dt and last_dt >= pending_dt:
-                anchor = last_sung_at
-        anchor_dt = _parse_ts(anchor)
-        wait_minutes = 0
-        wait_seconds = 0
-        if anchor_dt:
-            wait_seconds = max(0, int((now - anchor_dt).total_seconds()))
-            wait_minutes = wait_seconds // 60
-
-        # Pending songs count
-        pending = pending_counts.get(uid, 0)
-
-        # Sung in current round?
-        # 定义：records 按时间倒序（最新在前）。最新那一条就是刚唱完的人 → 本轮刚唱过
-        # 不再依赖 round_no 推断（小人数场景下 round_no 永远=1，全员 sung_in_current_round=True）
-        sung_this_round = bool(
-            records and str(records[0].get("user_id") or "") == uid
-        )
-
-        stats.append({
-            "user_id": uid,
-            "name": name,
-            "status": status,
-            "total_sings": total,
-            "wait_minutes": wait_minutes,
-            "wait_seconds": wait_seconds,
-            "last_sung_at": last_sung_at,
-            "earliest_pending_at": earliest_pending_created,  # 最早待唱入队时间（可能为空）
-            "pending_songs": pending,
-            "sung_in_current_round": sung_this_round,
-            "is_scheduled": str(scheduled_id or "") == uid,
-            "_anchor": anchor or "",
-        })
-    return stats
-
-
-def _fair_sort_key(item):
-    """FairSing 排序键（tuple 比较，从左到右依次优先）。
-
-    优先级（升序，小 = 先排）：
-    1. is_candidate: 非候选人（正在唱/没歌/已离开）= 排到最后（全局排名展示用）
-    2. is_scheduled: 正在唱或已标记下一位的人 = 跳过（排到最后）
-    3. total_sings:    唱得少的人先
-    4. wait_seconds:   等待久的人先（同 total_sings 内部排序，秒级精度）
-    5. sung_in_current_round: 本轮已唱过的人 = 后排
-    6. user_id:        稳定序兜底，避免同前面五项完全相同时抖动
-    """
-    return (
-        0 if item.get("is_candidate") else 1,
-        item["total_sings"],
-        -item.get("wait_seconds", item.get("wait_minutes", 0) * 60),
-        1 if item.get("sung_in_current_round") else 0,
-        item["user_id"],
-    )
-
-
-def _explain(candidate, candidates):
-    parts = []
-    min_total = min(c["total_sings"] for c in candidates) if candidates else 0
-    if candidate["total_sings"] == min_total:
-        parts.append(f"演唱次数最少（{candidate['total_sings']} 首）")
-    same_level = [c for c in candidates if c["total_sings"] == candidate["total_sings"]]
-    max_wait = max(c["wait_seconds"] for c in same_level) if same_level else 0
-    if candidate["wait_seconds"] == max_wait and len(same_level) > 1:
-        # 区分等待起点：有待唱歌时从入队时间算，没有待唱时回退到上次唱完/入房时间
-        if candidate.get("earliest_pending_at"):
-            parts.append(f"同次数里最早入队的歌等了 {candidate['wait_seconds']} 秒")
-        else:
-            parts.append(f"同次数里等待最久（{candidate['wait_seconds']} 秒）")
-    if not candidate["sung_in_current_round"]:
-        parts.append("本轮还没有演唱")
-    if candidate.get("is_scheduled"):
-        parts.append("正在唱或已被标记为下一位")
-    return "，".join(parts) if parts else "按稳定顺序排到队首"
-
-
-def _build_demo_steps(all_stats, candidates, skipped, top):
-    """构建 FairSing 算法逐步演示数据（前端可据此展示推导过程）。"""
-    steps = []
-
-    # Step 1: 统计数据汇总
-    stat_rows = []
-    for s in all_stats:
-        stat_rows.append({
-            "name": s["name"],
-            "status": s["status"],
-            "total_sings": s["total_sings"],
-            "wait_minutes": s["wait_minutes"],
-            "wait_seconds": s["wait_seconds"],
-            "pending_songs": s["pending_songs"],
-            "sung_in_current_round": s["sung_in_current_round"],
-        })
-    steps.append({
-        "step": 1,
-        "title": "收集数据",
-        "desc": f"房间共 {len(all_stats)} 位成员，每位的演唱次数、等待时间、待唱歌曲数如下",
-        "type": "stats",
-        "rows": stat_rows,
-    })
-
-    # Step 2: 筛选候选人
-    if skipped or len(candidates) != len(all_stats):
-        steps.append({
-            "step": 2,
-            "title": "筛选候选人",
-            "desc": f"排除 {len(skipped)} 位不参与调度的成员 → 剩余 {len(candidates)} 位候选人",
-            "type": "filter",
-            "skipped": skipped,
-            "candidate_names": [c["name"] for c in candidates],
-        })
-
-    # Step 3: 规则 1 — 演唱次数最少优先
-    if len(candidates) > 1:
-        min_sings = min(c["total_sings"] for c in candidates)
-        group1_pass = [c for c in candidates if c["total_sings"] == min_sings]
-        group1_elim = [c for c in candidates if c["total_sings"] > min_sings]
-        steps.append({
-            "step": 3,
-            "title": "规则 1 · 演唱次数少优先",
-            "desc": f"已唱 {min_sings} 首 → 通过；{len(group1_elim)} 人因次数更多淘汰",
-            "type": "rule",
-            "rule_text": "total_sings 升序",
-            "pass": [c["name"] for c in group1_pass],
-            "elim": [c["name"] for c in group1_elim],
-        })
-        current = group1_pass
-    else:
-        current = list(candidates)
-
-    # Step 4: 规则 2 — 等待最久优先
-    if len(current) > 1:
-        max_wait = max(c["wait_seconds"] for c in current)
-        group2_pass = [c for c in current if c["wait_seconds"] == max_wait]
-        group2_elim = [c for c in current if c["wait_seconds"] < max_wait]
-        steps.append({
-            "step": 4,
-            "title": "规则 2 · 等待时间久优先",
-            "desc": f"等待 {max_wait} 秒 → 通过；{len(group2_elim)} 人等待较短淘汰",
-            "type": "rule",
-            "rule_text": "wait_seconds 降序",
-            "pass": [c["name"] for c in group2_pass],
-            "elim": [c["name"] for c in group2_elim],
-        })
-        current = group2_pass
-
-    # Step 5: 规则 3 — 本轮还没唱优先
-    if len(current) > 1:
-        group3_pass = [c for c in current if not c["sung_in_current_round"]]
-        group3_elim = [c for c in current if c["sung_in_current_round"]]
-        if group3_pass and group3_elim:
-            steps.append({
-                "step": 5,
-                "title": "规则 3 · 本轮未唱优先",
-                "desc": f"{len(group3_pass)} 人本轮还没唱 → 通过；{len(group3_elim)} 人本轮已唱淘汰",
-                "type": "rule",
-                "rule_text": "sung_in_current_round = False 优先",
-                "pass": [c["name"] for c in group3_pass],
-                "elim": [c["name"] for c in group3_elim],
-            })
-            current = group3_pass
-
-    # Step 6: 结论
-    top_final = current[0] if current else top
-    steps.append({
-        "step": 6,
-        "title": "✓ 下一位",
-        "desc": f"经过三轮比较，{top_final['name']} 胜出，获得下一次演唱机会",
-        "type": "result",
-        "winner": top_final["name"],
-        "reason": top_final.get("reason", ""),
-    })
-
-    return steps
-
-
-def _assign_real_rounds(records):
-    """从已按时间倒序排列的 records 推断真实轮次。
-
-    核心思路：records 是从最新到最旧的。维护 seen 集合，每遇到一个
-    已经出现在本轮的歌手，说明新轮次开始了——此时 round += 1 并清空 seen。
-
-    示例（从新到旧遍历）：
-        D 张三 → round=1, seen={张三}
-        C 王五 → round=1, seen={张三,王五}
-        B 李四 → round=1, seen={张三,王五,李四}
-        A 张三 → round=2（张三已在 seen 里了！新轮次）
-
-    返回 dict: {user_id → round_no}，以及 max_round。
-    """
-    if not records:
-        return {}, 0
-
-    rounds_by_user = {}
-    round_no = 1
-    seen = set()
-    for r in records:  # 已按时间倒序（最新在前）
-        uid = str(r.get("user_id") or "")
-        if not uid:
-            continue
-        if uid in seen:
-            round_no += 1
-            seen.clear()
-        rounds_by_user[uid] = round_no  # 如果同 user 在同一轮出现，保留第一轮次值
-        seen.add(uid)
-
-    # 也把每条 record 的 round_no 填回去（原地修改 records list 里的 dict）
-    seen.clear()
-    round_no = 1
-    for r in records:
-        uid = str(r.get("user_id") or "")
-        if uid in seen:
-            round_no += 1
-            seen.clear()
-        r["round_no"] = round_no
-        seen.add(uid)
-
-    return rounds_by_user, round_no
-
+# ---------- FairSing Scheduler (统一算法源: agent/fairsing.py) ----------
+# 2026-12-25 Phase 2: 算法从 wsgi.py 内嵌迁移到 agent/fairsing.py。
+# 行为完全等价（wsgi 内嵌实现就是 fairsing.py 的逐行拷贝），此处仅转发。
+# 前端 POST 当前房间快照 (members, queue, records, state) 拿到公平排序结果。
 
 @app.route("/schedule", methods=["POST"])
 def schedule():
@@ -402,154 +116,30 @@ def schedule():
         records: list of singing records [{user_id, sung_at, created_at}]
                  records 应已按时间倒序（最新先），round_no 由服务端推断
         scheduled_user_id: who is already scheduled but hasn't sung yet (str|None)
+        current_singer_id: 前端直接传正在唱的人的 user_id（QUEUE[0].owner_id）
 
     Response:
-        {ok, next_singer, order, skipped, round_no, message}
+        {ok, next_singer, order, skipped, round_no, message, demo_steps}
     """
+    from agent.fairsing import run_fairsing
+
     data = request.get_json(force=True, silent=True) or {}
     members = data.get("members") or []
     queue = data.get("queue") or []
     records = list(data.get("records") or [])
     scheduled_id = data.get("scheduled_user_id") or None
-    # ★ current_singer_id：前端直接传正在唱的人的 user_id（QUEUE[0].owner_id）
-    # 不依赖 queue[0].user_id——queue 可能因为 poll 竞态导致 position 还没同步完
     current_singer_id = data.get("current_singer_id") or None
 
-    # ★ 排除集合：只排除"正在唱的"人（绝对不能连续演唱）
-    # "上一位刚唱完的"不再硬排除——让 FairSing 的 sung_in_current_round 软排序处理
-    # （本轮已唱过的 → 排在"本轮没唱过的"后面，而不是直接不让他接）
-    exclude_ids = set()
-    if current_singer_id:
-        exclude_ids.add(str(current_singer_id))
-    elif scheduled_id:
-        # 兜底：如果前端没传 current_singer_id，把 scheduled_user_id 当正在唱的
-        exclude_ids.add(str(scheduled_id))
-    elif queue:
-        # 最后兜底：从 queue 推断
-        q0 = str(queue[0].get("user_id") or "")
-        if q0:
-            exclude_ids.add(q0)
+    result = run_fairsing(
+        members=members,
+        queue=queue,
+        records=records,
+        scheduled_user_id=scheduled_id,
+        current_singer_id=current_singer_id,
+    )
+    return jsonify(result)
 
-    _, round_no = _assign_real_rounds(records)
-    stats = _build_stats_from_cloud(members, queue, records, round_no, scheduled_id)
 
-    candidates, skipped = [], []
-    for s in stats:
-        if s["status"] != "active":
-            s["is_candidate"] = False
-            skipped.append({"name": s["name"], "reason": "已离开房间", "user_id": s["user_id"]})
-        elif s["user_id"] in exclude_ids:
-            # ★ 正在唱的 + 已标记为下一位的 → 排除
-            s["is_candidate"] = False
-            skipped.append({"name": s["name"], "reason": "正在唱或已安排", "user_id": s["user_id"]})
-        elif s["pending_songs"] <= 0:
-            s["is_candidate"] = False
-            skipped.append({"name": s["name"], "reason": "没有待唱歌曲", "user_id": s["user_id"]})
-        else:
-            s["is_candidate"] = True
-            candidates.append(s)
-
-    candidates.sort(key=_fair_sort_key)
-    for i, c in enumerate(candidates, 1):
-        c["rank"] = i
-        c["reason"] = _explain(c, candidates)
-
-    # ★ 全局排名：所有成员按 FairSing 排序（含正在唱 / 没歌 / 已离开的人），
-    #   前端榜单展示完整名单，而不是只显示候选人。next_singer 仍从 candidates 选。
-    candidate_uids = {str(c["user_id"]) for c in candidates}
-    skipped_map = {str(s["user_id"]): s["reason"] for s in skipped}
-    full_ranking = sorted(stats, key=_fair_sort_key)
-    for i, c in enumerate(full_ranking, 1):
-        c["global_rank"] = i
-        c["is_candidate"] = str(c["user_id"]) in candidate_uids
-        c["skip_reason"] = skipped_map.get(str(c["user_id"]))
-
-    def _public(c):
-        return {k: v for k, v in c.items() if not k.startswith("_")}
-
-    # ★ 永不返回 ok=false！即使 candidates 为空（所有人被排除 / 都没歌），
-    # 也 fallback 到 queue[0] 对应的成员（FIFO 下一位）。
-    # 这样前端 FairSing 面板永远有内容显示，不会 fallback 消失。
-    if not candidates:
-        # Fallback：从 queue 找第一个有歌的成员（即使被排除）
-        fallback_uid = None
-        fallback_name = None
-        for q in queue:
-            uid = str(q.get("user_id") or q.get("owner_id") or "")
-            if uid:
-                fallback_uid = uid
-                for m in members:
-                    if str(m.get("id") or m.get("user_id") or "") == uid:
-                        fallback_name = m.get("name") or uid
-                        break
-                break
-        if not fallback_uid and queue:
-            fallback_uid = str(queue[0].get("user_id") or queue[0].get("owner_id") or "")
-            fallback_name = fallback_uid
-        if fallback_uid:
-            # 构建一个最小 candidate，让前端 panel 有东西渲染
-            fallback_singer = {
-                "user_id": fallback_uid,
-                "name": fallback_name or fallback_uid,
-                "total_sings": 0,
-                "pending_songs": 1,
-                "wait_minutes": 0,
-                "wait_seconds": 0,
-                "score": 0,
-                "rank": 1,
-                "global_rank": 1,
-                "is_candidate": True,
-                "skip_reason": None,
-                "reason": "队列里只剩这位成员有歌（公平轮麦暂无人可选，按 FIFO）",
-                "status": "active",
-            }
-            # 全局排名：fallback 歌手置顶，其余按 full_ranking 跟在后面
-            fallback_order = [fallback_singer] + [
-                _public(c) for c in full_ranking if str(c["user_id"]) != str(fallback_uid)
-            ]
-            return jsonify({
-                "ok": True,
-                "next_singer": fallback_singer,
-                "order": fallback_order,
-                "skipped": skipped,
-                "round_no": round_no,
-                "message": f"暂时安排不了下一位，按 FIFO 显示队列第一位：{fallback_name}",
-                "demo_steps": [{
-                    "step": 1, "title": "候选人筛选",
-                    "desc": "公平轮麦规则下暂时无人可选 → 按 FIFO 取队列第一位",
-                    "type": "filter", "skipped": skipped,
-                    "candidate_names": [fallback_name],
-                }, {
-                    "step": 2, "title": "✓ 下一位",
-                    "desc": f"{fallback_name}（FIFO 兜底）",
-                    "type": "result", "winner": fallback_name,
-                    "reason": fallback_singer.get("reason", "公平轮麦暂无人可选"),
-                }],
-            })
-        # 真·完全没歌没成员
-        return jsonify({
-            "ok": False,
-            "next_singer": None,
-            "order": [],
-            "skipped": skipped,
-            "round_no": round_no,
-            "message": "暂时安排不了下一位：房间里没有人有待唱歌曲。",
-        })
-
-    top = candidates[0]
-    demo_steps = _build_demo_steps(stats, candidates, skipped, top)
-    return jsonify({
-        "ok": True,
-        "next_singer": top,
-        "order": [_public(c) for c in full_ranking],  # 全局排名：所有成员
-        "skipped": skipped,
-        "round_no": round_no,
-        "message": (
-            f"下一位是 {top['name']}：已唱 {top['total_sings']} 首。"
-            f"{top.get('reason', '')}"
-        ),
-        "demo_steps": demo_steps,
-    })
 
 
 @app.route("/cleanup-room/<room_code>", methods=["POST"])

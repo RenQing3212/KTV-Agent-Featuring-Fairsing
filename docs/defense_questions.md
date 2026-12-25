@@ -1,5 +1,76 @@
 # 常见问题准备
 
+## ⭐ 老师最新提出的三个问题（优先看）
+
+### Q1：Agent 能否真正调用工具？
+
+**A：能，有两种可复现的证据。**
+
+**证据 1：代码链路闭环**
+
+从用户输入到工具执行的完整链路：
+1. `agent_chat_api.py` 收到 `/chat` 请求
+2. → `ktv_agent.py : KTVAgentService.chat()` 
+3. → `build_agent()` 构造 `ToolCallingAgent`（smolagents）
+4. → `ToolCallingAgent.run()` 进入多步工作循环：模型推理 → 输出 tool_calls → 执行工具 → 把 observations 喂回模型 → 重复直到 final_answer
+5. → `extract_steps(agent)` 从 `agent.memory.steps` 提取每一步的 `{tool_calls, observations}`
+6. → 前端展示 steps
+
+**证据 2：本地可复现的演示脚本**
+
+```bash
+.venv\Scripts\python.exe scripts\demo_agent_tool_calls.py --mode llm
+```
+
+场景 3 的实际输出（真实 LLM 调用）：
+```
+Step 1 -> tool.search_songs(artist="周杰伦", limit=10)   observations: {"ok": true, "count": 10, "songs": [...]}
+Step 2 -> tool.add_songs_to_queue(song_titles="晴天、稻香、告白气球")   observations: {"ok": true, "added": [{"queue_id": 14, "title": "晴天"}, ...]}
+Step 3 -> tool.schedule_next_singer() + tool.get_singing_stats()   observations: FairSing 完整排序结果
+Step 4 -> tool.final_answer(...)   最终回答
+```
+
+离线也能跑：`--mode offline`，用关键词规则替代 LLM 做决策，但调用的是同一套 tools/ 业务函数。
+
+**⚠️ 云端模式的"意图"设计**：`cloud_tools.py` 的写工具（点歌/删歌/播放）只记录 intent，前端执行。这是因为 Render 部署里 Agent 和前端不在同一个数据源——Agent 不能直接写云端数据库。但这**不是 Agent 没调用工具**——它调用了，工具执行了（记录了意图），只是最终写入由前端完成。本地模式（offline）是直接写 SQLite 的。
+
+### Q2：和 AI 搜索引擎的区别？
+
+**A：核心区别是「有状态的多步工作循环」——AI 搜索引擎只能返回静态查询结果，Agent 能基于实时业务状态做多步决策。**
+
+三个具体区别：
+
+| 维度 | AI 搜索引擎 | KTV Agent |
+|---|---|---|
+| 工作模式 | 单次查询 → 返回静态文本 | 多步循环：决策 → 调用工具 → 观察结果 → 再决策 |
+| 状态感知 | 不知道"谁点了什么歌、谁唱了几首" | 知道队列、演唱记录、等待时间等实时状态 |
+| 自主决策 | 只能按关键词匹配排序 | FairSing 公平轮麦算法——根据实时状态排序 |
+
+**两个 AI 搜索引擎绝对做不了的场景：**
+
+① 用户说"帮我看看谁唱得最少，安排下一位"——搜索引擎不知道"张三唱了 5 首、等了 2 分钟"这种实时数据库状态，更不会按 FairSing 规则做排序。Agent 需要先调 `get_singing_stats` 拿全员数据，再调 `schedule_next_singer` 计算公平顺序，最后还要能解释"为什么是他"。
+
+② 用户说"把周杰伦的歌找出来点上，再安排公平顺序"——Agent 需要：搜歌 → 拿到结果 → 选 3 首 → 点歌（真写数据库）→ 再查全员状态 → FairSing 排序 → 回答。这是至少 4 步链式调用，每一步依赖上一步的结果。搜索引擎只能返回"周杰伦有这些歌"的文本列表，没法真的点歌或排序。
+
+### Q3：没必要把四个业务领域拆成四个独立 Agent？
+
+**A：同意。已改为「单 Agent 默认，子 Agent 可选」。**
+
+**为什么同意老师的判断：**
+
+KTV 场景里四个业务领域（找歌/队列/轮麦/播放）之间**没有复杂冲突需要并行处理**。一个用户请求通常是串行的：先找歌 → 再点歌 → 最后排序。四个子 Agent 每个都是一轮独立的多步循环，反而增加了 token 消耗（每个子 Agent 都要重新理解上下文）和推理延迟。
+
+**子 Agent 为什么还保留（加分项）：**
+
+不是"并行调度"，而是**权限隔离**。比如可以限制 `song_finder` 子 Agent 只能调用 search/recommend，不能点歌删歌。在安全敏感场景（比如防止 Agent 误删队列）有用。smolagents 的 `managed_agents` 提供了这个能力，我做了实现，但**默认关闭**。
+
+**现在的默认配置：**
+- 单 Agent + 全量 15 个工具（覆盖搜索、推荐、点歌、删歌、播放、FairSing、CPS 设备）
+- 4 个子 Agent 保留为可选（设置 `KTV_SUB_AGENTS=1` 或启动时传 `--sub-agents`）
+- 单 Agent 模式更稳定、token 更省、延迟更低
+
+---
+
 ## 一、工作循环
 
 **Q：你的 Agent 工作循环在哪一行？**

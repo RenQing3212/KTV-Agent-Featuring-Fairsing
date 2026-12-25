@@ -149,6 +149,35 @@ _SCHEMA = [
         created_at TEXT,
         expires_at TEXT
     )""",
+    # Agent tasks (Phase 3: Task Manager)
+    # request_id UNIQUE → 请求级幂等：同一次请求重试不重复建任务；
+    # 不同 request_id 即使同标题也允许新建。
+    """CREATE TABLE IF NOT EXISTS ktv_agent_tasks (
+        id              INTEGER PRIMARY KEY AUTOINCREMENT,
+        task_id         TEXT UNIQUE NOT NULL,
+        request_id      TEXT UNIQUE,
+        room_code       TEXT NOT NULL,
+        user_id         TEXT NOT NULL,
+        user_name       TEXT NOT NULL,
+        title           TEXT NOT NULL,
+        description     TEXT,
+        task_type       TEXT NOT NULL,
+        status          TEXT NOT NULL DEFAULT 'pending',
+        progress        INTEGER NOT NULL DEFAULT 0,
+        progress_note   TEXT,
+        payload_json    TEXT,
+        result_json     TEXT,
+        error_message   TEXT,
+        created_at      TEXT NOT NULL,
+        updated_at      TEXT NOT NULL,
+        completed_at    TEXT
+    )""",
+]
+
+# Phase 3: 索引（CREATE INDEX IF NOT EXISTS，幂等执行）
+_SCHEMA_INDEXES = [
+    "CREATE INDEX IF NOT EXISTS idx_tasks_room ON ktv_agent_tasks(room_code, status)",
+    "CREATE INDEX IF NOT EXISTS idx_tasks_user ON ktv_agent_tasks(user_id, status)",
 ]
 
 
@@ -185,6 +214,9 @@ def ensure_schema():
     conn = _conn()
     try:
         for ddl in _SCHEMA:
+            conn.execute(ddl)
+        # Phase 3: 索引（CREATE INDEX IF NOT EXISTS）
+        for ddl in _SCHEMA_INDEXES:
             conn.execute(ddl)
         conn.commit()
     finally:
@@ -515,3 +547,393 @@ def _table_cols(table: str) -> list[str]:
 # ------------------------------------------------------------
 def _error(code: str, msg: str) -> dict:
     return {"data": None, "error": {"code": code, "message": msg}}
+
+
+# ====================================================================
+# 高层业务函数 —— Agent 工具层直接调用
+# ====================================================================
+# 这些函数封装 ktv_local_store 的通用 CRUD，给 agent/cloud_tools.py
+# 提供语义清晰、返回值稳定的高层接口。Agent 通过它们执行真实 DB
+# 操作，不再依赖前端传递的队列快照或 intent 机制。
+
+def get_room_members(room_code: str) -> list[dict]:
+    """获取房间所有成员 (包括 active 和已离开的)。"""
+    if not room_code:
+        return []
+    conn = _conn()
+    try:
+        cur = conn.execute(
+            "SELECT id, user_id, display_name, active, joined_at FROM ktv_room_members WHERE room_code=? ORDER BY id ASC",
+            [room_code],
+        )
+        return _rows_to_list(cur, cur.fetchall())
+    finally:
+        conn.close()
+
+
+def get_active_members(room_code: str) -> list[dict]:
+    """获取当前活跃成员 (active=1)。"""
+    return [m for m in get_room_members(room_code) if int(m.get("active", 1)) == 1]
+
+
+def get_queue(room_code: str) -> list[dict]:
+    """获取当前房间歌曲队列，按 position ASC 排序。"""
+    if not room_code:
+        return []
+    conn = _conn()
+    try:
+        cur = conn.execute(
+            "SELECT * FROM ktv_room_queue WHERE room_code=? ORDER BY position ASC, id ASC",
+            [room_code],
+        )
+        return _rows_to_list(cur, cur.fetchall())
+    finally:
+        conn.close()
+
+
+def add_song_to_queue(
+    room_code: str, song_title: str, user_id: str, artist: str = "",
+    singer: str = "", duration: int = 240,
+) -> dict:
+    """向队列添加一首歌。返回 {ok, id, position, message}。"""
+    if not room_code or not song_title or not user_id:
+        return {"ok": False, "message": "缺少必要参数 (room_code / song_title / user_id)"}
+
+    conn = _conn()
+    try:
+        # 自动分配 position
+        pos_row = conn.execute(
+            "SELECT COALESCE(MAX(position), -1) + 1 FROM ktv_room_queue WHERE room_code=?",
+            [room_code],
+        ).fetchone()
+        next_pos = pos_row[0] if isinstance(pos_row, (list, tuple)) else (pos_row or [0])[0]
+
+        conn.execute(
+            """INSERT INTO ktv_room_queue
+               (room_code, user_id, song_title, artist, duration, singer, position, status, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, 'waiting', ?)""",
+            [room_code, user_id, song_title, artist or "", duration, singer or "", next_pos, _now_iso()],
+        )
+        conn.commit()
+        new_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+        return {
+            "ok": True,
+            "id": new_id,
+            "position": next_pos,
+            "song_title": song_title,
+            "message": f"已添加《{song_title}》",
+        }
+    except _INTEGRITY_ERRORS as e:
+        return {"ok": False, "message": f"添加失败 (约束冲突): {e}"}
+    except _DB_ERRORS as e:
+        return {"ok": False, "message": f"添加失败: {e}"}
+    finally:
+        conn.close()
+
+
+def add_songs_to_queue_batch(
+    room_code: str, song_titles: list[str], user_id: str,
+) -> dict:
+    """批量加歌。返回 {ok, added, failed, message}。"""
+    if not song_titles:
+        return {"ok": False, "added": [], "failed": [], "message": "没有歌曲可添加"}
+
+    added, failed = [], []
+    for title in song_titles:
+        result = add_song_to_queue(room_code, title, user_id)
+        if result.get("ok"):
+            added.append({"id": result["id"], "title": title, "position": result["position"]})
+        else:
+            failed.append({"title": title, "reason": result.get("message", "未知错误")})
+
+    return {
+        "ok": len(added) > 0,
+        "added": added,
+        "failed": failed,
+        "message": f"成功添加 {len(added)} 首，失败 {len(failed)} 首",
+    }
+
+
+def remove_song_from_queue(
+    room_code: str, song_title: str = "", queue_id: int | None = None, user_id: str = "",
+) -> dict:
+    """从队列删歌。返回 {ok, deleted_id, deleted_title, message}。"""
+    if not room_code:
+        return {"ok": False, "message": "缺少 room_code"}
+    if not song_title and queue_id is None:
+        return {"ok": False, "message": "需要指定 song_title 或 queue_id"}
+
+    conn = _conn()
+    try:
+        # 定位目标行
+        row = None
+        if queue_id is not None:
+            cur = conn.execute(
+                "SELECT * FROM ktv_room_queue WHERE id=? AND room_code=?",
+                [queue_id, room_code],
+            )
+            row = cur.fetchone()
+        elif song_title:
+            cur = conn.execute(
+                "SELECT * FROM ktv_room_queue WHERE room_code=? AND song_title=? ORDER BY position ASC LIMIT 1",
+                [room_code, song_title],
+            )
+            row = cur.fetchone()
+
+        if not row:
+            return {"ok": False, "message": "队列里没找到这首歌"}
+
+        # user_id 权限校验 (如果指定了 user_id)
+        target_user = row["user_id"] if isinstance(row, sqlite3.Row) else dict(row).get("user_id")
+        if user_id and str(target_user) != str(user_id):
+            return {"ok": False, "message": "这首歌不是你点的，无法删除"}
+
+        target_id = row["id"] if isinstance(row, sqlite3.Row) else dict(row).get("id")
+        target_title = row["song_title"] if isinstance(row, sqlite3.Row) else dict(row).get("song_title")
+
+        conn.execute("DELETE FROM ktv_room_queue WHERE id=?", [target_id])
+        conn.commit()
+
+        # 重新整理 position
+        conn.execute(
+            """UPDATE ktv_room_queue
+               SET position = (SELECT COUNT(*) FROM ktv_room_queue q2
+                              WHERE q2.room_code = ktv_room_queue.room_code
+                                AND q2.position <= ktv_room_queue.position) - 1
+               WHERE room_code=?""",
+            [room_code],
+        )
+        conn.commit()
+
+        return {"ok": True, "deleted_id": target_id, "deleted_title": target_title,
+                "message": f"已删除《{target_title}》"}
+    except _DB_ERRORS as e:
+        return {"ok": False, "message": f"删除失败: {e}"}
+    finally:
+        conn.close()
+
+
+def get_singing_records(room_code: str) -> list[dict]:
+    """获取房间演唱历史 (从 ktv_room_events 中 type='song_finished' 提取)。"""
+    if not room_code:
+        return []
+    conn = _conn()
+    try:
+        cur = conn.execute(
+            "SELECT * FROM ktv_room_events WHERE room_code=? AND kind='song_finished' ORDER BY created_at DESC",
+            [room_code],
+        )
+        return _rows_to_list(cur, cur.fetchall())
+    finally:
+        conn.close()
+
+
+def append_room_event(room_code: str, kind: str, user_id: str, message: str) -> dict:
+    """写入一条房间事件 (用于 FairSing 记录演唱历史)。"""
+    conn = _conn()
+    try:
+        conn.execute(
+            """INSERT INTO ktv_room_events (room_code, user_id, kind, message, created_at)
+               VALUES (?, ?, ?, ?, ?)""",
+            [room_code, user_id, kind, message, _now_iso()],
+        )
+        conn.commit()
+        return {"ok": True}
+    except _DB_ERRORS as e:
+        return {"ok": False, "message": str(e)}
+    finally:
+        conn.close()
+
+
+def get_playback_state(room_code: str) -> dict:
+    """获取当前播放状态: 队首 (正在唱) + 待唱队列。"""
+    queue = get_queue(room_code)
+    singing = queue[0] if queue else None
+    waiting = queue[1:] if len(queue) > 1 else []
+    return {
+        "singing": singing,
+        "waiting_count": len(waiting),
+        "total": len(queue),
+    }
+
+
+def mark_song_sung(room_code: str, song_title: str = "", queue_id: int | None = None) -> dict:
+    """标记一首歌为已唱完：删除队列项 + 写入演唱历史事件。"""
+    queue = get_queue(room_code)
+    if not queue:
+        return {"ok": False, "message": "队列是空的，没有可标记的歌曲"}
+
+    target = None
+    if queue_id is not None:
+        target = next((q for q in queue if int(q.get("id")) == int(queue_id)), None)
+    elif song_title:
+        key = song_title.strip().strip("《》")
+        target = next((q for q in queue if q.get("song_title") == key or key in q.get("song_title", "")), None)
+    else:
+        target = queue[0]  # 默认标记队首
+
+    if not target:
+        return {"ok": False, "message": "没找到这首歌"}
+
+    user_id = str(target.get("user_id") or "")
+    title = target.get("song_title", "")
+    # 用 user_id 找 display_name
+    members = get_room_members(room_code)
+    member_name = title  # 兜底: 显示歌名
+    for m in members:
+        if str(m.get("user_id") or "") == user_id:
+            member_name = m.get("display_name") or user_id
+            break
+
+    # 从队列删除
+    del_result = remove_song_from_queue(room_code, queue_id=int(target.get("id")))
+    if not del_result.get("ok"):
+        return del_result
+
+    # 写入演唱历史事件
+    append_room_event(room_code, "song_finished", user_id, f"{member_name} 唱了《{title}》")
+
+    return {
+        "ok": True,
+        "title": title,
+        "singer": member_name,
+        "user_id": user_id,
+        "message": f"已记录 {member_name} 的《{title}》",
+    }
+
+
+# ====================================================================
+# Agent 任务管理底层 CRUD (Phase 3)
+# ====================================================================
+# 这些函数直接操作 ktv_agent_tasks 表，不做业务校验。
+# 权限校验 / request_id 幂等 / 生命周期限制在 agent/tasks.py 业务层处理。
+
+TASK_STATUSES = {"pending", "running", "completed", "failed", "cancelled"}
+TASK_TYPES = {"song_recommend", "queue_management", "fairsing_schedule",
+              "playback_control", "room_management", "custom"}
+
+
+def task_create_row(
+    task_id: str, room_code: str, user_id: str, user_name: str,
+    title: str, description: str, task_type: str,
+    request_id: str | None = None, payload_json: str | None = None,
+) -> dict:
+    """插入一条任务记录。request_id 冲突时返回已存在的任务（幂等）。"""
+    now = _now_iso()
+    conn = _conn()
+    try:
+        # 先查 request_id 幂等
+        if request_id:
+            cur = conn.execute(
+                "SELECT * FROM ktv_agent_tasks WHERE request_id=?",
+                [request_id],
+            )
+            row = cur.fetchone()
+            if row:
+                return {"ok": True, "idempotent_hit": True, "task": _row_to_dict(row)}
+
+        conn.execute(
+            """INSERT INTO ktv_agent_tasks
+               (task_id, request_id, room_code, user_id, user_name, title,
+                description, task_type, status, progress, payload_json,
+                created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 0, ?, ?, ?)""",
+            [task_id, request_id, room_code, user_id, user_name, title,
+             description, task_type, payload_json, now, now],
+        )
+        conn.commit()
+        cur = conn.execute("SELECT * FROM ktv_agent_tasks WHERE task_id=?", [task_id])
+        row = cur.fetchone()
+        return {"ok": True, "idempotent_hit": False, "task": _row_to_dict(row)}
+    except _INTEGRITY_ERRORS as e:
+        # request_id 唯一约束冲突 → 并发下的幂等命中
+        if "request_id" in str(e) or "UNIQUE" in str(e).upper():
+            cur = conn.execute(
+                "SELECT * FROM ktv_agent_tasks WHERE request_id=?", [request_id]
+            )
+            row = cur.fetchone()
+            if row:
+                return {"ok": True, "idempotent_hit": True, "task": _row_to_dict(row)}
+        return {"ok": False, "message": f"创建任务失败: {e}"}
+    except _DB_ERRORS as e:
+        return {"ok": False, "message": f"创建任务失败: {e}"}
+    finally:
+        conn.close()
+
+
+def task_list_rows(room_code: str, user_id: str | None = None,
+                   status: str | None = None) -> list[dict]:
+    """按 room_code 过滤的任务列表。可选 user_id / status 过滤。"""
+    sql = "SELECT * FROM ktv_agent_tasks WHERE room_code=?"
+    args: list = [room_code]
+    if user_id:
+        sql += " AND user_id=?"
+        args.append(user_id)
+    if status:
+        sql += " AND status=?"
+        args.append(status)
+    sql += " ORDER BY created_at DESC LIMIT 100"
+    conn = _conn()
+    try:
+        cur = conn.execute(sql, args)
+        return _rows_to_list(cur, cur.fetchall())
+    finally:
+        conn.close()
+
+
+def task_get_row(task_id: str) -> dict | None:
+    conn = _conn()
+    try:
+        cur = conn.execute("SELECT * FROM ktv_agent_tasks WHERE task_id=?", [task_id])
+        row = cur.fetchone()
+        return _row_to_dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def task_update_status(task_id: str, status: str,
+                       progress_note: str | None = None,
+                       error_message: str | None = None) -> dict:
+    """更新任务状态。Phase 3 只允许 pending → cancelled。"""
+    now = _now_iso()
+    conn = _conn()
+    try:
+        sets = ["status=?", "updated_at=?"]
+        args: list = [status, now]
+        if progress_note is not None:
+            sets.append("progress_note=?")
+            args.append(progress_note)
+        if error_message is not None:
+            sets.append("error_message=?")
+            args.append(error_message)
+        if status in ("completed", "failed"):
+            sets.append("completed_at=?")
+            args.append(now)
+        args.append(task_id)
+        conn.execute(f"UPDATE ktv_agent_tasks SET {','.join(sets)} WHERE task_id=?", args)
+        conn.commit()
+        cur = conn.execute("SELECT * FROM ktv_agent_tasks WHERE task_id=?", [task_id])
+        row = cur.fetchone()
+        return {"ok": True, "task": _row_to_dict(row) if row else None}
+    except _DB_ERRORS as e:
+        return {"ok": False, "message": str(e)}
+    finally:
+        conn.close()
+
+
+def _row_to_dict(row) -> dict:
+    if row is None:
+        return {}
+    if isinstance(row, dict):
+        return row
+    try:
+        return {d[0]: row[i] for i, d in enumerate(row.cursor_description)}
+    except Exception:
+        return dict(row) if hasattr(row, "keys") else {
+            "id": row[0], "task_id": row[1], "request_id": row[2],
+            "room_code": row[3], "user_id": row[4], "user_name": row[5],
+            "title": row[6], "description": row[7], "task_type": row[8],
+            "status": row[9], "progress": row[10], "progress_note": row[11],
+            "payload_json": row[12], "result_json": row[13], "error_message": row[14],
+            "created_at": row[15], "updated_at": row[16], "completed_at": row[17],
+        }

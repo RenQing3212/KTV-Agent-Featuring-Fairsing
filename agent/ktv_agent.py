@@ -70,102 +70,22 @@ def save_llm_config(api_key: str, api_base: str, model_id: str, persist: bool = 
     return cfg
 
 
-def build_specialist_agents(
-    model, room_id: int = 1, cloud_mode: bool = False, cloud_toolset: dict | None = None
-) -> list:
-    """构造四个专职子 Agent（加分项：层级调度）。
-
-    每个子 Agent 只拿到自己职责范围内的工具，职责边界非常清晰：
-    - song_finder        只负责找歌、推荐
-    - queue_manager      只负责增删查队列
-    - fair_scheduler     只负责轮麦、标记唱完
-    - playback_controller 只负责播放/切歌（自然语言"唱/播放/下一首"）
-
-    cloud_mode=True 时改用 agent.cloud_tools 的意图工具：
-    写操作只记录意图，由前端写入云端队列，不碰本地 SQLite。
-    主 Agent 通过 managed_agents 把子 Agent 当成"工具"来调用。
-    """
-    from smolagents import ToolCallingAgent
-
-    if cloud_mode and cloud_toolset:
-        # 每次请求独立的工具实例：上下文绑定在实例上，不会被线程池串话
-        finder_tools = cloud_toolset["finder"]
-        queue_tools = cloud_toolset["queue"]
-        scheduler_tools = cloud_toolset["scheduler"]
-        playback_tools = cloud_toolset["playback"]
-    else:
-        from agent.tool_registry import (
-            add_songs_to_queue,
-            get_queue,
-            get_singing_stats,
-            mark_song_sung,
-            play_song,
-            recommend_songs,
-            remove_song_from_queue,
-            schedule_next_singer,
-            search_songs,
-        )
-
-        finder_tools = [search_songs, recommend_songs]
-        queue_tools = [add_songs_to_queue, remove_song_from_queue, get_queue]
-        scheduler_tools = [get_singing_stats, schedule_next_singer, mark_song_sung]
-        playback_tools = [play_song]
-
-    common = {"model": model, "max_steps": 6, "verbosity_level": 0}
-
-    finder = ToolCallingAgent(
-        tools=finder_tools,
-        name="song_finder",
-        description=(
-            f"找歌专员。给它歌手、语种、风格、场景、数量等条件，它返回候选歌曲清单。"
-            f"房间号固定为 {room_id}。它不会点歌。"
-        ),
-        **common,
-    )
-    queue_agent = ToolCallingAgent(
-        tools=queue_tools,
-        name="queue_manager",
-        description=(
-            f"点歌队列专员。负责把歌加入某个人的队列、删除队列里的歌、查看当前队列。"
-            f"房间号固定为 {room_id}。它不负责推荐歌，也不负责判断该谁唱。"
-        ),
-        **common,
-    )
-    scheduler = ToolCallingAgent(
-        tools=scheduler_tools,
-        name="fair_scheduler",
-        description=(
-            f"轮麦专员。负责按 FairSing 规则安排下一位、把歌唱完记为一条记录。"
-            f"房间号固定为 {room_id}。"
-        ),
-        **common,
-    )
-    playback = ToolCallingAgent(
-        tools=playback_tools,
-        name="playback_controller",
-        description=(
-            f"播放控制专员。用户说'播放/放一首/唱 X'、'切歌'、'下一首'时交给它。"
-            f"房间号固定为 {room_id}。"
-            f"它不负责找歌（那是 song_finder）也不负责队列增删（那是 queue_manager）。"
-        ),
-        **common,
-    )
-    return [finder, queue_agent, scheduler, playback]
-
-
 def build_agent(
     room_id: int = 1,
     current_user: str = "张三",
-    max_steps: int = 8,
-    use_sub_agents: bool = False,
+    max_steps: int = 10,
+    use_sub_agents: bool = False,   # 保留参数向后兼容, 但不再走子 Agent 分支
     cloud_mode: bool = False,
-    cloud_toolset: dict | None = None,
+    cloud_toolset: dict | None = None,  # 保留参数向后兼容, 不再使用
 ):
     """构造 smolagents 的 ToolCallingAgent。
 
-    use_sub_agents=True 时启用"主 Agent + 四个专职子 Agent"的层级调度模式。
-    cloud_mode=True 时工具来自 agent.cloud_tools：写操作只记录意图，
-    由前端写入云端队列；给网页版 AI 对话使用，避免两套队列数据分叉。
+    2026-12-25 Phase 2: 统一单 Agent 架构。
+    - 14 个工具覆盖搜索/推荐/队列/房间/FairSing/播放
+    - 云端模式 (cloud_mode=True): 工具直接操作 ktv_local_store 真实 DB,
+      不再依赖前端传 queue 快照, 也不再 emit intent。
+    - use_sub_agents / cloud_toolset 参数保留是为了向后兼容旧调用方,
+      但 build_specialist_agents 已删除, 永远走单 Agent 分支。
     """
     from smolagents import OpenAIServerModel, ToolCallingAgent
 
@@ -179,51 +99,48 @@ def build_agent(
         api_key=cfg["api_key"],
     )
 
-    # 云端模式下房间号是字符串（如 123456），不要拿它去查本地 SQLite 用户表
+    # 构造指令 (统一 room_code / user_name)
+    room_code = str(room_id)
     if cloud_mode:
-        users = []
+        users = []  # Agent 工具自己读 DB
     else:
         users = [u["name"] for u in list_users(room_id, only_active=True)]
-    instructions = build_instructions(room_id, current_user, users, cloud_mode=cloud_mode)
+    instructions = build_instructions(room_code, current_user, users, cloud_mode=cloud_mode)
 
-    if use_sub_agents:
-        managed = build_specialist_agents(
-            model, room_id, cloud_mode=cloud_mode, cloud_toolset=cloud_toolset
+    # 单 Agent 模式: 统一工具集, 真实 DB 执行闭环
+    if cloud_mode:
+        from agent.cloud_tools import build_agent_tools
+        # Phase 3: 把 current_user (昵称) 解析成后端绑定的 user_id
+        # 不让 LLM 自己传 user_id 或 room_code
+        resolved_user_id = _resolve_user_id_from_store(room_code, current_user)
+        tools = build_agent_tools(
+            room_code=room_code,
+            user_id=resolved_user_id,
+            user_name=current_user,
         )
-        instructions += (
-            "\n# 子 Agent 使用说明\n"
-            "你手下有四个专职子 Agent：song_finder（找歌）、queue_manager（点歌队列）、"
-            "fair_scheduler（轮麦调度）、playback_controller（播放/切歌）。\n"
-            "多步任务请按职责分派：先让 song_finder 找歌，再让 queue_manager 点歌，"
-            "需要安排顺序时交给 fair_scheduler，用户要'播放/唱/下一首'时交给 playback_controller。\n"
-            "不要自己直接调用它们的内部工具。\n"
-        )
-        return ToolCallingAgent(
-            tools=[],
-            model=model,
-            managed_agents=managed,
-            instructions=instructions,
-            max_steps=max_steps,
-            verbosity_level=0,
-        )
-
-    if cloud_mode and cloud_toolset:
-        tools = cloud_toolset["all"]
-    elif cloud_mode:
-        from agent.cloud_tools import build_cloud_tools
-
-        tools = build_cloud_tools(None)["all"]
     else:
         from agent.tool_registry import ALL_TOOLS
-
         tools = ALL_TOOLS
+
     return ToolCallingAgent(
-        tools=tools,
-        model=model,
-        instructions=instructions,
-        max_steps=max_steps,
-        verbosity_level=0,
+        tools=tools, model=model, instructions=instructions,
+        max_steps=max_steps, verbosity_level=0,
     )
+
+
+def _resolve_user_id_from_store(room_code: str, user_name: str) -> str:
+    """把昵称解析成 ktv_room_members.user_id。找不到则回退用 user_name 本身。"""
+    try:
+        import ktv_local_store as store
+        members = store.get_room_members(room_code)
+        for m in members:
+            if (m.get("display_name") or "") == user_name:
+                return str(m.get("user_id") or "")
+            if str(m.get("user_id") or "") == user_name:
+                return user_name
+    except Exception:
+        pass
+    return user_name
 
 
 def extract_steps(agent) -> list[dict[str, Any]]:
@@ -302,62 +219,45 @@ class KTVAgentService:
     # ------------------------------------------------------------ 对外
 
     def chat(self, text: str, cloud_toolset: dict | None = None) -> ChatResult:
-        if self.cloud_mode and cloud_toolset:
-            # 每个请求用独立工具组：子 Agent 在线程池里执行，共享上下文会串话
-            try:
-                agent = build_agent(
-                    self.room_id,
-                    self.current_user,
-                    self.max_steps,
-                    self.use_sub_agents,
-                    cloud_mode=True,
-                    cloud_toolset=cloud_toolset,
-                )
-                answer = agent.run(build_task_prompt(text))
-                return ChatResult(answer=str(answer), steps=extract_steps(agent), mode="llm")
-            except Exception as exc:
+        """处理一个用户请求。
+
+        cloud_mode=True 时直接操作 ktv_local_store 真实 DB (新架构, 无 intent)。
+        每次请求构建新 Agent 实例, 彻底避免多用户/多请求串话。
+        """
+        try:
+            # 每次请求新建 Agent, 状态完全隔离
+            agent = build_agent(
+                self.room_id, self.current_user, self.max_steps,
+                self.use_sub_agents, self.cloud_mode,
+            )
+            answer = agent.run(build_task_prompt(text))
+            return ChatResult(
+                answer=str(answer),
+                steps=extract_steps(agent),
+                mode="llm",
+            )
+        except Exception as exc:
+            if self.cloud_mode:
+                # 云端模式无离线兜底
                 return ChatResult(
-                    answer=f"AI 暂时无法处理：{exc}",
+                    answer=f"AI 暂时无法处理: {exc}",
                     mode="error",
-                    error=f"LLM 调用失败：{exc}",
+                    error=f"LLM 调用失败: {exc}",
                 )
-        if self._agent is not None:
-            try:
-                answer = self._agent.run(build_task_prompt(text))
-                return ChatResult(
-                    answer=str(answer),
-                    steps=extract_steps(self._agent),
-                    mode="llm",
-                )
-            except Exception as exc:
-                if self.cloud_mode:
-                    # 云端模式没有本地兜底：宁可如实报错，也不能把操作写到 SQLite
-                    return ChatResult(
-                        answer=f"AI 暂时无法处理：{exc}",
-                        mode="error",
-                        error=f"LLM 调用失败：{exc}",
-                    )
+            # 本地模式降级到离线规则 Agent
+            if self._offline is not None:
                 result = self._offline.run(text)
                 return ChatResult(
                     answer=result["answer"],
                     steps=result["steps"],
                     mode="offline",
-                    error=f"LLM 调用失败，已用离线规则兜底：{exc}",
+                    error=f"LLM 调用失败, 已用离线规则兜底: {exc}",
                 )
-
-        if self.cloud_mode:
             return ChatResult(
-                answer="云端模式需要可用的 LLM 配置，请检查服务端 DEEPSEEK_API_KEY。",
+                answer=f"AI 暂时无法处理: {exc}",
                 mode="error",
-                error=self.init_error or "LLM 未初始化",
+                error=f"LLM 调用失败: {exc}",
             )
-        result = self._offline.run(text)
-        return ChatResult(
-            answer=result["answer"],
-            steps=result["steps"],
-            mode="offline",
-            error=self.init_error,
-        )
 
     def reset(self) -> None:
         """清空对话记忆，但保留数据库里的业务状态。"""

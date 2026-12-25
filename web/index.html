@@ -1157,6 +1157,9 @@ async function aiHealth(){
     $('#ai-mode').textContent='后端未启动（python serve_combined.py）';
   }
 }
+// 2026-12-25 Phase 2: 以下函数 (cleanAiAnswer / aiApplyIntents / _fallbackByOps / aiAddSongToQueue)
+// 已被新的 aiAsk 流程取代——后端 Agent 直接执行真实 DB 操作, 不再返回 intents。
+// 保留是为了向后兼容 (window.KTVAgent 可能引用), 但不再被 aiAsk 调用。
 // 后端只给意图，实际写入走与手动点歌完全相同的云端函数
 // AI 话术兜底：按真实执行结果生成回复，不再硬编码"成功"
 // 现在接受第三个参数 results: [{op, ok, msg, title}] — AI 会根据真实执行状态调整话术
@@ -1261,33 +1264,20 @@ async function aiAsk(text){
   $('#ai-text').value='';
   const wait=aiAddMsg('bot','思考中…');
   try{
-    // 带上云端队列快照：Agent 读的是这份数据，不再是本地 SQLite
-    const snapshot=QUEUE.map(q=>({title:q.title,artist:q.artist||'',singer:q.singer||'',duration:q.duration||240}));
+    // 2026-12-25 Phase 2: 后端 Agent 直接执行真实 DB 操作, 不再返回 intents
+    // 前端只负责展示 answer + steps, 不再调用 aiApplyIntents
     const r=await fetch(AI_API+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({text:text.trim(),user:currentName(),room:CURRENT_ROOM.code,queue:snapshot})});
+      body:JSON.stringify({text:text.trim(),user:currentName(),room:CURRENT_ROOM.code})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'请求失败');
-    // ★ 先异步执行意图，拿到真实结果再生成回复话术
-    const results=await aiApplyIntents(j.intents);
-    // 按真实执行结果 + AI 原始回答 → 最终给用户看的话术
-    const answer=cleanAiAnswer(j.answer||'',j.intents||[],results);
-    wait.textContent=answer||'（无回答）';
-    // 系统提示也按真实结果生成（不再硬编码"已加入队列"）
-    const okCount=results.filter(x=>x.ok).length;
-    const failCount=results.length-okCount;
-    if(results.length){
-      if(failCount>0){
-        const failDetail=results.filter(x=>!x.ok).map(x=>x.title||x.op).join('、');
-        aiAddMsg('system',`已执行 ${okCount} 项，${failCount} 项失败：${failDetail}`);
-      }else{
-        aiAddMsg('system',`${okCount} 项操作已执行 ✓`);
-      }
-    }else{
-      aiAddMsg('system','未识别到可执行的点唱指令');
-    }
+    // answer 已经是 Agent 根据真实工具执行结果生成的, 直接展示
+    wait.textContent=(j.answer||'（无回答）').trim();
     appendSteps(wait,j.steps);
+    // 如果 Agent 实际执行了写操作 (加歌/删歌/切歌), 刷新房间状态让 UI 同步
+    const didWrite=(j.steps||[]).some(s=>(s.tool_calls||[]).some(c=>['add_songs_to_queue','remove_song_from_queue','clear_queue','mark_song_sung','play_next_song','pin_song_to_front'].includes(c.name)));
+    if(didWrite)setTimeout(loadRoomState,400);
   }catch(e){
-    wait.textContent='调用失败：'+e.message+'（请确认已运行 python serve_combined.py）';
+    wait.textContent='调用失败：'+e.message+'（请确认后端已启动）';
   }finally{
     aiBusy=false;$('#ai-send').disabled=false;$('#ai-msgs').scrollTop=$('#ai-msgs').scrollHeight;
   }

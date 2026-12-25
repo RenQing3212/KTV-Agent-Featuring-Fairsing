@@ -47,10 +47,16 @@ _service = None
 _service_key = None
 
 
-def get_service(room: str, user: str, use_sub_agents: bool = True):
-    """按 (room, user) 复用 Agent 实例，避免每句话重建。"""
+def get_service(room: str, user: str, use_sub_agents: bool = False):
+    """按 (room, user) 复用 Agent 实例，避免每句话重建。
+
+    默认 use_sub_agents=False: 单 Agent + 全量 15 个工具，最稳定。
+    子 Agent 模式 (True) 是 smolagents managed_agents 层级调度的加分项，
+    但 KTV 场景里单 Agent 完全够用，且 token 消耗少、推理延迟低。
+    需要权限隔离时才考虑子 Agent (比如某个子 Agent 只能查不能改)。
+    """
     global _service, _service_key
-    key = (room, user)
+    key = (room, user, use_sub_agents)
     if _service is None or _service_key != key:
         from agent.ktv_agent import KTVAgentService
 
@@ -163,32 +169,31 @@ class Handler(BaseHTTPRequestHandler):
             return
         room = str(data.get("room") or DEFAULT_ROOM).strip()
         user = str(data.get("user") or DEFAULT_USER).strip()
-        queue = data.get("queue") if isinstance(data.get("queue"), list) else []
-        print(f"[chat] room={room} user={user} queue={len(queue)} text={text[:60]}", flush=True)
+        print(f"[chat] room={room} user={user} text={text[:60]}", flush=True)
 
-        from agent.cloud_tools import build_cloud_tools, drain_intents
-
-        tools = build_cloud_tools(queue)
+        # 2026-12-25 Phase 2: 统一到 KTVAgentService + 单 Agent + 14 个真实 DB 工具
+        # 不再用 build_cloud_tools / drain_intents (旧 intent 路径已删除)
         try:
-            svc = get_service(room, user)
-            result = svc.chat(text, cloud_toolset=tools)
-            intents = drain_intents(tools)
-            payload = {
+            from agent.ktv_agent import KTVAgentService
+            svc = KTVAgentService(
+                room_id=room,
+                current_user=user,
+                prefer_llm=True,
+                max_steps=10,
+                use_sub_agents=False,
+                cloud_mode=True,
+            )
+            result = svc.chat(text)
+            self._json({
                 "ok": result.mode != "error",
                 "answer": result.answer,
                 "steps": result.steps,
                 "mode": result.mode,
                 "error": result.error,
-                "sub_agents": svc.use_sub_agents,
-                "data_source": "cloud",
-                # 前端负责执行这些意图并写入云端队列
-                "intents": intents,
-            }
-            self._json(payload)
+                "data_source": "ktv_local_store (真实 DB, Agent 直接执行)",
+            })
         except Exception as exc:
-            self._json({"ok": False, "error": f"agent 调用失败: {exc}", "intents": []}, 500)
-        finally:
-            drain_intents(tools)  # 清理本次请求的工具上下文
+            self._json({"ok": False, "error": f"agent 调用失败: {exc}"}, 500)
 
     def log_message(self, fmt, *args):
         # 只打印 chat 相关，减少噪音
